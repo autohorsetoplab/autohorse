@@ -78,30 +78,18 @@
 
       <div class="workbench">
         <div class="mode-tabs">
-          <button class="mode-tab active" data-tab="quiz" data-i18n="tabQuiz" type="button">01 / 年终工时审计</button>
-          <button class="mode-tab" data-tab="github" data-i18n="tabGithub" type="button">02 / GitHub 极客工单</button>
+          <button class="mode-tab active" data-tab="github" data-i18n="tabGithub" type="button">01 / GitHub 极客徽章</button>
+          <button class="mode-tab" data-tab="quiz" data-i18n="tabQuiz" type="button">02 / 30秒工时审计</button>
           <button class="mode-tab" data-tab="roi" data-i18n="tabRoi" type="button">03 / 脚本回本测算</button>
         </div>
 
         <div class="workbench-body">
-          <!-- Panel 1: 30s Audit -->
-          <div class="panel active" id="panel-quiz">
-            <div id="quiz-stage">
-              <div class="quiz-progress-row">
-                <span id="quiz-step-text">ITEM 01 / 05</span>
-                <span id="quiz-pct-text">20%</span>
-              </div>
-              <div class="quiz-question" id="quiz-q-title"></div>
-              <div class="quiz-options" id="quiz-options"></div>
-              <div class="quiz-finish-box" id="quiz-finish-box" style="display:none;">
-                <input type="text" id="quiz-nickname" class="text-input" maxlength="32" data-i18n-placeholder="nickPlaceholder" placeholder="输入署名或岗位（例：张江表格修理工）" />
-                <button id="quiz-submit-btn" class="primary-btn" type="button" data-i18n="generateBtn">出具 2026 审计工单 →</button>
-              </div>
+          <!-- Panel 1 (Default): GitHub Badge & VS Mode -->
+          <div class="panel active" id="panel-github">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px dashed var(--rule-light);">
+              <span style="font-family:var(--mono);font-size:0.76rem;color:var(--ink-soft);">INSTANT README SPEC-PLATE · 免登录生成可嵌入 GitHub 主页的实时动态徽章</span>
+              <img src="/api/badge/torvalds.svg" alt="Badge Sample" style="height:22px;" />
             </div>
-          </div>
-
-          <!-- Panel 2: GitHub Badge -->
-          <div class="panel" id="panel-github">
             <div class="quiz-finish-box" style="margin-top:0;padding-top:0;border-top:none;">
               <input type="text" id="gh-username" class="text-input" maxlength="39" data-i18n-placeholder="ghPlaceholder" placeholder="输入 GitHub 用户名（例：torvalds, yyx990803）" />
               <button id="gh-submit-btn" class="primary-btn" type="button" data-i18n="ghBtn">调取开源履历并生成徽章 →</button>
@@ -112,6 +100,7 @@
               <button type="button" class="nav-btn gh-demo" data-user="yyx990803">yyx990803</button>
               <button type="button" class="nav-btn gh-demo" data-user="sindresorhus">sindresorhus</button>
               <button type="button" class="nav-btn gh-demo" data-user="karpathy">karpathy</button>
+              <button type="button" class="nav-btn gh-demo" data-user="antfu">antfu</button>
             </div>
             <div style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--rule-light);">
               <div style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);margin-bottom:8px;">VS MODE · 双人开源履历同屏对比（生成可分享 PK 短链）：</div>
@@ -120,6 +109,22 @@
                 <span style="font-family:var(--mono);font-weight:800;font-size:0.78rem;color:var(--vermilion);">VS</span>
                 <input type="text" id="vs-user-b" class="text-input" style="min-width:130px;padding:8px 10px;font-size:0.85rem;" maxlength="39" placeholder="GitHub ID B (例: antfu)" />
                 <button id="vs-submit-btn" class="sec-btn" type="button">生成对比单 →</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: 30s Audit -->
+          <div class="panel" id="panel-quiz">
+            <div id="quiz-stage">
+              <div class="quiz-progress-row">
+                <span id="quiz-step-text">ITEM 01 / 05</span>
+                <span id="quiz-pct-text">20%</span>
+              </div>
+              <div class="quiz-question" id="quiz-q-title"></div>
+              <div class="quiz-options" id="quiz-options"></div>
+              <div class="quiz-finish-box" id="quiz-finish-box" style="display:none;">
+                <input type="text" id="quiz-nickname" class="text-input" maxlength="32" data-i18n-placeholder="nickPlaceholder" placeholder="输入署名或岗位（例：张江表格修理工）" />
+                <button id="quiz-submit-btn" class="primary-btn" type="button" data-i18n="generateBtn">出具 2026 审计工单 →</button>
               </div>
             </div>
           </div>

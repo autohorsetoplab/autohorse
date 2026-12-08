@@ -712,6 +712,7 @@ async function trackVisitAndLoadInitial() {
   } else if (path.startsWith("/r/")) {
     const id = path.slice(3).split("/")[0];
     if (id) {
+      document.querySelector('[data-tab="quiz"]').click();
       const r = await fetch(`/api/report/item?id=${encodeURIComponent(id)}`).then((x) => x.json()).catch(() => null);
       if (r?.report) {
         state.currentReport = r.report;

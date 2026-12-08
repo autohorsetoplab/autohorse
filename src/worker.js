@@ -430,6 +430,12 @@ export default {
         const ua = uaRaw.slice(0, 80);
         const country = request.cf?.country || "XX";
         const refKey = `ref:${classifyReferrer(body.ref)}`;
+        const rawPath = String(body.path || "/");
+        const pathBucket = rawPath.startsWith("/tools/") ? "path:/tools/*"
+          : rawPath.startsWith("/u/") ? "path:/u/*"
+          : rawPath.startsWith("/vs/") ? "path:/vs/*"
+          : rawPath.startsWith("/r/") ? "path:/r/*"
+          : "path:/";
         const visitorHash = await sha256Short(`${day}|${ip}|${ua}|autohorse-salt`);
 
         ctx.waitUntil(
@@ -437,6 +443,7 @@ export default {
             env.DB.prepare("INSERT INTO site_metrics (key, value) VALUES ('total_pv', 1) ON CONFLICT(key) DO UPDATE SET value = value + 1"),
             env.DB.prepare("INSERT INTO site_metrics (key, value) VALUES (?, 1) ON CONFLICT(key) DO UPDATE SET value = value + 1").bind(`day:${day}`),
             env.DB.prepare("INSERT INTO site_metrics (key, value) VALUES (?, 1) ON CONFLICT(key) DO UPDATE SET value = value + 1").bind(refKey),
+            env.DB.prepare("INSERT INTO site_metrics (key, value) VALUES (?, 1) ON CONFLICT(key) DO UPDATE SET value = value + 1").bind(pathBucket),
             env.DB.prepare("INSERT OR IGNORE INTO daily_visitors (visitor_hash, day, country, created_at) VALUES (?, ?, ?, ?)").bind(
               visitorHash,
               day,
