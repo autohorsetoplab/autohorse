@@ -1,0 +1,32 @@
+name: Daily IndexNow & Edge Pulse
+
+on:
+  schedule:
+    - cron: "15 2 * * *"
+  workflow_dispatch:
+
+jobs:
+  pulse:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify AutoHorse Live Health & Stats
+        run: |
+          curl -fsS https://autohorse.top/api/stats | head -c 500
+          echo ""
+          curl -fsS -I https://autohorse.top/sitemap.xml | head -n 5
+
+      - name: Ping IndexNow (Bing / Yandex / Naver / Seznam)
+        run: |
+          curl -fsS -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d '{
+              "host": "autohorse.top",
+              "key": "4f8b92c1e7a64d3091b5c8e2f7a13d64",
+              "keyLocation": "https://autohorse.top/4f8b92c1e7a64d3091b5c8e2f7a13d64.txt",
+              "urlList": [
+                "https://autohorse.top/",
+                "https://autohorse.top/?lang=zh",
+                "https://autohorse.top/?lang=en",
+                "https://autohorse.top/u/torvalds"
+              ]
+            }' || true

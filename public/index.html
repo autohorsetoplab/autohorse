@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoHorse (autohorse.top) — 2026 赛博牛马年终鉴定 · GitHub 战力徽章 · AI 自动化摸鱼武器库</title>
+  <meta name="description" content="Let AI pull the cart, don't be the workhorse. Generate your 2026 AI Workhorse Diagnostic Card & GitHub README SVG Badge in 30s, plus explore 24 free open-source AI automation tools." />
+  <meta name="keywords" content="AutoHorse, 赛博牛马, AI自动化, GitHub Wrapped 2026, GitHub Badge, 打工人效率工具, AI Agents, Prompt模板, Cloudflare Workers" />
+  <link rel="canonical" href="https://autohorse.top/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AutoHorse.top" />
+  <meta property="og:title" content="AutoHorse — 2026 赛博牛马鉴定卡 & AI 自动化白嫖武器库" />
+  <meta property="og:description" content="30秒测测你是驾驭 AI 的牧马人还是超频牛马，一键生成 GitHub 动态战力徽章与反内卷处方。" />
+  <meta property="og:url" content="https://autohorse.top/" />
+  <meta property="og:image" content="https://autohorse.top/api/og/default.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AutoHorse — 2026 AI Workhorse Diagnostic & Free Automation Arsenal" />
+  <meta name="twitter:description" content="Let AI pull the cart. Mint your 2026 Workhorse Card or GitHub README Badge + explore 24 zero-cost automation tools." />
+  <meta name="twitter:image" content="https://autohorse.top/api/og/default.svg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AutoHorse",
+    "url": "https://autohorse.top",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "2026 AI Workhorse Diagnostic, GitHub README SVG Badge Generator, Automation ROI Calculator, and Curated Free AI Automation Directory."
+  }
+  </script>
+
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Top Sticky Live Telemetry -->
+  <header class="telemetry-bar">
+    <div class="container telemetry-inner">
+      <a href="/" class="brand-row">
+        <img src="/favicon.svg" alt="AutoHorse Logo" class="brand-logo" />
+        <div class="brand-name">Auto<span>Horse</span>.top</div>
+        <span class="brand-sub" data-i18n="brandSub">让 AI 当牛马 · 你只管骑马看花</span>
+      </a>
+
+      <a href="#live-board" class="challenge-pill" title="View Live 10K Traffic Challenge">
+        <span class="pulse-dot"></span>
+        <span data-i18n="challengeBadge">公开实验：AI 14 天冲刺 10,000 访问量</span>
+        <strong id="top-pv-text">-- / 10,000</strong>
+        <div class="mini-progress">
+          <div class="mini-progress-fill" id="top-pv-bar" style="width: 2%"></div>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <a href="#arsenal" class="chip-btn">🛠️ Arsenal</a>
+        <a href="https://github.com/autohorsetoplab/autohorse" target="_blank" rel="noopener" class="chip-btn">⭐ GitHub</a>
+        <button id="lang-toggle" class="chip-btn" type="button">EN / 中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="eyebrow">🐴 <span data-i18n="heroEyebrow">2026 丙午马年 · 年终特别企划</span></div>
+      <h1 data-i18n="heroTitle">2026，你是驾驭 AI 的牧马人，还是被算法驱赶的赛博牛马？</h1>
+      <p data-i18n="heroDesc">30 秒生成你的《2026 年度赛博牛马鉴定卡》或《GitHub 极客战力徽章》，顺手领走 24 款零成本 AI 自动化摸鱼武器库。</p>
+    </section>
+
+    <!-- Interactive Workbench -->
+    <section class="workbench" id="workbench">
+      <div class="mode-tabs">
+        <button class="mode-tab active" data-tab="quiz" data-i18n="tabQuiz" type="button">⚡ 30秒赛博牛马年终鉴定</button>
+        <button class="mode-tab" data-tab="github" data-i18n="tabGithub" type="button">🐙 GitHub 2026 战力卡 & 徽章</button>
+        <button class="mode-tab" data-tab="roi" data-i18n="tabRoi" type="button">🧮 自动化回本计算器</button>
+      </div>
+
+      <!-- Panel 1: 30s Viral Quiz -->
+      <div class="panel active" id="panel-quiz">
+        <div id="quiz-stage">
+          <div class="quiz-progress-row">
+            <span id="quiz-step-text">第 1 题 / 共 5 题</span>
+            <span id="quiz-pct-text">20%</span>
+          </div>
+          <div class="quiz-question" id="quiz-q-title"></div>
+          <div class="quiz-options" id="quiz-options"></div>
+          <div class="quiz-finish-box" id="quiz-finish-box" style="display:none;">
+            <input type="text" id="quiz-nickname" class="text-input" maxlength="32" data-i18n-placeholder="nickPlaceholder" placeholder="输入你的花名 / 职称（如：陆家嘴PPT纺织工）" />
+            <button id="quiz-submit-btn" class="primary-btn" type="button" data-i18n="generateBtn">生成我的 2026 专属工牌 →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 2: GitHub 2026 Wrapped & README SVG Badge -->
+      <div class="panel" id="panel-github">
+        <div class="quiz-finish-box" style="margin-top:0;">
+          <input type="text" id="gh-username" class="text-input" maxlength="39" data-i18n-placeholder="ghPlaceholder" placeholder="输入 GitHub 用户名（如 torvalds, yyx990803）" />
+          <button id="gh-submit-btn" class="primary-btn" type="button" data-i18n="ghBtn">生成极客战力卡 & README 徽章 →</button>
+        </div>
+        <div class="quick-demos">
+          <span data-i18n="ghTryLabel">一键体验名人大佬：</span>
+          <button type="button" class="chip-btn gh-demo" data-user="torvalds">torvalds</button>
+          <button type="button" class="chip-btn gh-demo" data-user="yyx990803">yyx990803</button>
+          <button type="button" class="chip-btn gh-demo" data-user="sindresorhus">sindresorhus</button>
+          <button type="button" class="chip-btn gh-demo" data-user="karpathy">karpathy</button>
+        </div>
+      </div>
+
+      <!-- Panel 3: Automation ROI Calculator -->
+      <div class="panel" id="panel-roi">
+        <h3 data-i18n="roiTitle" style="margin-bottom:6px;">自动化摸鱼回本计算器 (致敬 XKCD 1205)</h3>
+        <p data-i18n="roiSub" style="color:var(--muted);font-size:0.9rem;margin-bottom:18px;">算算你每天手动重复的那件事，到底值不值得花 1 小时写个脚本 / 配个 AI 工作流？</p>
+        <div class="roi-grid">
+          <div>
+            <div class="slider-group">
+              <label><span data-i18n="roiFreq">每周重复次数</span> <strong id="val-freq">5x</strong></label>
+              <input type="range" id="in-freq" min="1" max="35" value="5" />
+            </div>
+            <div class="slider-group">
+              <label><span data-i18n="roiMins">每次手动耗时（分钟）</span> <strong id="val-mins">25 min</strong></label>
+              <input type="range" id="in-mins" min="3" max="120" value="25" />
+            </div>
+            <div class="slider-group">
+              <label><span data-i18n="roiSetup">配置自动化所需时间（小时）</span> <strong id="val-setup">1.5 h</strong></label>
+              <input type="range" id="in-setup" min="0.5" max="20" step="0.5" value="1.5" />
+            </div>
+            <div class="slider-group">
+              <label><span data-i18n="roiHourly">你的时薪估值（¥ / $）</span> <strong id="val-rate">120</strong></label>
+              <input type="range" id="in-rate" min="20" max="800" step="10" value="120" />
+            </div>
+          </div>
+          <div class="roi-output">
+            <div class="roi-stat-row">
+              <div class="roi-stat">
+                <strong id="out-hours">106h</strong>
+                <span data-i18n="roiSavedHours">每年白白夺回的自由工时</span>
+              </div>
+              <div class="roi-stat">
+                <strong id="out-days">13.3d</strong>
+                <span data-i18n="roiSavedDays">相当于每年多休带薪假</span>
+              </div>
+              <div class="roi-stat">
+                <strong id="out-money">12,720</strong>
+                <span data-i18n="roiSavedMoney">每年隐性时间价值</span>
+              </div>
+            </div>
+            <p id="out-verdict" style="font-weight:700;color:#6ee7b7;font-size:0.93rem;"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shared Result Card Renderer -->
+      <div id="result-container" style="display:none;"></div>
+    </section>
+
+    <!-- Curated Zero-Cost AI & Automation Arsenal -->
+    <section class="section" id="arsenal">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="arsenalTitle">🛠️ 不当牛马 · 零成本 AI 与自动化白嫖武器库</h2>
+          <p data-i18n="arsenalSub">严选 24 个真正能帮你省下成百上千小时的开源神器、免费基础设施与神级 Prompt。免登录实时打榜。</p>
+        </div>
+        <button id="open-submit-modal" class="sec-btn" type="button" data-i18n="submitToolBtn">+ 推荐免费神器</button>
+      </div>
+
+      <div class="arsenal-controls">
+        <input type="search" id="tool-search" class="text-input" style="max-width:340px;padding:9px 14px;" data-i18n-placeholder="searchPlaceholder" placeholder="搜索工具、场景或关键词..." />
+        <div class="cat-pills" id="cat-pills">
+          <button class="cat-pill active" data-cat="all" data-i18n="catAll" type="button">全部严选</button>
+          <button class="cat-pill" data-cat="agents" data-i18n="catAgents" type="button">AI 编程 & Agent</button>
+          <button class="cat-pill" data-cat="workflow" data-i18n="catWorkflow" type="button">网页与办公自动化</button>
+          <button class="cat-pill" data-cat="infra" data-i18n="catInfra" type="button">开发者免费基建</button>
+          <button class="cat-pill" data-cat="prompts" data-i18n="catPrompts" type="button">一键复制神级 Prompt</button>
+        </div>
+      </div>
+
+      <div class="tools-grid" id="tools-grid"></div>
+    </section>
+
+    <!-- Live 14-Day 10,000 Visits Public Experiment Dashboard -->
+    <section class="section" id="live-board">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="liveTitle">📊 14 天冲刺 10,000 访问量 · 实时透明战报</h2>
+          <p data-i18n="liveSub">这是一个公开的增长实验：一个全新 .top 域名、0 粉丝冷启动、$0 预算全栈跑在 Cloudflare 免费层，实时追踪每一笔真实访问。</p>
+        </div>
+      </div>
+
+      <div class="goal-bar-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-weight:800;">
+          <span>🎯 <span data-i18n="challengeGoal">目标进度</span>: <span id="board-goal-pct">0.0%</span></span>
+          <span>⏳ <span id="board-days-left">14</span> <span data-i18n="daysLeft">剩余天数</span> (2026-12-08 → 12-22)</span>
+        </div>
+        <div class="goal-bar-track">
+          <div class="goal-bar-fill" id="board-goal-fill" style="width:1%"></div>
+        </div>
+      </div>
+
+      <div class="stats-kpi-grid">
+        <div class="kpi-card">
+          <strong id="kpi-pv">--</strong>
+          <span data-i18n="statPv">累计总访问量 (PV)</span>
+        </div>
+        <div class="kpi-card">
+          <strong id="kpi-uv">--</strong>
+          <span data-i18n="statUv">独立访客数 (UV)</span>
+        </div>
+        <div class="kpi-card">
+          <strong id="kpi-cards">--</strong>
+          <span data-i18n="statCards">已生成战力卡 / 工牌</span>
+        </div>
+        <div class="kpi-card">
+          <strong id="kpi-votes">--</strong>
+          <span data-i18n="statVotes">武器库社区点赞</span>
+        </div>
+      </div>
+
+      <div class="live-columns">
+        <div class="board-card">
+          <h3 data-i18n="recentFeedTitle">🔥 全球打工人最新鉴定动态（点击查看 TA 的工牌）</h3>
+          <div class="feed-list" id="recent-feed"></div>
+        </div>
+        <div style="display:grid;gap:16px;">
+          <div class="board-card">
+            <h3 data-i18n="sourcesTitle">🌍 实时流量来源排行</h3>
+            <div id="sources-bars"></div>
+          </div>
+          <div class="board-card">
+            <h3 data-i18n="tiersTitle">🐴 全球赛博牛马段位分布</h3>
+            <div id="tiers-bars"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Submit Free Tool Modal -->
+  <div class="modal-backdrop" id="submit-modal">
+    <div class="modal-box">
+      <h3 data-i18n="modalTitle">推荐一款免费 / 开源自动化神器</h3>
+      <form id="submit-tool-form" class="form-stack">
+        <input type="text" id="sub-name" class="text-input" required maxlength="60" data-i18n-placeholder="modalName" placeholder="工具名称" />
+        <input type="url" id="sub-url" class="text-input" required maxlength="200" data-i18n-placeholder="modalUrl" placeholder="https://github.com/..." />
+        <select id="sub-cat" class="text-input">
+          <option value="agents">Coding & AI Agents</option>
+          <option value="workflow">Web & Office Automation</option>
+          <option value="infra">Free Cloud Infra</option>
+        </select>
+        <input type="text" id="sub-desc" class="text-input" required maxlength="180" data-i18n-placeholder="modalDesc" placeholder="一句话说明它怎么帮人省时间" />
+        <div style="display:flex;gap:10px;justify-content:flex-end;">
+          <button type="button" id="close-submit-modal" class="sec-btn" data-i18n="modalCancel">取消</button>
+          <button type="submit" class="primary-btn" data-i18n="modalSubmit">提交审核</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Hidden Poster Canvas for HD Export -->
+  <canvas id="poster-canvas" width="1080" height="1350" style="display:none;"></canvas>
+  <div id="toast" class="toast"></div>
+
+  <footer>
+    <div class="container">
+      <p><strong>AutoHorse.top</strong> · <span data-i18n="footerNote">开源于 GitHub · 基于 Cloudflare Workers + D1 + Workers AI 零成本驱动</span></p>
+      <p style="margin-top:6px;">
+        <a href="https://github.com/autohorsetoplab/autohorse" target="_blank" rel="noopener" style="color:#fcd34d;">GitHub Repository</a> ·
+        <a href="/sitemap.xml" style="color:var(--muted);">Sitemap</a>
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

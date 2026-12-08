@@ -1,0 +1,32 @@
+{
+  "name": "autohorse",
+  "version": "1.0.0",
+  "private": false,
+  "license": "MIT",
+  "description": "AutoHorse (autohorse.top) — Let AI pull the cart. 2026 AI Workhorse Diagnostic, GitHub Wrapped Badge Generator & Free Automation Arsenal powered by Cloudflare Workers + D1 + Workers AI.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init": "wrangler d1 execute autohorse-db --remote --file=./schema.sql",
+    "types": "wrangler types"
+  },
+  "keywords": [
+    "ai-tools",
+    "automation",
+    "cloudflare-workers",
+    "d1",
+    "github-badge",
+    "github-stats",
+    "productivity",
+    "developer-tools"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/autohorsetoplab/autohorse.git"
+  },
+  "homepage": "https://autohorse.top",
+  "devDependencies": {
+    "wrangler": "^4.14.0"
+  }
+}
