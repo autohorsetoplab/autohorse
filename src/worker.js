@@ -1,5 +1,6 @@
 // AutoHorse (autohorse.top) — Cloudflare Worker Entrypoint
 // Bindings: env.DB (D1), env.AI (Workers AI), env.ASSETS (Static Assets)
+import { ARSENAL_TOOLS } from "../public/data.js";
 
 const INDEXNOW_KEY = "4f8b92c1e7a64d3091b5c8e2f7a13d64";
 
@@ -15,7 +16,11 @@ const GH_PRESETS = {
   torvalds: { login: "torvalds", name: "Linus Torvalds", avatar_url: "https://avatars.githubusercontent.com/u/1024025?v=4", public_repos: 8, followers: 232000, total_stars: 196000, top_lang: "C", created_year: 2011 },
   yyx990803: { login: "yyx990803", name: "Evan You", avatar_url: "https://avatars.githubusercontent.com/u/499550?v=4", public_repos: 198, followers: 111800, total_stars: 268000, top_lang: "TypeScript", created_year: 2010 },
   sindresorhus: { login: "sindresorhus", name: "Sindre Sorhus", avatar_url: "https://avatars.githubusercontent.com/u/170270?v=4", public_repos: 1120, followers: 71500, total_stars: 540000, top_lang: "TypeScript", created_year: 2009 },
-  karpathy: { login: "karpathy", name: "Andrej Karpathy", avatar_url: "https://avatars.githubusercontent.com/u/241138?v=4", public_repos: 62, followers: 138000, total_stars: 185000, top_lang: "Python", created_year: 2010 }
+  karpathy: { login: "karpathy", name: "Andrej Karpathy", avatar_url: "https://avatars.githubusercontent.com/u/241138?v=4", public_repos: 62, followers: 138000, total_stars: 185000, top_lang: "Python", created_year: 2010 },
+  antfu: { login: "antfu", name: "Anthony Fu", avatar_url: "https://avatars.githubusercontent.com/u/11247099?v=4", public_repos: 340, followers: 44000, total_stars: 145000, top_lang: "TypeScript", created_year: 2015 },
+  shadcn: { login: "shadcn", name: "shadcn", avatar_url: "https://avatars.githubusercontent.com/u/124599?v=4", public_repos: 48, followers: 39000, total_stars: 112000, top_lang: "TypeScript", created_year: 2009 },
+  gaearon: { login: "gaearon", name: "Dan Abramov", avatar_url: "https://avatars.githubusercontent.com/u/810438?v=4", public_repos: 270, followers: 89000, total_stars: 162000, top_lang: "JavaScript", created_year: 2011 },
+  tj: { login: "tj", name: "TJ Holowaychuk", avatar_url: "https://avatars.githubusercontent.com/u/25254?v=4", public_repos: 298, followers: 51000, total_stars: 198000, top_lang: "Go", created_year: 2008 }
 };
 
 function jsonResponse(data, status = 200, extraHeaders = {}) {
@@ -49,6 +54,9 @@ function classifyReferrer(refRaw) {
   if (r.includes("t.co") || r.includes("x.com") || r.includes("twitter.com")) return "x-twitter";
   if (r.includes("google.")) return "google";
   if (r.includes("bing.")) return "bing";
+  if (r.includes("duckduckgo.")) return "duckduckgo";
+  if (r.includes("perplexity.ai")) return "perplexity";
+  if (r.includes("chatgpt.com")) return "chatgpt";
   try {
     const u = new URL(r);
     return u.hostname.replace(/^www\./, "").slice(0, 28);
@@ -189,6 +197,153 @@ function renderOgSvg(title, subtitle, badge, score, handle) {
 </svg>`;
 }
 
+function renderToolSsrPage(tool, idx, votes, related) {
+  const num = String(idx + 1).padStart(2, "0");
+  const catLabel = {
+    agents: "CODE & CONTEXT / 代码与上下文",
+    workflow: "DOCS & DESKTOP / 文档与桌面自动化",
+    infra: "FREE INFRA / 免费云端基建",
+    prompts: "RAW PROMPT / 实用脱水指令"
+  }[tool.cat] || tool.cat.toUpperCase();
+
+  const pageTitle = `${tool.name} — 零成本自动化指南与实战用法 | AutoHorse`;
+  const pageDesc = `${tool.zh} (${tool.en})`;
+  const canonical = `https://autohorse.top/tools/${encodeURIComponent(tool.id)}`;
+
+  const promptSection = tool.prompt ? `
+    <div style="margin:22px 0;background:#fff;border:1.5px solid #161614;padding:18px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding-bottom:8px;border-bottom:1px dashed #d4cec2;font-family:var(--mono);font-size:0.78rem;">
+        <strong>COPYABLE PROMPT TEMPLATE · 可直接复制指令模板</strong>
+        <button type="button" class="primary-btn" style="padding:6px 12px;font-size:0.76rem;" onclick="navigator.clipboard.writeText(document.getElementById('raw-prompt').textContent).then(()=>{this.textContent='已复制 COPIED'})">复制指令 COPY</button>
+      </div>
+      <pre id="raw-prompt" style="white-space:pre-wrap;font-family:var(--mono);font-size:0.86rem;line-height:1.65;color:#161614;">${escapeXml(tool.prompt)}</pre>
+    </div>
+  ` : `
+    <div style="margin:22px 0;display:flex;gap:12px;flex-wrap:wrap;">
+      <a href="${escapeXml(tool.url)}" target="_blank" rel="noopener" class="primary-btn">访问官方仓库 / 文档 (${escapeXml(tool.name)}) ↗</a>
+      <a href="/#arsenal" class="sec-btn">浏览全部 24 款免费自动化工具 →</a>
+    </div>
+  `;
+
+  const relHtml = related.map((r) => `
+    <a href="/tools/${encodeURIComponent(r.id)}" class="prescribed-item">
+      <strong style="display:block;font-family:var(--mono);font-size:0.8rem;margin-bottom:4px;">${escapeXml(r.name)} · [${escapeXml(r.badge)}]</strong>
+      <span style="color:var(--ink-soft);">${escapeXml(r.zh)}</span>
+    </a>
+  `).join("");
+
+  const jsonLd = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: tool.name,
+    applicationCategory: "DeveloperApplication",
+    operatingSystem: "Cross-platform, Web",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    description: `${tool.zh} ${tool.en}`,
+    url: tool.url || canonical
+  });
+
+  return `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeXml(pageTitle)}</title>
+  <meta name="description" content="${escapeXml(pageDesc)}" />
+  <link rel="canonical" href="${escapeXml(canonical)}" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="${escapeXml(pageTitle)}" />
+  <meta property="og:description" content="${escapeXml(pageDesc)}" />
+  <meta property="og:url" content="${escapeXml(canonical)}" />
+  <meta property="og:image" content="https://autohorse.top/api/og/default.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">${jsonLd}</script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <div class="brand-lockup">
+        <a href="/" class="brand-wordmark"><span class="brand-mark-dot"></span>AUTOHORSE.TOP</a>
+        <span class="issue-meta">INDEX ENTRY #${num} · ZERO-COST AUTOMATION DIRECTORY</span>
+      </div>
+      <div class="masthead-right">
+        <a href="/#arsenal" class="nav-btn">← ALL 24 TOOLS</a>
+        <a href="/" class="nav-btn">30s AUDIT</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:36px;padding-bottom:48px;">
+    <div style="font-family:var(--mono);font-size:0.76rem;color:var(--ink-muted);margin-bottom:14px;">
+      <a href="/" style="text-decoration:underline;">AUTOHORSE.TOP</a> / <a href="/#arsenal" style="text-decoration:underline;">INDEX</a> / ENTRY #${num}
+    </div>
+
+    <article class="workbench" style="padding:28px;max-width:860px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-bottom:12px;margin-bottom:18px;border-bottom:1.5px solid #161614;font-family:var(--mono);font-size:0.76rem;">
+        <span>CATEGORY: ${escapeXml(catLabel)}</span>
+        <span>LICENSE / TIER: <strong>${escapeXml(tool.badge)}</strong> · ▲ ${votes} VOTES</span>
+      </div>
+
+      <h1 style="font-family:var(--serif);font-size:clamp(1.75rem,3vw,2.35rem);margin-bottom:14px;">${escapeXml(tool.name)}</h1>
+
+      <p style="font-size:1.05rem;line-height:1.75;margin-bottom:12px;color:#161614;">${escapeXml(tool.zh)}</p>
+      <p style="font-size:0.95rem;line-height:1.65;color:#4A4843;margin-bottom:18px;">${escapeXml(tool.en)}</p>
+
+      ${promptSection}
+
+      <div style="margin-top:26px;padding:18px;background:#EBE6DB;border-left:4px solid #DF3B1A;">
+        <div style="font-family:var(--mono);font-size:0.76rem;font-weight:700;color:#DF3B1A;margin-bottom:6px;">WORKFLOW LEVERAGE CHECK · 工时回本测算</div>
+        <p style="font-size:0.92rem;margin-bottom:12px;">想知道你目前每周的手动杂活如果换成自动脚本，一年能省出多少个 8 小时工作日？30 秒生成你的 2026 纸质体检工单或 GitHub 动态徽章。</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="/" class="primary-btn">30 秒测算我的自动化段位 →</a>
+          <a href="/?lang=en" class="sec-btn">English Audit & XKCD 1205 Calc →</a>
+        </div>
+      </div>
+
+      <div class="prescribed-box" style="margin-top:26px;">
+        <strong style="font-family:var(--mono);font-size:0.78rem;">RELATED ENTRIES IN THIS INDEX · 同类免登录/开源工具：</strong>
+        <div class="prescribed-list" style="margin-top:10px;">${relHtml}</div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="container">
+    <div><strong>AUTOHORSE.TOP</strong> · MIT 开源仓库 · 运行于 Cloudflare Workers & D1 SQLite</div>
+    <div><a href="https://github.com/autohorsetoplab/autohorse" style="text-decoration:underline;">GitHub</a> · <a href="/sitemap.xml" style="text-decoration:underline;">Sitemap</a></div>
+  </footer>
+  <script>
+    fetch("/api/visit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ path: location.pathname, ref: document.referrer || "direct" })
+    }).catch(() => {});
+  </script>
+</body>
+</html>`;
+}
+
+function getAllCanonicalUrls(recentRows = []) {
+  const urls = [
+    "https://autohorse.top/",
+    "https://autohorse.top/?lang=zh",
+    "https://autohorse.top/?lang=en"
+  ];
+  for (const t of ARSENAL_TOOLS) {
+    urls.push(`https://autohorse.top/tools/${encodeURIComponent(t.id)}`);
+  }
+  for (const ghUser of Object.keys(GH_PRESETS)) {
+    urls.push(`https://autohorse.top/u/${encodeURIComponent(ghUser)}`);
+  }
+  for (const r of recentRows) {
+    const loc = r.mode === "github"
+      ? `https://autohorse.top/u/${encodeURIComponent(r.handle)}`
+      : `https://autohorse.top/r/${encodeURIComponent(r.id)}`;
+    if (!urls.includes(loc)) urls.push(loc);
+  }
+  return urls;
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -205,20 +360,54 @@ export default {
         const recent = await env.DB.prepare("SELECT id, mode, handle, created_at FROM reports ORDER BY created_at DESC LIMIT 50")
           .all()
           .catch(() => ({ results: [] }));
-        const today = "2026-12-08";
-        let urls = `
-  <url><loc>https://autohorse.top/</loc><lastmod>${today}</lastmod><changefreq>hourly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://autohorse.top/?lang=zh</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://autohorse.top/?lang=en</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>`;
-        for (const r of recent.results || []) {
-          const loc = r.mode === "github"
-            ? `https://autohorse.top/u/${encodeURIComponent(r.handle)}`
-            : `https://autohorse.top/r/${encodeURIComponent(r.id)}`;
-          urls += `\n  <url><loc>${escapeXml(loc)}</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>`;
-        }
-        const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}\n</urlset>`;
+        const today = new Date().toISOString().slice(0, 10);
+        const allUrls = getAllCanonicalUrls(recent.results || []);
+        const itemsXml = allUrls.map((loc, i) => {
+          const prio = i === 0 ? "1.0" : (loc.includes("/tools/") ? "0.85" : "0.75");
+          return `\n  <url><loc>${escapeXml(loc)}</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq><priority>${prio}</priority></url>`;
+        }).join("");
+        const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${itemsXml}\n</urlset>`;
         return new Response(xml, {
           headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=900" }
+        });
+      }
+
+      if (pathname === "/api/ops/indexnow" && request.method === "POST") {
+        const recent = await env.DB.prepare("SELECT id, mode, handle FROM reports ORDER BY created_at DESC LIMIT 20")
+          .all()
+          .catch(() => ({ results: [] }));
+        const urlList = getAllCanonicalUrls(recent.results || []);
+        const resp = await fetch("https://api.indexnow.org/indexnow", {
+          method: "POST",
+          headers: { "Content-Type": "application/json; charset=utf-8" },
+          body: JSON.stringify({
+            host: "autohorse.top",
+            key: INDEXNOW_KEY,
+            keyLocation: `https://autohorse.top/${INDEXNOW_KEY}.txt`,
+            urlList
+          })
+        });
+        return jsonResponse({ ok: resp.ok, status: resp.status, submitted: urlList.length });
+      }
+
+      if (pathname.startsWith("/tools/")) {
+        const slug = decodeURIComponent(pathname.slice("/tools/".length).split("/")[0] || "");
+        const idx = ARSENAL_TOOLS.findIndex((t) => t.id === slug);
+        if (idx === -1) {
+          return Response.redirect("https://autohorse.top/#arsenal", 302);
+        }
+        const tool = ARSENAL_TOOLS[idx];
+        const voteRow = await env.DB.prepare("SELECT votes FROM tool_votes WHERE tool_id = ?")
+          .bind(tool.id)
+          .first()
+          .catch(() => null);
+        const totalVotes = tool.baseVotes + (voteRow?.votes || 0);
+        const related = ARSENAL_TOOLS.filter((x) => x.cat === tool.cat && x.id !== tool.id).slice(0, 3);
+        return new Response(renderToolSsrPage(tool, idx, totalVotes, related), {
+          headers: {
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "public, max-age=600"
+          }
         });
       }
 
@@ -278,6 +467,7 @@ export default {
           pv: metricMap.total_pv || 1,
           uv: uvRes?.cnt || 1,
           cards: metricMap.total_reports || 0,
+          badge_renders: metricMap.badge_renders || 0,
           votes,
           recent: recentRes.results || [],
           sources,
@@ -350,13 +540,15 @@ export default {
           Math.min(96, Math.round(42 + followerPts * 2.4)),
           Math.min(99, Math.round(50 + seniorityPts * 4))
         ];
-        const payload = {
+        const payload = [axes, gh];
+        const payloadObj = {
           axes,
           public_repos: gh.public_repos,
           total_stars: gh.total_stars,
           followers: gh.followers,
           top_lang: gh.top_lang
         };
+        void payload;
         const now = new Date().toISOString();
 
         await env.DB.batch([
@@ -364,7 +556,7 @@ export default {
             `INSERT INTO reports (id, mode, handle, avatar_url, tier_code, score, hours_saved, summary_zh, summary_en, payload_json, views, created_at)
              VALUES (?, 'github', ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)
              ON CONFLICT(id) DO UPDATE SET tier_code = excluded.tier_code, score = excluded.score, summary_zh = excluded.summary_zh, summary_en = excluded.summary_en, payload_json = excluded.payload_json, views = reports.views + 1`
-          ).bind(id, gh.login, gh.avatar_url, tierCode, score, hoursSaved, summaryZh, summaryEn, JSON.stringify(payload), now),
+          ).bind(id, gh.login, gh.avatar_url, tierCode, score, hoursSaved, summaryZh, summaryEn, JSON.stringify(payloadObj), now),
           env.DB.prepare("INSERT INTO site_metrics (key, value) VALUES ('total_reports', 1) ON CONFLICT(key) DO UPDATE SET value = value + 1")
         ]);
 
@@ -379,7 +571,7 @@ export default {
             hours_saved: hoursSaved,
             summary_zh: summaryZh,
             summary_en: summaryEn,
-            payload
+            payload: payloadObj
           }
         });
       }
@@ -394,6 +586,11 @@ export default {
 
       if (pathname.startsWith("/api/badge/")) {
         const rawUser = decodeURIComponent(pathname.slice("/api/badge/".length)).replace(/\.svg$/i, "");
+        ctx.waitUntil(
+          env.DB.prepare("INSERT INTO site_metrics (key, value) VALUES ('badge_renders', 1) ON CONFLICT(key) DO UPDATE SET value = value + 1")
+            .run()
+            .catch(() => {})
+        );
         const row = await env.DB.prepare("SELECT * FROM reports WHERE id = ?")
           .bind(`gh-${rawUser.toLowerCase()}`)
           .first();
@@ -485,9 +682,20 @@ export default {
         const isGh = pathname.startsWith("/u/");
         const slug = decodeURIComponent(pathname.slice(3).split("/")[0] || "");
         const lookupId = isGh ? `gh-${slug.toLowerCase()}` : slug;
-        const row = lookupId
+        let row = lookupId
           ? await env.DB.prepare("SELECT * FROM reports WHERE id = ?").bind(lookupId).first().catch(() => null)
           : null;
+
+        if (!row && isGh && GH_PRESETS[slug.toLowerCase()]) {
+          const p = GH_PRESETS[slug.toLowerCase()];
+          row = {
+            id: `gh-${p.login.toLowerCase()}`,
+            handle: p.login,
+            tier_code: "SSR_ARCHITECT",
+            score: 92,
+            summary_zh: `开源履历核验：@${p.login} (${p.name}) 维护 ${p.public_repos} 个公开仓库，累计获得 ${p.total_stars.toLocaleString()} 星标，主力语言 ${p.top_lang}。`
+          };
+        }
 
         const assetResp = await env.ASSETS.fetch(new URL("/index.html", request.url));
         if (!row) return assetResp;

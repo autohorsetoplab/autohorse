@@ -238,14 +238,23 @@ function renderReportCard(rep) {
 
   const recTools = ARSENAL_TOOLS.slice(0, 3);
   const recHtml = recTools.map((tool, i) => `
-    <a href="#arsenal" class="prescribed-item">
+    <a href="/tools/${encodeURIComponent(tool.id)}" class="prescribed-item">
       <strong style="display:block;font-family:var(--mono);font-size:0.78rem;">#0${i + 1} ${escapeHtml(tool.name)}</strong>
       <span style="color:var(--ink-soft);">${escapeHtml((state.lang === "zh" ? tool.zh : tool.en).slice(0, 42))}...</span>
     </a>
   `).join("");
 
+  const isSharedLanding = state.answers.length === 0 && (window.location.pathname.startsWith("/r/") || window.location.pathname.startsWith("/u/"));
+  const pkBannerHtml = isSharedLanding ? `
+    <div class="viral-pk-banner">
+      <span>${state.lang === "zh" ? `正在查阅 @${escapeHtml(rep.handle)} 的工单样本（${rep.score}/100）` : `Viewing @${escapeHtml(rep.handle)}'s audit slip (${rep.score}/100)`}</span>
+      <button type="button" id="btn-pk-mine">${state.lang === "zh" ? "30 秒测测我的自动化段位 →" : "Run My 30s Audit & Compare →"}</button>
+    </div>
+  ` : "";
+
   container.style.display = "block";
   container.innerHTML = `
+    ${pkBannerHtml}
     <div class="result-card">
       <div class="slip-header">
         <span>INSPECTION SLIP · SN-${escapeHtml(String(rep.id).toUpperCase())}</span>
@@ -304,6 +313,20 @@ function renderReportCard(rep) {
     window.history.replaceState({}, "", "/");
     renderQuiz();
   });
+
+  const pkBtn = document.getElementById("btn-pk-mine");
+  if (pkBtn) {
+    pkBtn.addEventListener("click", () => {
+      state.quizIndex = 0;
+      state.answers = [];
+      state.currentReport = null;
+      container.style.display = "none";
+      window.history.replaceState({}, "", "/");
+      document.querySelector('[data-tab="quiz"]').click();
+      renderQuiz();
+      document.getElementById("workbench").scrollIntoView({ behavior: "smooth" });
+    });
+  }
 
   document.getElementById("btn-dl-poster").addEventListener("click", () => {
     downloadPosterPng(rep, tier, title, tag, summary, axes, labels);
@@ -548,7 +571,7 @@ function renderArsenal() {
       <article class="tool-card">
         <div>
           <div class="tool-top">
-            <div><span class="tool-index">#${num}</span><span class="tool-name">${escapeHtml(item.name)}</span></div>
+            <div><span class="tool-index">#${num}</span><a href="/tools/${encodeURIComponent(item.id)}" class="tool-name" style="border-bottom:1px dotted var(--rule-light);">${escapeHtml(item.name)}</a></div>
             <span class="tool-badge">${escapeHtml(item.badge)}</span>
           </div>
           <p class="tool-desc">${escapeHtml(desc)}</p>
