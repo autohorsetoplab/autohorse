@@ -103,18 +103,29 @@ a {
 .masthead-right {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .live-ticker {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   font-family: var(--mono);
   font-size: 0.75rem;
   padding: 4px 10px;
   background: var(--paper-bright);
   border: 1px solid var(--ink);
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .live-ticker [data-i18n="challengeBadge"] {
+    display: none;
+  }
+  .masthead-right .nav-btn[href="#arsenal"] {
+    display: none;
+  }
 }
 
 .status-led {
@@ -122,6 +133,7 @@ a {
   height: 7px;
   background: var(--forest);
   display: inline-block;
+  flex-shrink: 0;
 }
 
 .nav-btn {
@@ -133,6 +145,7 @@ a {
   color: var(--ink);
   border: 1px solid var(--ink);
   cursor: pointer;
+  white-space: nowrap;
   transition: background 0.12s ease, color 0.12s ease;
 }
 

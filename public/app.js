@@ -375,7 +375,7 @@ function downloadPosterPng(rep, tier, title, tag, summary, axes, labels) {
   ctx.fillText(title, 92, 288);
 
   ctx.fillStyle = "#4A4843";
-  ctx.font = "bold 28px Menlo, Consolas, monospace";
+  ctx.font = "bold 24px Menlo, Consolas, monospace";
   ctx.fillText(`${tag}  |  INDEX: ${rep.score}/100  |  +${rep.hours_saved}H/YR`, 92, 348);
 
   ctx.beginPath();
@@ -441,15 +441,15 @@ function downloadPosterPng(rep, tier, title, tag, summary, axes, labels) {
   }
 
   ctx.fillStyle = "#161614";
-  ctx.font = "bold 30px Menlo, Consolas, monospace";
-  ctx.fillText("AUTOHORSE.TOP", 360, 1204);
+  ctx.font = "bold 28px Menlo, Consolas, monospace";
+  ctx.fillText("AUTOHORSE.TOP", 352, 1204);
   ctx.fillStyle = "#57534E";
-  ctx.font = "23px -apple-system, 'PingFang SC', sans-serif";
+  ctx.font = "20px -apple-system, 'PingFang SC', sans-serif";
   ctx.fillText(
     state.lang === "zh"
-      ? "浏览器访问 autohorse.top · 核算工单并查阅 24 款免费自动化工具"
+      ? "访问 autohorse.top · 30秒核算工单并查阅 24 款免费自动化工具"
       : "Visit autohorse.top · Workflow Audit & 24 Zero-Cost Automation Tools",
-    360,
+    352,
     1236
   );
 
