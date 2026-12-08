@@ -98,7 +98,7 @@ a {
   display: none;
 }
 
-@media (min-width: 760px) {
+@media (min-width: 1160px) {
   .brand-sub {
     display: inline;
     padding-left: 8px;

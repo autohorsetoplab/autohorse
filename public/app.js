@@ -185,7 +185,7 @@ function createRadarSvg(axes, labels, accent = "#F59E0B") {
     return `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" fill="#cbd5e1" font-size="11" font-weight="600" text-anchor="middle" dominant-baseline="middle">${lbl}</text>`;
   }).join("");
 
-  return `<svg width="260" height="260" viewBox="0 0 260 260">
+  return `<svg width="300" height="260" viewBox="-26 -6 312 272">
     ${rings}
     <polygon points="${dataPts}" fill="${accent}33" stroke="${accent}" stroke-width="2.5"/>
     ${labelNodes}

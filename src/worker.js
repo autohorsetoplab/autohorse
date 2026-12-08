@@ -126,11 +126,20 @@ async function generateOptionalAiRoast(env, handle, tierCode, score) {
   return fallback;
 }
 
-async function fetchGithubSummary(username) {
+const GH_PRESETS = {
+  torvalds: { login: "torvalds", name: "Linus Torvalds", avatar_url: "https://avatars.githubusercontent.com/u/1024025?v=4", public_repos: 8, followers: 232000, total_stars: 196000, top_lang: "C", created_year: 2011 },
+  yyx990803: { login: "yyx990803", name: "Evan You", avatar_url: "https://avatars.githubusercontent.com/u/499550?v=4", public_repos: 198, followers: 111800, total_stars: 268000, top_lang: "TypeScript", created_year: 2010 },
+  sindresorhus: { login: "sindresorhus", name: "Sindre Sorhus", avatar_url: "https://avatars.githubusercontent.com/u/170270?v=4", public_repos: 1120, followers: 71500, total_stars: 540000, top_lang: "TypeScript", created_year: 2009 },
+  karpathy: { login: "karpathy", name: "Andrej Karpathy", avatar_url: "https://avatars.githubusercontent.com/u/241138?v=4", public_repos: 62, followers: 138000, total_stars: 185000, top_lang: "Python", created_year: 2010 }
+};
+
+async function fetchGithubSummary(username, env) {
   const clean = username.replace(/[^a-zA-Z0-9-]/g, "").slice(0, 39);
   if (!clean) return null;
+  const lower = clean.toLowerCase();
+  if (GH_PRESETS[lower]) return GH_PRESETS[lower];
 
-  const cacheKey = new Request(`https://autohorse.top/_internal_gh_cache/${clean.toLowerCase()}`);
+  const cacheKey = new Request(`https://autohorse.top/_internal_gh_cache_v2/${lower}`);
   const cache = caches.default;
   const cached = await cache.match(cacheKey);
   if (cached) return cached.json();
@@ -139,10 +148,13 @@ async function fetchGithubSummary(username) {
     "User-Agent": "AutoHorse-2026-Badge/1.0 (+https://autohorse.top)",
     "Accept": "application/vnd.github+json"
   };
+  if (env?.GITHUB_API_TOKEN) {
+    headers.Authorization = `Bearer ${env.GITHUB_API_TOKEN}`;
+  }
 
   const [userRes, reposRes] = await Promise.all([
     fetch(`https://api.github.com/users/${encodeURIComponent(clean)}`, { headers }),
-    fetch(`https://api.github.com/users/${encodeURIComponent(clean)}/repos?per_page=30&sort=updated`, { headers })
+    fetch(`https://api.github.com/users/${encodeURIComponent(clean)}/repos?per_page=100&sort=pushed`, { headers })
   ]);
 
   if (!userRes.ok) return null;
@@ -363,7 +375,7 @@ export default {
       // 6. Generate GitHub 2026 Wrapped & Badge Report
       if (pathname === "/api/report/github" && request.method === "GET") {
         const username = (url.searchParams.get("username") || "").trim();
-        const gh = await fetchGithubSummary(username);
+        const gh = await fetchGithubSummary(username, env);
         if (!gh) {
           return jsonResponse({ error: "GitHub user not found or API rate-limited" }, 404);
         }
@@ -448,7 +460,7 @@ export default {
             stars = JSON.parse(row.payload_json).total_stars || 0;
           } catch {}
         } else {
-          const gh = await fetchGithubSummary(rawUser);
+          const gh = await fetchGithubSummary(rawUser, env);
           if (gh) {
             stars = gh.total_stars;
             const pts = Math.min(30, gh.public_repos * 0.9) + Math.min(38, Math.log10(gh.total_stars + 1) * 14) + 20;
