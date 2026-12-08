@@ -197,38 +197,43 @@ function renderOgSvg(title, subtitle, badge, score, handle) {
 </svg>`;
 }
 
-function renderToolSsrPage(tool, idx, votes, related) {
+function renderToolSsrPage(tool, idx, votes, related, isEn = false) {
   const num = String(idx + 1).padStart(2, "0");
   const catLabel = {
-    agents: "CODE & CONTEXT / 代码与上下文",
-    workflow: "DOCS & DESKTOP / 文档与桌面自动化",
-    infra: "FREE INFRA / 免费云端基建",
-    prompts: "RAW PROMPT / 实用脱水指令"
+    agents: isEn ? "CODE & CONTEXT" : "CODE & CONTEXT / 代码与上下文",
+    workflow: isEn ? "DOCS & DESKTOP AUTOMATION" : "DOCS & DESKTOP / 文档与桌面自动化",
+    infra: isEn ? "FREE CLOUD INFRA" : "FREE INFRA / 免费云端基建",
+    prompts: isEn ? "RAW WORKFLOW PROMPT" : "RAW PROMPT / 实用脱水指令"
   }[tool.cat] || tool.cat.toUpperCase();
 
-  const pageTitle = `${tool.name} — 零成本自动化指南与实战用法 | AutoHorse`;
-  const pageDesc = `${tool.zh} (${tool.en})`;
-  const canonical = `https://autohorse.top/tools/${encodeURIComponent(tool.id)}`;
+  const pageTitle = isEn
+    ? `${tool.name} — Free Open-Source Automation Guide & Workflow | AutoHorse`
+    : `${tool.name} — 零成本自动化指南与实战用法 | AutoHorse`;
+  const pageDesc = isEn ? `${tool.en} (${tool.zh})` : `${tool.zh} (${tool.en})`;
+  const zhUrl = `https://autohorse.top/tools/${encodeURIComponent(tool.id)}`;
+  const enUrl = `https://autohorse.top/en/tools/${encodeURIComponent(tool.id)}`;
+  const canonical = isEn ? enUrl : zhUrl;
 
   const promptSection = tool.prompt ? `
     <div style="margin:22px 0;background:#fff;border:1.5px solid #161614;padding:18px;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding-bottom:8px;border-bottom:1px dashed #d4cec2;font-family:var(--mono);font-size:0.78rem;">
-        <strong>COPYABLE PROMPT TEMPLATE · 可直接复制指令模板</strong>
-        <button type="button" class="primary-btn" style="padding:6px 12px;font-size:0.76rem;" onclick="navigator.clipboard.writeText(document.getElementById('raw-prompt').textContent).then(()=>{this.textContent='已复制 COPIED'})">复制指令 COPY</button>
+        <strong>${isEn ? "COPYABLE PROMPT TEMPLATE" : "COPYABLE PROMPT TEMPLATE · 可直接复制指令模板"}</strong>
+        <button type="button" class="primary-btn" style="padding:6px 12px;font-size:0.76rem;" onclick="navigator.clipboard.writeText(document.getElementById('raw-prompt').textContent).then(()=>{this.textContent='COPIED ✓'})">${isEn ? "COPY PROMPT" : "复制指令 COPY"}</button>
       </div>
       <pre id="raw-prompt" style="white-space:pre-wrap;font-family:var(--mono);font-size:0.86rem;line-height:1.65;color:#161614;">${escapeXml(tool.prompt)}</pre>
     </div>
   ` : `
     <div style="margin:22px 0;display:flex;gap:12px;flex-wrap:wrap;">
-      <a href="${escapeXml(tool.url)}" target="_blank" rel="noopener" class="primary-btn">访问官方仓库 / 文档 (${escapeXml(tool.name)}) ↗</a>
-      <a href="/#arsenal" class="sec-btn">浏览全部 24 款免费自动化工具 →</a>
+      <a href="${escapeXml(tool.url)}" target="_blank" rel="noopener" class="primary-btn">${isEn ? `Open Official Repo / Docs (${escapeXml(tool.name)}) ↗` : `访问官方仓库 / 文档 (${escapeXml(tool.name)}) ↗`}</a>
+      <a href="${isEn ? "/en#arsenal" : "/#arsenal"}" class="sec-btn">${isEn ? "Browse All 24 Free Automation Tools →" : "浏览全部 24 款免费自动化工具 →"}</a>
     </div>
   `;
 
+  const relPrefix = isEn ? "/en/tools/" : "/tools/";
   const relHtml = related.map((r) => `
-    <a href="/tools/${encodeURIComponent(r.id)}" class="prescribed-item">
+    <a href="${relPrefix}${encodeURIComponent(r.id)}" class="prescribed-item">
       <strong style="display:block;font-family:var(--mono);font-size:0.8rem;margin-bottom:4px;">${escapeXml(r.name)} · [${escapeXml(r.badge)}]</strong>
-      <span style="color:var(--ink-soft);">${escapeXml(r.zh)}</span>
+      <span style="color:var(--ink-soft);">${escapeXml(isEn ? r.en : r.zh)}</span>
     </a>
   `).join("");
 
@@ -239,18 +244,21 @@ function renderToolSsrPage(tool, idx, votes, related) {
     applicationCategory: "DeveloperApplication",
     operatingSystem: "Cross-platform, Web",
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-    description: `${tool.zh} ${tool.en}`,
+    description: isEn ? tool.en : tool.zh,
     url: tool.url || canonical
   });
 
   return `<!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="${isEn ? "en" : "zh-CN"}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${escapeXml(pageTitle)}</title>
   <meta name="description" content="${escapeXml(pageDesc)}" />
   <link rel="canonical" href="${escapeXml(canonical)}" />
+  <link rel="alternate" hreflang="zh-CN" href="${escapeXml(zhUrl)}" />
+  <link rel="alternate" hreflang="en" href="${escapeXml(enUrl)}" />
+  <link rel="alternate" hreflang="x-default" href="${escapeXml(enUrl)}" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="${escapeXml(pageTitle)}" />
@@ -264,19 +272,20 @@ function renderToolSsrPage(tool, idx, votes, related) {
   <header class="masthead">
     <div class="container masthead-inner">
       <div class="brand-lockup">
-        <a href="/" class="brand-wordmark"><span class="brand-mark-dot"></span>AUTOHORSE.TOP</a>
+        <a href="${isEn ? "/en" : "/"}" class="brand-wordmark"><span class="brand-mark-dot"></span>AUTOHORSE.TOP</a>
         <span class="issue-meta">INDEX ENTRY #${num} · ZERO-COST AUTOMATION DIRECTORY</span>
       </div>
       <div class="masthead-right">
-        <a href="/#arsenal" class="nav-btn">← ALL 24 TOOLS</a>
-        <a href="/" class="nav-btn">30s AUDIT</a>
+        <a href="${isEn ? zhUrl : enUrl}" class="nav-btn">${isEn ? "中文" : "EN"}</a>
+        <a href="${isEn ? "/en#arsenal" : "/#arsenal"}" class="nav-btn">← ALL 24</a>
+        <a href="${isEn ? "/en" : "/"}" class="nav-btn">GITHUB BADGE</a>
       </div>
     </div>
   </header>
 
   <main class="container" style="padding-top:36px;padding-bottom:48px;">
     <div style="font-family:var(--mono);font-size:0.76rem;color:var(--ink-muted);margin-bottom:14px;">
-      <a href="/" style="text-decoration:underline;">AUTOHORSE.TOP</a> / <a href="/#arsenal" style="text-decoration:underline;">INDEX</a> / ENTRY #${num}
+      <a href="${isEn ? "/en" : "/"}" style="text-decoration:underline;">AUTOHORSE.TOP</a> / <a href="${isEn ? "/en#arsenal" : "/#arsenal"}" style="text-decoration:underline;">INDEX</a> / ENTRY #${num}
     </div>
 
     <article class="workbench" style="padding:28px;max-width:860px;">
@@ -287,29 +296,29 @@ function renderToolSsrPage(tool, idx, votes, related) {
 
       <h1 style="font-family:var(--serif);font-size:clamp(1.75rem,3vw,2.35rem);margin-bottom:14px;">${escapeXml(tool.name)}</h1>
 
-      <p style="font-size:1.05rem;line-height:1.75;margin-bottom:12px;color:#161614;">${escapeXml(tool.zh)}</p>
-      <p style="font-size:0.95rem;line-height:1.65;color:#4A4843;margin-bottom:18px;">${escapeXml(tool.en)}</p>
+      <p style="font-size:1.05rem;line-height:1.75;margin-bottom:12px;color:#161614;">${escapeXml(isEn ? tool.en : tool.zh)}</p>
+      <p style="font-size:0.95rem;line-height:1.65;color:#4A4843;margin-bottom:18px;">${escapeXml(isEn ? tool.zh : tool.en)}</p>
 
       ${promptSection}
 
       <div style="margin-top:26px;padding:18px;background:#EBE6DB;border-left:4px solid #DF3B1A;">
-        <div style="font-family:var(--mono);font-size:0.76rem;font-weight:700;color:#DF3B1A;margin-bottom:6px;">WORKFLOW LEVERAGE CHECK · 工时回本测算</div>
-        <p style="font-size:0.92rem;margin-bottom:12px;">想知道你目前每周的手动杂活如果换成自动脚本，一年能省出多少个 8 小时工作日？30 秒生成你的 2026 纸质体检工单或 GitHub 动态徽章。</p>
+        <div style="font-family:var(--mono);font-size:0.76rem;font-weight:700;color:#DF3B1A;margin-bottom:6px;">${isEn ? "GITHUB README SPEC-PLATE & XKCD 1205 ROI" : "GITHUB 动态履历徽章 & 工时回本测算"}</div>
+        <p style="font-size:0.92rem;margin-bottom:12px;">${isEn ? "Mint a live flat-square SVG spec badge for your GitHub README, compare two GitHub profiles side-by-side, or calculate your annual scripting ROI." : "免注册输入 GitHub ID 一键生成个人主页实时动态徽章，或用 30 秒测算你每周重复手工活的脚本回本周期。"}</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <a href="/" class="primary-btn">30 秒测算我的自动化段位 →</a>
-          <a href="/?lang=en" class="sec-btn">English Audit & XKCD 1205 Calc →</a>
+          <a href="${isEn ? "/en" : "/"}" class="primary-btn">${isEn ? "Mint GitHub Spec Badge →" : "生成 GitHub 极客徽章 →"}</a>
+          <a href="${isEn ? "/?lang=zh" : "/en"}" class="sec-btn">${isEn ? "切换中文界面 →" : "Switch to English Edition →"}</a>
         </div>
       </div>
 
       <div class="prescribed-box" style="margin-top:26px;">
-        <strong style="font-family:var(--mono);font-size:0.78rem;">RELATED ENTRIES IN THIS INDEX · 同类免登录/开源工具：</strong>
+        <strong style="font-family:var(--mono);font-size:0.78rem;">${isEn ? "RELATED ZERO-COST TOOLS:" : "同类免登录 / 开源工具："}</strong>
         <div class="prescribed-list" style="margin-top:10px;">${relHtml}</div>
       </div>
     </article>
   </main>
 
   <footer class="container">
-    <div><strong>AUTOHORSE.TOP</strong> · MIT 开源仓库 · 运行于 Cloudflare Workers & D1 SQLite</div>
+    <div><strong>AUTOHORSE.TOP</strong> · MIT Open Source · Cloudflare Workers + D1 SQLite</div>
     <div><a href="https://github.com/autohorsetoplab/autohorse" style="text-decoration:underline;">GitHub</a> · <a href="/sitemap.xml" style="text-decoration:underline;">Sitemap</a></div>
   </footer>
   <script>
@@ -326,11 +335,11 @@ function renderToolSsrPage(tool, idx, votes, related) {
 function getAllCanonicalUrls(recentRows = []) {
   const urls = [
     "https://autohorse.top/",
-    "https://autohorse.top/?lang=zh",
-    "https://autohorse.top/?lang=en"
+    "https://autohorse.top/en"
   ];
   for (const t of ARSENAL_TOOLS) {
     urls.push(`https://autohorse.top/tools/${encodeURIComponent(t.id)}`);
+    urls.push(`https://autohorse.top/en/tools/${encodeURIComponent(t.id)}`);
   }
   for (const ghUser of Object.keys(GH_PRESETS)) {
     urls.push(`https://autohorse.top/u/${encodeURIComponent(ghUser)}`);
@@ -401,11 +410,25 @@ export default {
         return jsonResponse({ ok: resp.ok, status: resp.status, submitted: urlList.length });
       }
 
-      if (pathname.startsWith("/tools/")) {
-        const slug = decodeURIComponent(pathname.slice("/tools/".length).split("/")[0] || "");
+      if (pathname === "/en" || pathname === "/en/") {
+        const assetResp = await env.ASSETS.fetch(new URL("/index.html", request.url));
+        let html = await assetResp.text();
+        html = html
+          .replace('<html lang="zh-CN">', '<html lang="en">')
+          .replace(/<title>.*?<\/title>/, "<title>AutoHorse — GitHub README Spec Badge, XKCD 1205 ROI Calc &amp; 24 Free Automation Tools</title>")
+          .replace(/property="og:title" content="[^"]*"/, 'property="og:title" content="AutoHorse — Stop Pulling the Cart. Put Repetitive Work in a Script."')
+          .replace(/property="og:description" content="[^"]*"/, 'property="og:description" content="Mint a live flat-square GitHub README SVG badge, run a 30s workflow audit, and explore 24 free open-source automation tools."')
+          .replace('<script type="module" src="/app.js"></script>', '<script>localStorage.setItem("ah_lang","en");</script><script type="module" src="/app.js"></script>');
+        return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=600" } });
+      }
+
+      if (pathname.startsWith("/tools/") || pathname.startsWith("/en/tools/")) {
+        const isEn = pathname.startsWith("/en/tools/");
+        const prefix = isEn ? "/en/tools/" : "/tools/";
+        const slug = decodeURIComponent(pathname.slice(prefix.length).split("/")[0] || "");
         const idx = ARSENAL_TOOLS.findIndex((t) => t.id === slug);
         if (idx === -1) {
-          return Response.redirect("https://autohorse.top/#arsenal", 302);
+          return Response.redirect(isEn ? "https://autohorse.top/en#arsenal" : "https://autohorse.top/#arsenal", 302);
         }
         const tool = ARSENAL_TOOLS[idx];
         const voteRow = await env.DB.prepare("SELECT votes FROM tool_votes WHERE tool_id = ?")
@@ -414,7 +437,7 @@ export default {
           .catch(() => null);
         const totalVotes = tool.baseVotes + (voteRow?.votes || 0);
         const related = ARSENAL_TOOLS.filter((x) => x.cat === tool.cat && x.id !== tool.id).slice(0, 3);
-        return new Response(renderToolSsrPage(tool, idx, totalVotes, related), {
+        return new Response(renderToolSsrPage(tool, idx, totalVotes, related, isEn), {
           headers: {
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=600"
@@ -606,11 +629,14 @@ export default {
 
       if (pathname.startsWith("/api/badge/")) {
         const rawUser = decodeURIComponent(pathname.slice("/api/badge/".length)).replace(/\.svg$/i, "");
-        ctx.waitUntil(
-          env.DB.prepare("INSERT INTO site_metrics (key, value) VALUES ('badge_renders', 1) ON CONFLICT(key) DO UPDATE SET value = value + 1")
-            .run()
-            .catch(() => {})
-        );
+        const badgeRef = (request.headers.get("Referer") || "").toLowerCase();
+        if (!badgeRef.includes("autohorse.top")) {
+          ctx.waitUntil(
+            env.DB.prepare("INSERT INTO site_metrics (key, value) VALUES ('badge_renders', 1) ON CONFLICT(key) DO UPDATE SET value = value + 1")
+              .run()
+              .catch(() => {})
+          );
+        }
         const row = await env.DB.prepare("SELECT * FROM reports WHERE id = ?")
           .bind(`gh-${rawUser.toLowerCase()}`)
           .first();
