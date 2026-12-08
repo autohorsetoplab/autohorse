@@ -113,6 +113,15 @@
               <button type="button" class="nav-btn gh-demo" data-user="sindresorhus">sindresorhus</button>
               <button type="button" class="nav-btn gh-demo" data-user="karpathy">karpathy</button>
             </div>
+            <div style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--rule-light);">
+              <div style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);margin-bottom:8px;">VS MODE · 双人开源履历同屏对比（生成可分享 PK 短链）：</div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <input type="text" id="vs-user-a" class="text-input" style="min-width:130px;padding:8px 10px;font-size:0.85rem;" maxlength="39" placeholder="GitHub ID A (例: yyx990803)" />
+                <span style="font-family:var(--mono);font-weight:800;font-size:0.78rem;color:var(--vermilion);">VS</span>
+                <input type="text" id="vs-user-b" class="text-input" style="min-width:130px;padding:8px 10px;font-size:0.85rem;" maxlength="39" placeholder="GitHub ID B (例: antfu)" />
+                <button id="vs-submit-btn" class="sec-btn" type="button">生成对比单 →</button>
+              </div>
+            </div>
           </div>
 
           <!-- Panel 3: XKCD 1205 ROI -->

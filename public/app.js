@@ -158,6 +158,82 @@ async function submitGithub(usernameRaw) {
   }
 }
 
+/* ---------------- GitHub VS Mode (/vs/:a/:b) ---------------- */
+async function submitGithubVs(rawA, rawB) {
+  const userA = (rawA || document.getElementById("vs-user-a").value || "").trim().replace(/^@/, "");
+  const userB = (rawB || document.getElementById("vs-user-b").value || "").trim().replace(/^@/, "");
+  if (!userA || !userB) return;
+  document.getElementById("vs-user-a").value = userA;
+  document.getElementById("vs-user-b").value = userB;
+  const btn = document.getElementById("vs-submit-btn");
+  btn.disabled = true;
+  try {
+    const [resA, resB] = await Promise.all([
+      fetch(`/api/report/github?username=${encodeURIComponent(userA)}`).then((r) => r.json()),
+      fetch(`/api/report/github?username=${encodeURIComponent(userB)}`).then((r) => r.json())
+    ]);
+    if (!resA?.report || !resB?.report) {
+      showToast("GitHub user not found");
+      return;
+    }
+    window.history.replaceState({}, "", `/vs/${encodeURIComponent(resA.report.handle)}/${encodeURIComponent(resB.report.handle)}`);
+    renderVsCard(resA.report, resB.report);
+    fetchLiveStats();
+  } catch {
+    showToast("Comparison failed");
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function renderVsCard(repA, repB) {
+  const container = document.getElementById("result-container");
+  const pA = repA.payload || {};
+  const pB = repB.payload || {};
+  const tA = TIERS[repA.tier_code] || TIERS.B_WRANGLER;
+  const tB = TIERS[repB.tier_code] || TIERS.B_WRANGLER;
+  const vsUrl = `${window.location.origin}/vs/${encodeURIComponent(repA.handle)}/${encodeURIComponent(repB.handle)}`;
+
+  const col = (rep, p, tier, isWin) => `
+    <div style="padding:14px;border:1.5px solid var(--ink);background:${isWin ? "#fff" : "var(--paper)"};">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong style="font-family:var(--mono);font-size:0.95rem;">@${escapeHtml(rep.handle)}</strong>
+        <span style="font-family:var(--mono);font-size:0.72rem;font-weight:800;padding:2px 6px;border:1.5px solid ${tier.color};color:${tier.color};">${escapeHtml(tier.badge)}</span>
+      </div>
+      <div style="font-family:var(--serif);font-size:1.35rem;font-weight:700;margin-bottom:10px;">INDEX ${rep.score} <span style="font-size:0.82rem;color:var(--ink-muted);">/ 100</span></div>
+      <div style="font-family:var(--mono);font-size:0.76rem;display:grid;gap:5px;border-top:1px dashed var(--rule-light);padding-top:8px;">
+        <div style="display:flex;justify-content:space-between;"><span>STARS</span><strong>${(p.total_stars ?? 0).toLocaleString()}</strong></div>
+        <div style="display:flex;justify-content:space-between;"><span>REPOS</span><strong>${p.public_repos ?? 0}</strong></div>
+        <div style="display:flex;justify-content:space-between;"><span>FOLLOWERS</span><strong>${(p.followers ?? 0).toLocaleString()}</strong></div>
+        <div style="display:flex;justify-content:space-between;"><span>TOP LANG</span><strong>${escapeHtml(p.top_lang || "N/A")}</strong></div>
+      </div>
+    </div>
+  `;
+
+  container.style.display = "block";
+  container.innerHTML = `
+    <div class="result-card">
+      <div class="slip-header">
+        <span>HEAD-TO-HEAD SPEC SHEET · 双人开源履历核验单</span>
+        <span>REF: /vs/${escapeHtml(repA.handle)}/${escapeHtml(repB.handle)}</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+        ${col(repA, pA, tA, repA.score >= repB.score)}
+        ${col(repB, pB, tB, repB.score > repA.score)}
+      </div>
+      <div class="share-actions">
+        <button type="button" class="primary-btn" id="btn-copy-vs">${state.lang === "zh" ? "复制双人对比短链" : "Copy VS Permalink"}</button>
+        <a href="/u/${encodeURIComponent(repA.handle)}" class="sec-btn">@${escapeHtml(repA.handle)} 徽章</a>
+        <a href="/u/${encodeURIComponent(repB.handle)}" class="sec-btn">@${escapeHtml(repB.handle)} 徽章</a>
+      </div>
+    </div>
+  `;
+  document.getElementById("btn-copy-vs").addEventListener("click", () => {
+    navigator.clipboard.writeText(`GitHub 开源履历对比【@${repA.handle} (${repA.score}) vs @${repB.handle} (${repB.score})】：${vsUrl}`);
+    showToast(t("copied"));
+  });
+}
+
 /* ---------------- Drafting-Paper Ink Radar & Slip ---------------- */
 function createRadarSvg(axes, labels, accent = "#DF3B1A") {
   const cx = 130, cy = 130, r = 82;
@@ -620,14 +696,20 @@ async function trackVisitAndLoadInitial() {
   const path = window.location.pathname;
   const ref = document.referrer || new URLSearchParams(window.location.search).get("utm_source") || "direct";
   try {
-    await fetch("/api/visit", {
+    await fetch("/api/pulse", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ path, ref })
     });
   } catch {}
 
-  if (path.startsWith("/r/")) {
+  if (path.startsWith("/vs/")) {
+    const parts = path.slice(4).split("/").filter(Boolean).map(decodeURIComponent);
+    if (parts.length >= 2) {
+      document.querySelector('[data-tab="github"]').click();
+      await submitGithubVs(parts[0], parts[1]);
+    }
+  } else if (path.startsWith("/r/")) {
     const id = path.slice(3).split("/")[0];
     if (id) {
       const r = await fetch(`/api/report/item?id=${encodeURIComponent(id)}`).then((x) => x.json()).catch(() => null);
@@ -762,6 +844,10 @@ function init() {
   document.querySelectorAll(".gh-demo").forEach((btn) => {
     btn.addEventListener("click", () => submitGithub(btn.getAttribute("data-user")));
   });
+  const vsBtn = document.getElementById("vs-submit-btn");
+  if (vsBtn) {
+    vsBtn.addEventListener("click", () => submitGithubVs());
+  }
 
   ["in-freq", "in-mins", "in-setup", "in-rate"].forEach((id) => {
     document.getElementById(id).addEventListener("input", updateRoiCalculator);

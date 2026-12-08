@@ -313,7 +313,7 @@ function renderToolSsrPage(tool, idx, votes, related) {
     <div><a href="https://github.com/autohorsetoplab/autohorse" style="text-decoration:underline;">GitHub</a> · <a href="/sitemap.xml" style="text-decoration:underline;">Sitemap</a></div>
   </footer>
   <script>
-    fetch("/api/visit", {
+    fetch("/api/pulse", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ path: location.pathname, ref: document.referrer || "direct" })
@@ -349,7 +349,18 @@ export default {
     const url = new URL(request.url);
     const { pathname } = url;
 
+    const uaRaw = request.headers.get("User-Agent") || "";
+    const isCrawler = /bot|spider|crawl|slurp|curl|wget|headless|facebookexternalhit|Bytespider|GPTBot|ClaudeBot|Perplexity|Yandex|BingPreview/i.test(uaRaw);
+
     try {
+      if (isCrawler && !pathname.startsWith("/api/")) {
+        ctx.waitUntil(
+          env.DB.prepare("INSERT INTO site_metrics (key, value) VALUES ('crawler_hits', 1) ON CONFLICT(key) DO UPDATE SET value = value + 1")
+            .run()
+            .catch(() => {})
+        );
+      }
+
       if (pathname === `/${INDEXNOW_KEY}.txt`) {
         return new Response(INDEXNOW_KEY, {
           headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=86400" }
@@ -411,11 +422,12 @@ export default {
         });
       }
 
-      if (pathname === "/api/visit" && request.method === "POST") {
+      if ((pathname === "/api/pulse" || pathname === "/api/visit") && request.method === "POST") {
+        if (isCrawler) return jsonResponse({ ok: true, skipped: "crawler" });
         const body = await request.json().catch(() => ({}));
         const day = new Date().toISOString().slice(0, 10);
         const ip = request.headers.get("CF-Connecting-IP") || "0.0.0.0";
-        const ua = (request.headers.get("User-Agent") || "").slice(0, 80);
+        const ua = uaRaw.slice(0, 80);
         const country = request.cf?.country || "XX";
         const refKey = `ref:${classifyReferrer(body.ref)}`;
         const visitorHash = await sha256Short(`${day}|${ip}|${ua}|autohorse-salt`);
@@ -468,6 +480,7 @@ export default {
           uv: uvRes?.cnt || 1,
           cards: metricMap.total_reports || 0,
           badge_renders: metricMap.badge_renders || 0,
+          crawler_hits: metricMap.crawler_hits || 0,
           votes,
           recent: recentRes.results || [],
           sources,
@@ -676,6 +689,21 @@ export default {
         ).bind(name, toolUrl, cat, desc, desc, new Date().toISOString()).run();
         console.log(JSON.stringify({ message: "tool_submitted", name, url: toolUrl }));
         return jsonResponse({ ok: true });
+      }
+
+      if (pathname.startsWith("/vs/")) {
+        const parts = pathname.slice(4).split("/").filter(Boolean).map(decodeURIComponent);
+        const assetResp = await env.ASSETS.fetch(new URL("/index.html", request.url));
+        if (parts.length < 2) return assetResp;
+        const [uA, uB] = parts;
+        const customTitle = `@${escapeXml(uA)} vs @${escapeXml(uB)} — GitHub 开源履历同屏对比 | AutoHorse`;
+        const customDesc = `同屏核验 @${escapeXml(uA)} 与 @${escapeXml(uB)} 的公开仓库、总星标与自动化战力指数。`;
+        let html = await assetResp.text();
+        html = html
+          .replace(/<title>.*?<\/title>/, `<title>${customTitle}</title>`)
+          .replace(/property="og:title" content="[^"]*"/, `property="og:title" content="${customTitle}"`)
+          .replace(/property="og:description" content="[^"]*"/, `property="og:description" content="${customDesc}"`);
+        return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8" } });
       }
 
       if (pathname.startsWith("/r/") || pathname.startsWith("/u/")) {
