@@ -1,237 +1,241 @@
-// AutoHorse (autohorse.top) — Bilingual Content, Quiz Engine & Curated Automation Arsenal
+// AutoHorse (autohorse.top) — Editorial Copy, Diagnostic & Curated Field Manual
 
 export const I18N = {
   zh: {
-    brandSub: "让 AI 当牛马 · 你只管骑马看花",
-    challengeBadge: "公开实验：AI 14 天冲刺 10,000 访问量",
-    challengeGoal: "目标进度",
+    issueMeta: "VOL. 2026.12 · 自动化效率手册 & 公开流量实验",
+    challengeBadge: "14天破万实验",
+    challengeGoal: "10,000 PV 进度",
     daysLeft: "剩余天数",
-    viewLiveBoard: "实时数据大屏",
-    heroEyebrow: "2026 丙午马年 · 年终特别企划",
-    heroTitle: "2026，你是驾驭 AI 的牧马人，还是被算法驱赶的赛博牛马？",
-    heroDesc: "30 秒生成你的《2026 年度赛博牛马鉴定卡》或《GitHub 极客战力徽章》，顺手领走 24 款零成本 AI 自动化摸鱼武器库。",
-    tabQuiz: "⚡ 30秒赛博牛马年终鉴定",
-    tabGithub: "🐙 GitHub 2026 战力卡 & 徽章",
-    tabRoi: "🧮 自动化回本计算器",
-    quizStepPrefix: "第",
-    quizStepSuffix: "题 / 共 5 题",
-    nickPlaceholder: "输入你的花名 / 职称（如：陆家嘴PPT纺织工）",
-    generateBtn: "生成我的 2026 专属工牌 →",
-    generatingBtn: "AI 正在鉴定你的牛马含金量...",
-    ghPlaceholder: "输入 GitHub 用户名（如 torvalds, yyx990803）",
-    ghBtn: "生成极客战力卡 & README 徽章 →",
-    ghTryLabel: "一键体验名人大佬：",
-    badgeCopyLabel: "嵌入 GitHub Profile README 动态徽章（实时更新）：",
-    copyMarkdown: "复制 Markdown",
-    copied: "已复制 ✓",
-    downloadPoster: "📥 保存高清战力海报 (发小红书/朋友圈)",
-    copyShareLink: "🔗 复制专属 PK 链接发给同事",
-    retakeBtn: "重新测试 / 测测别人",
-    prescribedTitle: "🎯 为你开出的 2027 反内卷自动化处方：",
-    roiTitle: "自动化摸鱼回本计算器 (致敬 XKCD 1205)",
-    roiSub: "算算你每天手动重复的那件事，到底值不值得花 1 小时写个脚本 / 配个 AI 工作流？",
-    roiFreq: "每周重复次数",
-    roiMins: "每次手动耗时（分钟）",
-    roiSetup: "配置自动化所需时间（小时）",
-    roiHourly: "你的时薪估值（¥ / $）",
-    roiSavedHours: "每年白白夺回的自由工时",
-    roiSavedDays: "相当于每年多休带薪假",
-    roiSavedMoney: "每年隐性时间价值",
-    roiVerdictFast: "🔥 立刻自动化！不到两周就能回本，剩下的全是带薪摸鱼时间。",
-    roiVerdictGood: "✅ 值得投入！一个月内回本，从此告别机械搬砖。",
-    roiVerdictSlow: "🤔 除非你想练手新技术，否则直接丢给一次性 AI 对话处理更划算。",
-    arsenalTitle: "🛠️ 不当牛马 · 零成本 AI 与自动化白嫖武器库",
-    arsenalSub: "严选 24 个真正能帮你省下成百上千小时的开源神器、免费基础设施与神级 Prompt。免登录实时打榜。",
-    submitToolBtn: "+ 推荐免费神器",
-    searchPlaceholder: "搜索工具、场景或关键词（如：爬虫、表格、Agent、白嫖）...",
-    catAll: "全部严选",
-    catAgents: "AI 编程 & Agent",
-    catWorkflow: "网页与办公自动化",
-    catInfra: "开发者免费基建",
-    catPrompts: "一键复制神级 Prompt",
-    copyPromptBtn: "📋 复制 Prompt",
-    openToolBtn: "直达官网 ↗",
-    liveTitle: "📊 14 天冲刺 10,000 访问量 · 实时透明战报",
-    liveSub: "这是一个公开的增长实验：一个全新 .top 域名、0 粉丝冷启动、$0 预算全栈跑在 Cloudflare 免费层，实时追踪每一笔真实访问。",
-    statPv: "累计总访问量 (PV)",
-    statUv: "独立访客数 (UV)",
-    statCards: "已生成战力卡 / 工牌",
-    statVotes: "武器库社区点赞",
-    recentFeedTitle: "🔥 全球打工人最新鉴定动态（点击查看 TA 的工牌）",
-    sourcesTitle: "🌍 实时流量来源排行",
-    tiersTitle: "🐴 全球赛博牛马段位分布",
-    modalTitle: "推荐一款免费 / 开源自动化神器",
+    heroEyebrow: "FIELD MANUAL / 年终盘点",
+    heroTitle: "别给算法拉磨。\n把重复的杂活写成自动脚本。",
+    heroDesc: "用 30 秒测算你今年的真实自动化段位，或输入 GitHub ID 生成可嵌入主页的战力工单徽章。下方收录 24 个经过实战检验的零成本工具与脱水指令。",
+    specModel: "运行成本",
+    specStack: "边缘架构",
+    specLicense: "开源协议",
+    tabQuiz: "01 / 年终工时审计",
+    tabGithub: "02 / GitHub 极客工单",
+    tabRoi: "03 / 脚本回本测算",
+    quizStepPrefix: "ITEM",
+    quizStepSuffix: "/ 05",
+    nickPlaceholder: "输入署名或岗位（例：张江表格修理工）",
+    generateBtn: "出具 2026 审计工单 →",
+    generatingBtn: "正在核算工时样本...",
+    ghPlaceholder: "输入 GitHub 用户名（例：torvalds, yyx990803）",
+    ghBtn: "调取开源履历并生成徽章 →",
+    ghTryLabel: "样本速查：",
+    badgeCopyLabel: "GitHub Profile README 实时动态徽章代码：",
+    copyMarkdown: "复制代码",
+    copied: "已复制",
+    downloadPoster: "导出纸质工单图 (PNG)",
+    copyShareLink: "复制工单短链",
+    retakeBtn: "重新核算",
+    prescribedTitle: "建议接入的降本工具：",
+    roiTitle: "XKCD 1205 · 写脚本到底划不划算？",
+    roiSub: "基于每周重复频次与单次耗时，测算一年下来能省出多少个完整工作日。",
+    roiFreq: "每周发生频次",
+    roiMins: "单次手工耗时（分钟）",
+    roiSetup: "写脚本 / 配流程一次性投入（小时）",
+    roiHourly: "个人时薪折算（¥）",
+    roiSavedHours: "年净省工时",
+    roiSavedDays: "折合 8h 工作日",
+    roiSavedMoney: "折合时间价值",
+    roiVerdictFast: "结论：立刻动手写脚本。不到两周即收回开发成本。",
+    roiVerdictGood: "结论：值得投入。一个月内回本，后续皆为净收益。",
+    roiVerdictSlow: "结论：回本周期偏长，建议直接用现成指令临时处理。",
+    arsenalTitle: "工具索引 · 零成本自动化清单 (24)",
+    arsenalSub: "不收广告、不列套壳付费站。只保留开源软件、大厂免费额度与可直接粘贴的实用指令。",
+    submitToolBtn: "+ 补充工具条目",
+    searchPlaceholder: "按名称或场景检索（如 SQL、录制、定时、周报）...",
+    catAll: "全部条目 (24)",
+    catAgents: "代码与上下文",
+    catWorkflow: "文档与桌面自动化",
+    catInfra: "免费云端基建",
+    catPrompts: "实用脱水指令",
+    copyPromptBtn: "复制指令",
+    openToolBtn: "访问 ↗",
+    liveTitle: "实验日志 · 14 天 10,000 访问量公开账本",
+    liveSub: "新注册域名、零社交老号冷启动、全栈部署于 Cloudflare 免费额度。所有访问与来源数据实时查验，不掺假量。",
+    statPv: "累计浏览量 (PV)",
+    statUv: "独立访客 (UV)",
+    statCards: "已出具工单数",
+    statVotes: "条目有效投票",
+    recentFeedTitle: "最新出具工单记录（点击调阅）",
+    sourcesTitle: "访问来源分布",
+    tiersTitle: "受测样本段位构成",
+    modalTitle: "补充免费 / 开源工具条目",
     modalName: "工具名称",
-    modalUrl: "官网或 GitHub 链接",
-    modalDesc: "一句话说明它怎么帮人省时间",
-    modalSubmit: "提交审核",
-    modalCancel: "取消",
-    submitSuccess: "🎉 提交成功！已存入 Cloudflare D1 数据库，感谢共建反内卷武器库！",
-    footerNote: "开源于 GitHub · 基于 Cloudflare Workers + D1 + Workers AI 零成本驱动"
+    modalUrl: "仓库或官网地址",
+    modalDesc: "简述它具体能省掉哪一步手工操作",
+    modalSubmit: "提交记录",
+    modalCancel: "关闭",
+    submitSuccess: "已写入数据库，核验后将并入公开索引。",
+    footerNote: "MIT 开源仓库 · 运行于 Cloudflare Workers & D1 SQLite · 无第三方追踪器"
   },
   en: {
-    brandSub: "Let AI pull the cart · Don't be the workhorse",
-    challengeBadge: "LIVE EXPERIMENT: 0 → 10,000 Visits in 14 Days",
-    challengeGoal: "10K Goal",
-    daysLeft: "Days Left",
-    viewLiveBoard: "Live Telemetry",
-    heroEyebrow: "2026 Year-End Special · Year of the Horse",
-    heroTitle: "In 2026, did you ride AI like a rancher—or pull the cart like a workhorse?",
-    heroDesc: "Generate your 2026 AI Workhorse ID Card or live GitHub README SVG Badge in 30 seconds, then raid our zero-cost AI automation arsenal.",
-    tabQuiz: "⚡ 30s Workhorse Diagnostic",
-    tabGithub: "🐙 GitHub 2026 Card & SVG Badge",
-    tabRoi: "🧮 Automation ROI Calculator",
-    quizStepPrefix: "Question ",
-    quizStepSuffix: " of 5",
-    nickPlaceholder: "Your handle or title (e.g. Senior YAML Plumber)",
-    generateBtn: "Mint My 2026 Workhorse Badge →",
-    generatingBtn: "AI is auditing your 2026 grind...",
-    ghPlaceholder: "Enter any GitHub username (e.g. torvalds, shadcn)",
-    ghBtn: "Generate Dev Card & README Badge →",
-    ghTryLabel: "Quick try:",
-    badgeCopyLabel: "Embed Live SVG Badge in your GitHub Profile README:",
-    copyMarkdown: "Copy Markdown",
-    copied: "Copied ✓",
-    downloadPoster: "📥 Download HD Share Poster (PNG)",
-    copyShareLink: "🔗 Copy Share / PK Link",
-    retakeBtn: "Run Another Check",
-    prescribedTitle: "🎯 Your 2027 Anti-Grind Automation Prescription:",
-    roiTitle: "Should You Automate It? ROI Calculator (XKCD 1205)",
-    roiSub: "Find out in 5 seconds how many days of life a script or AI workflow will buy back in 2027.",
-    roiFreq: "Times per week",
+    issueMeta: "VOL. 2026.12 · AUTOMATION FIELD MANUAL & LIVE TRAFFIC LOG",
+    challengeBadge: "10K EXPERIMENT",
+    challengeGoal: "10,000 PV TARGET",
+    daysLeft: "DAYS REMAINING",
+    heroEyebrow: "FIELD MANUAL / YEAR-END AUDIT",
+    heroTitle: "Stop pulling the cart.\nPut repetitive work in a script.",
+    heroDesc: "Audit your 2026 automation leverage in 30 seconds, generate a live SVG badge for your GitHub README, or browse 24 zero-cost open-source workflow tools.",
+    specModel: "HOSTING COST",
+    specStack: "EDGE RUNTIME",
+    specLicense: "LICENSE",
+    tabQuiz: "01 / WORKFLOW AUDIT",
+    tabGithub: "02 / GITHUB BADGE",
+    tabRoi: "03 / XKCD 1205 CALC",
+    quizStepPrefix: "ITEM",
+    quizStepSuffix: "/ 05",
+    nickPlaceholder: "Your handle or role (e.g. Senior CSV Janitor)",
+    generateBtn: "Issue 2026 Audit Slip →",
+    generatingBtn: "Auditing workflow...",
+    ghPlaceholder: "GitHub username (e.g. torvalds, yyx990803)",
+    ghBtn: "Fetch Profile & Mint Badge →",
+    ghTryLabel: "Samples:",
+    badgeCopyLabel: "Live SVG Badge Markdown for GitHub README:",
+    copyMarkdown: "Copy",
+    copied: "Copied",
+    downloadPoster: "Export Inspection Slip (PNG)",
+    copyShareLink: "Copy Permalink",
+    retakeBtn: "Reset",
+    prescribedTitle: "Recommended from the index:",
+    roiTitle: "XKCD 1205 · Is It Worth the Time to Automate?",
+    roiSub: "Calculate net hours and 8-hour workdays reclaimed per year after subtracting setup time.",
+    roiFreq: "Runs per week",
     roiMins: "Minutes per manual run",
-    roiSetup: "Hours to automate once",
-    roiHourly: "Your hourly rate ($)",
-    roiSavedHours: "Hours reclaimed per year",
-    roiSavedDays: "Full 8h workdays saved/yr",
-    roiSavedMoney: "Annual time value saved",
-    roiVerdictFast: "🔥 Automate immediately! Pays back in under 2 weeks.",
-    roiVerdictGood: "✅ Clear win! Breaks even within a month, pure leverage after.",
-    roiVerdictSlow: "🤔 Keep it ad-hoc with a quick LLM prompt unless automating for fun.",
-    arsenalTitle: "🛠️ The Zero-Cost AI & Automation Arsenal",
-    arsenalSub: "24 battle-tested open-source tools, generous free tiers, and copy-paste workflows that eliminate grunt work. Upvote without signup.",
-    submitToolBtn: "+ Submit Free Tool",
-    searchPlaceholder: "Search tools, workflows, or prompts (e.g. scraper, cron, agent)...",
-    catAll: "All Curated",
-    catAgents: "Coding & AI Agents",
-    catWorkflow: "Web & Office Automation",
-    catInfra: "Free Cloud Infra",
-    catPrompts: "Copy-Paste Mega Prompts",
-    copyPromptBtn: "📋 Copy Prompt",
+    roiSetup: "One-time scripting time (hours)",
+    roiHourly: "Hourly rate ($)",
+    roiSavedHours: "Net hours / yr",
+    roiSavedDays: "8h workdays / yr",
+    roiSavedMoney: "Annual value",
+    roiVerdictFast: "Verdict: Automate today. Breaks even in under two weeks.",
+    roiVerdictGood: "Verdict: Worth building. Pays off within a month.",
+    roiVerdictSlow: "Verdict: Long payback. Handle ad-hoc unless scripting for practice.",
+    arsenalTitle: "Directory · Zero-Cost Automation Index (24)",
+    arsenalSub: "No affiliate links, no paid wrappers. Strictly open-source utilities, generous free tiers, and practical prompts.",
+    submitToolBtn: "+ Submit Entry",
+    searchPlaceholder: "Filter by tool, task, or keyword (cron, csv, git, ocr)...",
+    catAll: "All Entries (24)",
+    catAgents: "Code & Context",
+    catWorkflow: "Docs & Desktop",
+    catInfra: "Free Infra",
+    catPrompts: "Raw Prompts",
+    copyPromptBtn: "Copy Text",
     openToolBtn: "Open ↗",
-    liveTitle: "📊 Live 14-Day 10,000 Visits Challenge Dashboard",
-    liveSub: "Build-in-Public Experiment: Fresh domain, 0 social accounts, $0 budget on Cloudflare Workers + D1. Every visit is tracked live.",
-    statPv: "Total Pageviews (PV)",
+    liveTitle: "Telemetry · 14-Day 10,000 Visits Public Ledger",
+    liveSub: "Fresh domain, zero social accounts, $0 budget on Cloudflare Workers + D1. Unfiltered first-party traffic counters.",
+    statPv: "Pageviews (PV)",
     statUv: "Unique Visitors (UV)",
-    statCards: "Badges Minted",
-    statVotes: "Community Upvotes",
-    recentFeedTitle: "🔥 Live Global Workhorse Feed (Click to inspect)",
-    sourcesTitle: "🌍 Top Traffic Referrers",
-    tiersTitle: "🐴 Global Archetype Breakdown",
-    modalTitle: "Submit a Free / Open-Source Automation Tool",
-    modalName: "Tool Name",
-    modalUrl: "Website or GitHub URL",
-    modalDesc: "One sentence on how it saves hours",
-    modalSubmit: "Submit Tool",
+    statCards: "Slips Issued",
+    statVotes: "Index Votes",
+    recentFeedTitle: "Recent Audit Slips (Click to inspect)",
+    sourcesTitle: "Top Referrers",
+    tiersTitle: "Sample Distribution",
+    modalTitle: "Submit a Free / Open-Source Tool",
+    modalName: "Name",
+    modalUrl: "GitHub or Docs URL",
+    modalDesc: "Which manual step does it eliminate?",
+    modalSubmit: "Save Entry",
     modalCancel: "Cancel",
-    submitSuccess: "🎉 Submitted to Cloudflare D1! Thanks for helping fellow humans work less.",
-    footerNote: "Open Source on GitHub · Zero-cost stack on Cloudflare Workers + D1 + Workers AI"
+    submitSuccess: "Recorded in D1. Thanks for contributing.",
+    footerNote: "MIT Open Source · Cloudflare Workers + D1 SQLite · Zero third-party trackers"
   }
 };
 
 export const QUIZ_QUESTIONS = [
   {
-    q_zh: "1. 回顾 2026，你和 AI 的真实日常关系更接近哪一种？",
-    q_en: "1. How did your daily relationship with AI actually look in 2026?",
+    q_zh: "01. 过去一年，你日常工作里和 AI / 脚本的实际配合方式是？",
+    q_en: "01. How did AI and scripts actually fit into your daily work this year?",
     options: [
-      { score: 20, zh: "A. 同时指挥 3 个 Agent 干活，我在旁边喝咖啡做Code Review", en: "A. Orchestrating 3 parallel AI agents while sipping coffee & reviewing diffs" },
-      { score: 15, zh: "B. 高频使用 AI 写初稿/查资料，每天稳定省下 1~2 小时", en: "B. Heavy daily copilot user — reliably saving 1–2 hours every day" },
-      { score: 9, zh: "C. 遇到报错或写周报才想起来临时抱佛脚问一下 AI", en: "C. Only opening ChatGPT/Claude when stuck on bugs or writing weekly updates" },
-      { score: 4, zh: "D. 老板以为有了 AI 一人能顶仨，结果我的工作量翻了三倍", en: "D. Boss assumed AI made me 3x faster, so they assigned me 3x more work" }
+      { score: 20, zh: "A. 脏活基本脚本化，AI 负责写初稿和单测，人只做最终审校", en: "A. Grunt work is scripted; AI drafts code & tests, I review diffs" },
+      { score: 15, zh: "B. 高频用来查文档、改代码和润色文字，每天能省出一小时", en: "B. Daily use for docs, debugging, and drafting — saves ~1h/day" },
+      { score: 9, zh: "C. 偶尔遇到报错或凑周报字数时，才会打开网页问两句", en: "C. Occasional tab-switching when stuck on a bug or weekly report" },
+      { score: 4, zh: "D. 工具换了一茬又一茬，但每天手头干的活反而比去年更多了", en: "D. Adopted every new tool, somehow ended up with 2x more tickets" }
     ]
   },
   {
-    q_zh: "2. 当遇到一项每周都要重复 30 分钟的枯燥整理工作（如导表/改格式/抓数据）：",
-    q_en: "2. You face a boring 30-minute manual task every week (spreadsheets, formatting, scraping):",
+    q_zh: "02. 面对每周固定要花半小时整理的表格、导数据或后台填报：",
+    q_en: "02. Facing a recurring 30-minute weekly spreadsheet or admin chore:",
     options: [
-      { score: 20, zh: "A. 当场让 AI 写个脚本 + GitHub Actions 定时跑，彻底忘掉这事", en: "A. Have AI write a script + scheduled cron job in 15 mins; never touch it again" },
-      { score: 15, zh: "B. 建好专属快捷指令或固定 Prompt 模板，每次 2 分钟搞定", en: "B. Build a reusable prompt template / shortcut so it takes 2 minutes" },
-      { score: 9, zh: "C. 每次都发誓“下次一定写脚本”，然后含泪手动复制粘贴", en: "C. Swear 'next week I'll automate this' while manually copy-pasting" },
-      { score: 4, zh: "D. 祖传手工古法精修，多点两百下鼠标全当锻炼腱鞘炎", en: "D. Hand-crafted artisanal clicking — carpal tunnel builds character" }
+      { score: 20, zh: "A. 花 15 分钟写个脚本挂上定时任务，彻底从待办里划掉", en: "A. Spend 15 minutes scripting + scheduling it once and for all" },
+      { score: 15, zh: "B. 存好现成的命令行片段或固定模板，两三分钟跑完", en: "B. Keep a reusable snippet or template so it takes 2 minutes" },
+      { score: 9, zh: "C. 每次边粘边想“下次一定写个脚本”，然后继续手动搞完", en: "C. Mutters 'I should script this' while manually copy-pasting" },
+      { score: 4, zh: "D. 纯手工逐格核对粘贴，鼠标微操炉火纯青", en: "D. Pure manual row-by-row clicking, powered by muscle memory" }
     ]
   },
   {
-    q_zh: "3. 面对冗长的会议、几十页文档或屎山代码库，你的标准动作是？",
-    q_en: "3. Facing a 1-hour meeting recording, 40-page doc, or legacy repo:",
+    q_zh: "03. 接手一份几十页的陌生文档、冗长录音或老旧代码库时：",
+    q_en: "03. Handed a 40-page spec, 1-hour recording, or unfamiliar repository:",
     options: [
-      { score: 20, zh: "A. 自动转写 + AI 提取核心待办与风险点，5 分钟精准输出结论", en: "A. Auto-transcribe / repo-index → extract risks & action items in 5 minutes" },
-      { score: 15, zh: "B. 丢进长上下文模型边问边看，只精读关键 20% 内容", en: "B. Drop into long-context AI, query key sections, read the critical 20%" },
-      { score: 9, zh: "C. 硬着头皮倍速听完 / 从第一行往下划重点", en: "C. Watch at 1.5x speed and highlight manually from line one" },
-      { score: 4, zh: "D. 全程陪跑开会两小时，散会后还要熬夜写会议纪要", en: "D. Sit through the entire 2-hour call, then stay late writing meeting notes" }
+      { score: 20, zh: "A. 先用工具转成纯文本索引，5 分钟抓出核心链路、风险和待办", en: "A. Convert to clean Markdown/index → extract flow & action items in 5m" },
+      { score: 15, zh: "B. 丢进长窗口模型定位重点章节，只精读最关键的 20%", en: "B. Query key sections in long-context LLM, read the critical 20%" },
+      { score: 9, zh: "C. 1.5 倍速从头听到尾，手动在记事本里敲重点", en: "C. Listen at 1.5x from start to finish while typing notes manually" },
+      { score: 4, zh: "D. 硬着头皮通宵逐行硬啃，看完已经忘了前面讲什么", en: "D. Read line-by-line until midnight and forget half of page one" }
     ]
   },
   {
-    q_zh: "4. 你的个人数字资产（脚本、知识库、副业小工具）目前状态如何？",
-    q_en: "4. What's the state of your personal leverage (scripts, workflows, side projects)?",
+    q_zh: "04. 你电脑里的个人工具链与沉淀资料目前是什么状态？",
+    q_en: "04. What does your personal toolkit and knowledge setup look like right now?",
     options: [
-      { score: 20, zh: "A. 有自己的自动化工具箱或上线小产品，睡后也在跑流程", en: "A. Running deployed micro-tools / cron pipelines that work while I sleep" },
-      { score: 15, zh: "B. 攒了一套顺手的 Prompt 库和效率插件，换电脑也能秒恢复战力", en: "B. Organized personal prompt library & dotfiles ready for instant reuse" },
-      { score: 9, zh: "C. 收藏夹里吃灰了 200 篇《AI 效率神器》，打开率不足 3%", en: "C. 200 bookmarked 'Top AI Tools' threads collecting digital dust" },
-      { score: 4, zh: "D. 桌面全是「最终版_打死不改版_v9(2).xlsx」", en: "D. Desktop covered in `final_v9_REAL_FINAL(2).xlsx`" }
+      { score: 20, zh: "A. 有维护良好的脚本库/自动化流程，换台新电脑半小时恢复环境", en: "A. Clean scripts, dotfiles & workflows — new machine ready in 30m" },
+      { score: 15, zh: "B. 常用快捷键、代码片段和指令分门别类，随用随取", en: "B. Organized snippets, aliases, and prompts within quick reach" },
+      { score: 9, zh: "C. 浏览器收藏夹存了几百个“效率神器”，基本没打开过第二次", en: "C. 200 bookmarked 'productivity tools' untouched since saving" },
+      { score: 4, zh: "D. 桌面铺满「新建文件夹(4)」和「最终修改版_v8.xlsx」", en: "D. Desktop covered in `Untitled Folder (4)` and `final_v8.xlsx`" }
     ]
   },
   {
-    q_zh: "5. 站在 2026 年尾巴上，你对即将到来的 2027 真实状态是？",
-    q_en: "5. Wrapping up 2026, what's your honest vibe heading into 2027?",
+    q_zh: "05. 年底盘点，今年技术工具给你带来的最真实变化是？",
+    q_en: "05. Honest year-end check: what changed most about your workday in 2026?",
     options: [
-      { score: 20, zh: "A. 算力即兵马：一人就是一支全栈正规军，准备搞票大的", en: "A. Compute is my cavalry — one human + AI agents = a full-stack studio" },
-      { score: 15, zh: "B. 稳扎稳打：准点下班保住发际线，把脏活累活全甩给硅基生物", en: "B. Logging off on time, offloading all drudgery to silicon coworkers" },
-      { score: 9, zh: "C. 间歇性踌躇满志学新工具，持续性被日常杂事淹没", en: "C. Hyped about new tools on Sunday night, buried in Slack pings by Monday" },
-      { score: 4, zh: "D. 累了毁灭吧，急需一套一键托管工位的外挂救命", en: "D. Running on fumes & iced americanos — send automation reinforcements" }
+      { score: 20, zh: "A. 一个人能稳稳跑通以前两三个人才能交付的完整闭环", en: "A. Shipping end-to-end solo what used to require a 3-person team" },
+      { score: 15, zh: "B. 机械搬砖时间明显减少，能准点合上电脑下班", en: "B. Noticeably less repetitive drudgery; logging off on schedule" },
+      { score: 9, zh: "C. 省下了一点查资料时间，但很快被更多琐碎消息填满", en: "C. Saved time on boilerplate, immediately lost it to chat pings" },
+      { score: 4, zh: "D. 急需把每天重复的手工活砍掉一半，先喘口气再说", en: "D. Desperately need to cut manual busywork in half before 2027" }
     ]
   }
 ];
 
 export const TIERS = {
   SSR_ARCHITECT: {
-    badge: "SSR",
-    color: "#F59E0B",
-    title_zh: "主权半人马架构师",
-    title_en: "Sovereign AI Centaur",
-    tag_zh: "击败全球 96% 打工人 · 硅基军团总司令",
-    tag_en: "Top 4% Globally · Silicon Cavalry Commander"
+    badge: "CLASS S+",
+    color: "#DF3B1A",
+    title_zh: "自动化主理人",
+    title_en: "Systems Automator",
+    tag_zh: "前 5% 样本 · 流程高度脚本化",
+    tag_en: "Top 5% · Fully Scripted Leverage"
   },
   A_RANCHER: {
-    badge: "S",
-    color: "#10B981",
-    title_zh: "逍遥赛博牧马人",
-    title_en: "Cyber Rancher",
-    tag_zh: "击败全球 82% 打工人 · 带薪摸鱼艺术家",
-    tag_en: "Top 18% Globally · Master of Automated Leverage"
+    badge: "CLASS A",
+    color: "#155E3B",
+    title_zh: "准点下班段位",
+    title_en: " pragmatist Operator",
+    tag_zh: "前 20% 样本 · 善用工具省工时",
+    tag_en: "Top 20% · High Tool ROI"
   },
   B_WRANGLER: {
-    badge: "A",
-    color: "#38BDF8",
-    title_zh: "进阶提示词驯马师",
-    title_en: "Prompt Wrangler",
-    tag_zh: "击败全球 58% 打工人 · 半自动进化态",
-    tag_en: "Top 42% Globally · Half-Automated Operator"
+    badge: "CLASS B",
+    color: "#1D4ED8",
+    title_zh: "半自动协作者",
+    title_en: "Semi-Auto Builder",
+    tag_zh: "中位样本 · 局部提效但仍有手工债",
+    tag_en: "Median · Partial Automation"
   },
   C_WORKHORSE: {
-    badge: "B",
-    color: "#A78BFA",
-    title_zh: "超频纯血汗血宝马",
-    title_en: "Overclocked Workhorse",
-    tag_zh: "表面用上了 AI，实则一人干了三人的活",
-    tag_en: "Using AI to survive 3x workload inflation"
+    badge: "CLASS C",
+    color: "#9A3412",
+    title_zh: "超负荷熟练工",
+    title_en: "Overloaded Specialist",
+    tag_zh: "工具提速被新增杂活抵消",
+    tag_en: "Efficiency eaten by ticket inflation"
   },
   D_MANUAL: {
-    badge: "C",
-    color: "#FB7185",
-    title_zh: "古法纯手工拉车圣体",
-    title_en: "Artisanal Cart-Puller",
-    tag_zh: "2026 非物质文化遗产级手工搬砖传人",
-    tag_en: "Hand-crafting spreadsheets like it's 2014"
+    badge: "CLASS D",
+    color: "#57534E",
+    title_zh: "古法手工匠人",
+    title_en: "Artisanal Hand-Crafter",
+    tag_zh: "纯人工流派 · 自动化改造空间巨大",
+    tag_en: "100% Manual · Massive ROI Potential"
   }
 };
 
@@ -242,139 +246,208 @@ export const ARSENAL_TOOLS = [
     name: "Cloudflare Workers + D1",
     badge: "FREE TIER",
     url: "https://developers.cloudflare.com/workers/",
-    zh: "零成本全栈神器：静态资源无限免费流量 + 每天 10 万次边缘请求 + 免费 SQLite (D1) 数据库，本站同款基建。",
-    en: "Unlimited free static bandwidth + 100K daily edge requests + free D1 SQLite database. Powers this entire site for $0.",
+    zh: "静态资源免带宽费 + 每日 10 万次边缘请求 + 免费 SQLite (D1) 数据库，本站全栈运行于此。",
+    en: "Unmetered free static assets + 100K daily edge requests + free D1 SQLite. Runs this entire site for $0.",
     baseVotes: 142
-  },
-  {
-    id: "github-actions-cron",
-    cat: "infra",
-    name: "GitHub Actions Scheduled Cron",
-    badge: "OPEN / FREE",
-    url: "https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#schedule",
-    zh: "公开仓库完全免费的云端定时任务：每小时自动抓数据、发日报、巡检网页、更新静态站，免买服务器。",
-    en: "Free serverless cron jobs for public repos — scrape feeds, send digests, monitor endpoints, and rebuild static sites on autopilot.",
-    baseVotes: 128
-  },
-  {
-    id: "n8n-selfhost",
-    cat: "workflow",
-    name: "n8n (Fair-code Workflow)",
-    badge: "SELF-HOST",
-    url: "https://github.com/n8n-io/n8n",
-    zh: "节点式 AI 自动化神器：串联飞书/Slack、邮箱、网页抓取与大模型，支持本地 Docker 一键免费部署。",
-    en: "Visual workflow automation with native AI agent nodes, webhooks, and 400+ integrations. Free to run locally via Docker.",
-    baseVotes: 119
-  },
-  {
-    id: "playwright-codegen",
-    cat: "workflow",
-    name: "Playwright Codegen",
-    badge: "OPEN SOURCE",
-    url: "https://playwright.dev/docs/codegen",
-    zh: "一行代码不写录制浏览器操作：`npx playwright codegen` 点一遍网页自动生成完整自动化脚本，专治后台重复填表。",
-    en: "Record browser clicks and instantly generate clean Python/TS automation scripts. Eliminates repetitive admin portal clicking.",
-    baseVotes: 104
   },
   {
     id: "jina-reader",
     cat: "agents",
     name: "Jina Reader (r.jina.ai)",
-    badge: "NO SIGNUP",
+    badge: "NO LOGIN",
     url: "https://jina.ai/reader/",
-    zh: "在任意网址前加 `https://r.jina.ai/`，瞬间把杂乱网页转成干净 Markdown 喂给大模型，写爬虫都省了。",
-    en: "Prepend `https://r.jina.ai/` to any URL to turn messy web pages into clean LLM-ready Markdown instantly.",
+    zh: "任意网址前加 r.jina.ai/ 即可将复杂网页转为干净 Markdown，省去写临时解析爬虫的时间。",
+    en: "Prepend r.jina.ai/ to any URL to fetch clean, ad-stripped Markdown ready for scripts or LLMs.",
     baseVotes: 136
   },
   {
-    id: "repomix",
-    cat: "agents",
-    name: "Repomix",
-    badge: "OPEN SOURCE",
-    url: "https://github.com/yamadashy/repomix",
-    zh: "一键把整个 GitHub 代码仓库打包成单个 AI 友好的上下文文件，接手陌生屎山项目 5 分钟摸清架构。",
-    en: "Pack any entire repository into a single AI-friendly file so LLMs can audit architecture or write features with full context.",
-    baseVotes: 97
+    id: "prompt-weekly-brag",
+    cat: "prompts",
+    name: "指令 · 流水账转结构化周报/述职",
+    badge: "PROMPT",
+    prompt: `将我本周/本季度的零散工作记录整理为简洁、克制、有说服力的工作总结：
+- 严格按【背景问题 → 具体动作 → 量化结果/规避风险】改写，去掉空洞套话与夸张形容词。
+- 输出两个版本：
+  1) 5 行以内的团队群同步简报；
+  2) 适合季度复盘/年终述职的条目列表。
+
+原始记录 / Git 提交：
+[在此粘贴]`,
+    zh: "将零散 Git 提交记录或备忘流水账，一键转为「问题 → 动作 → 结果」的克制型周报。",
+    en: "Turn messy git logs or raw bullet notes into concise [Problem → Action → Outcome] updates.",
+    baseVotes: 147
   },
   {
-    id: "duckdb-wasm",
-    cat: "workflow",
-    name: "DuckDB",
-    badge: "OPEN SOURCE",
-    url: "https://duckdb.org/",
-    zh: "秒杀卡死 Excel 的百万行表格利器：不用装数据库，一行 SQL 直接查询本地 CSV / Parquet / JSON 文件。",
-    en: "Run blazing-fast analytical SQL directly on huge local CSV, Excel, JSON, or Parquet files without spinning up a database.",
-    baseVotes: 91
+    id: "prompt-script-gen",
+    cat: "prompts",
+    name: "指令 · 重复手工活转零依赖脚本",
+    badge: "PROMPT",
+    prompt: `我目前每周手动执行以下重复性操作：
+[描述你的输入文件格式、手工步骤、期望输出]
+
+请给出最稳妥的自动化方案：
+1. 优先编写单文件、零第三方依赖的 Python 或 Node.js 脚本（处理好编码和边界异常）。
+2. 默认加上 --dry-run 预览模式，确认无误再落盘修改，防止误删源文件。
+3. 给出终端一行运行命令，以及 macOS crontab / GitHub Actions 定时执行配置。`,
+    zh: "描述手工步骤，直接生成带 dry-run 防误删保护的单文件零依赖脚本与定时配置。",
+    en: "Generate a single-file, zero-dependency Python/Node script with --dry-run safety and cron config.",
+    baseVotes: 134
   },
   {
-    id: "aider-chat",
-    cat: "agents",
-    name: "Aider",
-    badge: "OPEN SOURCE",
-    url: "https://github.com/Aider-AI/aider",
-    zh: "终端里的硬核 AI 结对编程工具，自动改多文件并生成规范 Git Commit，重构老代码效率翻倍。",
-    en: "Terminal-native AI pair programmer that edits multiple files, runs tests, and auto-commits clean git history.",
-    baseVotes: 88
-  },
-  {
-    id: "raycast-scripts",
-    cat: "workflow",
-    name: "Raycast Script Commands",
-    badge: "FREE",
-    url: "https://github.com/raycast/script-commands",
-    zh: "把常用的 Bash/Python 小脚本变成全局快捷键弹窗，剪贴板清洗、JSON 格式化、翻译润色一秒触发。",
-    en: "Turn tiny Bash/Python/Node scripts into global keyboard shortcuts on macOS — zero UI boilerplate needed.",
-    baseVotes: 84
-  },
-  {
-    id: "upptime",
+    id: "github-actions-cron",
     cat: "infra",
-    name: "Upptime",
-    badge: "OPEN SOURCE",
-    url: "https://github.com/upptime/upptime",
-    zh: "纯白嫖 GitHub Actions + Issues 搭建的网站在线率监控与状态页，挂站自动发通知，一分钱不花。",
-    en: "Uptime monitor and status page powered entirely by GitHub Actions, Issues, and Pages — 100% free forever.",
-    baseVotes: 79
+    name: "GitHub Actions Cron",
+    badge: "FREE",
+    url: "https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#schedule",
+    zh: "公开仓库免费的云端定时执行器：定时抓 RSS、巡检接口、生成静态数据并自动提交，无需买云主机。",
+    en: "Free scheduled cron runners on public repos — scrape feeds, check endpoints, and update static data.",
+    baseVotes: 128
   },
   {
-    id: "cyberchef",
-    cat: "workflow",
-    name: "CyberChef",
-    badge: "OPEN SOURCE",
-    url: "https://gchq.github.io/CyberChef/",
-    zh: "数据瑞士军刀：正则提取、编码转换、时间戳解析、批量文本清洗全在本地浏览器拖拽完成，数据不上传。",
-    en: "The Cyber Swiss Army Knife — chain regex, base64, JSON, CSV, and crypto transformations locally in your browser.",
-    baseVotes: 76
+    id: "prompt-meeting-killer",
+    cat: "prompts",
+    name: "指令 · 冗长会议录音脱水提取待办",
+    badge: "PROMPT",
+    prompt: `请审阅以下会议转写稿/讨论记录，剔除寒暄与车轱辘话，仅输出三部分：
+1. 核心结论（不超过 3 条）；
+2. 待办清单表格：| 负责人 | 具体交付物 | 截止时间 | 前置依赖 |；
+3. 悬而未决的风险点（并替我拟 2 句可直接发在群里的确认追问）。
+
+原始记录：
+[在此粘贴]`,
+    zh: "剔除两小时会议转写稿中的废话，仅保留核心决策、责任人表格与未确认风险。",
+    en: "Strip fluff from raw transcripts into 3 decisions, an owner/deadline table, and follow-up questions.",
+    baseVotes: 121
   },
   {
-    id: "excalidraw",
+    id: "n8n-selfhost",
     cat: "workflow",
-    name: "Excalidraw + Mermaid",
+    name: "n8n",
+    badge: "SELF-HOST",
+    url: "https://github.com/n8n-io/n8n",
+    zh: "支持 Docker 本地自托管的可视化自动化编排工具，打通 Webhook、飞书/Slack、邮箱与接口批处理。",
+    en: "Self-hostable visual workflow automation connecting webhooks, Slack, email, databases, and APIs.",
+    baseVotes: 119
+  },
+  {
+    id: "markitdown",
+    cat: "agents",
+    name: "MarkItDown",
+    badge: "MIT",
+    url: "https://github.com/microsoft/markitdown",
+    zh: "微软开源的命令行文档转换工具，批量将 PDF、Word、PPT、Excel 转为结构化 Markdown。",
+    en: "CLI utility by Microsoft to batch-convert PDF, Office docs, and spreadsheets into clean Markdown.",
+    baseVotes: 111
+  },
+  {
+    id: "syncthing",
+    cat: "workflow",
+    name: "LocalSend",
     badge: "OPEN SOURCE",
-    url: "https://excalidraw.com/",
-    zh: "让 AI 生成 Mermaid 流程图代码，一键粘贴进 Excalidraw 秒变手绘感高颜值架构图，汇报画图省 80% 时间。",
-    en: "Ask AI for Mermaid syntax → paste into Excalidraw (`Text to Diagram`) for instant hand-drawn architecture diagrams.",
-    baseVotes: 95
+    url: "https://localsend.org/",
+    zh: "跨 Mac、Windows、iOS、Android 局域网直连互传大文件与截图，无需登录聊天软件中转。",
+    en: "Fast LAN file transfer across macOS, Windows, Linux, iOS, and Android with zero cloud accounts.",
+    baseVotes: 108
+  },
+  {
+    id: "playwright-codegen",
+    cat: "workflow",
+    name: "Playwright Codegen",
+    badge: "APACHE-2.0",
+    url: "https://playwright.dev/docs/codegen",
+    zh: "运行 npx playwright codegen 操作一遍浏览器，自动录制成可重复执行的表单填报与网页回归脚本。",
+    en: "Record real browser actions via `npx playwright codegen` into clean repeatable Python/TS scripts.",
+    baseVotes: 104
   },
   {
     id: "ollama-local",
     cat: "agents",
     name: "Ollama",
-    badge: "LOCAL / FREE",
+    badge: "MIT",
     url: "https://ollama.com/",
-    zh: "脱敏文档不敢发云端？本地一条命令跑开源大模型处理合同、财报与内部日志，断网也能当牛马。",
-    en: "Run open-weights LLMs locally with one command to summarize sensitive docs, logs, and spreadsheets offline.",
+    zh: "内网或保密文档不便上传云端时，本地一条命令启动开源模型完成日志清洗、摘要与批量分类。",
+    en: "Run local open-weights models offline via CLI/API to process sensitive contracts, logs, and CSVs.",
     baseVotes: 102
   },
   {
-    id: "markitdown",
+    id: "prompt-legacy-audit",
+    cat: "prompts",
+    name: "指令 · 陌生代码库 5 分钟排雷透视",
+    badge: "PROMPT",
+    prompt: `请以资深架构师视角审阅这份代码上下文，帮新接手的开发者快速建立全局认知：
+1. 画出核心请求/数据从入口到存储的真实调用链；
+2. 标出耦合最深、改动最容易引发线上故障的 5 个关键文件及原因；
+3. 给出动手改第一行代码前的本地最小验证步骤。`,
+    zh: "配合 Repomix 打包仓库后使用，快速理清老项目真实数据链路与高危耦合文件。",
+    en: "Pair with Repomix to map request lifecycles and identify fragile high-coupling files in legacy repos.",
+    baseVotes: 99
+  },
+  {
+    id: "repomix",
     cat: "agents",
-    name: "MarkItDown (Microsoft)",
-    badge: "OPEN SOURCE",
-    url: "https://github.com/microsoft/markitdown",
-    zh: "微软开源文档转换器：把 PDF、PPT、Word、Excel 批量转成结构化 Markdown，喂给 AI 做总结准确度暴涨。",
-    en: "Convert PDF, PowerPoint, Word, Excel, and HTML files into clean Markdown ready for LLM analysis and RAG.",
-    baseVotes: 111
+    name: "Repomix",
+    badge: "MIT",
+    url: "https://github.com/yamadashy/repomix",
+    zh: "遵守 .gitignore 自动将整个代码仓库打包为单个带目录树的结构化文本，方便全局代码审阅。",
+    en: "Pack an entire repository respecting .gitignore into a single structured file for full-repo analysis.",
+    baseVotes: 97
+  },
+  {
+    id: "excalidraw",
+    cat: "workflow",
+    name: "Mermaid → Excalidraw",
+    badge: "MIT",
+    url: "https://excalidraw.com/",
+    zh: "用纯文本写几行 Mermaid 语法粘贴进 Excalidraw，直接生成可二次拖拽微调的清晰架构流程图。",
+    en: "Write plain-text Mermaid syntax and import directly into Excalidraw for editable system diagrams.",
+    baseVotes: 95
+  },
+  {
+    id: "hono-framework",
+    cat: "infra",
+    name: "Hono",
+    badge: "MIT",
+    url: "https://hono.dev/",
+    zh: "基于 Web 标准 API 的极简服务端框架（体积不足 15KB），同一套代码通跑 Workers、Deno 与 Bun。",
+    en: "14KB Web-Standard server router running unchanged across Cloudflare Workers, Deno, Bun, and Node.",
+    baseVotes: 93
+  },
+  {
+    id: "duckdb-wasm",
+    cat: "workflow",
+    name: "DuckDB",
+    badge: "MIT",
+    url: "https://duckdb.org/",
+    zh: "无需建库导表，终端一行 SQL 直接秒查几百 MB 的本地 CSV、JSON 或 Parquet 数据文件。",
+    en: "Query multi-million-row local CSV, Parquet, and JSON files directly with SQL in milliseconds.",
+    baseVotes: 91
+  },
+  {
+    id: "prompt-sql-duckdb",
+    cat: "prompts",
+    name: "指令 · 贴表头秒出 DuckDB 与表格公式",
+    badge: "PROMPT",
+    prompt: `以下是我的表格列名与前 3 行脱敏样本：
+[粘贴表头与 3 行样本]
+
+我的统计/清洗需求是：[描述要去重、关联或汇总的逻辑]
+
+请同时给出：
+1. 直接查询本地 CSV 文件的 DuckDB SQL 语句；
+2. 对应的现代 Excel / Google Sheets 函数写法（XLOOKUP / QUERY / LET）。`,
+    zh: "只贴表头和 3 行样本，同时拿到本地 CSV 秒查 SQL 与免宏表格函数。",
+    en: "Paste headers + 3 sample rows to get both a direct DuckDB CSV query and modern Sheets/Excel formulas.",
+    baseVotes: 89
+  },
+  {
+    id: "aider-chat",
+    cat: "agents",
+    name: "Aider",
+    badge: "APACHE-2.0",
+    url: "https://github.com/Aider-AI/aider",
+    zh: "纯粹的终端命令行代码重构搭档，擅长跨文件批量修改并自动生成清晰的 Git 提交记录。",
+    en: "Terminal-based pair programmer with repo-map awareness and clean atomic git commits.",
+    baseVotes: 88
   },
   {
     id: "resend-free",
@@ -382,126 +455,58 @@ export const ARSENAL_TOOLS = [
     name: "Cloudflare Email Routing",
     badge: "FREE",
     url: "https://developers.cloudflare.com/email-routing/",
-    zh: "新域名免费无限创建企业后缀邮箱转发（如 hi@autohorse.top），还能直接接入 Email Workers 自动用代码处理来信。",
-    en: "Free custom domain email addresses (`hi@yourdomain`) with programmable Email Workers to parse inbound messages automatically.",
+    zh: "新域名零成本开通自定义后缀收信转发，并支持用 Email Worker 脚本自动解析账单与通知邮件。",
+    en: "Free custom-domain email forwarding plus programmable Email Workers to parse inbound receipts.",
     baseVotes: 86
   },
   {
-    id: "ChangeDetection",
+    id: "raycast-scripts",
     cat: "workflow",
-    name: "changedetection.io",
-    badge: "OPEN SOURCE",
-    url: "https://github.com/dgtlmoon/changedetection.io",
-    zh: "自动盯盘网页价格、招聘岗位、竞品改版或政策通知，一旦页面文字变动立刻推送到手机，告别手动刷新。",
-    en: "Self-hosted web page change monitor — get instant alerts on competitor pricing, docs updates, or restocks.",
-    baseVotes: 73
-  },
-  {
-    id: "prompt-script-gen",
-    cat: "prompts",
-    name: "Prompt · 把重复手工活变成一键脚本",
-    badge: "MEGA PROMPT",
-    prompt: `You are a Staff Automation Engineer. I currently perform this repetitive manual task:
-[DESCRIBE YOUR MANUAL STEPS, INPUT FILES, AND DESIRED OUTPUT]
-
-1. Design the simplest zero-dependency Python or Node.js script (or browser console snippet) to automate 90% of this in under 15 minutes.
-2. Handle edge cases, encoding issues, and dry-run preview mode so nothing gets overwritten accidentally.
-3. Give me exact copy-paste terminal commands to run it right now, plus how to schedule it automatically.`,
-    zh: "【复制即用】向 AI 描述你正在干的枯燥手工活，强制它给出零依赖、带安全预览模式的一键自动化脚本与运行命令。",
-    en: "Turn any tedious spreadsheet/file/web routine into a safe, zero-dependency script with dry-run mode in one shot.",
-    baseVotes: 134
-  },
-  {
-    id: "prompt-meeting-killer",
-    cat: "prompts",
-    name: "Prompt · 2小时废话会议脱水提纯器",
-    badge: "MEGA PROMPT",
-    prompt: `Analyze the following raw meeting transcript / messy thread. Ignore all corporate fluff and output ONLY:
-1. **TL;DR (3 bullets max)**: What actually changed or was decided.
-2. **Action Table**: | Owner | Concrete Deliverable | Deadline | Blocking Dependency |
-3. **Unresolved Landmines**: Ambiguities or risks nobody answered yet (draft 2 sharp follow-up questions I can paste in Slack/WeChat).
-
-Transcript:
-[PASTE HERE]`,
-    zh: "【复制即用】把两小时录音转写稿或群聊记录榨干水份，直接输出决策结论、责任人表格和未爆雷风险追问。",
-    en: "Distill 2-hour transcripts or messy Slack threads into decisions, owner tables, and sharp follow-up questions.",
-    baseVotes: 121
-  },
-  {
-    id: "prompt-legacy-audit",
-    cat: "prompts",
-    name: "Prompt · 5分钟接盘陌生项目架构透视",
-    badge: "MEGA PROMPT",
-    prompt: `Act as a Principal Systems Architect reviewing this codebase for a new engineer joining today:
-1. Map the real request/data lifecycle end-to-end (entry point → core state mutations → storage/external APIs).
-2. Identify the top 5 "touch with extreme caution" files and explain non-obvious coupling or hidden traps.
-3. Give me a 30-minute local verification checklist before I make my first change.`,
-    zh: "【复制即用】配合 Repomix 或 IDE Agent 使用，5 分钟看穿陌生代码库的数据链路与隐藏雷区。",
-    en: "Pair with Repomix or your coding agent to map data flows and hidden landmines in an unfamiliar repo in 5 minutes.",
-    baseVotes: 99
-  },
-  {
-    id: "prompt-weekly-brag",
-    cat: "prompts",
-    name: "Prompt · 零内耗高价值周报/年终述职生成器",
-    badge: "MEGA PROMPT",
-    prompt: `Turn my messy raw work notes from this week/quarter into a crisp, high-signal impact summary:
-- Frame tasks as **[Problem → Action → Measurable Outcome / Risk Prevented]** without sounding exaggerated or robotic.
-- Give me 2 versions:
-  A) **30-Second Executive Slack Update** (5 punchy lines)
-  B) **Performance Review / Year-End Highlight** (quantified engineering/business leverage)
-
-My raw notes / git commits:
-[PASTE COMMITS OR BULLETS]`,
-    zh: "【复制即用】把零散 Git 提交记录或流水账一键转化成『问题→动作→量化结果』的高含金量周报与年终述职。",
-    en: "Convert raw git logs or messy bullet points into crisp, high-leverage executive updates and year-end review highlights.",
-    baseVotes: 147
-  },
-  {
-    id: "prompt-sql-duckdb",
-    cat: "prompts",
-    name: "Prompt · 自然语言秒写复杂 Excel/SQL 清洗公式",
-    badge: "MEGA PROMPT",
-    prompt: `Here are sample headers and 3 rows from my messy CSV/Excel table:
-[PASTE HEADERS + 3 SAMPLE ROWS]
-
-Goal: [WHAT YOU WANT TO CALCULATE, DEDUPLICATE, OR JOIN]
-
-Give me:
-1. A single DuckDB SQL query I can run directly on the CSV file.
-2. The exact Excel / Google Sheets modern formula (\`XLOOKUP\`, \`QUERY\`, \`LET\`) if I must stay in a spreadsheet.`,
-    zh: "【复制即用】贴 3 行表头样例，同时生成 DuckDB 本地秒查 SQL 与现代 Excel 公式，告别加班调表。",
-    en: "Paste 3 sample rows to get both a one-liner DuckDB SQL query on raw CSVs and modern Excel/Sheets formulas.",
-    baseVotes: 89
-  },
-  {
-    id: "hono-framework",
-    cat: "infra",
-    name: "Hono",
-    badge: "ULTRALIGHT",
-    url: "https://hono.dev/",
-    zh: "超轻量极速 Web 框架（仅十几 KB），一套代码通跑 Cloudflare Workers、Bun、Deno 和 Node，做小工具 API 首选。",
-    en: "Ultrafast, zero-bloat web framework built on Web Standards — runs identically on Cloudflare Workers, Bun, Deno, and Node.",
-    baseVotes: 93
+    name: "Raycast Script Commands",
+    badge: "MIT",
+    url: "https://github.com/raycast/script-commands",
+    zh: "加几行注释头即可把本地 Shell/Python 小脚本变成全局快捷键面板，随手清洗剪贴板数据。",
+    en: "Add 4 comment lines to any Bash/Python script to bind it to a global hotkey launcher.",
+    baseVotes: 84
   },
   {
     id: "umami-analytics",
     cat: "infra",
     name: "Cloudflare Web Analytics",
-    badge: "FREE / PRIVACY",
+    badge: "FREE",
     url: "https://www.cloudflare.com/web-analytics/",
-    zh: "完全免费、无需挂烦人的 Cookie 弹窗，一行脚本看清访客来自小红书、GitHub 还是 Hacker News。",
-    en: "Free, privacy-first analytics with zero cookie banners and unlimited events — track referrers and Core Web Vitals effortlessly.",
+    zh: "免挂 Cookie 弹窗、不拖慢首屏加载的免费流量统计，支持按 Referer 与国家查看核心指标。",
+    en: "Lightweight, cookie-free web analytics with unlimited pageviews and Core Web Vitals.",
     baseVotes: 82
   },
   {
-    id: "syncthing",
+    id: "upptime",
+    cat: "infra",
+    name: "Upptime",
+    badge: "MIT",
+    url: "https://github.com/upptime/upptime",
+    zh: "纯利用 GitHub Actions 定时检测接口存活、用 GitHub Issues 发故障告警并托管公开状态页。",
+    en: "Automated uptime monitor and status page built entirely on GitHub Actions, Issues, and Pages.",
+    baseVotes: 79
+  },
+  {
+    id: "cyberchef",
     cat: "workflow",
-    name: "LocalSend & Syncthing",
-    badge: "OPEN SOURCE",
-    url: "https://localsend.org/",
-    zh: "跨苹果/安卓/Windows 局域网满速互传截图与大文件，不用登录微信文件传输助手，无大小限制。",
-    en: "Instant open-source cross-platform file & screenshot transfer across Mac, Windows, iOS, and Android with zero cloud login.",
-    baseVotes: 108
+    name: "CyberChef",
+    badge: "APACHE-2.0",
+    url: "https://gchq.github.io/CyberChef/",
+    zh: "纯浏览器本地运行的编码解码、正则提取、时间戳转换与批量字符串处理流水线，数据不出本机。",
+    en: "Client-side data pipeline for regex extraction, encodings, timestamps, and JSON/CSV wrangling.",
+    baseVotes: 76
+  },
+  {
+    id: "ChangeDetection",
+    cat: "workflow",
+    name: "changedetection.io",
+    badge: "APACHE-2.0",
+    url: "https://github.com/dgtlmoon/changedetection.io",
+    zh: "开源网页变更监控：自动盯盘公告更新、接口文档改版或库存余量，有变动即推 Webhook。",
+    en: "Self-hosted web page diff monitor with CSS/XPath selectors and instant webhook notifications.",
+    baseVotes: 73
   }
 ];

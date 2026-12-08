@@ -4,11 +4,18 @@
 const INDEXNOW_KEY = "4f8b92c1e7a64d3091b5c8e2f7a13d64";
 
 const TIER_META = {
-  SSR_ARCHITECT: { badge: "SSR", color: "#F59E0B", zh: "主权半人马架构师", en: "Sovereign AI Centaur" },
-  A_RANCHER: { badge: "S", color: "#10B981", zh: "逍遥赛博牧马人", en: "Cyber Rancher" },
-  B_WRANGLER: { badge: "A", color: "#38BDF8", zh: "进阶提示词驯马师", en: "Prompt Wrangler" },
-  C_WORKHORSE: { badge: "B", color: "#A78BFA", zh: "超频纯血汗血宝马", en: "Overclocked Workhorse" },
-  D_MANUAL: { badge: "C", color: "#FB7185", zh: "古法纯手工拉车圣体", en: "Artisanal Cart-Puller" }
+  SSR_ARCHITECT: { badge: "CLASS S+", color: "#DF3B1A", zh: "自动化主理人", en: "Systems Automator" },
+  A_RANCHER: { badge: "CLASS A", color: "#155E3B", zh: "准点下班段位", en: "Pragmatist Operator" },
+  B_WRANGLER: { badge: "CLASS B", color: "#1D4ED8", zh: "半自动协作者", en: "Semi-Auto Builder" },
+  C_WORKHORSE: { badge: "CLASS C", color: "#9A3412", zh: "超负荷熟练工", en: "Overloaded Specialist" },
+  D_MANUAL: { badge: "CLASS D", color: "#57534E", zh: "古法手工匠人", en: "Artisanal Hand-Crafter" }
+};
+
+const GH_PRESETS = {
+  torvalds: { login: "torvalds", name: "Linus Torvalds", avatar_url: "https://avatars.githubusercontent.com/u/1024025?v=4", public_repos: 8, followers: 232000, total_stars: 196000, top_lang: "C", created_year: 2011 },
+  yyx990803: { login: "yyx990803", name: "Evan You", avatar_url: "https://avatars.githubusercontent.com/u/499550?v=4", public_repos: 198, followers: 111800, total_stars: 268000, top_lang: "TypeScript", created_year: 2010 },
+  sindresorhus: { login: "sindresorhus", name: "Sindre Sorhus", avatar_url: "https://avatars.githubusercontent.com/u/170270?v=4", public_repos: 1120, followers: 71500, total_stars: 540000, top_lang: "TypeScript", created_year: 2009 },
+  karpathy: { login: "karpathy", name: "Andrej Karpathy", avatar_url: "https://avatars.githubusercontent.com/u/241138?v=4", public_repos: 62, followers: 138000, total_stars: 185000, top_lang: "Python", created_year: 2010 }
 };
 
 function jsonResponse(data, status = 200, extraHeaders = {}) {
@@ -37,11 +44,11 @@ function classifyReferrer(refRaw) {
   if (r.includes("reddit.com")) return "reddit";
   if (r.includes("v2ex.com")) return "v2ex";
   if (r.includes("linux.do")) return "linux.do";
-  if (r.includes("ruanyifeng") || r.includes("weekly")) return "ruanyf-weekly";
+  if (r.includes("ruanyifeng") || r.includes("weekly") || r.includes("ruanyf")) return "ruanyf-weekly";
+  if (r.includes("hellogithub")) return "hellogithub";
   if (r.includes("t.co") || r.includes("x.com") || r.includes("twitter.com")) return "x-twitter";
   if (r.includes("google.")) return "google";
   if (r.includes("bing.")) return "bing";
-  if (r.includes("jike") || r.includes("okjike")) return "jike";
   try {
     const u = new URL(r);
     return u.hostname.replace(/^www\./, "").slice(0, 28);
@@ -65,73 +72,31 @@ function scoreToTier(score) {
   return "D_MANUAL";
 }
 
-function buildFallbackRoast(tierCode, handle, score) {
+function buildFallbackRoast(tierCode, handle) {
   const map = {
     SSR_ARCHITECT: {
-      zh: `${handle} 在 2026 已经完成了硅基飞升：别人还在和表格肉搏，你的 AI Agent 已经在替你写周报、跑脚本、顺便反省人生了。`,
-      en: `${handle} achieved full silicon leverage in 2026: while mortals wrestle spreadsheets, your fleet of scripts and agents pulls the entire cart.`
+      zh: `审定意见：${handle} 已将大部分机械劳动关进定时脚本。别人还在对齐表格边框，你的流水线已经跑完验收并准点休眠。`,
+      en: `Audit note: ${handle} has locked nearly all repetitive chores inside cron jobs and scripts. Clean pipelines, minimal manual toil.`
     },
     A_RANCHER: {
-      zh: `表面云淡风轻准点下班，实则键盘底下藏着一整套自动化外挂。2026 你不是牛马，你是手握算力缰绳的赛博牧马人。`,
-      en: `Logging off on time with suspiciously high output—you've quietly automated the boring 70% of your job and kept the credit.`
+      zh: `审定意见：分得清“什么活该写脚本、什么活临时跑一下就行”。不盲目追新概念，但实打实每天替自己赎回一小时。`,
+      en: `Audit note: Strong sense of automation ROI. You skip the hype, script the bottlenecks, and log off on schedule.`
     },
     B_WRANGLER: {
-      zh: `你已经摸到了 AI 偷懒的门道，但偶尔还是会陷入“调 Prompt 半小时，手动改只要五分钟”的哲学困境。再搭两条自动化工作流就能彻底起飞！`,
-      en: `Half human, half copilot. You save hours on drafting, though you occasionally spend 25 minutes engineering a prompt for a 5-minute task.`
+      zh: `审定意见：日常写稿查资料已经顺手，但每周仍有不少固定搬砖动作靠人工硬抗。挑两件高频杂活脚本化即可升档。`,
+      en: `Audit note: Solid daily copilot habits, though recurring weekly chores still rely on manual copy-paste. Script your top two bottlenecks.`
     },
     C_WORKHORSE: {
-      zh: `扎心真相：2026 你确实用上了 AI，但效率提升的唯一结果是老板给你塞了三倍的活。2027 急需把重复杂活彻底脚本化！`,
-      en: `Hard truth: AI made you twice as fast in 2026, and your reward was three times more tickets. Time to automate silently in 2027.`
+      zh: `审定意见：工具用上了，但省下来的时间全被新塞进来的杂事填满。建议把周报、导表与格式清洗优先改成自动批处理。`,
+      en: `Audit note: Tools made you faster, and your reward was twice as many tickets. Start batch-scripting recurring reporting tasks.`
     },
     D_MANUAL: {
-      zh: `感天动地的 2026 纯手工匠人！每一格 Excel 都饱含你手腕的温度，连硅谷大模型看了都要起立给你敬一杯冰美式。`,
-      en: `100% organic, free-range, artisanal manual labor! Every spreadsheet cell was clicked by hand—silicon agents salute your wrist endurance.`
+      zh: `审定意见：地道纯手工流派，每一行表格都留着鼠标微操的余温。好消息是：随便挑一个下方工具接入，回本速度都极快。`,
+      en: `Audit note: 100% hand-crafted manual workflow. Good news: automating even one weekly spreadsheet task will pay back immediately.`
     }
   };
   return map[tierCode] || map.B_WRANGLER;
 }
-
-async function generateOptionalAiRoast(env, handle, tierCode, score) {
-  const fallback = buildFallbackRoast(tierCode, handle, score);
-  if (!env.AI) return fallback;
-  try {
-    const tierInfo = TIER_META[tierCode];
-    const aiPromise = env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
-      messages: [
-        {
-          role: "system",
-          content: "You write witty, punchy 1-sentence year-end tech work roasts in JSON format {\"zh\":\"...\",\"en\":\"...\"}. Keep each under 65 words, playful, sharp, never offensive."
-        },
-        {
-          role: "user",
-          content: `User handle: ${handle}. Score: ${score}/100. Rank: ${tierInfo.en} (${tierInfo.zh}). Write a funny, relatable 2026 AI productivity roast/praise.`
-        }
-      ],
-      max_tokens: 180
-    });
-    const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error("ai_timeout")), 2200));
-    const res = await Promise.race([aiPromise, timeoutPromise]);
-    const text = String(res?.response || "").trim();
-    const start = text.indexOf("{");
-    const end = text.lastIndexOf("}");
-    if (start !== -1 && end > start) {
-      const parsed = JSON.parse(text.slice(start, end + 1));
-      if (parsed.zh && parsed.en) {
-        return { zh: String(parsed.zh).slice(0, 180), en: String(parsed.en).slice(0, 220) };
-      }
-    }
-  } catch {
-    // Graceful fallback keeps latency crisp
-  }
-  return fallback;
-}
-
-const GH_PRESETS = {
-  torvalds: { login: "torvalds", name: "Linus Torvalds", avatar_url: "https://avatars.githubusercontent.com/u/1024025?v=4", public_repos: 8, followers: 232000, total_stars: 196000, top_lang: "C", created_year: 2011 },
-  yyx990803: { login: "yyx990803", name: "Evan You", avatar_url: "https://avatars.githubusercontent.com/u/499550?v=4", public_repos: 198, followers: 111800, total_stars: 268000, top_lang: "TypeScript", created_year: 2010 },
-  sindresorhus: { login: "sindresorhus", name: "Sindre Sorhus", avatar_url: "https://avatars.githubusercontent.com/u/170270?v=4", public_repos: 1120, followers: 71500, total_stars: 540000, top_lang: "TypeScript", created_year: 2009 },
-  karpathy: { login: "karpathy", name: "Andrej Karpathy", avatar_url: "https://avatars.githubusercontent.com/u/241138?v=4", public_repos: 62, followers: 138000, total_stars: 185000, top_lang: "Python", created_year: 2010 }
-};
 
 async function fetchGithubSummary(username, env) {
   const clean = username.replace(/[^a-zA-Z0-9-]/g, "").slice(0, 39);
@@ -139,13 +104,13 @@ async function fetchGithubSummary(username, env) {
   const lower = clean.toLowerCase();
   if (GH_PRESETS[lower]) return GH_PRESETS[lower];
 
-  const cacheKey = new Request(`https://autohorse.top/_internal_gh_cache_v2/${lower}`);
+  const cacheKey = new Request(`https://autohorse.top/_internal_gh_cache_v3/${lower}`);
   const cache = caches.default;
   const cached = await cache.match(cacheKey);
   if (cached) return cached.json();
 
   const headers = {
-    "User-Agent": "AutoHorse-2026-Badge/1.0 (+https://autohorse.top)",
+    "User-Agent": "AutoHorse-SpecBadge/2.0 (+https://autohorse.top)",
     "Accept": "application/vnd.github+json"
   };
   if (env?.GITHUB_API_TOKEN) {
@@ -169,7 +134,7 @@ async function fetchGithubSummary(username, env) {
       if (r.language) langCount[r.language] = (langCount[r.language] || 0) + 1;
     }
   }
-  const topLang = Object.entries(langCount).sort((a, b) => b[1] - a[1])[0]?.[0] || "Polyglot";
+  const topLang = Object.entries(langCount).sort((a, b) => b[1] - a[1])[0]?.[0] || "N/A";
 
   const summary = {
     login: user.login,
@@ -191,44 +156,36 @@ async function fetchGithubSummary(username, env) {
 
 function renderGithubBadgeSvg(handle, tierCode, score, stars) {
   const tier = TIER_META[tierCode] || TIER_META.B_WRANGLER;
-  const rightText = `[${tier.badge}] ${tier.en} · ${score} pts${stars ? ` · ★${stars}` : ""}`;
-  const leftW = 118;
-  const rightW = Math.max(195, rightText.length * 6.8 + 24);
+  const starStr = stars >= 1000 ? `${(stars / 1000).toFixed(1)}k` : String(stars);
+  const rightText = `${tier.badge} · ${score}/100${stars ? ` · ★ ${starStr}` : ""}`;
+  const leftW = 104;
+  const rightW = Math.max(158, rightText.length * 7.2 + 22);
   const totalW = Math.round(leftW + rightW);
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${totalW}" height="28" role="img" aria-label="AutoHorse 2026: ${escapeXml(rightText)}">
-  <defs>
-    <linearGradient id="bgR" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#111827"/>
-      <stop offset="100%" stop-color="#064e3b"/>
-    </linearGradient>
-  </defs>
-  <rect width="${totalW}" height="28" rx="6" fill="#0b0f17"/>
-  <rect x="${leftW}" width="${rightW}" height="28" rx="6" fill="url(#bgR)"/>
-  <rect x="${leftW}" width="6" height="28" fill="#111827"/>
-  <rect x="0.5" y="0.5" width="${totalW - 1}" height="27" rx="5.5" fill="none" stroke="${tier.color}" stroke-opacity="0.55"/>
-  <text x="12" y="18" fill="#fcd34d" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11" font-weight="bold">🐴 AutoHorse 26</text>
-  <text x="${leftW + 12}" y="18" fill="#f8fafc" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11" font-weight="bold">${escapeXml(rightText)}</text>
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${totalW}" height="24" role="img" aria-label="AutoHorse: ${escapeXml(rightText)}">
+  <rect width="${totalW}" height="24" fill="#F5F2EB"/>
+  <rect width="${leftW}" height="24" fill="#161614"/>
+  <rect x="8" y="8" width="8" height="8" fill="#DF3B1A"/>
+  <rect x="0.5" y="0.5" width="${totalW - 1}" height="23" fill="none" stroke="#161614" stroke-width="1"/>
+  <text x="22" y="16" fill="#F5F2EB" font-family="Menlo,Consolas,monospace" font-size="10.5" font-weight="bold">AUTOHORSE</text>
+  <text x="${leftW + 10}" y="16" fill="#161614" font-family="Menlo,Consolas,monospace" font-size="10.5" font-weight="bold">${escapeXml(rightText)}</text>
 </svg>`;
 }
 
 function renderOgSvg(title, subtitle, badge, score, handle) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#070a11"/>
-      <stop offset="60%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#06281e"/>
-    </linearGradient>
-  </defs>
-  <rect width="1200" height="630" fill="url(#g)"/>
-  <rect x="36" y="36" width="1128" height="558" rx="24" fill="none" stroke="#f59e0b" stroke-width="3" stroke-opacity="0.5"/>
-  <text x="84" y="116" fill="#fcd34d" font-family="sans-serif" font-size="28" font-weight="bold">🐴 AUTOHORSE.TOP · 2026 AI WORKHORSE &amp; AUTOMATION ARSENAL</text>
-  <text x="84" y="255" fill="#f59e0b" font-family="sans-serif" font-size="108" font-weight="900">${escapeXml(badge)}</text>
-  <text x="370" y="215" fill="#ffffff" font-family="sans-serif" font-size="52" font-weight="bold">${escapeXml(title)}</text>
-  <text x="370" y="272" fill="#6ee7b7" font-family="sans-serif" font-size="30" font-weight="bold">@${escapeXml(handle)} · Leverage Score: ${escapeXml(score)}/100</text>
-  <text x="84" y="385" fill="#cbd5e1" font-family="sans-serif" font-size="30">${escapeXml(subtitle.slice(0, 74))}</text>
-  <text x="84" y="525" fill="#94a3b8" font-family="sans-serif" font-size="26">Let AI pull the cart · Mint your card &amp; explore 24 free automation tools → autohorse.top</text>
+  <rect width="1200" height="630" fill="#F5F2EB"/>
+  <rect x="36" y="36" width="1128" height="558" fill="none" stroke="#161614" stroke-width="4"/>
+  <rect x="46" y="46" width="1108" height="538" fill="none" stroke="#161614" stroke-width="1"/>
+  <rect x="84" y="88" width="18" height="18" fill="#DF3B1A"/>
+  <text x="114" y="106" fill="#161614" font-family="monospace" font-size="24" font-weight="bold">AUTOHORSE.TOP // 2026 WORKFLOW INSPECTION SLIP</text>
+  <line x1="84" y1="130" x2="1116" y2="130" stroke="#161614" stroke-width="2"/>
+  <rect x="84" y="168" width="210" height="52" fill="none" stroke="#DF3B1A" stroke-width="3"/>
+  <text x="189" y="203" fill="#DF3B1A" font-family="monospace" font-size="28" font-weight="bold" text-anchor="middle">${escapeXml(badge)}</text>
+  <text x="84" y="300" fill="#161614" font-family="Georgia,serif" font-size="60" font-weight="bold">${escapeXml(title)}</text>
+  <text x="84" y="356" fill="#4A4843" font-family="monospace" font-size="26" font-weight="bold">@${escapeXml(handle)} · INDEX: ${escapeXml(score)}/100</text>
+  <text x="84" y="438" fill="#161614" font-family="sans-serif" font-size="28">${escapeXml(subtitle.slice(0, 72))}</text>
+  <text x="84" y="534" fill="#57534E" font-family="monospace" font-size="22">Stop pulling the cart. Put repetitive work in a script. → autohorse.top</text>
 </svg>`;
 }
 
@@ -238,14 +195,12 @@ export default {
     const { pathname } = url;
 
     try {
-      // 1. IndexNow verification key file
       if (pathname === `/${INDEXNOW_KEY}.txt`) {
         return new Response(INDEXNOW_KEY, {
           headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=86400" }
         });
       }
 
-      // 2. Dynamic Sitemap (includes recent shared cards for long-tail indexing)
       if (pathname === "/sitemap.xml") {
         const recent = await env.DB.prepare("SELECT id, mode, handle, created_at FROM reports ORDER BY created_at DESC LIMIT 50")
           .all()
@@ -267,7 +222,6 @@ export default {
         });
       }
 
-      // 3. Record Pageview & Privacy-Safe Unique Visitor
       if (pathname === "/api/visit" && request.method === "POST") {
         const body = await request.json().catch(() => ({}));
         const day = new Date().toISOString().slice(0, 10);
@@ -296,7 +250,6 @@ export default {
         return jsonResponse({ ok: true });
       }
 
-      // 4. Live Public Telemetry Stats
       if (pathname === "/api/stats" && request.method === "GET") {
         const [metricsRes, uvRes, votesRes, recentRes, tiersRes] = await Promise.all([
           env.DB.prepare("SELECT key, value FROM site_metrics").all(),
@@ -332,18 +285,17 @@ export default {
         });
       }
 
-      // 5. Submit 30s Quiz Report
       if (pathname === "/api/report/quiz" && request.method === "POST") {
         const body = await request.json().catch(() => ({}));
         const rawScores = Array.isArray(body.scores) ? body.scores.slice(0, 5).map(Number) : [15, 15, 15, 15, 15];
         const total = Math.max(18, Math.min(99, rawScores.reduce((a, b) => a + (Number.isFinite(b) ? b : 12), 0)));
-        const handle = String(body.handle || "CyberRider").trim().slice(0, 32) || "CyberRider";
+        const handle = String(body.handle || "Anonymous").trim().slice(0, 32) || "Anonymous";
         const tierCode = scoreToTier(total);
         const id = crypto.randomUUID().replace(/-/g, "").slice(0, 8);
         const axes = rawScores.map((s) => Math.min(99, Math.max(25, s * 5 - 2)));
         const hoursSaved = Math.round(total * 3.2);
 
-        const roast = await generateOptionalAiRoast(env, handle, tierCode, total);
+        const roast = buildFallbackRoast(tierCode, handle);
         const payload = { axes };
         const now = new Date().toISOString();
 
@@ -372,7 +324,6 @@ export default {
         });
       }
 
-      // 6. Generate GitHub 2026 Wrapped & Badge Report
       if (pathname === "/api/report/github" && request.method === "GET") {
         const username = (url.searchParams.get("username") || "").trim();
         const gh = await fetchGithubSummary(username, env);
@@ -389,8 +340,8 @@ export default {
         const hoursSaved = Math.round(score * 4.1);
         const id = `gh-${gh.login.toLowerCase()}`;
 
-        const summaryZh = `@${gh.login} 手握 ${gh.public_repos} 个开源仓库与 ${gh.total_stars} 颗 Star，主力语言 ${gh.top_lang}。在 2026 硅基浪潮里，代码就是你替自己打造的自动千里马。`;
-        const summaryEn = `@${gh.login} commands ${gh.public_repos} public repos and ${gh.total_stars} stars (${gh.top_lang} main). Your open-source commits are working around the clock while mortals sleep.`;
+        const summaryZh = `开源履历核验：@${gh.login} 维护 ${gh.public_repos} 个公开仓库，累计获得 ${gh.total_stars.toLocaleString()} 星标，常用语言为 ${gh.top_lang}。`;
+        const summaryEn = `Open-source audit: @${gh.login} maintains ${gh.public_repos} public repositories totaling ${gh.total_stars.toLocaleString()} stars (primary: ${gh.top_lang}).`;
 
         const axes = [
           Math.min(99, Math.round(45 + starPts * 1.3)),
@@ -412,7 +363,7 @@ export default {
           env.DB.prepare(
             `INSERT INTO reports (id, mode, handle, avatar_url, tier_code, score, hours_saved, summary_zh, summary_en, payload_json, views, created_at)
              VALUES (?, 'github', ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)
-             ON CONFLICT(id) DO UPDATE SET score = excluded.score, payload_json = excluded.payload_json, views = reports.views + 1`
+             ON CONFLICT(id) DO UPDATE SET tier_code = excluded.tier_code, score = excluded.score, summary_zh = excluded.summary_zh, summary_en = excluded.summary_en, payload_json = excluded.payload_json, views = reports.views + 1`
           ).bind(id, gh.login, gh.avatar_url, tierCode, score, hoursSaved, summaryZh, summaryEn, JSON.stringify(payload), now),
           env.DB.prepare("INSERT INTO site_metrics (key, value) VALUES ('total_reports', 1) ON CONFLICT(key) DO UPDATE SET value = value + 1")
         ]);
@@ -433,7 +384,6 @@ export default {
         });
       }
 
-      // 7. Fetch Single Report by ID
       if (pathname === "/api/report/item" && request.method === "GET") {
         const id = (url.searchParams.get("id") || "").trim();
         if (!id) return jsonResponse({ error: "missing id" }, 400);
@@ -442,7 +392,6 @@ export default {
         return jsonResponse({ report: row });
       }
 
-      // 8. Dynamic GitHub Profile README SVG Badge (/api/badge/:user.svg)
       if (pathname.startsWith("/api/badge/")) {
         const rawUser = decodeURIComponent(pathname.slice("/api/badge/".length)).replace(/\.svg$/i, "");
         const row = await env.DB.prepare("SELECT * FROM reports WHERE id = ?")
@@ -456,9 +405,7 @@ export default {
         if (row) {
           tierCode = row.tier_code;
           score = row.score;
-          try {
-            stars = JSON.parse(row.payload_json).total_stars || 0;
-          } catch {}
+          try { stars = JSON.parse(row.payload_json).total_stars || 0; } catch {}
         } else {
           const gh = await fetchGithubSummary(rawUser, env);
           if (gh) {
@@ -478,7 +425,6 @@ export default {
         });
       }
 
-      // 9. Dynamic OpenGraph SVG Card (/api/og/:id)
       if (pathname.startsWith("/api/og/")) {
         const id = decodeURIComponent(pathname.slice("/api/og/".length)).replace(/\.svg$/i, "");
         let svg;
@@ -490,7 +436,7 @@ export default {
           }
         }
         if (!svg) {
-          svg = renderOgSvg("Are You Riding AI or Pulling the Cart?", "2026 AI Workhorse Diagnostic · GitHub Badge · 24 Free Automation Tools", "2026", "96", "autohorse.top");
+          svg = renderOgSvg("Stop Pulling the Cart.", "2026 Workflow Audit · GitHub Spec Badge · 24 Free Automation Tools", "VOL. 26", "96", "autohorse.top");
         }
         return new Response(svg, {
           headers: {
@@ -500,7 +446,6 @@ export default {
         });
       }
 
-      // 10. Community Upvote Tool
       if (pathname === "/api/upvote" && request.method === "POST") {
         const body = await request.json().catch(() => ({}));
         const toolId = String(body.tool_id || "").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 48);
@@ -520,7 +465,6 @@ export default {
         return jsonResponse({ ok: true });
       }
 
-      // 11. Submit Free Tool to Arsenal
       if (pathname === "/api/submit-tool" && request.method === "POST") {
         const body = await request.json().catch(() => ({}));
         const name = String(body.name || "").trim().slice(0, 60);
@@ -537,7 +481,6 @@ export default {
         return jsonResponse({ ok: true });
       }
 
-      // 12. Share Routes (/r/:id and /u/:username) — Inject personalized OpenGraph meta tags!
       if (pathname.startsWith("/r/") || pathname.startsWith("/u/")) {
         const isGh = pathname.startsWith("/u/");
         const slug = decodeURIComponent(pathname.slice(3).split("/")[0] || "");
@@ -550,7 +493,7 @@ export default {
         if (!row) return assetResp;
 
         const tier = TIER_META[row.tier_code] || TIER_META.B_WRANGLER;
-        const customTitle = `@${escapeXml(row.handle)} · [${tier.badge}] ${tier.zh} (${row.score}/100) — AutoHorse 2026`;
+        const customTitle = `@${escapeXml(row.handle)} · [${tier.badge}] ${tier.zh} (${row.score}/100) — AutoHorse`;
         const customDesc = escapeXml(row.summary_zh);
         const ogImg = `https://autohorse.top/api/og/${encodeURIComponent(row.id)}.svg`;
 
@@ -567,7 +510,6 @@ export default {
         });
       }
 
-      // Fallback to Static Assets
       return env.ASSETS.fetch(request);
     } catch (err) {
       console.error(JSON.stringify({

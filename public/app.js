@@ -29,7 +29,7 @@ function showToast(msg) {
   el.textContent = msg;
   el.classList.add("show");
   clearTimeout(showToast._timer);
-  showToast._timer = setTimeout(() => el.classList.remove("show"), 2600);
+  showToast._timer = setTimeout(() => el.classList.remove("show"), 2400);
 }
 
 function applyLanguage() {
@@ -67,9 +67,10 @@ function renderQuiz() {
   if (!stage) return;
   const idx = Math.min(state.quizIndex, QUIZ_QUESTIONS.length - 1);
   const q = QUIZ_QUESTIONS[idx];
+  const stepStr = String(idx + 1).padStart(2, "0");
 
   document.getElementById("quiz-step-text").textContent =
-    `${t("quizStepPrefix")} ${idx + 1} ${t("quizStepSuffix")}`;
+    `${t("quizStepPrefix")} ${stepStr} ${t("quizStepSuffix")}`;
   document.getElementById("quiz-pct-text").textContent = `${(idx + 1) * 20}%`;
   document.getElementById("quiz-q-title").textContent = state.lang === "zh" ? q.q_zh : q.q_en;
 
@@ -102,7 +103,7 @@ async function submitQuiz() {
   if (state.answers.length < QUIZ_QUESTIONS.length) return;
   const btn = document.getElementById("quiz-submit-btn");
   const handleInput = document.getElementById("quiz-nickname").value.trim();
-  const handle = handleInput || (state.lang === "zh" ? "匿名赛博骑士" : "Anon Cyber Rider");
+  const handle = handleInput || (state.lang === "zh" ? "匿名样本" : "Anonymous");
   const scores = state.answers.map((optIdx, qIdx) => QUIZ_QUESTIONS[qIdx].options[optIdx].score);
 
   btn.disabled = true;
@@ -120,7 +121,7 @@ async function submitQuiz() {
       renderReportCard(data.report);
       fetchLiveStats();
     }
-  } catch (err) {
+  } catch {
     showToast("Network error, please retry");
   } finally {
     btn.disabled = false;
@@ -128,7 +129,7 @@ async function submitQuiz() {
   }
 }
 
-/* ---------------- GitHub 2026 Card & Badge ---------------- */
+/* ---------------- GitHub 2026 Slip & Badge ---------------- */
 async function submitGithub(usernameRaw) {
   const username = (usernameRaw || document.getElementById("gh-username").value || "")
     .trim()
@@ -157,9 +158,9 @@ async function submitGithub(usernameRaw) {
   }
 }
 
-/* ---------------- SVG Radar & Report Card ---------------- */
-function createRadarSvg(axes, labels, accent = "#F59E0B") {
-  const cx = 130, cy = 130, r = 86;
+/* ---------------- Drafting-Paper Ink Radar & Slip ---------------- */
+function createRadarSvg(axes, labels, accent = "#DF3B1A") {
+  const cx = 130, cy = 130, r = 82;
   const n = 5;
   const angle = (i) => -Math.PI / 2 + (i * 2 * Math.PI) / n;
 
@@ -169,8 +170,14 @@ function createRadarSvg(axes, labels, accent = "#F59E0B") {
       const a = angle(i);
       return `${(cx + Math.cos(a) * r * scale).toFixed(1)},${(cy + Math.sin(a) * r * scale).toFixed(1)}`;
     }).join(" ");
-    rings += `<polygon points="${pts}" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>`;
+    rings += `<polygon points="${pts}" fill="none" stroke="#d4cec2" stroke-width="1"/>`;
   });
+
+  let spokes = "";
+  for (let i = 0; i < n; i++) {
+    const a = angle(i);
+    spokes += `<line x1="${cx}" y1="${cy}" x2="${(cx + Math.cos(a) * r).toFixed(1)}" y2="${(cy + Math.sin(a) * r).toFixed(1)}" stroke="#e5e0d5" stroke-width="1"/>`;
+  }
 
   const dataPts = axes.map((val, i) => {
     const s = Math.max(0.15, Math.min(1, val / 100));
@@ -180,14 +187,15 @@ function createRadarSvg(axes, labels, accent = "#F59E0B") {
 
   const labelNodes = labels.map((lbl, i) => {
     const a = angle(i);
-    const lx = cx + Math.cos(a) * (r + 26);
+    const lx = cx + Math.cos(a) * (r + 28);
     const ly = cy + Math.sin(a) * (r + 20);
-    return `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" fill="#cbd5e1" font-size="11" font-weight="600" text-anchor="middle" dominant-baseline="middle">${lbl}</text>`;
+    return `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" fill="#161614" font-family="monospace" font-size="10.5" font-weight="700" text-anchor="middle" dominant-baseline="middle">${lbl}</text>`;
   }).join("");
 
-  return `<svg width="300" height="260" viewBox="-26 -6 312 272">
+  return `<svg width="290" height="250" viewBox="-30 -6 320 272">
     ${rings}
-    <polygon points="${dataPts}" fill="${accent}33" stroke="${accent}" stroke-width="2.5"/>
+    ${spokes}
+    <polygon points="${dataPts}" fill="${accent}22" stroke="#161614" stroke-width="2"/>
     ${labelNodes}
   </svg>`;
 }
@@ -198,8 +206,8 @@ function renderReportCard(rep) {
   const payload = typeof rep.payload_json === "string" ? JSON.parse(rep.payload_json) : (rep.payload || {});
   const axes = payload.axes || [80, 75, 78, 72, 84];
   const labels = state.lang === "zh"
-    ? ["AI 统帅力", "反内卷指数", "自动化杠杆", "摸鱼回本率", "2027 进化力"]
-    : ["AI Command", "Anti-Grind", "Automation", "Slack ROI", "2027 Velocity"];
+    ? ["脚本覆盖", "减负比", "文档脱水", "环境复用", "准点率"]
+    : ["Scripting", "Leverage", "Indexing", "Tooling", "Autonomy"];
 
   const title = state.lang === "zh" ? tier.title_zh : tier.title_en;
   const tag = state.lang === "zh" ? tier.tag_zh : tier.tag_en;
@@ -209,46 +217,48 @@ function renderReportCard(rep) {
 
   let ghBlock = "";
   if (rep.mode === "github") {
-    const badgeMd = `[![AutoHorse 2026](${window.location.origin}/api/badge/${rep.handle}.svg)](${window.location.origin}/u/${rep.handle})`;
+    const badgeMd = `[![AutoHorse](${window.location.origin}/api/badge/${rep.handle}.svg)](${window.location.origin}/u/${rep.handle})`;
     ghBlock = `
       <div class="gh-metrics">
-        <div class="gh-metric"><span>Repos</span><strong>${payload.public_repos ?? 0}</strong></div>
-        <div class="gh-metric"><span>Total Stars</span><strong>${payload.total_stars ?? 0}</strong></div>
-        <div class="gh-metric"><span>Top Lang</span><strong>${escapeHtml(payload.top_lang || "Polyglot")}</strong></div>
-        <div class="gh-metric"><span>Followers</span><strong>${payload.followers ?? 0}</strong></div>
+        <div class="gh-metric"><span>REPOS</span><strong>${payload.public_repos ?? 0}</strong></div>
+        <div class="gh-metric"><span>STARS</span><strong>${(payload.total_stars ?? 0).toLocaleString()}</strong></div>
+        <div class="gh-metric"><span>LANG</span><strong>${escapeHtml(payload.top_lang || "N/A")}</strong></div>
+        <div class="gh-metric"><span>FOLLOW</span><strong>${(payload.followers ?? 0).toLocaleString()}</strong></div>
       </div>
       <div class="badge-embed-box">
-        <div style="font-size:0.8rem;color:var(--muted);margin-bottom:6px;">${t("badgeCopyLabel")}</div>
-        <img src="/api/badge/${encodeURIComponent(rep.handle)}.svg" alt="GitHub Badge" style="height:28px;" />
+        <div style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);margin-bottom:6px;">${t("badgeCopyLabel")}</div>
+        <img src="/api/badge/${encodeURIComponent(rep.handle)}.svg" alt="GitHub Spec Badge" style="height:26px;" />
         <div class="badge-code-row">
           <input type="text" readonly value="${escapeAttr(badgeMd)}" id="badge-md-input" />
-          <button type="button" class="chip-btn" id="copy-badge-btn">${t("copyMarkdown")}</button>
+          <button type="button" class="nav-btn" id="copy-badge-btn">${t("copyMarkdown")}</button>
         </div>
       </div>
     `;
   }
 
-  // Recommend 3 tools from arsenal
   const recTools = ARSENAL_TOOLS.slice(0, 3);
-  const recHtml = recTools.map((tool) => `
+  const recHtml = recTools.map((tool, i) => `
     <a href="#arsenal" class="prescribed-item">
-      <strong style="color:#6ee7b7;display:block;">⚡ ${escapeHtml(tool.name)}</strong>
-      <span style="color:#cbd5e1;">${escapeHtml((state.lang === "zh" ? tool.zh : tool.en).slice(0, 48))}...</span>
+      <strong style="display:block;font-family:var(--mono);font-size:0.78rem;">#0${i + 1} ${escapeHtml(tool.name)}</strong>
+      <span style="color:var(--ink-soft);">${escapeHtml((state.lang === "zh" ? tool.zh : tool.en).slice(0, 42))}...</span>
     </a>
   `).join("");
 
   container.style.display = "block";
   container.innerHTML = `
     <div class="result-card">
+      <div class="slip-header">
+        <span>INSPECTION SLIP · SN-${escapeHtml(String(rep.id).toUpperCase())}</span>
+        <span>SUBJECT: @${escapeHtml(rep.handle)}</span>
+      </div>
       <div class="result-grid">
         <div>
-          <div class="tier-pill" style="border:1px solid ${tier.color};color:${tier.color};">
-            RANK ${tier.badge} · ${escapeHtml(tag)}
+          <div class="rubber-stamp" style="border-color:${tier.color};color:${tier.color};">
+            ${escapeHtml(tier.badge)} · ${escapeHtml(tag)}
           </div>
-          <div class="result-handle">@${escapeHtml(rep.handle)} · #${escapeHtml(rep.id)}</div>
           <div class="result-title">${escapeHtml(title)}</div>
-          <div class="score-big">${rep.score} <span>/ 100 AI Leverage Index · Est. +${rep.hours_saved}h/yr</span></div>
-          <div class="roast-quote">“${escapeHtml(summary)}”</div>
+          <div class="score-line">INDEX <strong>${rep.score}</strong> / 100 · EST. RECLAIMED: +${rep.hours_saved}h/yr</div>
+          <div class="roast-quote">${escapeHtml(summary)}</div>
           ${ghBlock}
           <div class="share-actions">
             <button type="button" class="primary-btn" id="btn-dl-poster">${t("downloadPoster")}</button>
@@ -258,11 +268,11 @@ function renderReportCard(rep) {
         </div>
         <div class="radar-wrap">
           ${createRadarSvg(axes, labels, tier.color)}
-          <div style="font-size:0.78rem;color:var(--muted);">autohorse.top${escapeHtml(sharePath)}</div>
+          <div style="font-family:var(--mono);font-size:0.7rem;color:var(--ink-muted);">REF: autohorse.top${escapeHtml(sharePath)}</div>
         </div>
       </div>
       <div class="prescribed-box">
-        <strong style="font-size:0.9rem;">${t("prescribedTitle")}</strong>
+        <strong style="font-family:var(--mono);font-size:0.78rem;">${t("prescribedTitle")}</strong>
         <div class="prescribed-list">${recHtml}</div>
       </div>
     </div>
@@ -273,16 +283,15 @@ function renderReportCard(rep) {
   const copyBadgeBtn = document.getElementById("copy-badge-btn");
   if (copyBadgeBtn) {
     copyBadgeBtn.addEventListener("click", () => {
-      const val = document.getElementById("badge-md-input").value;
-      navigator.clipboard.writeText(val);
+      navigator.clipboard.writeText(document.getElementById("badge-md-input").value);
       showToast(t("copied"));
     });
   }
 
   document.getElementById("btn-copy-link").addEventListener("click", () => {
     const shareText = state.lang === "zh"
-      ? `我在 AutoHorse 测出了 2026 年度段位【${title} (${rep.score}分)】，来 PK 一下你的赛博牛马含金量：${shareUrl}`
-      : `I scored ${rep.score}/100 (${title}) on the 2026 AI Workhorse Diagnostic! Beat my score: ${shareUrl}`;
+      ? `2026 工时自动化审计工单【${title} · ${rep.score}/100】：${shareUrl}`
+      : `2026 Workflow Audit Slip [${title} · ${rep.score}/100]: ${shareUrl}`;
     navigator.clipboard.writeText(shareText);
     showToast(t("copied"));
   });
@@ -301,60 +310,83 @@ function renderReportCard(rep) {
   });
 }
 
-/* ---------------- HD 1080x1350 Poster Canvas Generator ---------------- */
+/* ---------------- Paper Inspection-Ticket Poster (1080x1350) ---------------- */
 function downloadPosterPng(rep, tier, title, tag, summary, axes, labels) {
   const canvas = document.getElementById("poster-canvas");
   const ctx = canvas.getContext("2d");
   const W = 1080, H = 1350;
 
-  // Background gradient
-  const grad = ctx.createLinearGradient(0, 0, W, H);
-  grad.addColorStop(0, "#070b14");
-  grad.addColorStop(0.55, "#0f172a");
-  grad.addColorStop(1, "#061214");
-  ctx.fillStyle = grad;
+  // Warm archival paper stock
+  ctx.fillStyle = "#F5F2EB";
   ctx.fillRect(0, 0, W, H);
 
-  // Decorative cyber grid
-  ctx.strokeStyle = "rgba(255,255,255,0.035)";
+  // Subtle drafting grid
+  ctx.strokeStyle = "rgba(22, 22, 20, 0.045)";
   ctx.lineWidth = 1;
-  for (let x = 0; x < W; x += 54) {
+  for (let x = 0; x < W; x += 45) {
     ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
   }
-  for (let y = 0; y < H; y += 54) {
+  for (let y = 0; y < H; y += 45) {
     ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
   }
 
-  // Border frame
-  ctx.strokeStyle = tier.color;
-  ctx.lineWidth = 4;
-  ctx.strokeRect(42, 42, W - 84, H - 84);
+  // Outer double ink rule
+  ctx.strokeStyle = "#161614";
+  ctx.lineWidth = 5;
+  ctx.strokeRect(48, 48, W - 96, H - 96);
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(60, 60, W - 120, H - 120);
 
-  // Header
-  ctx.fillStyle = "#fcd34d";
-  ctx.font = "bold 28px -apple-system, BlinkMacSystemFont, sans-serif";
-  ctx.fillText("🐴 AUTOHORSE.TOP · 2026 YEAR-END AUDIT", 88, 118);
+  // Top Masthead Row
+  ctx.fillStyle = "#DF3B1A";
+  ctx.fillRect(92, 98, 22, 22);
+  ctx.fillStyle = "#161614";
+  ctx.font = "bold 28px Menlo, Consolas, monospace";
+  ctx.fillText("AUTOHORSE.TOP // WORKFLOW INSPECTION SLIP", 128, 119);
 
-  ctx.fillStyle = "#94a3b8";
-  ctx.font = "24px -apple-system, BlinkMacSystemFont, sans-serif";
-  ctx.fillText(`@${rep.handle}  ·  ID #${rep.id}`, 88, 168);
+  ctx.beginPath();
+  ctx.moveTo(92, 144);
+  ctx.lineTo(W - 92, 144);
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
 
-  // Big Rank Stamp
-  ctx.fillStyle = tier.color;
-  ctx.font = "900 116px -apple-system, BlinkMacSystemFont, sans-serif";
-  ctx.fillText(tier.badge, 88, 300);
+  // Serial Metadata
+  ctx.fillStyle = "#57534E";
+  ctx.font = "23px Menlo, Consolas, monospace";
+  ctx.fillText(`SERIAL: SN-2026-${String(rep.id).toUpperCase()}    SUBJECT: @${rep.handle}`, 92, 186);
 
-  ctx.fillStyle = "#ffffff";
-  ctx.font = "bold 62px -apple-system, BlinkMacSystemFont, sans-serif";
-  ctx.fillText(title, 88, 392);
+  // Tilted Vermilion Rubber Stamp
+  ctx.save();
+  ctx.translate(820, 255);
+  ctx.rotate(-0.07);
+  ctx.strokeStyle = "#DF3B1A";
+  ctx.lineWidth = 5;
+  ctx.strokeRect(-145, -52, 290, 96);
+  ctx.fillStyle = "#DF3B1A";
+  ctx.font = "bold 44px Menlo, Consolas, monospace";
+  ctx.textAlign = "center";
+  ctx.fillText(tier.badge, 0, 12);
+  ctx.restore();
+  ctx.textAlign = "left";
 
-  ctx.fillStyle = "#6ee7b7";
-  ctx.font = "bold 30px -apple-system, BlinkMacSystemFont, sans-serif";
-  ctx.fillText(`${tag}  |  Score: ${rep.score}/100  |  +${rep.hours_saved}h/yr`, 88, 448);
+  // Main Editorial Title
+  ctx.fillStyle = "#161614";
+  ctx.font = "bold 68px Georgia, 'Songti SC', serif";
+  ctx.fillText(title, 92, 288);
 
-  // Radar chart center
-  const cx = 540, cy = 690, rad = 165;
-  [0.35, 0.7, 1].forEach((s) => {
+  ctx.fillStyle = "#4A4843";
+  ctx.font = "bold 28px Menlo, Consolas, monospace";
+  ctx.fillText(`${tag}  |  INDEX: ${rep.score}/100  |  +${rep.hours_saved}H/YR`, 92, 348);
+
+  ctx.beginPath();
+  ctx.moveTo(92, 382);
+  ctx.lineTo(W - 92, 382);
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  // Drafting Radar Diagram
+  const cx = 540, cy = 640, rad = 162;
+  [0.33, 0.66, 1].forEach((s) => {
     ctx.beginPath();
     for (let i = 0; i < 5; i++) {
       const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
@@ -363,7 +395,7 @@ function downloadPosterPng(rep, tier, title, tag, summary, axes, labels) {
       i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
     }
     ctx.closePath();
-    ctx.strokeStyle = "rgba(255,255,255,0.16)";
+    ctx.strokeStyle = "#C7C0B3";
     ctx.lineWidth = 2;
     ctx.stroke();
   });
@@ -377,47 +409,52 @@ function downloadPosterPng(rep, tier, title, tag, summary, axes, labels) {
     i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
   });
   ctx.closePath();
-  ctx.fillStyle = "rgba(245, 158, 11, 0.26)";
+  ctx.fillStyle = "rgba(223, 59, 26, 0.16)";
   ctx.fill();
-  ctx.strokeStyle = tier.color;
-  ctx.lineWidth = 5;
+  ctx.strokeStyle = "#161614";
+  ctx.lineWidth = 4;
   ctx.stroke();
 
-  ctx.fillStyle = "#e2e8f0";
-  ctx.font = "bold 24px -apple-system, BlinkMacSystemFont, sans-serif";
+  ctx.fillStyle = "#161614";
+  ctx.font = "bold 24px -apple-system, 'PingFang SC', sans-serif";
   ctx.textAlign = "center";
   labels.forEach((lbl, i) => {
     const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
-    ctx.fillText(lbl, cx + Math.cos(a) * (rad + 44), cy + Math.sin(a) * (rad + 36));
+    ctx.fillText(lbl, cx + Math.cos(a) * (rad + 48), cy + Math.sin(a) * (rad + 36));
   });
   ctx.textAlign = "left";
 
-  // Roast Box
-  ctx.fillStyle = "rgba(255,255,255,0.06)";
-  ctx.fillRect(88, 930, W - 176, 210);
-  ctx.fillStyle = tier.color;
-  ctx.fillRect(88, 930, 8, 210);
+  // Audit Notes Box
+  ctx.fillStyle = "#EBE6DB";
+  ctx.fillRect(92, 895, W - 184, 215);
+  ctx.fillStyle = "#161614";
+  ctx.fillRect(92, 895, 8, 215);
 
-  ctx.fillStyle = "#f1f5f9";
-  ctx.font = "29px -apple-system, BlinkMacSystemFont, sans-serif";
-  wrapCanvasText(ctx, `“${summary}”`, 122, 985, W - 240, 44);
+  ctx.fillStyle = "#161614";
+  ctx.font = "29px -apple-system, 'PingFang SC', sans-serif";
+  wrapCanvasText(ctx, summary, 126, 952, W - 248, 45);
 
-  // Footer CTA
-  ctx.fillStyle = "#fcd34d";
-  ctx.font = "bold 32px -apple-system, BlinkMacSystemFont, sans-serif";
+  // Barcode & Footer Strip
+  for (let bx = 92; bx < 330; bx += 7) {
+    ctx.fillStyle = "#161614";
+    ctx.fillRect(bx, 1175, (bx % 3 === 0) ? 4 : 2, 56);
+  }
+
+  ctx.fillStyle = "#161614";
+  ctx.font = "bold 30px Menlo, Consolas, monospace";
+  ctx.fillText("AUTOHORSE.TOP", 360, 1204);
+  ctx.fillStyle = "#57534E";
+  ctx.font = "23px -apple-system, 'PingFang SC', sans-serif";
   ctx.fillText(
     state.lang === "zh"
-      ? "👉 浏览器输入 autohorse.top 测测你的 2026 赛博牛马段位"
-      : "👉 Visit autohorse.top — Mint your 2026 AI Workhorse Card",
-    88,
-    1228
+      ? "浏览器访问 autohorse.top · 核算工单并查阅 24 款免费自动化工具"
+      : "Visit autohorse.top · Workflow Audit & 24 Zero-Cost Automation Tools",
+    360,
+    1236
   );
-  ctx.fillStyle = "#94a3b8";
-  ctx.font = "23px -apple-system, BlinkMacSystemFont, sans-serif";
-  ctx.fillText("Let AI pull the cart · Free Open-Source Automation Arsenal", 88, 1272);
 
   const link = document.createElement("a");
-  link.download = `autohorse-2026-${rep.handle}.png`;
+  link.download = `autohorse-slip-${rep.id}.png`;
   link.href = canvas.toDataURL("image/png");
   link.click();
 }
@@ -451,8 +488,8 @@ function updateRoiCalculator() {
   const rate = Number(document.getElementById("in-rate").value);
 
   document.getElementById("val-freq").textContent = `${freq}x`;
-  document.getElementById("val-mins").textContent = `${mins} min`;
-  document.getElementById("val-setup").textContent = `${setup} h`;
+  document.getElementById("val-mins").textContent = `${mins}m`;
+  document.getElementById("val-setup").textContent = `${setup}h`;
   document.getElementById("val-rate").textContent = `${rate}`;
 
   const grossHours = (freq * mins * 52) / 60;
@@ -461,24 +498,24 @@ function updateRoiCalculator() {
   const money = Math.round(netHours * rate);
   const paybackWeeks = setup / ((freq * mins) / 60);
 
-  document.getElementById("out-hours").textContent = `${ netHours.toFixed(0) }h`;
-  document.getElementById("out-days").textContent = `${ days.toFixed(1) }d`;
+  document.getElementById("out-hours").textContent = `${netHours.toFixed(0)}h`;
+  document.getElementById("out-days").textContent = `${days.toFixed(1)}d`;
   document.getElementById("out-money").textContent = money.toLocaleString();
 
   const verdictEl = document.getElementById("out-verdict");
   if (paybackWeeks <= 2) {
     verdictEl.textContent = t("roiVerdictFast");
-    verdictEl.style.color = "#6ee7b7";
+    verdictEl.style.color = "#155E3B";
   } else if (paybackWeeks <= 5) {
     verdictEl.textContent = t("roiVerdictGood");
-    verdictEl.style.color = "#fcd34d";
+    verdictEl.style.color = "#161614";
   } else {
     verdictEl.textContent = t("roiVerdictSlow");
-    verdictEl.style.color = "#94a3b8";
+    verdictEl.style.color = "#78746C";
   }
 }
 
-/* ---------------- Arsenal Directory ---------------- */
+/* ---------------- Arsenal Index ---------------- */
 function renderArsenal() {
   const grid = document.getElementById("tools-grid");
   const q = state.searchQuery.toLowerCase();
@@ -498,10 +535,11 @@ function renderArsenal() {
     return vb - va;
   });
 
-  grid.innerHTML = filtered.map((item) => {
+  grid.innerHTML = filtered.map((item, idx) => {
     const votes = item.baseVotes + (state.voteCounts[item.id] || 0);
     const voted = state.votedIds.has(item.id);
     const desc = state.lang === "zh" ? item.zh : item.en;
+    const num = String(idx + 1).padStart(2, "0");
     const actionHtml = item.prompt
       ? `<button type="button" class="tool-link copy-prompt-btn" data-id="${item.id}">${t("copyPromptBtn")}</button>`
       : `<a href="${item.url}" target="_blank" rel="noopener" class="tool-link">${t("openToolBtn")}</a>`;
@@ -510,14 +548,14 @@ function renderArsenal() {
       <article class="tool-card">
         <div>
           <div class="tool-top">
-            <div class="tool-name">${escapeHtml(item.name)}</div>
+            <div><span class="tool-index">#${num}</span><span class="tool-name">${escapeHtml(item.name)}</span></div>
             <span class="tool-badge">${escapeHtml(item.badge)}</span>
           </div>
           <p class="tool-desc">${escapeHtml(desc)}</p>
         </div>
         <div class="tool-footer">
           <button type="button" class="upvote-btn ${voted ? "voted" : ""}" data-vote="${item.id}">
-            ▲ <span>${votes}</span>
+            ▲ ${votes}
           </button>
           ${actionHtml}
         </div>
@@ -554,7 +592,7 @@ function renderArsenal() {
   });
 }
 
-/* ---------------- Live 14-Day 10K Stats & Deep Links ---------------- */
+/* ---------------- Live Telemetry & Deep Links ---------------- */
 async function trackVisitAndLoadInitial() {
   const path = window.location.pathname;
   const ref = document.referrer || new URLSearchParams(window.location.search).get("utm_source") || "direct";
@@ -601,10 +639,11 @@ async function fetchLiveStats() {
       ARSENAL_TOOLS.reduce((a, b) => a + b.baseVotes, 0);
 
     const pct = Math.min(100, (pv / 10000) * 100);
-    document.getElementById("top-pv-text").textContent = `${pv.toLocaleString()} / 10,000`;
-    document.getElementById("top-pv-bar").style.width = `${Math.max(2, pct)}%`;
+    document.getElementById("top-pv-text").textContent = `${String(pv).padStart(4, "0")} / 10,000`;
+    const leadPct = document.getElementById("lead-pct-text");
+    if (leadPct) leadPct.textContent = `${pct.toFixed(2)}% (${pv} PV)`;
     document.getElementById("board-goal-pct").textContent = `${pct.toFixed(2)}%`;
-    document.getElementById("board-goal-fill").style.width = `${Math.max(1.5, pct)}%`;
+    document.getElementById("board-goal-fill").style.width = `${Math.max(1, pct)}%`;
 
     const endMs = new Date("2026-12-22T23:59:59+08:00").getTime();
     const daysLeft = Math.max(0, Math.ceil((endMs - Date.now()) / 86400000));
@@ -615,7 +654,6 @@ async function fetchLiveStats() {
     document.getElementById("kpi-cards").textContent = cards.toLocaleString();
     document.getElementById("kpi-votes").textContent = totalVotes.toLocaleString();
 
-    // Recent feed
     const feedEl = document.getElementById("recent-feed");
     const recent = data.recent || [];
     feedEl.innerHTML = recent.length
@@ -623,16 +661,16 @@ async function fetchLiveStats() {
           const tier = TIERS[item.tier_code] || TIERS.B_WRANGLER;
           const tTitle = state.lang === "zh" ? tier.title_zh : tier.title_en;
           return `
-            <div class="feed-item" data-load-id="${escapeAttr(item.id)}" data-mode="${escapeAttr(item.mode)}" data-handle="${escapeAttr(item.handle)}">
+            <div class="feed-item" data-load-id="${escapeAttr(item.id)}">
               <div>
-                <strong style="color:${tier.color}">[${tier.badge}]</strong>
+                <span style="font-family:var(--mono);font-size:0.74rem;color:${tier.color};font-weight:700;">[${tier.badge}]</span>
                 <strong>@${escapeHtml(item.handle)}</strong> · ${escapeHtml(tTitle)}
               </div>
-              <span style="color:var(--mint);font-weight:700;">${item.score} pts →</span>
+              <span style="font-family:var(--mono);font-size:0.78rem;font-weight:700;">${item.score}/100 →</span>
             </div>
           `;
         }).join("")
-      : `<div style="color:var(--muted);font-size:0.86rem;">Be the first to mint a 2026 Workhorse Card above!</div>`;
+      : `<div style="color:var(--ink-muted);font-size:0.84rem;">No slips recorded yet.</div>`;
 
     feedEl.querySelectorAll("[data-load-id]").forEach((row) => {
       row.addEventListener("click", async () => {
@@ -646,18 +684,18 @@ async function fetchLiveStats() {
       });
     });
 
-    renderMiniBars("sources-bars", data.sources || [{ label: "direct", value: pv }], "#10b981");
+    renderMiniBars("sources-bars", data.sources || [{ label: "direct", value: pv }], "#161614");
     renderMiniBars("tiers-bars", (data.tiers || []).map((x) => ({
       label: (TIERS[x.label] ? (state.lang === "zh" ? TIERS[x.label].title_zh : TIERS[x.label].title_en) : x.label),
       value: x.value
-    })), "#f59e0b");
+    })), "#DF3B1A");
   } catch {}
 }
 
 function renderMiniBars(targetId, list, color) {
   const el = document.getElementById(targetId);
   if (!list.length) {
-    el.innerHTML = `<div style="color:var(--muted);font-size:0.82rem;">Collecting live data...</div>`;
+    el.innerHTML = `<div style="color:var(--ink-muted);font-size:0.78rem;">Pending samples...</div>`;
     return;
   }
   const max = Math.max(1, ...list.map((x) => x.value));
@@ -667,7 +705,7 @@ function renderMiniBars(targetId, list, color) {
         <span>${escapeHtml(item.label)}</span>
         <strong>${item.value}</strong>
       </div>
-      <div class="bar-mini"><div style="width:${Math.max(4, (item.value / max) * 100)}%;background:${color};"></div></div>
+      <div class="bar-mini"><div style="width:${Math.max(3, (item.value / max) * 100)}%;background:${color};"></div></div>
     </div>
   `).join("");
 }
@@ -720,7 +758,6 @@ function init() {
     renderArsenal();
   });
 
-  // Modal
   const modal = document.getElementById("submit-modal");
   document.getElementById("open-submit-modal").addEventListener("click", () => modal.classList.add("open"));
   document.getElementById("close-submit-modal").addEventListener("click", () => modal.classList.remove("open"));
