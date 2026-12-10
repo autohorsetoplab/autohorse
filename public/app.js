@@ -1,3 +1,4 @@
+// AutoHorse V3.0 — Client Workbench & Telemetry
 import { I18N, QUIZ_QUESTIONS, TIERS, ARSENAL_TOOLS } from "./data.js";
 
 const state = {
