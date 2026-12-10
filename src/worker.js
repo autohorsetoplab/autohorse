@@ -436,9 +436,12 @@ function renderToolSsrPage(tool, idx, votes, related, isEn = false) {
       </div>
 
       <div style="margin-top:20px;padding-top:14px;border-top:1px dashed #C8C1B4;display:flex;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:0.75rem;">
-        <a href="${isEn ? "/en/guides/github-readme-stats-alternative" : "/guides/github-readme-stats-alternative"}" style="text-decoration:underline;">${isEn ? "→ GitHub README Card Guide" : "→ GitHub 动态卡片指南"}</a>
-        <a href="${isEn ? "/en/guides/xkcd-1205-automation-calculator" : "/guides/xkcd-1205-automation-calculator"}" style="text-decoration:underline;">${isEn ? "→ XKCD #1205 ROI Matrix" : "→ XKCD 1205 回本速查表"}</a>
-        <a href="${isEn ? "/en/guides/github-profile-vs-compare" : "/guides/github-profile-vs-compare"}" style="text-decoration:underline;">${isEn ? "→ GitHub @A vs @B Compare" : "→ GitHub 双人履历 PK"}</a>
+        <a href="${isEn ? "/en/guides/github-readme-stats-alternative" : "/guides/github-readme-stats-alternative"}" style="text-decoration:underline;">${isEn ? "→ GitHub README Card" : "→ GitHub 动态卡片"}</a>
+        <a href="${isEn ? "/en/guides/xkcd-1205-automation-calculator" : "/guides/xkcd-1205-automation-calculator"}" style="text-decoration:underline;">${isEn ? "→ XKCD #1205 Matrix" : "→ XKCD 1205 回本表"}</a>
+        <a href="${isEn ? "/en/guides/github-profile-vs-compare" : "/guides/github-profile-vs-compare"}" style="text-decoration:underline;">${isEn ? "→ GitHub @A vs @B" : "→ GitHub 双人 PK"}</a>
+        <a href="${isEn ? "/en/guides/cron-expression-generator" : "/guides/cron-expression-generator"}" style="text-decoration:underline;">${isEn ? "→ Cron Schedule Builder" : "→ Cron 表达式生成器"}</a>
+        <a href="${isEn ? "/en/guides/curl-to-fetch-converter" : "/guides/curl-to-fetch-converter"}" style="text-decoration:underline;">${isEn ? "→ cURL to fetch()" : "→ cURL 转 fetch 代码"}</a>
+        <a href="${isEn ? "/en/guides/chmod-octal-calculator" : "/guides/chmod-octal-calculator"}" style="text-decoration:underline;">${isEn ? "→ chmod 755 Calculator" : "→ chmod 权限计算器"}</a>
       </div>
     </article>
   </main>
@@ -451,7 +454,7 @@ function renderToolSsrPage(tool, idx, votes, related, isEn = false) {
     fetch("/api/pulse", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ path: location.pathname, ref: document.referrer || "direct" })
+      body: JSON.stringify({ path: location.pathname, ref: document.referrer || new URLSearchParams(location.search).get("utm_source") || "direct" })
     }).catch(() => {});
   </script>
 </body>
@@ -485,6 +488,33 @@ const GUIDE_PAGES = [
     zhDesc: "输入任意两个 GitHub 用户名，同屏核验公开仓库数、累计 Star 总数、关注者与常用编程语言，生成永久可分享的双人 PK 短链。",
     enDesc: "Compare any two GitHub developers head-to-head across public repositories, total stars, followers, primary language, and leverage index with a shareable /vs/A/B permalink.",
     kind: "vs"
+  },
+  {
+    slug: "cron-expression-generator",
+    badge: "CRON SPEC-SHEET",
+    zhTitle: "Cron 定时表达式在线生成器（含 GitHub Actions 与 Cloudflare Workers 配置模板）",
+    enTitle: "Interactive Cron Expression Generator — GitHub Actions & Cloudflare Workers Cheat Sheet",
+    zhDesc: "免查手册在线拼接 5 位 Cron 定时任务表达式，一键导出 GitHub Actions schedule YAML 与 Cloudflare Workers wrangler.jsonc 定时触发器配置。",
+    enDesc: "Build and verify 5-field cron expressions interactively with instant copy-ready YAML for GitHub Actions workflows and Cloudflare Workers Cron Triggers.",
+    kind: "cron"
+  },
+  {
+    slug: "curl-to-fetch-converter",
+    badge: "CURL → FETCH()",
+    zhTitle: "cURL 命令在线转 JavaScript fetch() 代码工具（纯本地解析零上传）",
+    enTitle: "Instant cURL to JavaScript fetch() Converter — Clean ES Module & Workers Code",
+    zhDesc: "粘贴浏览器 DevTools 或接口文档中的 cURL 命令，纯浏览器本地毫秒级解析请求头、Method 与 JSON 请求体，生成干净无依赖的 JavaScript fetch 代码。",
+    enDesc: "Paste any cURL command from browser DevTools or API docs to generate clean, zero-dependency JavaScript fetch() code locally in your browser with zero telemetry.",
+    kind: "curl"
+  },
+  {
+    slug: "chmod-octal-calculator",
+    badge: "CHMOD MATRIX",
+    zhTitle: "Linux chmod 权限数字在线计算器（755 / 644 / 600 勾选矩阵速查）",
+    enTitle: "Interactive Linux chmod Calculator — Octal (755, 644, 600) & Symbolic rwx Matrix",
+    zhDesc: "通过 Owner / Group / Public 三维读写执行勾选矩阵实时计算 Linux 八进制权限码（如 755、644、600）与符号串（-rwxr-xr-x），附带高危 777 权限告警。",
+    enDesc: "Toggle Owner, Group, and Public read/write/execute bits to compute octal chmod permissions (755, 644, 600) and symbolic strings (-rwxr-xr-x) with production safety notes.",
+    kind: "chmod"
   }
 ];
 
@@ -557,7 +587,7 @@ function renderGuideSsrPage(guide, isEn = false) {
         </div>
       </div>
     `;
-  } else {
+  } else if (guide.kind === "vs") {
     interactiveWidget = `
       <div style="margin:22px 0;padding:20px;background:#fff;border:1.5px solid #161614;">
         <div style="font-family:var(--mono);font-size:0.78rem;font-weight:700;margin-bottom:10px;">
@@ -576,6 +606,128 @@ function renderGuideSsrPage(guide, isEn = false) {
           <a href="/vs/karpathy/shadcn" class="nav-btn">@karpathy vs @shadcn</a>
           <a href="/vs/gaearon/tj" class="nav-btn">@gaearon vs @tj</a>
         </div>
+      </div>
+    `;
+  } else if (guide.kind === "cron") {
+    interactiveWidget = `
+      <div style="margin:22px 0;padding:20px;background:#fff;border:1.5px solid #161614;">
+        <div style="font-family:var(--mono);font-size:0.78rem;font-weight:700;margin-bottom:10px;">
+          ${isEn ? "5-FIELD CRON BUILDER (MIN · HOUR · DAY · MONTH · WEEKDAY)" : "5 位 CRON 表达式实时拼接器（分 · 时 · 日 · 月 · 周）"}
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(5,minmax(52px,1fr));gap:8px;margin-bottom:12px;">
+          <div><label style="font-family:var(--mono);font-size:0.7rem;color:#57534E;">MIN (0-59)</label><input id="cr-m" class="text-input" value="0" oninput="window._uCron()" /></div>
+          <div><label style="font-family:var(--mono);font-size:0.7rem;color:#57534E;">HOUR (0-23)</label><input id="cr-h" class="text-input" value="9" oninput="window._uCron()" /></div>
+          <div><label style="font-family:var(--mono);font-size:0.7rem;color:#57534E;">DOM (1-31)</label><input id="cr-dom" class="text-input" value="*" oninput="window._uCron()" /></div>
+          <div><label style="font-family:var(--mono);font-size:0.7rem;color:#57534E;">MON (1-12)</label><input id="cr-mon" class="text-input" value="*" oninput="window._uCron()" /></div>
+          <div><label style="font-family:var(--mono);font-size:0.7rem;color:#57534E;">DOW (0-6)</label><input id="cr-dow" class="text-input" value="1-5" oninput="window._uCron()" /></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+          <button type="button" class="nav-btn" onclick="window._setCron('0','*','*','*','*')">Hourly (0 * * * *)</button>
+          <button type="button" class="nav-btn" onclick="window._setCron('*/15','*','*','*','*')">Every 15m (*/15 * * * *)</button>
+          <button type="button" class="nav-btn" onclick="window._setCron('0','9','*','*','1-5')">Weekdays 09:00 (0 9 * * 1-5)</button>
+          <button type="button" class="nav-btn" onclick="window._setCron('0','0','*','*','0')">Weekly Sun (0 0 * * 0)</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-family:var(--mono);font-size:0.74rem;">
+          <strong id="cr-raw">0 9 * * 1-5</strong>
+          <button type="button" class="nav-btn" onclick="navigator.clipboard.writeText(document.getElementById('cr-out').textContent).then(()=>{this.textContent='COPIED ✓'})">${isEn ? "COPY CONFIG" : "复制配置"}</button>
+        </div>
+        <pre id="cr-out" style="padding:12px;background:#F5F2EB;border:1px solid #C8C1B4;font-family:var(--mono);font-size:0.79rem;line-height:1.55;overflow-x:auto;"></pre>
+        <script>
+          window._uCron = function() {
+            const exp = [document.getElementById('cr-m').value.trim()||'*', document.getElementById('cr-h').value.trim()||'*', document.getElementById('cr-dom').value.trim()||'*', document.getElementById('cr-mon').value.trim()||'*', document.getElementById('cr-dow').value.trim()||'*'].join(' ');
+            document.getElementById('cr-raw').textContent = 'CRON: ' + exp;
+            document.getElementById('cr-out').textContent = '# GitHub Actions (.github/workflows/cron.yml)\\non:\\n  schedule:\\n    - cron: "' + exp + '"\\n\\n// Cloudflare Workers (wrangler.jsonc)\\n"triggers": { "crons": ["' + exp + '"] }';
+          };
+          window._setCron = function(a,b,c,d,e) {
+            document.getElementById('cr-m').value=a; document.getElementById('cr-h').value=b; document.getElementById('cr-dom').value=c; document.getElementById('cr-mon').value=d; document.getElementById('cr-dow').value=e; window._uCron();
+          };
+          window._uCron();
+        </script>
+      </div>
+    `;
+  } else if (guide.kind === "curl") {
+    interactiveWidget = `
+      <div style="margin:22px 0;padding:20px;background:#fff;border:1.5px solid #161614;">
+        <div style="font-family:var(--mono);font-size:0.78rem;font-weight:700;margin-bottom:8px;">
+          ${isEn ? "PASTE CURL COMMAND (100% CLIENT-SIDE PARSER)" : "粘贴 CURL 命令（纯浏览器本地转换，零数据上传）"}
+        </div>
+        <textarea id="cu-in" rows="4" class="text-input" style="width:100%;font-family:var(--mono);font-size:0.8rem;margin-bottom:12px;" oninput="window._uCurl()">curl -X POST https://api.example.com/v1/items -H "Authorization: Bearer TOKEN" -H "Content-Type: application/json" -d '{"name":"autohorse","free":true}'</textarea>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-family:var(--mono);font-size:0.74rem;">
+          <strong>JAVASCRIPT FETCH() OUTPUT</strong>
+          <button type="button" class="nav-btn" onclick="navigator.clipboard.writeText(document.getElementById('cu-out').textContent).then(()=>{this.textContent='COPIED ✓'})">${isEn ? "COPY FETCH()" : "复制 fetch 代码"}</button>
+        </div>
+        <pre id="cu-out" style="padding:12px;background:#F5F2EB;border:1px solid #C8C1B4;font-family:var(--mono);font-size:0.8rem;line-height:1.55;overflow-x:auto;"></pre>
+        <script>
+          window._uCurl = function() {
+            const raw = document.getElementById('cu-in').value.replace(/\\\\\\n/g, ' ').trim();
+            const urlM = raw.match(/https?:\\/\\/[^\\s'"]+/);
+            const url = urlM ? urlM[0] : 'https://api.example.com';
+            const methM = raw.match(/(?:-X|--request)\\s+([A-Z]+)/i);
+            const dataM = raw.match(/(?:-d|--data|--data-raw|--json)\\s+(?:'([^']*)'|"([^"]*)")/);
+            const bodyVal = dataM ? (dataM[1] ?? dataM[2]) : null;
+            const method = methM ? methM[1].toUpperCase() : (bodyVal ? 'POST' : 'GET');
+            const headers = {};
+            const hRe = /(?:-H|--header)\\s+(?:'([^']*)'|"([^"]*)")/g;
+            let hm;
+            while ((hm = hRe.exec(raw)) !== null) {
+              const kv = (hm[1] || hm[2] || '').split(':');
+              if (kv.length >= 2) headers[kv[0].trim()] = kv.slice(1).join(':').trim();
+            }
+            const opts = { method };
+            if (Object.keys(headers).length) opts.headers = headers;
+            if (bodyVal !== null) opts.body = bodyVal;
+            document.getElementById('cu-out').textContent = 'const res = await fetch(' + JSON.stringify(url) + ', ' + JSON.stringify(opts, null, 2) + ');\\nconst data = await res.json();';
+          };
+          window._uCurl();
+        </script>
+      </div>
+    `;
+  } else {
+    interactiveWidget = `
+      <div style="margin:22px 0;padding:20px;background:#fff;border:1.5px solid #161614;">
+        <div style="font-family:var(--mono);font-size:0.78rem;font-weight:700;margin-bottom:10px;">
+          ${isEn ? "CHMOD OCTAL & SYMBOLIC MATRIX" : "LINUX CHMOD 权限勾选速算矩阵"}
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;font-family:var(--mono);font-size:0.8rem;margin-bottom:14px;">
+          <div style="padding:10px;background:#F5F2EB;border:1px solid #C8C1B4;"><strong>OWNER (U)</strong><br/><label><input type="checkbox" id="ch-ur" checked onchange="window._uCh()"/> Read (4)</label><br/><label><input type="checkbox" id="ch-uw" checked onchange="window._uCh()"/> Write (2)</label><br/><label><input type="checkbox" id="ch-ux" checked onchange="window._uCh()"/> Exec (1)</label></div>
+          <div style="padding:10px;background:#F5F2EB;border:1px solid #C8C1B4;"><strong>GROUP (G)</strong><br/><label><input type="checkbox" id="ch-gr" checked onchange="window._uCh()"/> Read (4)</label><br/><label><input type="checkbox" id="ch-gw" onchange="window._uCh()"/> Write (2)</label><br/><label><input type="checkbox" id="ch-gx" checked onchange="window._uCh()"/> Exec (1)</label></div>
+          <div style="padding:10px;background:#F5F2EB;border:1px solid #C8C1B4;"><strong>PUBLIC (O)</strong><br/><label><input type="checkbox" id="ch-or" checked onchange="window._uCh()"/> Read (4)</label><br/><label><input type="checkbox" id="ch-ow" onchange="window._uCh()"/> Write (2)</label><br/><label><input type="checkbox" id="ch-ox" checked onchange="window._uCh()"/> Exec (1)</label></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+          <button type="button" class="nav-btn" onclick="window._setCh(7,5,5)">755 (Scripts / Dirs)</button>
+          <button type="button" class="nav-btn" onclick="window._setCh(6,4,4)">644 (Config / HTML)</button>
+          <button type="button" class="nav-btn" onclick="window._setCh(6,0,0)">600 (SSH id_ed25519)</button>
+        </div>
+        <pre id="ch-out" style="padding:12px;background:#161614;color:#F5F2EB;font-family:var(--mono);font-size:0.86rem;"></pre>
+        <script>
+          window._uCh = function() {
+            const b = (id, v) => document.getElementById(id).checked ? v : 0;
+            const u = b('ch-ur',4)+b('ch-uw',2)+b('ch-ux',1), g = b('ch-gr',4)+b('ch-gw',2)+b('ch-gx',1), o = b('ch-or',4)+b('ch-ow',2)+b('ch-ox',1);
+            const sym = (n) => ((n&4)?'r':'-')+((n&2)?'w':'-')+((n&1)?'x':'-');
+            const warn = (u===7 && g===7 && o===7) ? '  # WARNING: world-writable (777)!' : '';
+            document.getElementById('ch-out').textContent = 'chmod ' + u + g + o + ' deploy.sh   # -' + sym(u) + sym(g) + sym(o) + warn;
+          };
+          window._setCh = function(u,g,o) {
+            [['u',u],['g',g],['o',o]].forEach(([p,n]) => { document.getElementById('ch-'+p+'r').checked=!!(n&4); document.getElementById('ch-'+p+'w').checked=!!(n&2); document.getElementById('ch-'+p+'x').checked=!!(n&1); });
+            window._uCh();
+          };
+          window._uCh();
+        </script>
+      </div>
+    `;
+  }
+
+  if (guide.kind !== "card") {
+    interactiveWidget += `
+      <div style="margin-top:22px;padding:16px;background:#EBE6DB;border-left:4px solid #DF3B1A;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div>
+          <strong style="font-family:var(--mono);font-size:0.76rem;color:#DF3B1A;display:block;">${isEn ? "BONUS · ZERO RATE-LIMIT GITHUB README SVG CARD" : "顺手生成 · 免限流 GITHUB 个人主页动态工单卡"}</strong>
+          <span style="font-size:0.88rem;color:#161614;">${isEn ? "Mint a 495×195 Swiss spec-sheet SVG card (paper & dark themes) for your GitHub profile:" : "输入 GitHub 用户名一键生成 495×195 五维雷达动态卡片（支持亮/暗双主题）："}</span>
+        </div>
+        <form onsubmit="event.preventDefault();const u=this.elements.u.value.trim().replace(/^@/,'')||'torvalds';location.href='/u/'+encodeURIComponent(u);" style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input name="u" type="text" class="text-input" maxlength="39" placeholder="GitHub username" style="max-width:180px;" />
+          <button type="submit" class="primary-btn">${isEn ? "Mint Card →" : "生成卡片 →"}</button>
+        </form>
       </div>
     `;
   }
@@ -697,7 +849,33 @@ function getAllCanonicalUrls(recentRows = []) {
   return urls;
 }
 
+async function submitIndexNowUrls(env) {
+  const recent = await env.DB.prepare("SELECT id, mode, handle FROM reports ORDER BY created_at DESC LIMIT 30")
+    .all()
+    .catch(() => ({ results: [] }));
+  const urlList = getAllCanonicalUrls(recent.results || []);
+  const resp = await fetch("https://api.indexnow.org/indexnow", {
+    method: "POST",
+    headers: { "Content-Type": "application/json; charset=utf-8" },
+    body: JSON.stringify({
+      host: "autohorse.top",
+      key: INDEXNOW_KEY,
+      keyLocation: `https://autohorse.top/${INDEXNOW_KEY}.txt`,
+      urlList
+    })
+  });
+  if (resp.ok || resp.status === 202) {
+    await env.DB.prepare(
+      "INSERT INTO site_metrics (key, value) VALUES ('indexnow_url_count', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value"
+    ).bind(urlList.length).run().catch(() => {});
+  }
+  return { ok: resp.ok, status: resp.status, submitted: urlList.length };
+}
+
 export default {
+  async scheduled(_controller, env, ctx) {
+    ctx.waitUntil(submitIndexNowUrls(env).catch(() => {}));
+  },
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const { pathname } = url;
@@ -736,22 +914,9 @@ export default {
         });
       }
 
-      if (pathname === "/api/ops/indexnow" && request.method === "POST") {
-        const recent = await env.DB.prepare("SELECT id, mode, handle FROM reports ORDER BY created_at DESC LIMIT 20")
-          .all()
-          .catch(() => ({ results: [] }));
-        const urlList = getAllCanonicalUrls(recent.results || []);
-        const resp = await fetch("https://api.indexnow.org/indexnow", {
-          method: "POST",
-          headers: { "Content-Type": "application/json; charset=utf-8" },
-          body: JSON.stringify({
-            host: "autohorse.top",
-            key: INDEXNOW_KEY,
-            keyLocation: `https://autohorse.top/${INDEXNOW_KEY}.txt`,
-            urlList
-          })
-        });
-        return jsonResponse({ ok: resp.ok, status: resp.status, submitted: urlList.length });
+      if (pathname === "/api/ops/indexnow" && (request.method === "POST" || request.method === "GET")) {
+        const res = await submitIndexNowUrls(env);
+        return jsonResponse(res);
       }
 
       if (pathname === "/en" || pathname === "/en/") {
@@ -868,6 +1033,11 @@ export default {
         const votes = {};
         for (const v of votesRes.results || []) {
           votes[v.tool_id] = v.votes;
+        }
+
+        const expectedUrls = getAllCanonicalUrls(recentRes.results || []).length;
+        if ((metricMap.indexnow_url_count || 0) < expectedUrls) {
+          ctx.waitUntil(submitIndexNowUrls(env).catch(() => {}));
         }
 
         return jsonResponse({
