@@ -1,4 +1,4 @@
-// AutoHorse V3.0 — Client Workbench & Telemetry
+// AutoHorse V3.6 — Client Workbench, Micro-Utilities & Telemetry
 import { I18N, QUIZ_QUESTIONS, TIERS, ARSENAL_TOOLS } from "./data.js";
 
 const state = {
@@ -42,6 +42,23 @@ function applyLanguage() {
   document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
     const key = el.getAttribute("data-i18n-placeholder");
     if (I18N[state.lang][key]) el.setAttribute("placeholder", I18N[state.lang][key]);
+  });
+  const isEn = state.lang === "en";
+  const utilTitle = document.getElementById("util-sec-title");
+  if (utilTitle) utilTitle.textContent = isEn ? "Field Utilities · Zero-Install Developer Micro-Tools (6)" : "在线速查工作台 · 免安装极客小工具 (6)";
+  const utilSub = document.getElementById("util-sec-sub");
+  if (utilSub) utilSub.textContent = isEn ? "100% browser-side utilities with zero popups, zero signups, and zero third-party trackers." : "纯浏览器本地执行，无弹窗广告、无追踪脚本，点开即用。";
+  const vsLbl = document.getElementById("vs-quick-label");
+  if (vsLbl) vsLbl.textContent = isEn ? "Head-to-head samples:" : "热门开源履历对比样本：";
+  document.querySelectorAll(".guide-link-card").forEach((card) => {
+    const slug = card.getAttribute("data-slug");
+    card.setAttribute("href", `${isEn ? "/en/guides/" : "/guides/"}${slug}`);
+    const tEl = card.querySelector(".guide-card-title");
+    const dEl = card.querySelector(".guide-card-desc");
+    const cEl = card.querySelector(".guide-card-cta");
+    if (tEl) tEl.textContent = card.getAttribute(isEn ? "data-en-title" : "data-zh-title");
+    if (dEl) dEl.textContent = card.getAttribute(isEn ? "data-en-desc" : "data-zh-desc");
+    if (cEl) cEl.textContent = isEn ? "Open Utility →" : "打开工具 →";
   });
   renderQuiz();
   updateRoiCalculator();
@@ -329,8 +346,9 @@ function renderReportCard(rep) {
   }
 
   const recTools = ARSENAL_TOOLS.slice(0, 3);
+  const toolPrefix = state.lang === "en" ? "/en/tools/" : "/tools/";
   const recHtml = recTools.map((tool, i) => `
-    <a href="/tools/${encodeURIComponent(tool.id)}" class="prescribed-item">
+    <a href="${toolPrefix}${encodeURIComponent(tool.id)}" class="prescribed-item">
       <strong style="display:block;font-family:var(--mono);font-size:0.78rem;">#0${i + 1} ${escapeHtml(tool.name)}</strong>
       <span style="color:var(--ink-soft);">${escapeHtml((state.lang === "zh" ? tool.zh : tool.en).slice(0, 42))}...</span>
     </a>
@@ -715,7 +733,7 @@ function renderArsenal() {
       <article class="tool-card">
         <div>
           <div class="tool-top">
-            <div><span class="tool-index">#${num}</span><a href="/tools/${encodeURIComponent(item.id)}" class="tool-name" style="border-bottom:1px dotted var(--rule-light);">${escapeHtml(item.name)}</a></div>
+            <div><span class="tool-index">#${num}</span><a href="${state.lang === "en" ? "/en/tools/" : "/tools/"}${encodeURIComponent(item.id)}" class="tool-name" style="border-bottom:1px dotted var(--rule-light);">${escapeHtml(item.name)}</a></div>
             <span class="tool-badge">${escapeHtml(item.badge)}</span>
           </div>
           <p class="tool-desc">${escapeHtml(desc)}</p>
