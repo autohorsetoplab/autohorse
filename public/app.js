@@ -337,12 +337,23 @@ function renderReportCard(rep) {
   `).join("");
 
   const isSharedLanding = state.answers.length === 0 && (window.location.pathname.startsWith("/r/") || window.location.pathname.startsWith("/u/"));
-  const pkBannerHtml = isSharedLanding ? `
+  const pkBannerHtml = isSharedLanding
+    ? (rep.mode === "github"
+        ? `
+    <div class="viral-pk-banner" style="flex-wrap:wrap;gap:10px;">
+      <span>${state.lang === "zh" ? `正在查阅 @${escapeHtml(rep.handle)} 的开源工单（${rep.score}/100）· 输入你的 GitHub ID：` : `Viewing @${escapeHtml(rep.handle)}'s spec sheet (${rep.score}/100) — Mint yours:`}</span>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+        <input type="text" id="banner-gh-input" placeholder="${state.lang === "zh" ? "你的 GitHub 用户名" : "Your GitHub username"}" maxlength="39" style="padding:6px 10px;border:1px solid #F5F2EB;background:#262623;color:#F5F2EB;font-family:var(--mono);font-size:0.8rem;min-width:165px;" />
+        <button type="button" id="btn-banner-mint">${state.lang === "zh" ? "生成我的卡片 →" : "Mint My Card →"}</button>
+        <button type="button" id="btn-banner-vs" style="background:transparent;color:#F5F2EB;border:1px solid #F5F2EB;">VS @${escapeHtml(rep.handle)}</button>
+      </div>
+    </div>`
+        : `
     <div class="viral-pk-banner">
       <span>${state.lang === "zh" ? `正在查阅 @${escapeHtml(rep.handle)} 的工单样本（${rep.score}/100）` : `Viewing @${escapeHtml(rep.handle)}'s audit slip (${rep.score}/100)`}</span>
       <button type="button" id="btn-pk-mine">${state.lang === "zh" ? "30 秒测测我的自动化段位 →" : "Run My 30s Audit & Compare →"}</button>
-    </div>
-  ` : "";
+    </div>`)
+    : "";
 
   container.style.display = "block";
   container.innerHTML = `
@@ -428,6 +439,24 @@ function renderReportCard(rep) {
     window.history.replaceState({}, "", "/");
     renderQuiz();
   });
+
+  const bannerInput = document.getElementById("banner-gh-input");
+  const bannerMint = document.getElementById("btn-banner-mint");
+  const bannerVs = document.getElementById("btn-banner-vs");
+  if (bannerInput && bannerMint && bannerVs) {
+    const runMint = () => {
+      const u = bannerInput.value.trim().replace(/^@/, "");
+      if (!u) { bannerInput.focus(); return; }
+      submitGithub(u);
+    };
+    bannerMint.addEventListener("click", runMint);
+    bannerInput.addEventListener("keydown", (e) => { if (e.key === "Enter") runMint(); });
+    bannerVs.addEventListener("click", () => {
+      const u = bannerInput.value.trim().replace(/^@/, "");
+      if (!u) { bannerInput.focus(); return; }
+      submitGithubVs(u, rep.handle);
+    });
+  }
 
   const pkBtn = document.getElementById("btn-pk-mine");
   if (pkBtn) {
