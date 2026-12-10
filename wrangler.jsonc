@@ -22,10 +22,13 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "single-page-application",
     "run_worker_first": [
+      "/",
       "/api/*",
       "/en",
       "/en/*",
+      "/guides",
       "/guides/*",
+      "/tools",
       "/tools/*",
       "/vs/*",
       "/r/*",
@@ -33,6 +36,9 @@
       "/sitemap.xml",
       "/4f8b92c1e7a64d3091b5c8e2f7a13d64.txt"
     ]
+  },
+  "triggers": {
+    "crons": ["0 */6 * * *"]
   },
   "d1_databases": [
     {

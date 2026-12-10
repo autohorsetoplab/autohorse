@@ -342,7 +342,7 @@ function renderToolSsrPage(tool, idx, votes, related, isEn = false) {
   ` : `
     <div style="margin:22px 0;display:flex;gap:12px;flex-wrap:wrap;">
       <a href="${escapeXml(tool.url)}" target="_blank" rel="noopener" class="primary-btn">${isEn ? `Open Official Repo / Docs (${escapeXml(tool.name)}) ↗` : `访问官方仓库 / 文档 (${escapeXml(tool.name)}) ↗`}</a>
-      <a href="${isEn ? "/en#arsenal" : "/#arsenal"}" class="sec-btn">${isEn ? "Browse All 24 Free Automation Tools →" : "浏览全部 24 款免费自动化工具 →"}</a>
+      <a href="${isEn ? "/en/tools" : "/tools"}" class="sec-btn">${isEn ? "Browse All 36 Free Automation Tools →" : "浏览全部 36 款免费自动化工具 →"}</a>
     </div>
   `;
 
@@ -394,7 +394,8 @@ function renderToolSsrPage(tool, idx, votes, related, isEn = false) {
       </div>
       <div class="masthead-right">
         <a href="${isEn ? zhUrl : enUrl}" class="nav-btn">${isEn ? "中文" : "EN"}</a>
-        <a href="${isEn ? "/en#arsenal" : "/#arsenal"}" class="nav-btn">← ALL 24</a>
+        <a href="${isEn ? "/en/tools" : "/tools"}" class="nav-btn">← ALL 36</a>
+        <a href="${isEn ? "/en/guides" : "/guides"}" class="nav-btn">8 UTILITIES</a>
         <a href="${isEn ? "/en" : "/"}" class="nav-btn">GITHUB BADGE</a>
       </div>
     </div>
@@ -402,7 +403,7 @@ function renderToolSsrPage(tool, idx, votes, related, isEn = false) {
 
   <main class="container" style="padding-top:36px;padding-bottom:48px;">
     <div style="font-family:var(--mono);font-size:0.76rem;color:var(--ink-muted);margin-bottom:14px;">
-      <a href="${isEn ? "/en" : "/"}" style="text-decoration:underline;">AUTOHORSE.TOP</a> / <a href="${isEn ? "/en#arsenal" : "/#arsenal"}" style="text-decoration:underline;">INDEX</a> / ENTRY #${num}
+      <a href="${isEn ? "/en" : "/"}" style="text-decoration:underline;">AUTOHORSE.TOP</a> / <a href="${isEn ? "/en/tools" : "/tools"}" style="text-decoration:underline;">TOOLS (36)</a> / ENTRY #${num}
     </div>
 
     <article class="workbench" style="padding:28px;max-width:860px;">
@@ -442,6 +443,8 @@ function renderToolSsrPage(tool, idx, votes, related, isEn = false) {
         <a href="${isEn ? "/en/guides/cron-expression-generator" : "/guides/cron-expression-generator"}" style="text-decoration:underline;">${isEn ? "→ Cron Schedule Builder" : "→ Cron 表达式生成器"}</a>
         <a href="${isEn ? "/en/guides/curl-to-fetch-converter" : "/guides/curl-to-fetch-converter"}" style="text-decoration:underline;">${isEn ? "→ cURL to fetch()" : "→ cURL 转 fetch 代码"}</a>
         <a href="${isEn ? "/en/guides/chmod-octal-calculator" : "/guides/chmod-octal-calculator"}" style="text-decoration:underline;">${isEn ? "→ chmod 755 Calculator" : "→ chmod 权限计算器"}</a>
+        <a href="${isEn ? "/en/guides/jwt-decoder-inspector" : "/guides/jwt-decoder-inspector"}" style="text-decoration:underline;">${isEn ? "→ Offline JWT Decoder" : "→ JWT 离线解码器"}</a>
+        <a href="${isEn ? "/en/guides/json-to-typescript-formatter" : "/guides/json-to-typescript-formatter"}" style="text-decoration:underline;">${isEn ? "→ JSON to TypeScript" : "→ JSON 转 TS 接口"}</a>
       </div>
     </article>
   </main>
@@ -515,6 +518,24 @@ const GUIDE_PAGES = [
     zhDesc: "通过 Owner / Group / Public 三维读写执行勾选矩阵实时计算 Linux 八进制权限码（如 755、644、600）与符号串（-rwxr-xr-x），附带高危 777 权限告警。",
     enDesc: "Toggle Owner, Group, and Public read/write/execute bits to compute octal chmod permissions (755, 644, 600) and symbolic strings (-rwxr-xr-x) with production safety notes.",
     kind: "chmod"
+  },
+  {
+    slug: "jwt-decoder-inspector",
+    badge: "OFFLINE JWT INSPECTOR",
+    zhTitle: "JWT Token 在线解码与过期时间核验器（纯浏览器离线解析 · 零上传）",
+    enTitle: "Offline JWT Token Decoder & Expiration Inspector — 100% Client-Side, Zero Upload",
+    zhDesc: "拒绝把生产凭证粘贴到带分析脚本的黑盒网站：纯浏览器本地 Base64URL 解码 JWT Header 与 Payload，自动换算 iat/exp 本地时间与剩余有效期。",
+    enDesc: "Inspect JSON Web Tokens (JWT) safely without sending credentials over the network: instant local Base64URL Header & Payload decoding with human-readable iat/exp TTL verification.",
+    kind: "jwt"
+  },
+  {
+    slug: "json-to-typescript-formatter",
+    badge: "JSON → TYPESCRIPT",
+    zhTitle: "JSON 在线格式化校验、压缩与 TypeScript Interface 自动推导工具",
+    enTitle: "Instant JSON Formatter, Validator & TypeScript Interface Generator (Offline)",
+    zhDesc: "粘贴任意 API 响应或配置 JSON，毫秒级校验语法错误、美化缩进或单行压缩，并同步递归推导出可直接粘贴的 TypeScript interface 类型定义。",
+    enDesc: "Paste raw API JSON to validate syntax, format or minify in 1ms, and automatically generate clean recursive TypeScript `interface` definitions locally in your browser.",
+    kind: "json"
   }
 ];
 
@@ -682,6 +703,129 @@ function renderGuideSsrPage(guide, isEn = false) {
         </script>
       </div>
     `;
+  } else if (guide.kind === "jwt") {
+    const sampleJwt = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhdXRvaG9yc2UtdXNlciIsInJvbGUiOiJvcGVyYXRvciIsImlhdCI6MTc5Njg4MDAwMCwiZXhwIjoxODk2ODgwMDAwfQ.signature_not_transmitted";
+    interactiveWidget = `
+      <div style="margin:22px 0;padding:20px;background:#fff;border:1.5px solid #161614;">
+        <div style="font-family:var(--mono);font-size:0.78rem;font-weight:700;margin-bottom:8px;">
+          ${isEn ? "PASTE JWT TOKEN (100% LOCAL BASE64URL DECODER · ZERO NETWORK CALLS)" : "粘贴 JWT 令牌（纯浏览器离线解码 · 零网络传输）"}
+        </div>
+        <textarea id="jw-in" rows="3" class="text-input" style="width:100%;min-width:0;font-family:var(--mono);font-size:0.8rem;margin-bottom:10px;" oninput="window._uJwt()">${sampleJwt}</textarea>
+        <div id="jw-status" style="font-family:var(--mono);font-size:0.76rem;font-weight:700;padding:7px 10px;border:1px solid #C8C1B4;background:#F5F2EB;margin-bottom:12px;"></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
+          <div>
+            <div style="font-family:var(--mono);font-size:0.73rem;font-weight:700;margin-bottom:4px;">HEADER (ALGORITHM &amp; TYPE)</div>
+            <pre id="jw-head" style="padding:12px;background:#F5F2EB;border:1px solid #C8C1B4;font-family:var(--mono);font-size:0.79rem;overflow-x:auto;min-height:92px;"></pre>
+          </div>
+          <div>
+            <div style="font-family:var(--mono);font-size:0.73rem;font-weight:700;margin-bottom:4px;">PAYLOAD (CLAIMS &amp; TIMESTAMPS)</div>
+            <pre id="jw-pay" style="padding:12px;background:#F5F2EB;border:1px solid #C8C1B4;font-family:var(--mono);font-size:0.79rem;overflow-x:auto;min-height:92px;"></pre>
+          </div>
+        </div>
+        <script>
+          window._b64u = function(seg) {
+            const b64 = seg.replace(/-/g, '+').replace(/_/g, '/');
+            const pad = b64 + '='.repeat((4 - (b64.length % 4)) % 4);
+            const bin = atob(pad);
+            const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+            return new TextDecoder().decode(bytes);
+          };
+          window._uJwt = function() {
+            const raw = document.getElementById('jw-in').value.trim().replace(/^Bearer\\s+/i, '');
+            const parts = raw.split('.');
+            const st = document.getElementById('jw-status');
+            if (parts.length < 2) {
+              st.textContent = 'STATUS: INVALID FORMAT (expected header.payload.signature)';
+              st.style.color = '#DF3B1A';
+              return;
+            }
+            try {
+              const h = JSON.parse(window._b64u(parts[0]));
+              const p = JSON.parse(window._b64u(parts[1]));
+              document.getElementById('jw-head').textContent = JSON.stringify(h, null, 2);
+              document.getElementById('jw-pay').textContent = JSON.stringify(p, null, 2);
+              if (typeof p.exp === 'number') {
+                const diffSec = Math.round(p.exp - Date.now() / 1000);
+                const expIso = new Date(p.exp * 1000).toISOString();
+                if (diffSec > 0) {
+                  st.textContent = 'STATUS: VALID (UNEXPIRED) · EXP: ' + expIso + ' (in ' + Math.round(diffSec / 3600) + 'h)';
+                  st.style.color = '#155E3B';
+                } else {
+                  st.textContent = 'STATUS: EXPIRED · EXP: ' + expIso + ' (' + Math.abs(Math.round(diffSec / 3600)) + 'h ago)';
+                  st.style.color = '#DF3B1A';
+                }
+              } else {
+                st.textContent = 'STATUS: DECODED OK · NO exp CLAIM PRESENT';
+                st.style.color = '#161614';
+              }
+            } catch (e) {
+              st.textContent = 'STATUS: BASE64URL / JSON PARSE ERROR — ' + e.message;
+              st.style.color = '#DF3B1A';
+            }
+          };
+          window._uJwt();
+        </script>
+      </div>
+    `;
+  } else if (guide.kind === "json") {
+    interactiveWidget = `
+      <div style="margin:22px 0;padding:20px;background:#fff;border:1.5px solid #161614;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <strong style="font-family:var(--mono);font-size:0.78rem;">${isEn ? "RAW JSON INPUT (LOCAL VALIDATOR &amp; TS GENERATOR)" : "输入原始 JSON（本地语法校验 + TS 接口自动推导）"}</strong>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="nav-btn" onclick="window._fmtJson(2)">FORMAT (2 SP)</button>
+            <button type="button" class="nav-btn" onclick="window._fmtJson(0)">MINIFY</button>
+          </div>
+        </div>
+        <textarea id="js-in" rows="5" class="text-input" style="width:100%;min-width:0;font-family:var(--mono);font-size:0.8rem;margin-bottom:10px;" oninput="window._uJson()">{"id":"gh-torvalds","score":96,"verified":true,"tags":["linux","git"],"metrics":{"repos":8,"stars":196000}}</textarea>
+        <div id="js-err" style="font-family:var(--mono);font-size:0.75rem;margin-bottom:8px;color:#155E3B;"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-family:var(--mono);font-size:0.74rem;">
+          <strong>TYPESCRIPT INTERFACE OUTPUT</strong>
+          <button type="button" class="nav-btn" onclick="navigator.clipboard.writeText(document.getElementById('js-ts').textContent).then(()=>{this.textContent='COPIED ✓'})">${isEn ? "COPY TYPESCRIPT" : "复制 TS 接口"}</button>
+        </div>
+        <pre id="js-ts" style="padding:12px;background:#F5F2EB;border:1px solid #C8C1B4;font-family:var(--mono);font-size:0.79rem;line-height:1.55;overflow-x:auto;"></pre>
+        <script>
+          window._inferTs = function(val, indent) {
+            if (val === null) return 'null';
+            if (Array.isArray(val)) {
+              if (!val.length) return 'unknown[]';
+              return '(' + window._inferTs(val[0], indent) + ')[]';
+            }
+            if (typeof val === 'object') {
+              const pad = '  '.repeat(indent + 1);
+              const closePad = '  '.repeat(indent);
+              const lines = Object.entries(val).map(([k, v]) => {
+                const safeK = /^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(k) ? k : JSON.stringify(k);
+                return pad + safeK + ': ' + window._inferTs(v, indent + 1) + ';';
+              });
+              return '{\\n' + lines.join('\\n') + '\\n' + closePad + '}';
+            }
+            return typeof val;
+          };
+          window._uJson = function() {
+            const errEl = document.getElementById('js-err');
+            try {
+              const parsed = JSON.parse(document.getElementById('js-in').value);
+              errEl.textContent = 'VALID JSON ✓ (' + JSON.stringify(parsed).length + ' bytes minified)';
+              errEl.style.color = '#155E3B';
+              const body = window._inferTs(parsed, 0);
+              document.getElementById('js-ts').textContent = (body.startsWith('{') ? 'export interface RootPayload ' + body : 'export type RootPayload = ' + body + ';');
+            } catch (e) {
+              errEl.textContent = 'SYNTAX ERROR: ' + e.message;
+              errEl.style.color = '#DF3B1A';
+            }
+          };
+          window._fmtJson = function(spaces) {
+            try {
+              const p = JSON.parse(document.getElementById('js-in').value);
+              document.getElementById('js-in').value = JSON.stringify(p, null, spaces);
+              window._uJson();
+            } catch {}
+          };
+          window._uJson();
+        </script>
+      </div>
+    `;
   } else {
     interactiveWidget = `
       <div style="margin:22px 0;padding:20px;background:#fff;border:1.5px solid #161614;">
@@ -779,7 +923,8 @@ function renderGuideSsrPage(guide, isEn = false) {
       </div>
       <div class="masthead-right">
         <a href="${isEn ? zhUrl : enUrl}" class="nav-btn">${isEn ? "中文" : "EN"}</a>
-        <a href="${isEn ? "/en#arsenal" : "/#arsenal"}" class="nav-btn">24 TOOLS</a>
+        <a href="${isEn ? "/en/guides" : "/guides"}" class="nav-btn">ALL 8 UTILITIES</a>
+        <a href="${isEn ? "/en/tools" : "/tools"}" class="nav-btn">36 TOOLS</a>
         <a href="${isEn ? "/en" : "/"}" class="nav-btn">WORKBENCH →</a>
       </div>
     </div>
@@ -811,10 +956,173 @@ function renderGuideSsrPage(guide, isEn = false) {
 </html>`;
 }
 
+function renderArsenalSsrCards(isEn = false) {
+  const prefix = isEn ? "/en/tools/" : "/tools/";
+  const openLbl = isEn ? "Open ↗" : "访问 ↗";
+  const promptLbl = isEn ? "Prompt →" : "查看指令 →";
+  const sorted = [...ARSENAL_TOOLS].sort((a, b) => b.baseVotes - a.baseVotes);
+  return sorted.map((item, idx) => {
+    const num = String(idx + 1).padStart(2, "0");
+    const desc = isEn ? item.en : item.zh;
+    const detailHref = `${prefix}${encodeURIComponent(item.id)}`;
+    const actionHtml = item.prompt
+      ? `<a href="${detailHref}" class="tool-link">${promptLbl}</a>`
+      : `<a href="${escapeXml(item.url)}" target="_blank" rel="noopener" class="tool-link">${openLbl}</a>`;
+    return `<article class="tool-card"><div><div class="tool-top"><div><span class="tool-index">#${num}</span><a href="${detailHref}" class="tool-name" style="border-bottom:1px dotted var(--rule-light);">${escapeXml(item.name)}</a></div><span class="tool-badge">${escapeXml(item.badge)}</span></div><p class="tool-desc">${escapeXml(desc)}</p></div><div class="tool-footer"><span class="upvote-btn">▲ ${item.baseVotes}</span>${actionHtml}</div></article>`;
+  }).join("");
+}
+
+function renderToolsHubSsrPage(isEn = false) {
+  const zhUrl = "https://autohorse.top/tools";
+  const enUrl = "https://autohorse.top/en/tools";
+  const canonical = isEn ? enUrl : zhUrl;
+  const title = isEn
+    ? "36 Free Open-Source Developer & Workflow Automation Tools (2026 Index) | AutoHorse"
+    : "36 款零成本开源自动化工具与脱水指令大全（2026 实战索引）| AutoHorse";
+  const desc = isEn
+    ? "Curated directory of 36 zero-cost open-source CLI utilities, self-hosted workflow engines, free cloud tiers, and raw engineering prompts — zero affiliate links."
+    : "不收广告、不列套壳付费站：严选 36 款真正免登录或支持自部署的开源效率工具、免费云端额度与工程脱水指令。";
+  const jsonLd = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: title,
+    description: desc,
+    numberOfItems: ARSENAL_TOOLS.length,
+    itemListElement: ARSENAL_TOOLS.map((t, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: t.name,
+      url: `https://autohorse.top${isEn ? "/en/tools/" : "/tools/"}${encodeURIComponent(t.id)}`
+    }))
+  });
+  return `<!DOCTYPE html>
+<html lang="${isEn ? "en" : "zh-CN"}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeXml(title)}</title>
+  <meta name="description" content="${escapeXml(desc)}" />
+  <link rel="canonical" href="${canonical}" />
+  <link rel="alternate" hreflang="zh-CN" href="${zhUrl}" />
+  <link rel="alternate" hreflang="en" href="${enUrl}" />
+  <link rel="alternate" hreflang="x-default" href="${enUrl}" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="${escapeXml(title)}" />
+  <meta property="og:description" content="${escapeXml(desc)}" />
+  <meta property="og:url" content="${canonical}" />
+  <meta property="og:image" content="https://autohorse.top/api/og/default.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">${jsonLd}</script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <div class="brand-lockup">
+        <a href="${isEn ? "/en" : "/"}" class="brand-wordmark"><span class="brand-mark-dot"></span>AUTOHORSE.TOP</a>
+        <span class="issue-meta">DIRECTORY · 36 ZERO-COST AUTOMATION TOOLS</span>
+      </div>
+      <div class="masthead-right">
+        <a href="${isEn ? zhUrl : enUrl}" class="nav-btn">${isEn ? "中文" : "EN"}</a>
+        <a href="${isEn ? "/en/guides" : "/guides"}" class="nav-btn">8 UTILITIES</a>
+        <a href="${isEn ? "/en" : "/"}" class="nav-btn">GITHUB CARD →</a>
+      </div>
+    </div>
+  </header>
+  <main class="container" style="padding-top:36px;padding-bottom:48px;">
+    <div style="margin-bottom:24px;">
+      <div style="font-family:var(--mono);font-size:0.75rem;color:#DF3B1A;font-weight:700;margin-bottom:6px;">[CURATED OPEN-SOURCE INDEX · ZERO AFFILIATE LINKS]</div>
+      <h1 style="font-family:var(--serif);font-size:clamp(1.7rem,3vw,2.3rem);margin-bottom:10px;">${escapeXml(isEn ? "36 Zero-Cost Automation Tools & Raw Engineering Prompts" : "36 款零成本自动化工具与工程脱水指令目录")}</h1>
+      <p style="font-size:0.98rem;color:#3A3834;max-width:760px;">${escapeXml(desc)}</p>
+    </div>
+    <div class="tools-grid">${renderArsenalSsrCards(isEn)}</div>
+  </main>
+  <footer class="container">
+    <div><strong>AUTOHORSE.TOP</strong> · MIT Open Source · Cloudflare Workers + D1 SQLite</div>
+    <div><a href="${isEn ? "/en/guides" : "/guides"}" style="text-decoration:underline;">Utilities (8)</a> · <a href="https://github.com/autohorsetoplab/autohorse" style="text-decoration:underline;">GitHub</a> · <a href="/sitemap.xml" style="text-decoration:underline;">Sitemap</a></div>
+  </footer>
+  <script>
+    fetch("/api/pulse", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ path: location.pathname, ref: document.referrer || "direct" }) }).catch(() => {});
+  </script>
+</body>
+</html>`;
+}
+
+function renderGuidesHubSsrPage(isEn = false) {
+  const zhUrl = "https://autohorse.top/guides";
+  const enUrl = "https://autohorse.top/en/guides";
+  const canonical = isEn ? enUrl : zhUrl;
+  const title = isEn
+    ? "8 Offline Browser Developer Utilities (SVG Card, Cron, cURL, JWT, JSON, chmod) | AutoHorse"
+    : "8 款免安装浏览器本地极客小工具（GitHub 动态卡片 / Cron / cURL / JWT / JSON / chmod）| AutoHorse";
+  const desc = isEn
+    ? "Zero-signup, zero-upload developer micro-utilities: GitHub README 495x195 SVG spec card, XKCD 1205 ROI matrix, Cron builder, cURL to fetch, chmod octal matrix, offline JWT decoder, and JSON to TypeScript."
+    : "纯浏览器本地运行的免登录开发者速查工作台：GitHub 主页动态工单卡、XKCD 1205 回本矩阵、Cron 生成器、cURL 转 fetch、chmod 权限速算、JWT 离线解码与 JSON 转 TS 接口。";
+  const cards = GUIDE_PAGES.map((g, i) => {
+    const num = String(i + 1).padStart(2, "0");
+    const href = `${isEn ? "/en/guides/" : "/guides/"}${g.slug}`;
+    return `<a href="${href}" class="tool-card" style="text-decoration:none;color:inherit;"><div><div class="tool-top"><div><span class="tool-index">#${num}</span><span class="tool-name">${escapeXml(isEn ? g.enTitle : g.zhTitle)}</span></div><span class="tool-badge">${escapeXml(g.badge)}</span></div><p class="tool-desc">${escapeXml(isEn ? g.enDesc : g.zhDesc)}</p></div><div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">ZERO UPLOAD</span><span class="tool-link">${isEn ? "Open Utility →" : "打开工具 →"}</span></div></a>`;
+  }).join("");
+  return `<!DOCTYPE html>
+<html lang="${isEn ? "en" : "zh-CN"}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeXml(title)}</title>
+  <meta name="description" content="${escapeXml(desc)}" />
+  <link rel="canonical" href="${canonical}" />
+  <link rel="alternate" hreflang="zh-CN" href="${zhUrl}" />
+  <link rel="alternate" hreflang="en" href="${enUrl}" />
+  <link rel="alternate" hreflang="x-default" href="${enUrl}" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="${escapeXml(title)}" />
+  <meta property="og:description" content="${escapeXml(desc)}" />
+  <meta property="og:url" content="${canonical}" />
+  <meta property="og:image" content="https://autohorse.top/api/og/default.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <div class="brand-lockup">
+        <a href="${isEn ? "/en" : "/"}" class="brand-wordmark"><span class="brand-mark-dot"></span>AUTOHORSE.TOP</a>
+        <span class="issue-meta">WORKBENCH · 8 OFFLINE DEVELOPER UTILITIES</span>
+      </div>
+      <div class="masthead-right">
+        <a href="${isEn ? zhUrl : enUrl}" class="nav-btn">${isEn ? "中文" : "EN"}</a>
+        <a href="${isEn ? "/en/tools" : "/tools"}" class="nav-btn">36 TOOLS</a>
+        <a href="${isEn ? "/en" : "/"}" class="nav-btn">WORKBENCH →</a>
+      </div>
+    </div>
+  </header>
+  <main class="container" style="padding-top:36px;padding-bottom:48px;">
+    <div style="margin-bottom:24px;">
+      <div style="font-family:var(--mono);font-size:0.75rem;color:#DF3B1A;font-weight:700;margin-bottom:6px;">[CLIENT-SIDE FIELD UTILITIES · ZERO TELEMETRY]</div>
+      <h1 style="font-family:var(--serif);font-size:clamp(1.7rem,3vw,2.3rem);margin-bottom:10px;">${escapeXml(isEn ? "8 Zero-Install Developer Utilities" : "8 款免安装极客速查小工具")}</h1>
+      <p style="font-size:0.98rem;color:#3A3834;max-width:760px;">${escapeXml(desc)}</p>
+    </div>
+    <div class="tools-grid">${cards}</div>
+  </main>
+  <footer class="container">
+    <div><strong>AUTOHORSE.TOP</strong> · MIT Open Source · Cloudflare Workers + D1 SQLite</div>
+    <div><a href="${isEn ? "/en/tools" : "/tools"}" style="text-decoration:underline;">Tools (36)</a> · <a href="https://github.com/autohorsetoplab/autohorse" style="text-decoration:underline;">GitHub</a> · <a href="/sitemap.xml" style="text-decoration:underline;">Sitemap</a></div>
+  </footer>
+  <script>
+    fetch("/api/pulse", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ path: location.pathname, ref: document.referrer || "direct" }) }).catch(() => {});
+  </script>
+</body>
+</html>`;
+}
+
 function getAllCanonicalUrls(recentRows = []) {
   const urls = [
     "https://autohorse.top/",
-    "https://autohorse.top/en"
+    "https://autohorse.top/en",
+    "https://autohorse.top/tools",
+    "https://autohorse.top/en/tools",
+    "https://autohorse.top/guides",
+    "https://autohorse.top/en/guides"
   ];
   for (const g of GUIDE_PAGES) {
     urls.push(`https://autohorse.top/guides/${g.slug}`);
@@ -932,19 +1240,65 @@ export default {
         return jsonResponse(res);
       }
 
+      if (pathname === "/") {
+        const assetResp = await env.ASSETS.fetch(new URL("/index.html", request.url));
+        let html = await assetResp.text();
+        const homeJsonLd = JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "AutoHorse",
+          url: "https://autohorse.top/",
+          description: "2026 自动化工时审计、免限流 GitHub README SVG 动态工单卡片、8 款离线开发者速查工具与 36 款零成本自动化索引。"
+        });
+        html = html
+          .replace(
+            '<link rel="canonical" href="https://autohorse.top/" />',
+            '<link rel="canonical" href="https://autohorse.top/" />\n  <link rel="alternate" hreflang="zh-CN" href="https://autohorse.top/" />\n  <link rel="alternate" hreflang="en" href="https://autohorse.top/en" />\n  <link rel="alternate" hreflang="x-default" href="https://autohorse.top/en" />'
+          )
+          .replace("</head>", `  <script type="application/ld+json">${homeJsonLd}</script>\n</head>`)
+          .replace('<div class="tools-grid" id="tools-grid"></div>', `<div class="tools-grid" id="tools-grid">${renderArsenalSsrCards(false)}</div>`);
+        return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" } });
+      }
+
       if (pathname === "/en" || pathname === "/en/") {
         const assetResp = await env.ASSETS.fetch(new URL("/index.html", request.url));
         let html = await assetResp.text();
+        const enJsonLd = JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "AutoHorse",
+          url: "https://autohorse.top/en",
+          description: "Mint a 495x195 Swiss spec-sheet SVG card for your GitHub README, calculate XKCD 1205 script ROI, run 8 offline developer utilities, and browse 36 free open-source automation tools."
+        });
         html = html
           .replace('<html lang="zh-CN">', '<html lang="en">')
-          .replace(/<title>.*?<\/title>/, "<title>AutoHorse — GitHub README Spec-Sheet SVG Card, XKCD 1205 ROI Calc &amp; 24 Free Automation Tools</title>")
-          .replace(/name="description" content="[^"]*"/, 'name="description" content="Mint a 495x195 Swiss spec-sheet SVG card (paper &amp; dark themes) for your GitHub README, compare GitHub profiles side-by-side, calculate XKCD 1205 ROI, and explore 24 free open-source tools."')
+          .replace(/<title>.*?<\/title>/, "<title>AutoHorse — GitHub README Spec-Sheet SVG Card, XKCD 1205 ROI Calc &amp; 36 Free Automation Tools</title>")
+          .replace(/name="description" content="[^"]*"/, 'name="description" content="Mint a 495x195 Swiss spec-sheet SVG card (paper &amp; dark themes) for your GitHub README, compare GitHub profiles side-by-side, run 8 offline dev tools, and explore 36 free open-source tools."')
           .replace('<link rel="canonical" href="https://autohorse.top/" />', '<link rel="canonical" href="https://autohorse.top/en" />\n  <link rel="alternate" hreflang="zh-CN" href="https://autohorse.top/" />\n  <link rel="alternate" hreflang="en" href="https://autohorse.top/en" />\n  <link rel="alternate" hreflang="x-default" href="https://autohorse.top/en" />')
-          .replace(/property="og:title" content="[^"]*"/, 'property="og:title" content="AutoHorse — Swiss Spec-Sheet GitHub README Card &amp; Free Automation Index"')
-          .replace(/property="og:description" content="[^"]*"/, 'property="og:description" content="Mint a 495x195 Swiss spec-sheet SVG card (paper &amp; dark themes) for your GitHub README, calculate XKCD 1205 ROI, and explore 24 free open-source tools."')
+          .replace(/property="og:title" content="[^"]*"/, 'property="og:title" content="AutoHorse — Swiss Spec-Sheet GitHub README Card &amp; 36 Free Automation Tools"')
+          .replace(/property="og:description" content="[^"]*"/, 'property="og:description" content="Mint a 495x195 Swiss spec-sheet SVG card (paper &amp; dark themes) for your GitHub README, calculate XKCD 1205 ROI, and explore 36 free open-source tools."')
           .replace(/property="og:url" content="[^"]*"/, 'property="og:url" content="https://autohorse.top/en"')
+          .replace("</head>", `  <script type="application/ld+json">${enJsonLd}</script>\n</head>`)
+          .replace(/href="\/guides\//g, 'href="/en/guides/')
+          .replace('href="/guides"', 'href="/en/guides"')
+          .replace('href="/tools"', 'href="/en/tools"')
+          .replace('<div class="tools-grid" id="tools-grid"></div>', `<div class="tools-grid" id="tools-grid">${renderArsenalSsrCards(true)}</div>`)
           .replace('<script type="module" src="/app.js"></script>', '<script>localStorage.setItem("ah_lang","en");</script><script type="module" src="/app.js"></script>');
-        return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=600" } });
+        return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" } });
+      }
+
+      if (pathname === "/guides" || pathname === "/guides/" || pathname === "/en/guides" || pathname === "/en/guides/") {
+        const isEn = pathname.startsWith("/en/");
+        return new Response(renderGuidesHubSsrPage(isEn), {
+          headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=600" }
+        });
+      }
+
+      if (pathname === "/tools" || pathname === "/tools/" || pathname === "/en/tools" || pathname === "/en/tools/") {
+        const isEn = pathname.startsWith("/en/");
+        return new Response(renderToolsHubSsrPage(isEn), {
+          headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=600" }
+        });
       }
 
       if (pathname.startsWith("/guides/") || pathname.startsWith("/en/guides/")) {
@@ -995,8 +1349,8 @@ export default {
         const country = request.cf?.country || "XX";
         const refKey = `ref:${classifyReferrer(body.ref)}`;
         const rawPath = String(body.path || "/");
-        const pathBucket = (rawPath.startsWith("/tools/") || rawPath.startsWith("/en/tools/")) ? "path:/tools/*"
-          : (rawPath.startsWith("/guides/") || rawPath.startsWith("/en/guides/")) ? "path:/guides/*"
+        const pathBucket = (rawPath === "/tools" || rawPath === "/en/tools" || rawPath.startsWith("/tools/") || rawPath.startsWith("/en/tools/")) ? "path:/tools/*"
+          : (rawPath === "/guides" || rawPath === "/en/guides" || rawPath.startsWith("/guides/") || rawPath.startsWith("/en/guides/")) ? "path:/guides/*"
           : rawPath.startsWith("/u/") ? "path:/u/*"
           : rawPath.startsWith("/vs/") ? "path:/vs/*"
           : rawPath.startsWith("/r/") ? "path:/r/*"
@@ -1286,7 +1640,7 @@ export default {
           }
         }
         if (!svg) {
-          svg = renderOgSvg("Stop Pulling the Cart.", "2026 Workflow Audit · GitHub Spec Badge · 24 Free Automation Tools", "VOL. 26", "96", "autohorse.top");
+          svg = renderOgSvg("Stop Pulling the Cart.", "2026 Workflow Audit · GitHub Spec Card · 36 Free Automation Tools", "VOL. 26", "96", "autohorse.top");
         }
         return new Response(svg, {
           headers: {

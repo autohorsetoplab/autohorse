@@ -8,7 +8,7 @@ export const I18N = {
     daysLeft: "剩余天数",
     heroEyebrow: "FIELD MANUAL / 年终盘点",
     heroTitle: "别给算法拉磨。\n把重复的杂活写成自动脚本。",
-    heroDesc: "用 30 秒测算你今年的真实自动化段位，或输入 GitHub ID 生成可嵌入主页的战力工单徽章。下方收录 24 个经过实战检验的零成本工具与脱水指令。",
+    heroDesc: "用 30 秒测算你今年的真实自动化段位，或输入 GitHub ID 生成可嵌入主页的战力工单徽章。下方收录 36 个经过实战检验的零成本工具与脱水指令。",
     specModel: "运行成本",
     specStack: "边缘架构",
     specLicense: "开源协议",
@@ -42,11 +42,11 @@ export const I18N = {
     roiVerdictFast: "结论：立刻动手写脚本。不到两周即收回开发成本。",
     roiVerdictGood: "结论：值得投入。一个月内回本，后续皆为净收益。",
     roiVerdictSlow: "结论：回本周期偏长，建议直接用现成指令临时处理。",
-    arsenalTitle: "工具索引 · 零成本自动化清单 (24)",
+    arsenalTitle: "工具索引 · 零成本自动化清单 (36)",
     arsenalSub: "不收广告、不列套壳付费站。只保留开源软件、大厂免费额度与可直接粘贴的实用指令。",
     submitToolBtn: "+ 补充工具条目",
     searchPlaceholder: "按名称或场景检索（如 SQL、录制、定时、周报）...",
-    catAll: "全部条目 (24)",
+    catAll: "全部条目 (36)",
     catAgents: "代码与上下文",
     catWorkflow: "文档与桌面自动化",
     catInfra: "免费云端基建",
@@ -78,7 +78,7 @@ export const I18N = {
     daysLeft: "DAYS REMAINING",
     heroEyebrow: "FIELD MANUAL / YEAR-END AUDIT",
     heroTitle: "Stop pulling the cart.\nPut repetitive work in a script.",
-    heroDesc: "Audit your 2026 automation leverage in 30 seconds, generate a live SVG badge for your GitHub README, or browse 24 zero-cost open-source workflow tools.",
+    heroDesc: "Audit your 2026 automation leverage in 30 seconds, generate a live SVG badge for your GitHub README, or browse 36 zero-cost open-source workflow tools.",
     specModel: "HOSTING COST",
     specStack: "EDGE RUNTIME",
     specLicense: "LICENSE",
@@ -112,11 +112,11 @@ export const I18N = {
     roiVerdictFast: "Verdict: Automate today. Breaks even in under two weeks.",
     roiVerdictGood: "Verdict: Worth building. Pays off within a month.",
     roiVerdictSlow: "Verdict: Long payback. Handle ad-hoc unless scripting for practice.",
-    arsenalTitle: "Directory · Zero-Cost Automation Index (24)",
+    arsenalTitle: "Directory · Zero-Cost Automation Index (36)",
     arsenalSub: "No affiliate links, no paid wrappers. Strictly open-source utilities, generous free tiers, and practical prompts.",
     submitToolBtn: "+ Submit Entry",
     searchPlaceholder: "Filter by tool, task, or keyword (cron, csv, git, ocr)...",
-    catAll: "All Entries (24)",
+    catAll: "All Entries (36)",
     catAgents: "Code & Context",
     catWorkflow: "Docs & Desktop",
     catInfra: "Free Infra",
@@ -508,5 +508,136 @@ export const ARSENAL_TOOLS = [
     zh: "开源网页变更监控：自动盯盘公告更新、接口文档改版或库存余量，有变动即推 Webhook。",
     en: "Self-hosted web page diff monitor with CSS/XPath selectors and instant webhook notifications.",
     baseVotes: 73
+  },
+  {
+    id: "uv-python",
+    cat: "agents",
+    name: "uv (Astral)",
+    badge: "APACHE-2.0",
+    url: "https://github.com/astral-sh/uv",
+    zh: "Rust 编写的极速 Python 包与环境管理器，支持 uv run 单文件内联声明依赖直接运行，彻底告别 venv 污染。",
+    en: "Rust-powered Python package & script runner — run standalone scripts with inline dependencies via `uv run` in milliseconds.",
+    baseVotes: 116
+  },
+  {
+    id: "jq-yq-cli",
+    cat: "workflow",
+    name: "jq & yq",
+    badge: "MIT",
+    url: "https://jqlang.github.io/jq/",
+    zh: "命令行 JSON 与 YAML 结构化切片瑞士军刀，接口响应提取、日志聚合与配置批改一行管道搞定。",
+    en: "Command-line JSON and YAML stream processors for one-liner API slicing, log filtering, and CI config patching.",
+    baseVotes: 106
+  },
+  {
+    id: "mise-en-place",
+    cat: "agents",
+    name: "mise-en-place",
+    badge: "MIT",
+    url: "https://mise.jdx.dev/",
+    zh: "统一接管 Node、Python、Go、Rust 多版本环境与目录级环境变量及任务脚本，一套配置替代 nvm + pyenv + Make。",
+    en: "Polyglot runtime version manager, per-directory env loader, and task runner replacing nvm, pyenv, and Makefile.",
+    baseVotes: 96
+  },
+  {
+    id: "tailscale-mesh",
+    cat: "infra",
+    name: "Tailscale",
+    badge: "FREE TIER",
+    url: "https://tailscale.com/",
+    zh: "基于 WireGuard 的零配置异地组网（个人免费支持 100 台设备），无需公网 IP 与端口映射即可安全直连内网机器。",
+    en: "Zero-config WireGuard mesh network (free up to 100 devices) to reach dev servers and NAS boxes without open ports.",
+    baseVotes: 101
+  },
+  {
+    id: "caddy-server",
+    cat: "infra",
+    name: "Caddy",
+    badge: "APACHE-2.0",
+    url: "https://caddyserver.com/",
+    zh: "两行 Caddyfile 配置自动签发与续期 HTTPS 证书的现代反向代理服务器，小机部署彻底省去手动续签 SSL。",
+    en: "Two-line reverse proxy and static web server with automatic Let's Encrypt / ZeroSSL HTTPS provisioning.",
+    baseVotes: 90
+  },
+  {
+    id: "typst-typeset",
+    cat: "workflow",
+    name: "Typst",
+    badge: "APACHE-2.0",
+    url: "https://github.com/typst/typst",
+    zh: "毫秒级增量编译的现代开源排版引擎，用清爽标记语法替代臃肿 LaTeX 模板，适合脚本化批量生成报告与单据 PDF。",
+    en: "Millisecond-compiled open-source typesetting engine for scripting clean PDFs, technical specs, and invoices.",
+    baseVotes: 94
+  },
+  {
+    id: "it-tools-selfhost",
+    cat: "workflow",
+    name: "IT-Tools",
+    badge: "GPL-3.0",
+    url: "https://github.com/CorentinTh/it-tools",
+    zh: "支持 Docker 一键内网自部署的 80+ 款开发者离线工具箱（哈希、编解码、网段换算、公私钥生成），敏感数据不出本机。",
+    en: "Self-hostable Docker suite of 80+ offline developer utilities for hashes, tokens, CIDR math, and keypairs.",
+    baseVotes: 87
+  },
+  {
+    id: "stirling-pdf",
+    cat: "workflow",
+    name: "Stirling-PDF",
+    badge: "MIT",
+    url: "https://github.com/Stirling-Tools/Stirling-PDF",
+    zh: "本地 Docker 运行的全功能 PDF 批处理工作台：合并拆分、OCR 识别、批量脱敏打码与压缩全部离线完成。",
+    en: "Locally hosted Swiss-army web app for batch PDF merging, OCR, redaction, and compression with zero cloud uploads.",
+    baseVotes: 85
+  },
+  {
+    id: "just-command-runner",
+    cat: "agents",
+    name: "just",
+    badge: "CC0-1.0",
+    url: "https://github.com/casey/just",
+    zh: "无 Makefile Tab 缩进历史包袱的轻量命令运行器（justfile），把项目高频构建、巡检与发布步骤收敛为自文档化命令。",
+    en: "Clean project command runner (`justfile`) without Makefile tab pitfalls — self-documenting automation recipes.",
+    baseVotes: 83
+  },
+  {
+    id: "rclone-sync",
+    cat: "infra",
+    name: "rclone",
+    badge: "MIT",
+    url: "https://rclone.org/",
+    zh: "云端对象存储界的 rsync：一行定时命令即可在本地磁盘、Cloudflare R2、S3 与 SFTP 之间完成增量校验与加密备份。",
+    en: "Rsync for cloud storage — scheduled, checksum-verified, encrypted sync across local disk, Cloudflare R2, S3, and SFTP.",
+    baseVotes: 81
+  },
+  {
+    id: "prompt-git-release-notes",
+    cat: "prompts",
+    name: "指令 · Git 提交日志一键提炼发版 Changelog",
+    badge: "PROMPT",
+    prompt: `请基于以下 git log 提交记录，编写一份面向真实用户的克制型发版说明（Release Notes）：
+1. 自动合并琐碎的 typo / lint / 内部重命名提交，不要逐条罗列流水账；
+2. 严格按【Breaking 变更】【新增能力】【问题修复】三栏归类，每条用一句话说明“对用户实际解决了什么问题”；
+3. 若存在环境变量、配置项或数据库迁移要求，单独置顶标出升级步骤。
+
+Git 提交记录：
+[在此粘贴 git log --oneline]`,
+    zh: "过滤琐碎重构噪音，将原始 git log 自动归类为面向用户的克制型 Release Notes 与升级提示。",
+    en: "Filter out internal refactor noise from `git log` and output clean Release Notes grouped by Breaking, Added, and Fixed.",
+    baseVotes: 78
+  },
+  {
+    id: "prompt-regex-cron-test",
+    cat: "prompts",
+    name: "指令 · 正则表达式逐段拆解与边界单测生成",
+    badge: "PROMPT",
+    prompt: `我需要校验/提取以下格式的字符串：
+[描述目标格式，例：带可选端口的内网 IPv4、GitHub 仓库短链、特定日志行]
+
+请给出生产级稳妥写法：
+1. 写出避免灾难性回溯（ReDoS）的正则表达式，并逐个分组注释其匹配含义；
+2. 必须附带一段可直接运行的零依赖测试代码，覆盖至少 6 组正反边界样本（空串、超长输入、Unicode 边界、相似误匹配）。`,
+    zh: "拒绝黑盒复制正则：输出防回溯正则逐段注释，并自动附带 6 组正反极端边界测试代码。",
+    en: "Generate ReDoS-safe regular expressions with group-by-group annotations and 6 runnable edge-case unit tests.",
+    baseVotes: 75
   }
 ];

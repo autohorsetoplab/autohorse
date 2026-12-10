@@ -45,9 +45,19 @@ function applyLanguage() {
   });
   const isEn = state.lang === "en";
   const utilTitle = document.getElementById("util-sec-title");
-  if (utilTitle) utilTitle.textContent = isEn ? "Field Utilities · Zero-Install Developer Micro-Tools (6)" : "在线速查工作台 · 免安装极客小工具 (6)";
+  if (utilTitle) utilTitle.textContent = isEn ? "Field Utilities · Zero-Install Developer Micro-Tools (8)" : "在线速查工作台 · 免安装极客小工具 (8)";
   const utilSub = document.getElementById("util-sec-sub");
   if (utilSub) utilSub.textContent = isEn ? "100% browser-side utilities with zero popups, zero signups, and zero third-party trackers." : "纯浏览器本地执行，无弹窗广告、无追踪脚本，点开即用。";
+  const allGuidesLink = document.getElementById("all-guides-link");
+  if (allGuidesLink) {
+    allGuidesLink.textContent = isEn ? "All Utilities →" : "全部小工具索引 →";
+    allGuidesLink.setAttribute("href", isEn ? "/en/guides" : "/guides");
+  }
+  const allToolsLink = document.getElementById("all-tools-link");
+  if (allToolsLink) {
+    allToolsLink.textContent = isEn ? "Full Directory →" : "独立目录页 →";
+    allToolsLink.setAttribute("href", isEn ? "/en/tools" : "/tools");
+  }
   const vsLbl = document.getElementById("vs-quick-label");
   if (vsLbl) vsLbl.textContent = isEn ? "Head-to-head samples:" : "热门开源履历对比样本：";
   document.querySelectorAll(".guide-link-card").forEach((card) => {
