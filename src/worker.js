@@ -675,6 +675,19 @@ function getAllCanonicalUrls(recentRows = []) {
   for (const ghUser of Object.keys(GH_PRESETS)) {
     urls.push(`https://autohorse.top/u/${encodeURIComponent(ghUser)}`);
   }
+  const vsPresets = [
+    ["torvalds", "yyx990803"],
+    ["sindresorhus", "antfu"],
+    ["karpathy", "shadcn"],
+    ["gaearon", "tj"],
+    ["yyx990803", "antfu"],
+    ["torvalds", "karpathy"],
+    ["sindresorhus", "shadcn"],
+    ["gaearon", "yyx990803"]
+  ];
+  for (const [a, b] of vsPresets) {
+    urls.push(`https://autohorse.top/vs/${a}/${b}`);
+  }
   for (const r of recentRows) {
     const loc = r.mode === "github"
       ? `https://autohorse.top/u/${encodeURIComponent(r.handle)}`
@@ -747,8 +760,11 @@ export default {
         html = html
           .replace('<html lang="zh-CN">', '<html lang="en">')
           .replace(/<title>.*?<\/title>/, "<title>AutoHorse — GitHub README Spec-Sheet SVG Card, XKCD 1205 ROI Calc &amp; 24 Free Automation Tools</title>")
+          .replace(/name="description" content="[^"]*"/, 'name="description" content="Mint a 495x195 Swiss spec-sheet SVG card (paper &amp; dark themes) for your GitHub README, compare GitHub profiles side-by-side, calculate XKCD 1205 ROI, and explore 24 free open-source tools."')
+          .replace('<link rel="canonical" href="https://autohorse.top/" />', '<link rel="canonical" href="https://autohorse.top/en" />\n  <link rel="alternate" hreflang="zh-CN" href="https://autohorse.top/" />\n  <link rel="alternate" hreflang="en" href="https://autohorse.top/en" />\n  <link rel="alternate" hreflang="x-default" href="https://autohorse.top/en" />')
           .replace(/property="og:title" content="[^"]*"/, 'property="og:title" content="AutoHorse — Swiss Spec-Sheet GitHub README Card &amp; Free Automation Index"')
           .replace(/property="og:description" content="[^"]*"/, 'property="og:description" content="Mint a 495x195 Swiss spec-sheet SVG card (paper &amp; dark themes) for your GitHub README, calculate XKCD 1205 ROI, and explore 24 free open-source tools."')
+          .replace(/property="og:url" content="[^"]*"/, 'property="og:url" content="https://autohorse.top/en"')
           .replace('<script type="module" src="/app.js"></script>', '<script>localStorage.setItem("ah_lang","en");</script><script type="module" src="/app.js"></script>');
         return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=600" } });
       }
@@ -1135,54 +1151,136 @@ export default {
         const parts = pathname.slice(4).split("/").filter(Boolean).map(decodeURIComponent);
         const assetResp = await env.ASSETS.fetch(new URL("/index.html", request.url));
         if (parts.length < 2) return assetResp;
-        const [uA, uB] = parts;
-        const customTitle = `@${escapeXml(uA)} vs @${escapeXml(uB)} — GitHub 开源履历同屏对比 | AutoHorse`;
-        const customDesc = `同屏核验 @${escapeXml(uA)} 与 @${escapeXml(uB)} 的公开仓库、总星标与自动化战力指数。`;
+        const cleanA = parts[0].replace(/[^a-zA-Z0-9-]/g, "").slice(0, 39) || "torvalds";
+        const cleanB = parts[1].replace(/[^a-zA-Z0-9-]/g, "").slice(0, 39) || "yyx990803";
+        const [ghA, ghB] = await Promise.all([
+          fetchGithubSummary(cleanA, env).catch(() => null),
+          fetchGithubSummary(cleanB, env).catch(() => null)
+        ]);
+        const audA = ghA ? computeGithubAudit(ghA) : { score: 80, tierCode: "A_RANCHER" };
+        const audB = ghB ? computeGithubAudit(ghB) : { score: 80, tierCode: "A_RANCHER" };
+        const canonical = `https://autohorse.top/vs/${encodeURIComponent(ghA?.login || cleanA)}/${encodeURIComponent(ghB?.login || cleanB)}`;
+        const starsAStr = ghA ? `${ghA.total_stars.toLocaleString()} ★ (${ghA.top_lang})` : "GitHub";
+        const starsBStr = ghB ? `${ghB.total_stars.toLocaleString()} ★ (${ghB.top_lang})` : "GitHub";
+        const customTitle = `@${escapeXml(ghA?.login || cleanA)} vs @${escapeXml(ghB?.login || cleanB)} — GitHub Open-Source Spec-Sheet Comparison | AutoHorse`;
+        const customDesc = `Side-by-side GitHub audit: @${escapeXml(ghA?.login || cleanA)} (${starsAStr}, Index ${audA.score}/100) vs @${escapeXml(ghB?.login || cleanB)} (${starsBStr}, Index ${audB.score}/100) · 公开仓库、总星标与五维战力对比。`;
+        const vsJsonLd = JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: `@${ghA?.login || cleanA} vs @${ghB?.login || cleanB} — GitHub Spec-Sheet Comparison`,
+          description: customDesc,
+          url: canonical
+        });
+        const ssrVsSection = `
+    <section class="board-card" style="margin-top:28px;">
+      <div style="font-family:var(--mono);font-size:0.75rem;color:#DF3B1A;font-weight:700;margin-bottom:6px;">[ARCHIVAL DOSSIER · HEAD-TO-HEAD SPEC COMPARISON]</div>
+      <h2 style="font-family:var(--serif);font-size:1.35rem;margin-bottom:10px;">@${escapeXml(ghA?.login || cleanA)} vs @${escapeXml(ghB?.login || cleanB)} — GitHub Open-Source Telemetry</h2>
+      <p style="font-size:0.92rem;color:#3A3834;margin-bottom:16px;">${customDesc}</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin-bottom:16px;">
+        <a href="/u/${encodeURIComponent(ghA?.login || cleanA)}" style="display:block;border:1px solid #C8C1B4;padding:10px;background:#fff;">
+          <img src="/api/card/${encodeURIComponent(ghA?.login || cleanA)}.svg" alt="@${escapeXml(ghA?.login || cleanA)} GitHub Spec-Sheet Card" width="495" height="195" style="width:100%;height:auto;display:block;" loading="lazy" />
+        </a>
+        <a href="/u/${encodeURIComponent(ghB?.login || cleanB)}" style="display:block;border:1px solid #C8C1B4;padding:10px;background:#fff;">
+          <img src="/api/card/${encodeURIComponent(ghB?.login || cleanB)}.svg" alt="@${escapeXml(ghB?.login || cleanB)} GitHub Spec-Sheet Card" width="495" height="195" style="width:100%;height:auto;display:block;" loading="lazy" />
+        </a>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;font-family:var(--mono);font-size:0.76rem;">
+        <a href="/vs/torvalds/yyx990803" class="nav-btn">@torvalds vs @yyx990803</a>
+        <a href="/vs/sindresorhus/antfu" class="nav-btn">@sindresorhus vs @antfu</a>
+        <a href="/vs/karpathy/shadcn" class="nav-btn">@karpathy vs @shadcn</a>
+        <a href="/vs/gaearon/tj" class="nav-btn">@gaearon vs @tj</a>
+        <a href="/guides/github-profile-vs-compare" class="nav-btn">VS Guide →</a>
+        <a href="/guides/github-readme-stats-alternative" class="nav-btn">README SVG Card →</a>
+      </div>
+    </section>`;
+
         let html = await assetResp.text();
         html = html
           .replace(/<title>.*?<\/title>/, `<title>${customTitle}</title>`)
+          .replace(/name="description" content="[^"]*"/, `name="description" content="${customDesc}"`)
+          .replace('<link rel="canonical" href="https://autohorse.top/" />', `<link rel="canonical" href="${escapeXml(canonical)}" />`)
           .replace(/property="og:title" content="[^"]*"/, `property="og:title" content="${customTitle}"`)
-          .replace(/property="og:description" content="[^"]*"/, `property="og:description" content="${customDesc}"`);
-        return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8" } });
+          .replace(/property="og:description" content="[^"]*"/, `property="og:description" content="${customDesc}"`)
+          .replace(/property="og:url" content="[^"]*"/, `property="og:url" content="${escapeXml(canonical)}"`)
+          .replace("</head>", `  <script type="application/ld+json">${vsJsonLd}</script>\n</head>`)
+          .replace("</main>", `${ssrVsSection}\n  </main>`);
+        return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=600" } });
       }
 
       if (pathname.startsWith("/r/") || pathname.startsWith("/u/")) {
         const isGh = pathname.startsWith("/u/");
-        const slug = decodeURIComponent(pathname.slice(3).split("/")[0] || "");
+        const slug = decodeURIComponent(pathname.slice(3).split("/")[0] || "").trim();
         const lookupId = isGh ? `gh-${slug.toLowerCase()}` : slug;
         let row = lookupId
           ? await env.DB.prepare("SELECT * FROM reports WHERE id = ?").bind(lookupId).first().catch(() => null)
           : null;
 
-        if (!row && isGh && GH_PRESETS[slug.toLowerCase()]) {
-          const p = GH_PRESETS[slug.toLowerCase()];
-          row = {
-            id: `gh-${p.login.toLowerCase()}`,
-            handle: p.login,
-            tier_code: "SSR_ARCHITECT",
-            score: 92,
-            summary_zh: `开源履历核验：@${p.login} (${p.name}) 维护 ${p.public_repos} 个公开仓库，累计获得 ${p.total_stars.toLocaleString()} 星标，主力语言 ${p.top_lang}。`
-          };
+        if (!row && isGh && slug) {
+          const gh = await fetchGithubSummary(slug, env).catch(() => null);
+          if (gh) {
+            const aud = computeGithubAudit(gh);
+            row = {
+              id: `gh-${gh.login.toLowerCase()}`,
+              mode: "github",
+              handle: gh.login,
+              tier_code: aud.tierCode,
+              score: aud.score,
+              summary_zh: `开源履历核验：@${gh.login} (${gh.name}) 维护 ${gh.public_repos} 个公开仓库，累计获得 ${gh.total_stars.toLocaleString()} 星标，主力语言 ${gh.top_lang}。`,
+              summary_en: `Open-source audit: @${gh.login} maintains ${gh.public_repos} public repositories totaling ${gh.total_stars.toLocaleString()} stars (primary: ${gh.top_lang}).`
+            };
+          }
         }
 
         const assetResp = await env.ASSETS.fetch(new URL("/index.html", request.url));
         if (!row) return assetResp;
 
         const tier = TIER_META[row.tier_code] || TIER_META.B_WRANGLER;
-        const customTitle = `@${escapeXml(row.handle)} · [${tier.badge}] ${tier.zh} (${row.score}/100) — AutoHorse`;
-        const customDesc = escapeXml(row.summary_zh);
+        const canonical = isGh
+          ? `https://autohorse.top/u/${encodeURIComponent(row.handle)}`
+          : `https://autohorse.top/r/${encodeURIComponent(row.id)}`;
+        const customTitle = isGh
+          ? `@${escapeXml(row.handle)} · [${tier.badge}] GitHub Spec-Sheet & Audit (${row.score}/100) — AutoHorse`
+          : `@${escapeXml(row.handle)} · [${tier.badge}] ${tier.zh} (${row.score}/100) — AutoHorse`;
+        const customDesc = escapeXml(row.summary_en ? `${row.summary_zh} ${row.summary_en}` : row.summary_zh);
         const ogImg = `https://autohorse.top/api/og/${encodeURIComponent(row.id)}.svg`;
+        const profileJsonLd = JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": isGh ? "ProfilePage" : "WebPage",
+          name: `@${row.handle} — AutoHorse Inspection Slip (${row.score}/100)`,
+          description: row.summary_en || row.summary_zh,
+          url: canonical,
+          ...(isGh ? { mainEntity: { "@type": "Person", name: row.handle, identifier: row.handle, sameAs: `https://github.com/${row.handle}` } } : {})
+        });
+        const ssrProfileSection = isGh ? `
+    <section class="board-card" style="margin-top:28px;">
+      <div style="font-family:var(--mono);font-size:0.75rem;color:#DF3B1A;font-weight:700;margin-bottom:6px;">[ARCHIVAL README SPEC-SHEET · @${escapeXml(row.handle)}]</div>
+      <h2 style="font-family:var(--serif);font-size:1.3rem;margin-bottom:8px;">@${escapeXml(row.handle)} — [${tier.badge}] ${row.score}/100</h2>
+      <p style="font-size:0.92rem;color:#3A3834;margin-bottom:14px;">${customDesc}</p>
+      <div style="max-width:495px;margin-bottom:14px;border:1px solid #C8C1B4;background:#fff;padding:8px;">
+        <img src="/api/card/${encodeURIComponent(row.handle)}.svg" alt="@${escapeXml(row.handle)} GitHub README SVG Spec-Sheet" width="495" height="195" style="width:100%;height:auto;display:block;" loading="lazy" />
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;font-family:var(--mono);font-size:0.76rem;">
+        <a href="/vs/${encodeURIComponent(row.handle)}/torvalds" class="nav-btn">VS @torvalds →</a>
+        <a href="/vs/${encodeURIComponent(row.handle)}/yyx990803" class="nav-btn">VS @yyx990803 →</a>
+        <a href="/guides/github-readme-stats-alternative" class="nav-btn">Embed SVG Card in README →</a>
+      </div>
+    </section>` : "";
 
         let html = await assetResp.text();
         html = html
           .replace(/<title>.*?<\/title>/, `<title>${customTitle}</title>`)
+          .replace(/name="description" content="[^"]*"/, `name="description" content="${customDesc}"`)
+          .replace('<link rel="canonical" href="https://autohorse.top/" />', `<link rel="canonical" href="${escapeXml(canonical)}" />`)
           .replace(/property="og:title" content="[^"]*"/, `property="og:title" content="${customTitle}"`)
           .replace(/property="og:description" content="[^"]*"/, `property="og:description" content="${customDesc}"`)
+          .replace(/property="og:url" content="[^"]*"/, `property="og:url" content="${escapeXml(canonical)}"`)
           .replace(/property="og:image" content="[^"]*"/, `property="og:image" content="${ogImg}"`)
-          .replace(/name="twitter:image" content="[^"]*"/, `name="twitter:image" content="${ogImg}"`);
+          .replace(/name="twitter:image" content="[^"]*"/, `name="twitter:image" content="${ogImg}"`)
+          .replace("</head>", `  <script type="application/ld+json">${profileJsonLd}</script>\n</head>`)
+          .replace("</main>", `${ssrProfileSection}\n  </main>`);
 
         return new Response(html, {
-          headers: { "Content-Type": "text/html; charset=utf-8" }
+          headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=600" }
         });
       }
 
