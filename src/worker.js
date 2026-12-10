@@ -258,13 +258,14 @@ function renderGithubCardSvg(gh, tierCode, score, axes, theme = "paper") {
     { k: "REPOS", v: formatCompactNum(gh.public_repos) },
     { k: "STARS", v: formatCompactNum(gh.total_stars) },
     { k: "FOLLOWERS", v: formatCompactNum(gh.followers) },
-    { k: "TOP LANG", v: String(gh.top_lang || "N/A").slice(0, 9) }
+    { k: "TOP LANG", v: String(gh.top_lang || "N/A").slice(0, 11) }
   ].map((c, idx) => {
     const cx = 18 + idx * 77;
+    const valSize = c.v.length >= 9 ? "10.8" : "13";
     return `<g>
       <rect x="${cx}" y="88" width="73" height="48" fill="${cellBg}" stroke="${ruleLight}" stroke-width="0.75"/>
       <text x="${cx + 6}" y="101" fill="${muted}" font-family="Menlo,Consolas,monospace" font-size="7.4" font-weight="bold">${c.k}</text>
-      <text x="${cx + 6}" y="124" fill="${ink}" font-family="Menlo,Consolas,monospace" font-size="13" font-weight="bold">${escapeXml(c.v)}</text>
+      <text x="${cx + 6}" y="124" fill="${ink}" font-family="Menlo,Consolas,monospace" font-size="${valSize}" font-weight="bold">${escapeXml(c.v)}</text>
     </g>`;
   }).join("");
 
