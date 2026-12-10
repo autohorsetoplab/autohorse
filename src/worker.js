@@ -419,17 +419,26 @@ function renderToolSsrPage(tool, idx, votes, related, isEn = false) {
       ${promptSection}
 
       <div style="margin-top:26px;padding:18px;background:#EBE6DB;border-left:4px solid #DF3B1A;">
-        <div style="font-family:var(--mono);font-size:0.76rem;font-weight:700;color:#DF3B1A;margin-bottom:6px;">${isEn ? "GITHUB README SPEC-PLATE & XKCD 1205 ROI" : "GITHUB 动态履历徽章 & 工时回本测算"}</div>
-        <p style="font-size:0.92rem;margin-bottom:12px;">${isEn ? "Mint a live flat-square SVG spec badge for your GitHub README, compare two GitHub profiles side-by-side, or calculate your annual scripting ROI." : "免注册输入 GitHub ID 一键生成个人主页实时动态徽章，或用 30 秒测算你每周重复手工活的脚本回本周期。"}</p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <a href="${isEn ? "/en" : "/"}" class="primary-btn">${isEn ? "Mint GitHub Spec Badge →" : "生成 GitHub 极客徽章 →"}</a>
-          <a href="${isEn ? "/?lang=zh" : "/en"}" class="sec-btn">${isEn ? "切换中文界面 →" : "Switch to English Edition →"}</a>
+        <div style="font-family:var(--mono);font-size:0.76rem;font-weight:700;color:#DF3B1A;margin-bottom:6px;">${isEn ? "INSTANT GITHUB README SPEC-SHEET CARD (495×195 SVG)" : "免限流 GITHUB 个人主页动态工单卡（495×195 SVG）"}</div>
+        <p style="font-size:0.9rem;margin-bottom:12px;">${isEn ? "Enter your GitHub username to mint a live Swiss spec-sheet SVG card (paper & dark themes, zero rate-limits) or calculate your XKCD 1205 script ROI:" : "输入 GitHub 用户名一键生成可嵌入 README 的瑞士工单风五维雷达动态卡片（支持亮/暗双主题，边缘缓存零限流）："}</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;align-items:center;">
+          <form onsubmit="event.preventDefault();const u=this.elements.u.value.trim().replace(/^@/,'')||'torvalds';location.href='/u/'+encodeURIComponent(u);" style="display:flex;flex-direction:column;gap:8px;">
+            <input name="u" type="text" class="text-input" maxlength="39" placeholder="${isEn ? "GitHub username (e.g. torvalds)" : "输入 GitHub 用户名（例：torvalds）"}" />
+            <button type="submit" class="primary-btn">${isEn ? "Mint My GitHub Card →" : "立即生成我的动态工单卡 →"}</button>
+          </form>
+          <a href="/u/torvalds"><img src="/api/card/torvalds.svg" alt="AutoHorse GitHub Spec-Sheet Card" style="width:100%;max-width:380px;height:auto;border:1px solid #C8C1B4;display:block;" /></a>
         </div>
       </div>
 
       <div class="prescribed-box" style="margin-top:26px;">
         <strong style="font-family:var(--mono);font-size:0.78rem;">${isEn ? "RELATED ZERO-COST TOOLS:" : "同类免登录 / 开源工具："}</strong>
         <div class="prescribed-list" style="margin-top:10px;">${relHtml}</div>
+      </div>
+
+      <div style="margin-top:20px;padding-top:14px;border-top:1px dashed #C8C1B4;display:flex;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:0.75rem;">
+        <a href="${isEn ? "/en/guides/github-readme-stats-alternative" : "/guides/github-readme-stats-alternative"}" style="text-decoration:underline;">${isEn ? "→ GitHub README Card Guide" : "→ GitHub 动态卡片指南"}</a>
+        <a href="${isEn ? "/en/guides/xkcd-1205-automation-calculator" : "/guides/xkcd-1205-automation-calculator"}" style="text-decoration:underline;">${isEn ? "→ XKCD #1205 ROI Matrix" : "→ XKCD 1205 回本速查表"}</a>
+        <a href="${isEn ? "/en/guides/github-profile-vs-compare" : "/guides/github-profile-vs-compare"}" style="text-decoration:underline;">${isEn ? "→ GitHub @A vs @B Compare" : "→ GitHub 双人履历 PK"}</a>
       </div>
     </article>
   </main>
