@@ -49,6 +49,7 @@ function classifyReferrer(refRaw) {
   if (r.includes("reddit.com")) return "reddit";
   if (r.includes("v2ex.com")) return "v2ex";
   if (r.includes("linux.do")) return "linux.do";
+  if (r.includes("dev.to")) return "dev.to";
   if (r.includes("ruanyifeng") || r.includes("weekly") || r.includes("ruanyf")) return "ruanyf-weekly";
   if (r.includes("hellogithub")) return "hellogithub";
   if (r.includes("t.co") || r.includes("x.com") || r.includes("twitter.com")) return "x-twitter";
@@ -162,6 +163,31 @@ async function fetchGithubSummary(username, env) {
   return summary;
 }
 
+function computeGithubAudit(gh) {
+  const repoPts = Math.min(30, gh.public_repos * 0.9);
+  const starPts = Math.min(38, Math.log10(gh.total_stars + 1) * 14);
+  const followerPts = Math.min(20, Math.log10(gh.followers + 1) * 9);
+  const seniorityPts = Math.min(11, Math.max(2, 2027 - (gh.created_year || 2024)));
+  const score = Math.max(32, Math.min(99, Math.round(repoPts + starPts + followerPts + seniorityPts)));
+  const tierCode = scoreToTier(score);
+  const axes = [
+    Math.min(99, Math.round(45 + starPts * 1.3)),
+    Math.min(98, Math.round(48 + repoPts * 1.5)),
+    Math.min(99, score),
+    Math.min(96, Math.round(42 + followerPts * 2.4)),
+    Math.min(99, Math.round(50 + seniorityPts * 4))
+  ];
+  return { score, tierCode, axes };
+}
+
+function formatCompactNum(n) {
+  const num = Number(n || 0);
+  if (num >= 1000000) return `${(num / 1000000).toFixed(1)}M`;
+  if (num >= 10000) return `${(num / 1000).toFixed(0)}k`;
+  if (num >= 1000) return `${(num / 1000).toFixed(1)}k`;
+  return String(num);
+}
+
 function renderGithubBadgeSvg(handle, tierCode, score, stars) {
   const tier = TIER_META[tierCode] || TIER_META.B_WRANGLER;
   const starStr = stars >= 1000 ? `${(stars / 1000).toFixed(1)}k` : String(stars);
@@ -177,6 +203,96 @@ function renderGithubBadgeSvg(handle, tierCode, score, stars) {
   <rect x="0.5" y="0.5" width="${totalW - 1}" height="23" fill="none" stroke="#161614" stroke-width="1"/>
   <text x="22" y="16" fill="#F5F2EB" font-family="Menlo,Consolas,monospace" font-size="10.5" font-weight="bold">AUTOHORSE</text>
   <text x="${leftW + 10}" y="16" fill="#161614" font-family="Menlo,Consolas,monospace" font-size="10.5" font-weight="bold">${escapeXml(rightText)}</text>
+</svg>`;
+}
+
+function renderGithubCardSvg(gh, tierCode, score, axes, theme = "paper") {
+  const tier = TIER_META[tierCode] || TIER_META.B_WRANGLER;
+  const isDark = theme === "dark";
+  const bg = isDark ? "#141413" : "#F5F2EB";
+  const ink = isDark ? "#F5F2EB" : "#161614";
+  const muted = isDark ? "#A8A29E" : "#57534E";
+  const ruleLight = isDark ? "#383632" : "#C8C1B4";
+  const cellBg = isDark ? "#1E1D1B" : "#EFECE3";
+  const accent = isDark ? "#EA4C2B" : "#DF3B1A";
+  const radarFill = isDark ? "rgba(234,76,43,0.22)" : "rgba(223,59,26,0.16)";
+
+  const login = String(gh.login || "developer");
+  const displayName = String(gh.name || login);
+  const safeAxes = Array.isArray(axes) && axes.length === 5 ? axes : [78, 74, 82, 70, 80];
+
+  const rcx = 409, rcy = 104, rad = 37;
+  const ringPolys = [0.35, 0.7, 1].map((scale) => {
+    const pts = [];
+    for (let i = 0; i < 5; i++) {
+      const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+      pts.push(`${(rcx + Math.cos(a) * rad * scale).toFixed(1)},${(rcy + Math.sin(a) * rad * scale).toFixed(1)}`);
+    }
+    return `<polygon points="${pts.join(" ")}" fill="none" stroke="${ruleLight}" stroke-width="0.75"/>`;
+  }).join("");
+
+  const axisSpokes = [0, 1, 2, 3, 4].map((i) => {
+    const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+    return `<line x1="${rcx}" y1="${rcy}" x2="${(rcx + Math.cos(a) * rad).toFixed(1)}" y2="${(rcy + Math.sin(a) * rad).toFixed(1)}" stroke="${ruleLight}" stroke-width="0.65"/>`;
+  }).join("");
+
+  const valPts = safeAxes.map((v, i) => {
+    const s = Math.max(0.16, Math.min(1, Number(v || 60) / 100));
+    const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+    return {
+      x: (rcx + Math.cos(a) * rad * s).toFixed(1),
+      y: (rcy + Math.sin(a) * rad * s).toFixed(1)
+    };
+  });
+  const dataPoly = `<polygon points="${valPts.map((p) => `${p.x},${p.y}`).join(" ")}" fill="${radarFill}" stroke="${ink}" stroke-width="1.6"/>`;
+  const dataDots = valPts.map((p) => `<circle cx="${p.x}" cy="${p.y}" r="2" fill="${accent}"/>`).join("");
+
+  const radarLabels = ["STARS", "REPOS", "INDEX", "REACH", "TENURE"].map((lbl, i) => {
+    const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+    const lx = (rcx + Math.cos(a) * (rad + 12)).toFixed(1);
+    const ly = (rcy + Math.sin(a) * (rad + 11) + 2.5).toFixed(1);
+    return `<text x="${lx}" y="${ly}" text-anchor="middle" fill="${muted}" font-family="Menlo,Consolas,monospace" font-size="6.8" font-weight="bold">${lbl}</text>`;
+  }).join("");
+
+  const cells = [
+    { k: "REPOS", v: formatCompactNum(gh.public_repos) },
+    { k: "STARS", v: formatCompactNum(gh.total_stars) },
+    { k: "FOLLOWERS", v: formatCompactNum(gh.followers) },
+    { k: "TOP LANG", v: String(gh.top_lang || "N/A").slice(0, 9) }
+  ].map((c, idx) => {
+    const cx = 18 + idx * 77;
+    return `<g>
+      <rect x="${cx}" y="88" width="73" height="48" fill="${cellBg}" stroke="${ruleLight}" stroke-width="0.75"/>
+      <text x="${cx + 6}" y="101" fill="${muted}" font-family="Menlo,Consolas,monospace" font-size="7.4" font-weight="bold">${c.k}</text>
+      <text x="${cx + 6}" y="124" fill="${ink}" font-family="Menlo,Consolas,monospace" font-size="13" font-weight="bold">${escapeXml(c.v)}</text>
+    </g>`;
+  }).join("");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195" role="img" aria-label="AutoHorse GitHub Spec Sheet: @${escapeXml(login)} (${score}/100)">
+  <rect width="495" height="195" fill="${bg}"/>
+  <rect x="6" y="6" width="483" height="183" fill="none" stroke="${ink}" stroke-width="2"/>
+  <rect x="10" y="10" width="475" height="175" fill="none" stroke="${ink}" stroke-width="0.75"/>
+  <rect x="18" y="17.5" width="8" height="8" fill="${accent}"/>
+  <text x="31" y="25" fill="${ink}" font-family="Menlo,Consolas,monospace" font-size="9.5" font-weight="bold" letter-spacing="0.4">AUTOHORSE.TOP // GITHUB SPEC-SHEET</text>
+  <text x="476" y="25" text-anchor="end" fill="${muted}" font-family="Menlo,Consolas,monospace" font-size="8.4">SN-2026-${escapeXml(login.slice(0, 12).toUpperCase())}</text>
+  <line x1="10" y1="35" x2="485" y2="35" stroke="${ink}" stroke-width="1.2"/>
+  <line x1="334" y1="35" x2="334" y2="167" stroke="${ruleLight}" stroke-width="0.75" stroke-dasharray="3,2"/>
+  <text x="18" y="58" fill="${ink}" font-family="Georgia,'Times New Roman',serif" font-size="18" font-weight="bold">@${escapeXml(login.slice(0, 17))}</text>
+  <text x="18" y="74" fill="${muted}" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="10.2">${escapeXml(displayName.slice(0, 22))} · ${escapeXml(tier.en)}</text>
+  <g transform="translate(271, 56) rotate(-3)">
+    <rect x="-51" y="-13" width="102" height="24" fill="none" stroke="${accent}" stroke-width="1.6"/>
+    <text x="0" y="3" text-anchor="middle" fill="${accent}" font-family="Menlo,Consolas,monospace" font-size="9.8" font-weight="bold">${escapeXml(tier.badge)} · ${score}</text>
+  </g>
+  ${cells}
+  <text x="18" y="154" fill="${muted}" font-family="Menlo,Consolas,monospace" font-size="7.8">EST. ${escapeXml(gh.created_year || 2024)} · INDEX ${score}/100 · RECLAIMED +${Math.round(score * 4.1)}H/YR</text>
+  ${ringPolys}
+  ${axisSpokes}
+  ${dataPoly}
+  ${dataDots}
+  ${radarLabels}
+  <line x1="10" y1="167" x2="485" y2="167" stroke="${ruleLight}" stroke-width="0.75"/>
+  <text x="18" y="179" fill="${muted}" font-family="Menlo,Consolas,monospace" font-size="8">CLOUDFLARE EDGE · ZERO RATE-LIMIT</text>
+  <text x="476" y="179" text-anchor="end" fill="${ink}" font-family="Menlo,Consolas,monospace" font-size="8.2" font-weight="bold">autohorse.top/u/${escapeXml(login.slice(0, 18))}</text>
 </svg>`;
 }
 
@@ -625,6 +741,64 @@ export default {
         const row = await env.DB.prepare("SELECT * FROM reports WHERE id = ?").bind(id).first();
         if (!row) return jsonResponse({ error: "not found" }, 404);
         return jsonResponse({ report: row });
+      }
+
+      if (pathname.startsWith("/api/card/")) {
+        const rawUser = decodeURIComponent(pathname.slice("/api/card/".length)).replace(/\.svg$/i, "").replace(/^@/, "").trim();
+        const theme = url.searchParams.get("theme") === "dark" ? "dark" : "paper";
+        const cardRef = (request.headers.get("Referer") || "").toLowerCase();
+        if (!cardRef.includes("autohorse.top")) {
+          ctx.waitUntil(
+            env.DB.prepare("INSERT INTO site_metrics (key, value) VALUES ('badge_renders', 1) ON CONFLICT(key) DO UPDATE SET value = value + 1")
+              .run()
+              .catch(() => {})
+          );
+        }
+
+        let gh = await fetchGithubSummary(rawUser, env);
+        let tierCode = "B_WRANGLER";
+        let score = 78;
+        let axes = [78, 74, 78, 70, 80];
+
+        if (gh) {
+          const audit = computeGithubAudit(gh);
+          score = audit.score;
+          tierCode = audit.tierCode;
+          axes = audit.axes;
+        } else {
+          const row = await env.DB.prepare("SELECT * FROM reports WHERE id = ?")
+            .bind(`gh-${rawUser.toLowerCase()}`)
+            .first();
+          if (row) {
+            tierCode = row.tier_code;
+            score = row.score;
+            try {
+              const p = JSON.parse(row.payload_json);
+              axes = p.axes || axes;
+              gh = {
+                login: row.handle || rawUser,
+                name: row.handle || rawUser,
+                public_repos: p.public_repos || 0,
+                total_stars: p.total_stars || 0,
+                followers: p.followers || 0,
+                top_lang: p.top_lang || "N/A",
+                created_year: 2024
+              };
+            } catch {}
+          }
+        }
+
+        if (!gh) {
+          gh = { login: rawUser || "developer", name: rawUser || "developer", public_repos: 0, total_stars: 0, followers: 0, top_lang: "N/A", created_year: 2024 };
+        }
+
+        const svg = renderGithubCardSvg(gh, tierCode, score, axes, theme);
+        return new Response(svg, {
+          headers: {
+            "Content-Type": "image/svg+xml; charset=utf-8",
+            "Cache-Control": "public, max-age=1800, s-maxage=1800"
+          }
+        });
       }
 
       if (pathname.startsWith("/api/badge/")) {

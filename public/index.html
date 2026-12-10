@@ -87,22 +87,30 @@
           <!-- Panel 1 (Default): GitHub Badge & VS Mode -->
           <div class="panel active" id="panel-github">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px dashed var(--rule-light);">
-              <span style="font-family:var(--mono);font-size:0.76rem;color:var(--ink-soft);">INSTANT README SPEC-PLATE · 免登录生成可嵌入 GitHub 主页的实时动态徽章</span>
+              <span style="font-family:var(--mono);font-size:0.76rem;color:var(--ink-soft);">INSTANT README SPEC-SHEET · 免登录生成可嵌入 GitHub 主页的全尺寸工单卡与极客徽章</span>
               <img src="/api/badge/torvalds.svg" alt="Badge Sample" style="height:22px;" />
             </div>
-            <div class="quiz-finish-box" style="margin-top:0;padding-top:0;border-top:none;">
-              <input type="text" id="gh-username" class="text-input" maxlength="39" data-i18n-placeholder="ghPlaceholder" placeholder="输入 GitHub 用户名（例：torvalds, yyx990803）" />
-              <button id="gh-submit-btn" class="primary-btn" type="button" data-i18n="ghBtn">调取开源履历并生成徽章 →</button>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;align-items:center;margin-bottom:14px;">
+              <div>
+                <div class="quiz-finish-box" style="margin-top:0;padding-top:0;border-top:none;flex-direction:column;align-items:stretch;gap:8px;">
+                  <input type="text" id="gh-username" class="text-input" maxlength="39" data-i18n-placeholder="ghPlaceholder" placeholder="输入 GitHub 用户名（例：torvalds, yyx990803）" />
+                  <button id="gh-submit-btn" class="primary-btn" type="button" data-i18n="ghBtn">调取开源履历并生成工单卡 →</button>
+                </div>
+                <div class="quick-demos" style="margin-top:10px;">
+                  <span data-i18n="ghTryLabel">样本速查：</span>
+                  <button type="button" class="nav-btn gh-demo" data-user="torvalds">torvalds</button>
+                  <button type="button" class="nav-btn gh-demo" data-user="yyx990803">yyx990803</button>
+                  <button type="button" class="nav-btn gh-demo" data-user="sindresorhus">sindresorhus</button>
+                  <button type="button" class="nav-btn gh-demo" data-user="karpathy">karpathy</button>
+                  <button type="button" class="nav-btn gh-demo" data-user="antfu">antfu</button>
+                </div>
+              </div>
+              <div style="text-align:center;background:var(--paper-warm,#EFECE3);padding:10px;border:1px solid var(--rule-light);">
+                <img src="/api/card/torvalds.svg" alt="GitHub Spec-Sheet Card Preview" style="width:100%;max-width:440px;height:auto;display:block;margin:0 auto;" />
+                <div style="font-family:var(--mono);font-size:0.68rem;color:var(--ink-muted);margin-top:5px;">LIVE README SVG · 495×195 · PAPER &amp; DARK THEMES</div>
+              </div>
             </div>
-            <div class="quick-demos">
-              <span data-i18n="ghTryLabel">样本速查：</span>
-              <button type="button" class="nav-btn gh-demo" data-user="torvalds">torvalds</button>
-              <button type="button" class="nav-btn gh-demo" data-user="yyx990803">yyx990803</button>
-              <button type="button" class="nav-btn gh-demo" data-user="sindresorhus">sindresorhus</button>
-              <button type="button" class="nav-btn gh-demo" data-user="karpathy">karpathy</button>
-              <button type="button" class="nav-btn gh-demo" data-user="antfu">antfu</button>
-            </div>
-            <div style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--rule-light);">
+            <div style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule-light);">
               <div style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);margin-bottom:8px;">VS MODE · 双人开源履历同屏对比（生成可分享 PK 短链）：</div>
               <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
                 <input type="text" id="vs-user-a" class="text-input" style="min-width:130px;padding:8px 10px;font-size:0.85rem;" maxlength="39" placeholder="GitHub ID A (例: yyx990803)" />

@@ -293,6 +293,9 @@ function renderReportCard(rep) {
 
   let ghBlock = "";
   if (rep.mode === "github") {
+    const encHandle = encodeURIComponent(rep.handle);
+    const cardPaperMd = `[![AutoHorse Spec Sheet](${window.location.origin}/api/card/${rep.handle}.svg)](${window.location.origin}/u/${rep.handle})`;
+    const cardDarkMd = `[![AutoHorse Spec Sheet](${window.location.origin}/api/card/${rep.handle}.svg?theme=dark)](${window.location.origin}/u/${rep.handle})`;
     const badgeMd = `[![AutoHorse](${window.location.origin}/api/badge/${rep.handle}.svg)](${window.location.origin}/u/${rep.handle})`;
     ghBlock = `
       <div class="gh-metrics">
@@ -302,8 +305,20 @@ function renderReportCard(rep) {
         <div class="gh-metric"><span>FOLLOW</span><strong>${(payload.followers ?? 0).toLocaleString()}</strong></div>
       </div>
       <div class="badge-embed-box">
-        <div style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);margin-bottom:6px;">${t("badgeCopyLabel")}</div>
-        <img src="/api/badge/${encodeURIComponent(rep.handle)}.svg" alt="GitHub Spec Badge" style="height:26px;" />
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+          <span style="font-family:var(--mono);font-size:0.74rem;font-weight:700;color:var(--ink);">01 · FULL README SPEC-SHEET CARD (495×195 SVG)</span>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="nav-btn" id="theme-paper-btn" data-md="${escapeAttr(cardPaperMd)}" data-src="/api/card/${encHandle}.svg" style="padding:3px 8px;font-size:0.7rem;background:#161614;color:#F5F2EB;">PAPER</button>
+            <button type="button" class="nav-btn" id="theme-dark-btn" data-md="${escapeAttr(cardDarkMd)}" data-src="/api/card/${encHandle}.svg?theme=dark" style="padding:3px 8px;font-size:0.7rem;">DARK</button>
+          </div>
+        </div>
+        <img id="gh-card-svg-preview" src="/api/card/${encHandle}.svg" alt="GitHub Spec-Sheet Card" style="width:100%;max-width:460px;height:auto;display:block;margin-bottom:8px;border:1px solid var(--rule-light);" />
+        <div class="badge-code-row" style="margin-bottom:12px;">
+          <input type="text" readonly value="${escapeAttr(cardPaperMd)}" id="card-md-input" />
+          <button type="button" class="primary-btn" id="copy-card-btn" style="padding:7px 12px;font-size:0.74rem;">${t("copyMarkdown")}</button>
+        </div>
+        <div style="font-family:var(--mono);font-size:0.72rem;color:var(--ink-muted);margin-bottom:6px;padding-top:8px;border-top:1px dashed var(--rule-light);">02 · COMPACT PILL BADGE (24PX)</div>
+        <img src="/api/badge/${encHandle}.svg" alt="GitHub Spec Badge" style="height:24px;margin-bottom:6px;display:block;" />
         <div class="badge-code-row">
           <input type="text" readonly value="${escapeAttr(badgeMd)}" id="badge-md-input" />
           <button type="button" class="nav-btn" id="copy-badge-btn">${t("copyMarkdown")}</button>
@@ -364,6 +379,29 @@ function renderReportCard(rep) {
   `;
 
   container.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+  const copyCardBtn = document.getElementById("copy-card-btn");
+  if (copyCardBtn) {
+    copyCardBtn.addEventListener("click", () => {
+      navigator.clipboard.writeText(document.getElementById("card-md-input").value);
+      showToast(t("copied"));
+    });
+  }
+
+  const paperBtn = document.getElementById("theme-paper-btn");
+  const darkBtn = document.getElementById("theme-dark-btn");
+  if (paperBtn && darkBtn) {
+    const switchCardTheme = (activeBtn, inactiveBtn) => {
+      document.getElementById("gh-card-svg-preview").src = activeBtn.getAttribute("data-src");
+      document.getElementById("card-md-input").value = activeBtn.getAttribute("data-md");
+      activeBtn.style.background = "#161614";
+      activeBtn.style.color = "#F5F2EB";
+      inactiveBtn.style.background = "transparent";
+      inactiveBtn.style.color = "var(--ink)";
+    };
+    paperBtn.addEventListener("click", () => switchCardTheme(paperBtn, darkBtn));
+    darkBtn.addEventListener("click", () => switchCardTheme(darkBtn, paperBtn));
+  }
 
   const copyBadgeBtn = document.getElementById("copy-badge-btn");
   if (copyBadgeBtn) {

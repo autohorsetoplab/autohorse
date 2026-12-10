@@ -19,9 +19,41 @@ Built in public as an open **14-Day 0 -> 10,000 Visits Experiment** — live fir
 
 ---
 
-## Live GitHub Profile Spec-Plate Badge (Zero Signup)
+## Live GitHub Profile Spec-Sheet Card & Badge (Zero Signup, Zero Rate-Limits)
 
-Embed a flat industrial SVG spec-plate in your GitHub Profile `README.md` by replacing `YOUR_GITHUB_USERNAME`:
+Embed a **495×195 Swiss Spec-Sheet SVG Card** (with live 5-axis ink radar chart, edge-cached on Cloudflare Workers) or a compact 24px badge in your GitHub Profile `README.md` by replacing `YOUR_GITHUB_USERNAME`:
+
+<p align="center">
+  <a href="https://autohorse.top/u/torvalds">
+    <img src="https://autohorse.top/api/card/torvalds.svg" width="480" alt="AutoHorse Spec-Sheet Card (Paper)" />
+  </a>
+  <a href="https://autohorse.top/u/yyx990803">
+    <img src="https://autohorse.top/api/card/yyx990803.svg?theme=dark" width="480" alt="AutoHorse Spec-Sheet Card (Dark)" />
+  </a>
+</p>
+
+### 1. Full Spec-Sheet Card (`495×195` — Paper or Dark Theme)
+
+```markdown
+<!-- Archival Paper Theme (Default) -->
+[![AutoHorse Spec Sheet](https://autohorse.top/api/card/YOUR_GITHUB_USERNAME.svg)](https://autohorse.top/u/YOUR_GITHUB_USERNAME)
+
+<!-- Carbon Dark Theme -->
+[![AutoHorse Spec Sheet](https://autohorse.top/api/card/YOUR_GITHUB_USERNAME.svg?theme=dark)](https://autohorse.top/u/YOUR_GITHUB_USERNAME)
+```
+
+### 2. Auto-Adaptive GitHub Light / Dark Mode (`<picture>`)
+
+```html
+<a href="https://autohorse.top/u/YOUR_GITHUB_USERNAME">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://autohorse.top/api/card/YOUR_GITHUB_USERNAME.svg?theme=dark" />
+    <img alt="AutoHorse GitHub Spec Sheet" src="https://autohorse.top/api/card/YOUR_GITHUB_USERNAME.svg" width="495" height="195" />
+  </picture>
+</a>
+```
+
+### 3. Compact 24px Spec-Plate Badge
 
 ```markdown
 [![AutoHorse Audit](https://autohorse.top/api/badge/YOUR_GITHUB_USERNAME.svg)](https://autohorse.top/u/YOUR_GITHUB_USERNAME)
