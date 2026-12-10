@@ -614,12 +614,12 @@ function renderGuideSsrPage(guide, isEn = false) {
         <div style="font-family:var(--mono);font-size:0.78rem;font-weight:700;margin-bottom:10px;">
           ${isEn ? "5-FIELD CRON BUILDER (MIN · HOUR · DAY · MONTH · WEEKDAY)" : "5 位 CRON 表达式实时拼接器（分 · 时 · 日 · 月 · 周）"}
         </div>
-        <div style="display:grid;grid-template-columns:repeat(5,minmax(52px,1fr));gap:8px;margin-bottom:12px;">
-          <div><label style="font-family:var(--mono);font-size:0.7rem;color:#57534E;">MIN (0-59)</label><input id="cr-m" class="text-input" value="0" oninput="window._uCron()" /></div>
-          <div><label style="font-family:var(--mono);font-size:0.7rem;color:#57534E;">HOUR (0-23)</label><input id="cr-h" class="text-input" value="9" oninput="window._uCron()" /></div>
-          <div><label style="font-family:var(--mono);font-size:0.7rem;color:#57534E;">DOM (1-31)</label><input id="cr-dom" class="text-input" value="*" oninput="window._uCron()" /></div>
-          <div><label style="font-family:var(--mono);font-size:0.7rem;color:#57534E;">MON (1-12)</label><input id="cr-mon" class="text-input" value="*" oninput="window._uCron()" /></div>
-          <div><label style="font-family:var(--mono);font-size:0.7rem;color:#57534E;">DOW (0-6)</label><input id="cr-dow" class="text-input" value="1-5" oninput="window._uCron()" /></div>
+        <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:12px;">
+          <div><label style="font-family:var(--mono);font-size:0.7rem;color:#57534E;">MIN (0-59)</label><input id="cr-m" class="text-input" style="min-width:0;width:100%;" value="0" oninput="window._uCron()" /></div>
+          <div><label style="font-family:var(--mono);font-size:0.7rem;color:#57534E;">HOUR (0-23)</label><input id="cr-h" class="text-input" style="min-width:0;width:100%;" value="9" oninput="window._uCron()" /></div>
+          <div><label style="font-family:var(--mono);font-size:0.7rem;color:#57534E;">DOM (1-31)</label><input id="cr-dom" class="text-input" style="min-width:0;width:100%;" value="*" oninput="window._uCron()" /></div>
+          <div><label style="font-family:var(--mono);font-size:0.7rem;color:#57534E;">MON (1-12)</label><input id="cr-mon" class="text-input" style="min-width:0;width:100%;" value="*" oninput="window._uCron()" /></div>
+          <div><label style="font-family:var(--mono);font-size:0.7rem;color:#57534E;">DOW (0-6)</label><input id="cr-dow" class="text-input" style="min-width:0;width:100%;" value="1-5" oninput="window._uCron()" /></div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
           <button type="button" class="nav-btn" onclick="window._setCron('0','*','*','*','*')">Hourly (0 * * * *)</button>
@@ -854,22 +854,35 @@ async function submitIndexNowUrls(env) {
     .all()
     .catch(() => ({ results: [] }));
   const urlList = getAllCanonicalUrls(recent.results || []);
-  const resp = await fetch("https://api.indexnow.org/indexnow", {
+  const nowMin = Math.floor(Date.now() / 60000);
+  await env.DB.prepare(
+    "INSERT INTO site_metrics (key, value) VALUES ('indexnow_last_min', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value"
+  ).bind(nowMin).run().catch(() => {});
+
+  const payload = JSON.stringify({
+    host: "autohorse.top",
+    key: INDEXNOW_KEY,
+    keyLocation: `https://autohorse.top/${INDEXNOW_KEY}.txt`,
+    urlList
+  });
+  let resp = await fetch("https://www.bing.com/indexnow", {
     method: "POST",
     headers: { "Content-Type": "application/json; charset=utf-8" },
-    body: JSON.stringify({
-      host: "autohorse.top",
-      key: INDEXNOW_KEY,
-      keyLocation: `https://autohorse.top/${INDEXNOW_KEY}.txt`,
-      urlList
-    })
+    body: payload
   });
+  if (resp.status === 429) {
+    resp = await fetch("https://yandex.com/indexnow", {
+      method: "POST",
+      headers: { "Content-Type": "application/json; charset=utf-8" },
+      body: payload
+    });
+  }
   if (resp.ok || resp.status === 202) {
     await env.DB.prepare(
       "INSERT INTO site_metrics (key, value) VALUES ('indexnow_url_count', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value"
     ).bind(urlList.length).run().catch(() => {});
   }
-  return { ok: resp.ok, status: resp.status, submitted: urlList.length };
+  return { ok: resp.ok || resp.status === 202, status: resp.status, submitted: urlList.length };
 }
 
 export default {
@@ -1036,7 +1049,8 @@ export default {
         }
 
         const expectedUrls = getAllCanonicalUrls(recentRes.results || []).length;
-        if ((metricMap.indexnow_url_count || 0) < expectedUrls) {
+        const nowMin = Math.floor(Date.now() / 60000);
+        if ((metricMap.indexnow_url_count || 0) < expectedUrls && (nowMin - (metricMap.indexnow_last_min || 0)) >= 360) {
           ctx.waitUntil(submitIndexNowUrls(env).catch(() => {}));
         }
 
