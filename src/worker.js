@@ -449,11 +449,216 @@ function renderToolSsrPage(tool, idx, votes, related, isEn = false) {
 </html>`;
 }
 
+const GUIDE_PAGES = [
+  {
+    slug: "github-readme-stats-alternative",
+    badge: "ZERO RATE-LIMIT SVG",
+    zhTitle: "免限流 GitHub 个人主页动态卡片生成器（支持亮/暗双主题 SVG）",
+    enTitle: "Zero Rate-Limit GitHub Profile README SVG Card (Paper & Dark Themes)",
+    zhDesc: "解决公共实例频繁 403 限流与白屏问题：基于 Cloudflare Workers 边缘缓存 + D1 兜底，免注册一键生成 495×195 瑞士工单风五维雷达图 GitHub README 动态卡片。",
+    enDesc: "Tired of broken images and GitHub API 403 rate-limits on public README stats instances? Mint a 495×195 Swiss spec-sheet SVG card with 5-axis radar chart, edge-cached on Cloudflare Workers + D1.",
+    kind: "card"
+  },
+  {
+    slug: "xkcd-1205-automation-calculator",
+    badge: "XKCD #1205 MATRIX",
+    zhTitle: "XKCD 1205 自动化脚本回本周期速查表与在线计算器",
+    enTitle: "Interactive XKCD #1205 Calculator — Is It Worth the Time to Automate?",
+    zhDesc: "写脚本省时间还是浪费时间？对照经典 XKCD 1205 频次矩阵，输入每周重复次数与单次手工耗时，精确测算年净省工时、折合 8 小时工作日数与回本周期。",
+    enDesc: "Before spending an afternoon scripting a recurring chore, check the exact break-even week, annual net hours saved, and 8-hour workdays reclaimed based on XKCD #1205.",
+    kind: "roi"
+  },
+  {
+    slug: "github-profile-vs-compare",
+    badge: "HEAD-TO-HEAD PK",
+    zhTitle: "GitHub 开发者开源履历双人同屏对比工具 (@userA vs @userB)",
+    enTitle: "Compare Two GitHub Profiles Side-by-Side (@userA vs @userB Spec Sheet)",
+    zhDesc: "输入任意两个 GitHub 用户名，同屏核验公开仓库数、累计 Star 总数、关注者与常用编程语言，生成永久可分享的双人 PK 短链。",
+    enDesc: "Compare any two GitHub developers head-to-head across public repositories, total stars, followers, primary language, and leverage index with a shareable /vs/A/B permalink.",
+    kind: "vs"
+  }
+];
+
+function renderGuideSsrPage(guide, isEn = false) {
+  const zhUrl = `https://autohorse.top/guides/${guide.slug}`;
+  const enUrl = `https://autohorse.top/en/guides/${guide.slug}`;
+  const canonical = isEn ? enUrl : zhUrl;
+  const title = `${isEn ? guide.enTitle : guide.zhTitle} | AutoHorse`;
+  const desc = isEn ? guide.enDesc : guide.zhDesc;
+
+  let interactiveWidget = "";
+  if (guide.kind === "card") {
+    interactiveWidget = `
+      <div style="margin:22px 0;padding:20px;background:#fff;border:1.5px solid #161614;">
+        <div style="font-family:var(--mono);font-size:0.78rem;font-weight:700;margin-bottom:10px;">
+          ${isEn ? "INSTANT SVG CARD GENERATOR · TYPE YOUR GITHUB USERNAME" : "在线实时生成 · 输入 GitHub 用户名即时预览"}
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+          <input id="g-user" type="text" class="text-input" value="torvalds" maxlength="39" style="max-width:260px;" placeholder="GitHub username" />
+          <button type="button" class="primary-btn" onclick="const u=document.getElementById('g-user').value.trim().replace(/^@/,'')||'torvalds';document.getElementById('g-p').src='/api/card/'+encodeURIComponent(u)+'.svg';document.getElementById('g-d').src='/api/card/'+encodeURIComponent(u)+'.svg?theme=dark';document.getElementById('g-md').textContent='[![AutoHorse Spec Sheet](https://autohorse.top/api/card/'+u+'.svg)](https://autohorse.top/u/'+u+')';">${isEn ? "Preview My Card →" : "生成我的动态卡片 →"}</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-bottom:14px;">
+          <div>
+            <div style="font-family:var(--mono);font-size:0.7rem;color:#57534E;margin-bottom:4px;">PAPER THEME (DEFAULT)</div>
+            <img id="g-p" src="/api/card/torvalds.svg" alt="Paper GitHub Spec-Sheet Card" style="width:100%;height:auto;border:1px solid #C8C1B4;" />
+          </div>
+          <div>
+            <div style="font-family:var(--mono);font-size:0.7rem;color:#57534E;margin-bottom:4px;">DARK THEME (?theme=dark)</div>
+            <img id="g-d" src="/api/card/torvalds.svg?theme=dark" alt="Dark GitHub Spec-Sheet Card" style="width:100%;height:auto;border:1px solid #161614;" />
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-family:var(--mono);font-size:0.74rem;">
+          <strong>MARKDOWN SNIPPET</strong>
+          <button type="button" class="nav-btn" onclick="navigator.clipboard.writeText(document.getElementById('g-md').textContent).then(()=>{this.textContent='COPIED ✓'})">${isEn ? "COPY MARKDOWN" : "复制 Markdown"}</button>
+        </div>
+        <pre id="g-md" style="padding:10px;background:#F5F2EB;border:1px solid #C8C1B4;font-family:var(--mono);font-size:0.8rem;overflow-x:auto;">[![AutoHorse Spec Sheet](https://autohorse.top/api/card/torvalds.svg)](https://autohorse.top/u/torvalds)</pre>
+      </div>
+      <div style="margin:22px 0;">
+        <h2 style="font-family:var(--serif);font-size:1.25rem;margin-bottom:10px;">${isEn ? "Why Edge-Cached Spec Cards Don't Break" : "为什么边缘缓存架构不会频繁限流裂图？"}</h2>
+        <p style="font-size:0.95rem;line-height:1.7;color:#333;">${isEn
+          ? "Traditional serverless badge endpoints query the GitHub REST API from a cold function on every uncached README view, quickly exhausting shared rate-limits. AutoHorse caches verified summaries at Cloudflare's edge (caches.default) and persists computed snapshots in Cloudflare D1 SQLite — serving crisp 495×195 inline SVGs in under 25ms globally."
+          : "传统公共统计卡片每次冷启动直接请求 GitHub 接口，高峰期极易触发小时级限流导致 README 图标裂开。AutoHorse 采用 Cloudflare 全球边缘缓存（caches.default）配合 D1 SQLite 快照兜底，即使上游偶发抖动也能在 25ms 内稳定返回高清内联 SVG。"}</p>
+      </div>
+    `;
+  } else if (guide.kind === "roi") {
+    interactiveWidget = `
+      <div style="margin:22px 0;padding:20px;background:#fff;border:1.5px solid #161614;overflow-x:auto;">
+        <div style="font-family:var(--mono);font-size:0.78rem;font-weight:700;margin-bottom:10px;">
+          ${isEn ? "ANNUAL HOURS RECLAIMED MATRIX (1 YEAR · 52 WEEKS)" : "年度累计节省工时速查矩阵（按 1 年 52 周实算）"}
+        </div>
+        <table style="width:100%;border-collapse:collapse;font-family:var(--mono);font-size:0.8rem;text-align:left;">
+          <thead>
+            <tr style="border-bottom:2px solid #161614;background:#F5F2EB;">
+              <th style="padding:8px;">${isEn ? "Frequency \\ Time Saved" : "发生频次 \\ 单次省时"}</th>
+              <th style="padding:8px;">5 min</th>
+              <th style="padding:8px;">15 min</th>
+              <th style="padding:8px;">30 min</th>
+              <th style="padding:8px;">60 min</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid #E2DDD2;"><td style="padding:8px;font-weight:700;">5x / day (Workdays)</td><td style="padding:8px;">108 h/yr (13.5d)</td><td style="padding:8px;">325 h/yr (40.6d)</td><td style="padding:8px;">650 h/yr (81.2d)</td><td style="padding:8px;">1,300 h/yr</td></tr>
+            <tr style="border-bottom:1px solid #E2DDD2;"><td style="padding:8px;font-weight:700;">Daily (5x / wk)</td><td style="padding:8px;">21.7 h/yr (2.7d)</td><td style="padding:8px;">65 h/yr (8.1d)</td><td style="padding:8px;">130 h/yr (16.2d)</td><td style="padding:8px;">260 h/yr (32.5d)</td></tr>
+            <tr style="border-bottom:1px solid #E2DDD2;"><td style="padding:8px;font-weight:700;">2x / week</td><td style="padding:8px;">8.7 h/yr (1.1d)</td><td style="padding:8px;">26 h/yr (3.2d)</td><td style="padding:8px;">52 h/yr (6.5d)</td><td style="padding:8px;">104 h/yr (13d)</td></tr>
+            <tr><td style="padding:8px;font-weight:700;">Weekly (1x / wk)</td><td style="padding:8px;">4.3 h/yr</td><td style="padding:8px;">13 h/yr (1.6d)</td><td style="padding:8px;">26 h/yr (3.2d)</td><td style="padding:8px;">52 h/yr (6.5d)</td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top:16px;">
+          <a href="${isEn ? "/en" : "/"}" class="primary-btn">${isEn ? "Open Interactive Slider Calculator →" : "打开交互式滑块计算器测算回本周期 →"}</a>
+        </div>
+      </div>
+    `;
+  } else {
+    interactiveWidget = `
+      <div style="margin:22px 0;padding:20px;background:#fff;border:1.5px solid #161614;">
+        <div style="font-family:var(--mono);font-size:0.78rem;font-weight:700;margin-bottom:10px;">
+          ${isEn ? "LAUNCH HEAD-TO-HEAD COMPARISON" : "输入双人 GitHub ID 生成同屏对比单"}
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:16px;">
+          <input id="v-a" type="text" class="text-input" value="yyx990803" style="max-width:180px;" />
+          <strong style="font-family:var(--mono);color:#DF3B1A;">VS</strong>
+          <input id="v-b" type="text" class="text-input" value="antfu" style="max-width:180px;" />
+          <button type="button" class="primary-btn" onclick="location.href='/vs/'+encodeURIComponent(document.getElementById('v-a').value.trim()||'yyx990803')+'/'+encodeURIComponent(document.getElementById('v-b').value.trim()||'antfu')">${isEn ? "Compare Profiles →" : "生成同屏对比单 →"}</button>
+        </div>
+        <div style="font-family:var(--mono);font-size:0.76rem;color:#57534E;margin-bottom:8px;">${isEn ? "SAMPLE MATCHUPS:" : "热门样本直达："}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="/vs/torvalds/yyx990803" class="nav-btn">@torvalds vs @yyx990803</a>
+          <a href="/vs/sindresorhus/antfu" class="nav-btn">@sindresorhus vs @antfu</a>
+          <a href="/vs/karpathy/shadcn" class="nav-btn">@karpathy vs @shadcn</a>
+          <a href="/vs/gaearon/tj" class="nav-btn">@gaearon vs @tj</a>
+        </div>
+      </div>
+    `;
+  }
+
+  const otherGuides = GUIDE_PAGES.filter((g) => g.slug !== guide.slug).map((g) => `
+    <a href="${isEn ? `/en/guides/${g.slug}` : `/guides/${g.slug}`}" class="prescribed-item">
+      <strong style="display:block;font-family:var(--mono);font-size:0.78rem;margin-bottom:4px;">[${escapeXml(g.badge)}]</strong>
+      <span style="color:var(--ink);">${escapeXml(isEn ? g.enTitle : g.zhTitle)}</span>
+    </a>
+  `).join("");
+
+  const jsonLd = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: isEn ? guide.enTitle : guide.zhTitle,
+    applicationCategory: "DeveloperApplication",
+    operatingSystem: "All",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    description: desc,
+    url: canonical
+  });
+
+  return `<!DOCTYPE html>
+<html lang="${isEn ? "en" : "zh-CN"}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeXml(title)}</title>
+  <meta name="description" content="${escapeXml(desc)}" />
+  <link rel="canonical" href="${escapeXml(canonical)}" />
+  <link rel="alternate" hreflang="zh-CN" href="${escapeXml(zhUrl)}" />
+  <link rel="alternate" hreflang="en" href="${escapeXml(enUrl)}" />
+  <link rel="alternate" hreflang="x-default" href="${escapeXml(enUrl)}" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="${escapeXml(title)}" />
+  <meta property="og:description" content="${escapeXml(desc)}" />
+  <meta property="og:url" content="${escapeXml(canonical)}" />
+  <meta property="og:image" content="https://autohorse.top/api/og/default.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">${jsonLd}</script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <div class="brand-lockup">
+        <a href="${isEn ? "/en" : "/"}" class="brand-wordmark"><span class="brand-mark-dot"></span>AUTOHORSE.TOP</a>
+        <span class="issue-meta">FIELD GUIDE · ${escapeXml(guide.badge)}</span>
+      </div>
+      <div class="masthead-right">
+        <a href="${isEn ? zhUrl : enUrl}" class="nav-btn">${isEn ? "中文" : "EN"}</a>
+        <a href="${isEn ? "/en#arsenal" : "/#arsenal"}" class="nav-btn">24 TOOLS</a>
+        <a href="${isEn ? "/en" : "/"}" class="nav-btn">WORKBENCH →</a>
+      </div>
+    </div>
+  </header>
+  <main class="container" style="padding-top:36px;padding-bottom:48px;">
+    <article class="workbench" style="padding:28px;max-width:880px;">
+      <div style="font-family:var(--mono);font-size:0.75rem;color:#DF3B1A;font-weight:700;margin-bottom:8px;">[${escapeXml(guide.badge)}] · MIT OPEN SOURCE</div>
+      <h1 style="font-family:var(--serif);font-size:clamp(1.65rem,3vw,2.25rem);margin-bottom:12px;">${escapeXml(isEn ? guide.enTitle : guide.zhTitle)}</h1>
+      <p style="font-size:1rem;line-height:1.7;color:#3A3834;">${escapeXml(desc)}</p>
+      ${interactiveWidget}
+      <div class="prescribed-box" style="margin-top:24px;">
+        <strong style="font-family:var(--mono);font-size:0.78rem;">${isEn ? "MORE DEVELOPER UTILITIES:" : "更多开发者实用工具："}</strong>
+        <div class="prescribed-list" style="margin-top:10px;">${otherGuides}</div>
+      </div>
+    </article>
+  </main>
+  <footer class="container">
+    <div><strong>AUTOHORSE.TOP</strong> · MIT Open Source · Cloudflare Workers + D1 SQLite</div>
+    <div><a href="https://github.com/autohorsetoplab/autohorse" style="text-decoration:underline;">GitHub</a> · <a href="/sitemap.xml" style="text-decoration:underline;">Sitemap</a></div>
+  </footer>
+  <script>
+    fetch("/api/pulse", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ path: location.pathname, ref: document.referrer || new URLSearchParams(location.search).get("utm_source") || "direct" })
+    }).catch(() => {});
+  </script>
+</body>
+</html>`;
+}
+
 function getAllCanonicalUrls(recentRows = []) {
   const urls = [
     "https://autohorse.top/",
     "https://autohorse.top/en"
   ];
+  for (const g of GUIDE_PAGES) {
+    urls.push(`https://autohorse.top/guides/${g.slug}`);
+    urls.push(`https://autohorse.top/en/guides/${g.slug}`);
+  }
   for (const t of ARSENAL_TOOLS) {
     urls.push(`https://autohorse.top/tools/${encodeURIComponent(t.id)}`);
     urls.push(`https://autohorse.top/en/tools/${encodeURIComponent(t.id)}`);
@@ -532,11 +737,27 @@ export default {
         let html = await assetResp.text();
         html = html
           .replace('<html lang="zh-CN">', '<html lang="en">')
-          .replace(/<title>.*?<\/title>/, "<title>AutoHorse — GitHub README Spec Badge, XKCD 1205 ROI Calc &amp; 24 Free Automation Tools</title>")
-          .replace(/property="og:title" content="[^"]*"/, 'property="og:title" content="AutoHorse — Stop Pulling the Cart. Put Repetitive Work in a Script."')
-          .replace(/property="og:description" content="[^"]*"/, 'property="og:description" content="Mint a live flat-square GitHub README SVG badge, run a 30s workflow audit, and explore 24 free open-source automation tools."')
+          .replace(/<title>.*?<\/title>/, "<title>AutoHorse — GitHub README Spec-Sheet SVG Card, XKCD 1205 ROI Calc &amp; 24 Free Automation Tools</title>")
+          .replace(/property="og:title" content="[^"]*"/, 'property="og:title" content="AutoHorse — Swiss Spec-Sheet GitHub README Card &amp; Free Automation Index"')
+          .replace(/property="og:description" content="[^"]*"/, 'property="og:description" content="Mint a 495x195 Swiss spec-sheet SVG card (paper &amp; dark themes) for your GitHub README, calculate XKCD 1205 ROI, and explore 24 free open-source tools."')
           .replace('<script type="module" src="/app.js"></script>', '<script>localStorage.setItem("ah_lang","en");</script><script type="module" src="/app.js"></script>');
         return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=600" } });
+      }
+
+      if (pathname.startsWith("/guides/") || pathname.startsWith("/en/guides/")) {
+        const isEn = pathname.startsWith("/en/guides/");
+        const prefix = isEn ? "/en/guides/" : "/guides/";
+        const slug = decodeURIComponent(pathname.slice(prefix.length).split("/")[0] || "");
+        const guide = GUIDE_PAGES.find((g) => g.slug === slug);
+        if (!guide) {
+          return Response.redirect(isEn ? "https://autohorse.top/en" : "https://autohorse.top/", 302);
+        }
+        return new Response(renderGuideSsrPage(guide, isEn), {
+          headers: {
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "public, max-age=600"
+          }
+        });
       }
 
       if (pathname.startsWith("/tools/") || pathname.startsWith("/en/tools/")) {
@@ -571,10 +792,12 @@ export default {
         const country = request.cf?.country || "XX";
         const refKey = `ref:${classifyReferrer(body.ref)}`;
         const rawPath = String(body.path || "/");
-        const pathBucket = rawPath.startsWith("/tools/") ? "path:/tools/*"
+        const pathBucket = (rawPath.startsWith("/tools/") || rawPath.startsWith("/en/tools/")) ? "path:/tools/*"
+          : (rawPath.startsWith("/guides/") || rawPath.startsWith("/en/guides/")) ? "path:/guides/*"
           : rawPath.startsWith("/u/") ? "path:/u/*"
           : rawPath.startsWith("/vs/") ? "path:/vs/*"
           : rawPath.startsWith("/r/") ? "path:/r/*"
+          : (rawPath === "/en" || rawPath === "/en/") ? "path:/en"
           : "path:/";
         const visitorHash = await sha256Short(`${day}|${ip}|${ua}|autohorse-salt`);
 
