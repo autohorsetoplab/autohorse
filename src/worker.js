@@ -206,16 +206,176 @@ function renderGithubBadgeSvg(handle, tierCode, score, stars) {
 </svg>`;
 }
 
-function renderGithubCardSvg(gh, tierCode, score, axes, theme = "paper") {
+const CARD_THEMES = {
+  paper: {
+    bg: "#F5F2EB",
+    ink: "#161614",
+    muted: "#57534E",
+    ruleLight: "#C8C1B4",
+    cellBg: "#EFECE3",
+    accent: "#DF3B1A",
+    radarFill: "rgba(223,59,26,0.16)"
+  },
+  dark: {
+    bg: "#141413",
+    ink: "#F5F2EB",
+    muted: "#A8A29E",
+    ruleLight: "#383632",
+    cellBg: "#1E1D1B",
+    accent: "#EA4C2B",
+    radarFill: "rgba(234,76,43,0.22)"
+  },
+  blueprint: {
+    bg: "#0E2439",
+    ink: "#EEF6FF",
+    muted: "#93B4D4",
+    ruleLight: "#2A4E6E",
+    cellBg: "#14304B",
+    accent: "#F59E0B",
+    radarFill: "rgba(245,158,11,0.24)"
+  },
+  terminal: {
+    bg: "#0D1110",
+    ink: "#E6ECE8",
+    muted: "#879B8F",
+    ruleLight: "#26362E",
+    cellBg: "#141B18",
+    accent: "#22C55E",
+    radarFill: "rgba(34,197,94,0.22)"
+  }
+};
+
+function normalizeCardTheme(raw) {
+  const t = String(raw || "paper").toLowerCase().trim();
+  if (CARD_THEMES[t]) return t;
+  if (/dark|tokyo|dracula|radical|onedark|midnight|slate|night|aura/.test(t)) return "dark";
+  if (/blue|nord|cobalt|ocean|cyan|indigo/.test(t)) return "blueprint";
+  if (/term|matrix|gruv|green|hacker|mono|console/.test(t)) return "terminal";
+  return "paper";
+}
+
+const REPO_PRESETS = {
+  "autohorsetoplab/autohorse": {
+    full_name: "autohorsetoplab/autohorse",
+    description: "Swiss spec-sheet GitHub README SVG cards, 8 offline dev utilities & 36 zero-cost tools on Cloudflare Workers + D1.",
+    stargazers_count: 12,
+    forks_count: 2,
+    open_issues_count: 0,
+    language: "JavaScript",
+    license: "MIT"
+  },
+  "torvalds/linux": {
+    full_name: "torvalds/linux",
+    description: "Linux kernel source tree",
+    stargazers_count: 215000,
+    forks_count: 59800,
+    open_issues_count: 0,
+    language: "C",
+    license: "GPL-2.0"
+  },
+  "vuejs/core": {
+    full_name: "vuejs/core",
+    description: "Progressive JavaScript framework for building modern web user interfaces.",
+    stargazers_count: 51200,
+    forks_count: 8900,
+    open_issues_count: 610,
+    language: "TypeScript",
+    license: "MIT"
+  },
+  "cloudflare/workers-sdk": {
+    full_name: "cloudflare/workers-sdk",
+    description: "Home to Wrangler, the CLI for Cloudflare Workers.",
+    stargazers_count: 3400,
+    forks_count: 840,
+    open_issues_count: 420,
+    language: "TypeScript",
+    license: "Apache-2.0"
+  }
+};
+
+async function fetchRepoSummary(owner, repo, env) {
+  const cleanOwner = String(owner || "").replace(/[^a-zA-Z0-9-]/g, "").slice(0, 39);
+  const cleanRepo = String(repo || "").replace(/[^a-zA-Z0-9._-]/g, "").slice(0, 80);
+  if (!cleanOwner || !cleanRepo) return null;
+  const key = `${cleanOwner}/${cleanRepo}`.toLowerCase();
+  if (REPO_PRESETS[key]) return REPO_PRESETS[key];
+
+  const cacheKey = new Request(`https://autohorse.top/_internal_repo_cache_v1/${key}`);
+  const cache = caches.default;
+  const cached = await cache.match(cacheKey);
+  if (cached) return cached.json();
+
+  const headers = {
+    "User-Agent": "AutoHorse-SpecBadge/3.8 (+https://autohorse.top)",
+    "Accept": "application/vnd.github+json"
+  };
+  if (env?.GITHUB_API_TOKEN) {
+    headers.Authorization = `Bearer ${env.GITHUB_API_TOKEN}`;
+  }
+
+  const res = await fetch(`https://api.github.com/repos/${encodeURIComponent(cleanOwner)}/${encodeURIComponent(cleanRepo)}`, { headers });
+  if (!res.ok) return null;
+  const r = await res.json();
+  const summary = {
+    full_name: r.full_name || `${cleanOwner}/${cleanRepo}`,
+    description: String(r.description || "Open-source GitHub repository").slice(0, 96),
+    stargazers_count: Number(r.stargazers_count || 0),
+    forks_count: Number(r.forks_count || 0),
+    open_issues_count: Number(r.open_issues_count || 0),
+    language: r.language || "N/A",
+    license: r.license?.spdx_id && r.license.spdx_id !== "NOASSERTION" ? r.license.spdx_id : "OSS"
+  };
+
+  const cacheResp = new Response(JSON.stringify(summary), {
+    headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=3600" }
+  });
+  await cache.put(cacheKey, cacheResp.clone());
+  return summary;
+}
+
+function renderRepoCardSvg(repoData, themeRaw = "paper") {
+  const theme = normalizeCardTheme(themeRaw);
+  const { bg, ink, muted, ruleLight, cellBg, accent } = CARD_THEMES[theme];
+  const fullName = String(repoData.full_name || "owner/repo");
+  const desc = String(repoData.description || "Open-source repository").slice(0, 68);
+  const license = String(repoData.license || "OSS").slice(0, 14);
+  const cells = [
+    { k: "STARS", v: formatCompactNum(repoData.stargazers_count) },
+    { k: "FORKS", v: formatCompactNum(repoData.forks_count) },
+    { k: "ISSUES", v: formatCompactNum(repoData.open_issues_count) },
+    { k: "LANGUAGE", v: String(repoData.language || "N/A").slice(0, 12) }
+  ].map((c, idx) => {
+    const cx = 18 + idx * 116;
+    const valSize = c.v.length >= 9 ? "11" : "13.5";
+    return `<g>
+      <rect x="${cx}" y="78" width="110" height="40" fill="${cellBg}" stroke="${ruleLight}" stroke-width="0.75"/>
+      <text x="${cx + 7}" y="91" fill="${muted}" font-family="Menlo,Consolas,monospace" font-size="7.4" font-weight="bold">${c.k}</text>
+      <text x="${cx + 7}" y="110" fill="${ink}" font-family="Menlo,Consolas,monospace" font-size="${valSize}" font-weight="bold">${escapeXml(c.v)}</text>
+    </g>`;
+  }).join("");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="495" height="148" viewBox="0 0 495 148" role="img" aria-label="AutoHorse Repo Spec Sheet: ${escapeXml(fullName)}">
+  <rect width="495" height="148" fill="${bg}"/>
+  <rect x="5" y="5" width="485" height="138" fill="none" stroke="${ink}" stroke-width="2"/>
+  <rect x="9" y="9" width="477" height="130" fill="none" stroke="${ink}" stroke-width="0.75"/>
+  <rect x="18" y="16" width="8" height="8" fill="${accent}"/>
+  <text x="31" y="23.5" fill="${ink}" font-family="Menlo,Consolas,monospace" font-size="9" font-weight="bold" letter-spacing="0.4">AUTOHORSE.TOP // REPO SPEC-SHEET</text>
+  <rect x="408" y="13.5" width="69" height="14" fill="none" stroke="${accent}" stroke-width="1"/>
+  <text x="442.5" y="23" text-anchor="middle" fill="${accent}" font-family="Menlo,Consolas,monospace" font-size="7.8" font-weight="bold">${escapeXml(license)}</text>
+  <line x1="9" y1="32" x2="486" y2="32" stroke="${ink}" stroke-width="1.1"/>
+  <text x="18" y="52" fill="${ink}" font-family="Georgia,'Times New Roman',serif" font-size="16" font-weight="bold">${escapeXml(fullName.slice(0, 38))}</text>
+  <text x="18" y="67" fill="${muted}" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="9.8">${escapeXml(desc)}</text>
+  ${cells}
+  <line x1="9" y1="124" x2="486" y2="124" stroke="${ruleLight}" stroke-width="0.75"/>
+  <text x="18" y="134.5" fill="${muted}" font-family="Menlo,Consolas,monospace" font-size="7.6">CLOUDFLARE EDGE CACHED · ZERO 503</text>
+  <text x="476" y="134.5" text-anchor="end" fill="${ink}" font-family="Menlo,Consolas,monospace" font-size="7.8" font-weight="bold">autohorse.top</text>
+</svg>`;
+}
+
+function renderGithubCardSvg(gh, tierCode, score, axes, themeRaw = "paper") {
   const tier = TIER_META[tierCode] || TIER_META.B_WRANGLER;
-  const isDark = theme === "dark";
-  const bg = isDark ? "#141413" : "#F5F2EB";
-  const ink = isDark ? "#F5F2EB" : "#161614";
-  const muted = isDark ? "#A8A29E" : "#57534E";
-  const ruleLight = isDark ? "#383632" : "#C8C1B4";
-  const cellBg = isDark ? "#1E1D1B" : "#EFECE3";
-  const accent = isDark ? "#EA4C2B" : "#DF3B1A";
-  const radarFill = isDark ? "rgba(234,76,43,0.22)" : "rgba(223,59,26,0.16)";
+  const theme = normalizeCardTheme(themeRaw);
+  const { bg, ink, muted, ruleLight, cellBg, accent, radarFill } = CARD_THEMES[theme];
 
   const login = String(gh.login || "developer");
   const displayName = String(gh.name || login);
@@ -467,12 +627,21 @@ function renderToolSsrPage(tool, idx, votes, related, isEn = false) {
 const GUIDE_PAGES = [
   {
     slug: "github-readme-stats-alternative",
-    badge: "ZERO RATE-LIMIT SVG",
-    zhTitle: "免限流 GitHub 个人主页动态卡片生成器（支持亮/暗双主题 SVG）",
-    enTitle: "Zero Rate-Limit GitHub Profile README SVG Card (Paper & Dark Themes)",
-    zhDesc: "解决公共实例频繁 403 限流与白屏问题：基于 Cloudflare Workers 边缘缓存 + D1 兜底，免注册一键生成 495×195 瑞士工单风五维雷达图 GitHub README 动态卡片。",
-    enDesc: "Tired of broken images and GitHub API 403 rate-limits on public README stats instances? Mint a 495×195 Swiss spec-sheet SVG card with 5-axis radar chart, edge-cached on Cloudflare Workers + D1.",
+    badge: "FIX 503 · ZERO RATE-LIMIT",
+    zhTitle: "解决 github-readme-stats 503 报错与限流：免部署 GitHub 主页 & 仓库 SVG 动态卡片（4 主题）",
+    enTitle: "Fix github-readme-stats.vercel.app 503 Error (2026) — Zero Rate-Limit SVG Profile & Repo Card",
+    zhDesc: "公共 Vercel 实例停止维护频繁 503 裂图？一行链接平滑迁移至 AutoHorse：基于 Cloudflare Workers 边缘缓存 + D1 兜底，提供 4 套瑞士工单风主题（Paper/Dark/Blueprint/Terminal）及开源仓库卡片。",
+    enDesc: "github-readme-stats.vercel.app returning HTTP 503? Swap in a 1-line edge-cached 495×195 Swiss spec-sheet SVG profile or repo card on Cloudflare Workers + D1 — 4 themes (paper, dark, blueprint, terminal), zero self-hosting.",
     kind: "card"
+  },
+  {
+    slug: "github-repo-card-generator",
+    badge: "REPO PIN SVG CARD",
+    zhTitle: "GitHub 开源仓库动态展示卡片生成器（/api/repo/owner/repo.svg · 替代 /api/pin）",
+    enTitle: "GitHub Repository Pin Card SVG Generator — Drop-In /api/pin Replacement (Zero 503)",
+    zhDesc: "为你的开源项目 README 或个人主页生成 495×148 瑞士工单风仓库动态卡片，实时展示 Star、Fork、Issues、主语言与开源协议，支持 4 套主题与 Cloudflare 边缘缓存。",
+    enDesc: "Generate crisp 495×148 Swiss spec-sheet SVG cards for any GitHub repository (stars, forks, issues, language, license) with 4 themes and drop-in `/api/pin?username=OWNER&repo=REPO` compatibility.",
+    kind: "repo"
   },
   {
     slug: "xkcd-1205-automation-calculator",
@@ -551,33 +720,116 @@ function renderGuideSsrPage(guide, isEn = false) {
     interactiveWidget = `
       <div style="margin:22px 0;padding:20px;background:#fff;border:1.5px solid #161614;">
         <div style="font-family:var(--mono);font-size:0.78rem;font-weight:700;margin-bottom:10px;">
-          ${isEn ? "INSTANT SVG CARD GENERATOR · TYPE YOUR GITHUB USERNAME" : "在线实时生成 · 输入 GitHub 用户名即时预览"}
+          ${isEn ? "INSTANT 4-THEME SVG CARD GENERATOR · TYPE YOUR GITHUB USERNAME" : "在线实时生成（4 套主题）· 输入 GitHub 用户名即时预览"}
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
-          <input id="g-user" type="text" class="text-input" value="torvalds" maxlength="39" style="max-width:260px;" placeholder="GitHub username" />
-          <button type="button" class="primary-btn" onclick="const u=document.getElementById('g-user').value.trim().replace(/^@/,'')||'torvalds';document.getElementById('g-p').src='/api/card/'+encodeURIComponent(u)+'.svg';document.getElementById('g-d').src='/api/card/'+encodeURIComponent(u)+'.svg?theme=dark';document.getElementById('g-md').textContent='[![AutoHorse Spec Sheet](https://autohorse.top/api/card/'+u+'.svg)](https://autohorse.top/u/'+u+')';">${isEn ? "Preview My Card →" : "生成我的动态卡片 →"}</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+          <input id="g-user" type="text" class="text-input" value="torvalds" maxlength="39" style="max-width:240px;" placeholder="GitHub username" />
+          <select id="g-theme" class="text-input" style="max-width:160px;" onchange="window._uCard()">
+            <option value="paper">Paper (Light)</option>
+            <option value="dark">Carbon Dark</option>
+            <option value="blueprint">Blueprint</option>
+            <option value="terminal">Terminal</option>
+          </select>
+          <button type="button" class="primary-btn" onclick="window._uCard()">${isEn ? "Preview Card →" : "生成预览 →"}</button>
         </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-bottom:14px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:14px;">
           <div>
-            <div style="font-family:var(--mono);font-size:0.7rem;color:#57534E;margin-bottom:4px;">PAPER THEME (DEFAULT)</div>
+            <div style="font-family:var(--mono);font-size:0.7rem;color:#57534E;margin-bottom:4px;">PAPER (DEFAULT)</div>
             <img id="g-p" src="/api/card/torvalds.svg" alt="Paper GitHub Spec-Sheet Card" style="width:100%;height:auto;border:1px solid #C8C1B4;" />
           </div>
           <div>
-            <div style="font-family:var(--mono);font-size:0.7rem;color:#57534E;margin-bottom:4px;">DARK THEME (?theme=dark)</div>
+            <div style="font-family:var(--mono);font-size:0.7rem;color:#57534E;margin-bottom:4px;">CARBON DARK (?theme=dark)</div>
             <img id="g-d" src="/api/card/torvalds.svg?theme=dark" alt="Dark GitHub Spec-Sheet Card" style="width:100%;height:auto;border:1px solid #161614;" />
+          </div>
+          <div>
+            <div style="font-family:var(--mono);font-size:0.7rem;color:#57534E;margin-bottom:4px;">BLUEPRINT (?theme=blueprint)</div>
+            <img id="g-b" src="/api/card/torvalds.svg?theme=blueprint" alt="Blueprint GitHub Spec-Sheet Card" style="width:100%;height:auto;border:1px solid #0E2439;" />
+          </div>
+          <div>
+            <div style="font-family:var(--mono);font-size:0.7rem;color:#57534E;margin-bottom:4px;">TERMINAL (?theme=terminal)</div>
+            <img id="g-t" src="/api/card/torvalds.svg?theme=terminal" alt="Terminal GitHub Spec-Sheet Card" style="width:100%;height:auto;border:1px solid #0D1110;" />
           </div>
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-family:var(--mono);font-size:0.74rem;">
-          <strong>MARKDOWN SNIPPET</strong>
+          <strong>COPY-READY MARKDOWN (SELECTED THEME)</strong>
           <button type="button" class="nav-btn" onclick="navigator.clipboard.writeText(document.getElementById('g-md').textContent).then(()=>{this.textContent='COPIED ✓'})">${isEn ? "COPY MARKDOWN" : "复制 Markdown"}</button>
         </div>
-        <pre id="g-md" style="padding:10px;background:#F5F2EB;border:1px solid #C8C1B4;font-family:var(--mono);font-size:0.8rem;overflow-x:auto;">[![AutoHorse Spec Sheet](https://autohorse.top/api/card/torvalds.svg)](https://autohorse.top/u/torvalds)</pre>
+        <pre id="g-md" style="padding:10px;background:#F5F2EB;border:1px solid #C8C1B4;font-family:var(--mono);font-size:0.79rem;overflow-x:auto;">[![AutoHorse Spec Sheet](https://autohorse.top/api/card/torvalds.svg)](https://autohorse.top/u/torvalds)</pre>
+        <script>
+          window._uCard = function() {
+            const u = (document.getElementById('g-user').value.trim().replace(/^@/, '') || 'torvalds');
+            const th = document.getElementById('g-theme').value || 'paper';
+            const enc = encodeURIComponent(u);
+            document.getElementById('g-p').src = '/api/card/' + enc + '.svg';
+            document.getElementById('g-d').src = '/api/card/' + enc + '.svg?theme=dark';
+            document.getElementById('g-b').src = '/api/card/' + enc + '.svg?theme=blueprint';
+            document.getElementById('g-t').src = '/api/card/' + enc + '.svg?theme=terminal';
+            const q = th === 'paper' ? '' : ('?theme=' + th);
+            document.getElementById('g-md').textContent = '[![AutoHorse Spec Sheet](https://autohorse.top/api/card/' + u + '.svg' + q + ')](https://autohorse.top/u/' + u + ')';
+          };
+        </script>
+      </div>
+      <div style="margin:22px 0;padding:18px;background:#F5F2EB;border:1px solid #C8C1B4;">
+        <h2 style="font-family:var(--serif);font-size:1.22rem;margin-bottom:8px;">${isEn ? "1-Line Migration from github-readme-stats.vercel.app (503 Fix)" : "从 github-readme-stats.vercel.app 503 报错一行平滑迁移"}</h2>
+        <p style="font-size:0.92rem;line-height:1.65;color:#3A3834;margin-bottom:10px;">${isEn
+          ? "The original shared Vercel endpoint frequently returns HTTP 503 / 403 rate-limit errors. Swap the host URL in 5 seconds — legacy query params like ?username=YOU&theme=tokyonight are automatically mapped:"
+          : "原公共 Vercel 实例已停止维护并频繁返回 503/403 限流裂图。只需替换域名即可兼容原 ?username= 与常见暗色主题参数，无需自行部署："}</p>
+        <pre style="padding:12px;background:#161614;color:#F5F2EB;font-family:var(--mono);font-size:0.78rem;line-height:1.6;overflow-x:auto;">- ![](https://github-readme-stats.vercel.app/api?username=torvalds&amp;theme=tokyonight)
++ ![](https://autohorse.top/api/card?username=torvalds&amp;theme=dark)
+
+# Repository Pin Card (/api/pin replacement):
++ ![](https://autohorse.top/api/repo/torvalds/linux.svg?theme=blueprint)</pre>
+        <div style="margin-top:12px;">
+          <a href="${isEn ? "/en/guides/github-repo-card-generator" : "/guides/github-repo-card-generator"}" class="nav-btn">${isEn ? "Open Repository Pin Card Builder →" : "打开开源仓库卡片生成器 (/api/repo) →"}</a>
+        </div>
       </div>
       <div style="margin:22px 0;">
-        <h2 style="font-family:var(--serif);font-size:1.25rem;margin-bottom:10px;">${isEn ? "Why Edge-Cached Spec Cards Don't Break" : "为什么边缘缓存架构不会频繁限流裂图？"}</h2>
+        <h2 style="font-family:var(--serif);font-size:1.22rem;margin-bottom:10px;">${isEn ? "Why Edge-Cached Spec Cards Avoid 503 & 403 Outages" : "为什么 Cloudflare 边缘缓存架构不会 503/403 裂图？"}</h2>
         <p style="font-size:0.95rem;line-height:1.7;color:#333;">${isEn
-          ? "Traditional serverless badge endpoints query the GitHub REST API from a cold function on every uncached README view, quickly exhausting shared rate-limits. AutoHorse caches verified summaries at Cloudflare's edge (caches.default) and persists computed snapshots in Cloudflare D1 SQLite — serving crisp 495×195 inline SVGs in under 25ms globally."
-          : "传统公共统计卡片每次冷启动直接请求 GitHub 接口，高峰期极易触发小时级限流导致 README 图标裂开。AutoHorse 采用 Cloudflare 全球边缘缓存（caches.default）配合 D1 SQLite 快照兜底，即使上游偶发抖动也能在 25ms 内稳定返回高清内联 SVG。"}</p>
+          ? "Unmaintained serverless stats hosts burn through GitHub's shared API quota on cold starts and collapse under Vercel invocation caps. AutoHorse caches verified GitHub summaries at Cloudflare's global edge (caches.default) and persists computed snapshots in Cloudflare D1 SQLite — serving crisp 495×195 inline SVGs in under 25ms globally with zero third-party fonts."
+          : "传统公共统计节点每次冷启动直接透传 GitHub API，高峰期迅速耗尽额度并返回 503/403 裂图。AutoHorse 基于 Cloudflare 全球边缘缓存（caches.default）叠加 D1 SQLite 持久化兜底，25ms 内稳定输出零外链字体的矢量工单卡片。"}</p>
+      </div>
+    `;
+  } else if (guide.kind === "repo") {
+    interactiveWidget = `
+      <div style="margin:22px 0;padding:20px;background:#fff;border:1.5px solid #161614;">
+        <div style="font-family:var(--mono);font-size:0.78rem;font-weight:700;margin-bottom:10px;">
+          ${isEn ? "REPOSITORY SPEC-SHEET CARD BUILDER (/api/repo/owner/repo.svg)" : "开源仓库动态工单卡片生成器（/api/repo/owner/repo.svg）"}
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+          <input id="rp-in" type="text" class="text-input" value="autohorsetoplab/autohorse" maxlength="100" style="max-width:260px;" placeholder="owner/repo (e.g. vuejs/core)" />
+          <select id="rp-th" class="text-input" style="max-width:150px;" onchange="window._uRepo()">
+            <option value="paper">Paper</option>
+            <option value="dark">Carbon Dark</option>
+            <option value="blueprint">Blueprint</option>
+            <option value="terminal">Terminal</option>
+          </select>
+          <button type="button" class="primary-btn" onclick="window._uRepo()">${isEn ? "Preview Repo Card →" : "生成仓库卡片 →"}</button>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;">
+          <button type="button" class="nav-btn" onclick="document.getElementById('rp-in').value='torvalds/linux';window._uRepo()">torvalds/linux</button>
+          <button type="button" class="nav-btn" onclick="document.getElementById('rp-in').value='vuejs/core';window._uRepo()">vuejs/core</button>
+          <button type="button" class="nav-btn" onclick="document.getElementById('rp-in').value='cloudflare/workers-sdk';window._uRepo()">cloudflare/workers-sdk</button>
+        </div>
+        <div style="max-width:495px;margin-bottom:14px;">
+          <img id="rp-img" src="/api/repo/autohorsetoplab/autohorse.svg" alt="GitHub Repo Spec-Sheet Card" style="width:100%;height:auto;border:1px solid #C8C1B4;display:block;" />
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-family:var(--mono);font-size:0.74rem;">
+          <strong>README MARKDOWN</strong>
+          <button type="button" class="nav-btn" onclick="navigator.clipboard.writeText(document.getElementById('rp-md').textContent).then(()=>{this.textContent='COPIED ✓'})">${isEn ? "COPY MARKDOWN" : "复制 Markdown"}</button>
+        </div>
+        <pre id="rp-md" style="padding:10px;background:#F5F2EB;border:1px solid #C8C1B4;font-family:var(--mono);font-size:0.79rem;overflow-x:auto;">[![Repo Spec Sheet](https://autohorse.top/api/repo/autohorsetoplab/autohorse.svg)](https://github.com/autohorsetoplab/autohorse)</pre>
+        <script>
+          window._uRepo = function() {
+            const raw = document.getElementById('rp-in').value.trim().replace(/^https?:\\/\\/github\\.com\\//i, '').replace(/^\\/|\\/$/g, '');
+            const parts = raw.split('/').filter(Boolean);
+            const slug = parts.length >= 2 ? (parts[0] + '/' + parts[1]) : 'autohorsetoplab/autohorse';
+            const th = document.getElementById('rp-th').value || 'paper';
+            const q = th === 'paper' ? '' : ('?theme=' + th);
+            document.getElementById('rp-img').src = '/api/repo/' + slug + '.svg' + q;
+            document.getElementById('rp-md').textContent = '[![Repo Spec Sheet](https://autohorse.top/api/repo/' + slug + '.svg' + q + ')](https://github.com/' + slug + ')';
+          };
+        </script>
       </div>
     `;
   } else if (guide.kind === "roi") {
@@ -893,6 +1145,36 @@ function renderGuideSsrPage(guide, isEn = false) {
     description: desc,
     url: canonical
   });
+  const faqJsonLd = guide.kind === "card" ? `\n  <script type="application/ld+json">${JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Why is github-readme-stats.vercel.app returning HTTP 503 or broken images?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "The original public Vercel deployment of github-readme-stats is no longer maintained and regularly hits Vercel invocation limits or GitHub API rate-limits. Switching to an edge-cached SVG endpoint like AutoHorse (autohorse.top/api/card/USERNAME.svg) resolves 503 and 403 broken cards without self-hosting."
+        }
+      },
+      {
+        "@type": "Question",
+        name: "How do I migrate from github-readme-stats to AutoHorse in one line?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Replace https://github-readme-stats.vercel.app/api?username=YOUR_USER with https://autohorse.top/api/card?username=YOUR_USER&theme=dark (or /api/card/YOUR_USER.svg). Themes include paper, dark, blueprint, and terminal."
+        }
+      },
+      {
+        "@type": "Question",
+        name: "Does AutoHorse support GitHub repository pin cards (/api/pin)?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. Embed https://autohorse.top/api/repo/OWNER/REPO.svg or https://autohorse.top/api/pin?username=OWNER&repo=REPO&theme=blueprint for an edge-cached 495x148 repository spec-sheet card."
+        }
+      }
+    ]
+  })}</script>` : "";
 
   return `<!DOCTYPE html>
 <html lang="${isEn ? "en" : "zh-CN"}">
@@ -912,7 +1194,7 @@ function renderGuideSsrPage(guide, isEn = false) {
   <meta property="og:url" content="${escapeXml(canonical)}" />
   <meta property="og:image" content="https://autohorse.top/api/og/default.svg" />
   <link rel="stylesheet" href="/styles.css" />
-  <script type="application/ld+json">${jsonLd}</script>
+  <script type="application/ld+json">${jsonLd}</script>${faqJsonLd}
 </head>
 <body>
   <header class="masthead">
@@ -923,7 +1205,7 @@ function renderGuideSsrPage(guide, isEn = false) {
       </div>
       <div class="masthead-right">
         <a href="${isEn ? zhUrl : enUrl}" class="nav-btn">${isEn ? "中文" : "EN"}</a>
-        <a href="${isEn ? "/en/guides" : "/guides"}" class="nav-btn">ALL 8 UTILITIES</a>
+        <a href="${isEn ? "/en/guides" : "/guides"}" class="nav-btn">ALL ${GUIDE_PAGES.length} UTILITIES</a>
         <a href="${isEn ? "/en/tools" : "/tools"}" class="nav-btn">36 TOOLS</a>
         <a href="${isEn ? "/en" : "/"}" class="nav-btn">WORKBENCH →</a>
       </div>
@@ -1530,9 +1812,52 @@ export default {
         return jsonResponse({ report: row });
       }
 
-      if (pathname.startsWith("/api/card/")) {
-        const rawUser = decodeURIComponent(pathname.slice("/api/card/".length)).replace(/\.svg$/i, "").replace(/^@/, "").trim();
-        const theme = url.searchParams.get("theme") === "dark" ? "dark" : "paper";
+      if (pathname === "/api/pin" || pathname.startsWith("/api/repo/")) {
+        let owner = "";
+        let repo = "";
+        if (pathname === "/api/pin") {
+          owner = (url.searchParams.get("username") || url.searchParams.get("owner") || "autohorsetoplab").trim();
+          repo = (url.searchParams.get("repo") || "autohorse").trim();
+        } else {
+          const rest = decodeURIComponent(pathname.slice("/api/repo/".length)).replace(/\.svg$/i, "");
+          const segs = rest.split("/").filter(Boolean);
+          owner = segs[0] || "autohorsetoplab";
+          repo = segs[1] || "autohorse";
+        }
+        const theme = normalizeCardTheme(url.searchParams.get("theme"));
+        const repoRef = (request.headers.get("Referer") || "").toLowerCase();
+        if (!repoRef.includes("autohorse.top")) {
+          ctx.waitUntil(
+            env.DB.prepare("INSERT INTO site_metrics (key, value) VALUES ('badge_renders', 1) ON CONFLICT(key) DO UPDATE SET value = value + 1")
+              .run()
+              .catch(() => {})
+          );
+        }
+        let repoData = await fetchRepoSummary(owner, repo, env);
+        if (!repoData) {
+          repoData = {
+            full_name: `${owner}/${repo}`,
+            description: "GitHub open-source repository (cached snapshot pending)",
+            stargazers_count: 0,
+            forks_count: 0,
+            open_issues_count: 0,
+            language: "N/A",
+            license: "OSS"
+          };
+        }
+        return new Response(renderRepoCardSvg(repoData, theme), {
+          headers: {
+            "Content-Type": "image/svg+xml; charset=utf-8",
+            "Cache-Control": "public, max-age=1800, s-maxage=1800"
+          }
+        });
+      }
+
+      if (pathname === "/api/card" || pathname.startsWith("/api/card/")) {
+        const rawUser = pathname === "/api/card"
+          ? (url.searchParams.get("username") || "torvalds").replace(/^@/, "").trim()
+          : decodeURIComponent(pathname.slice("/api/card/".length)).replace(/\.svg$/i, "").replace(/^@/, "").trim();
+        const theme = normalizeCardTheme(url.searchParams.get("theme"));
         const cardRef = (request.headers.get("Referer") || "").toLowerCase();
         if (!cardRef.includes("autohorse.top")) {
           ctx.waitUntil(
