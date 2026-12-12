@@ -7,98 +7,94 @@
 [![AutoHorse Badge Demo](https://autohorse.top/api/badge/torvalds.svg)](https://autohorse.top/u/torvalds)
 [![License: MIT](https://img.shields.io/badge/license-MIT-DF3B1A?style=flat-square)](./LICENSE)
 
-**AutoHorse** is a zero-dependency, Swiss print-inspired developer utility & automation index running entirely on **Cloudflare Workers + Static Assets + D1** (\$0/mo free tier).
+**AutoHorse** 是一个瑞士纸媒工业风（Swiss Print Spec-Sheet）的极客效率工作台与 GitHub 动态卡片服务，100% 运行于 **Cloudflare Workers + Static Assets + D1 SQLite**（\$0/月免费额度，零第三方追踪）。
 
-Built in public as an open **14-Day 0 -> 10,000 Visits Experiment** — live first-party telemetry (PV, UV, referrers, and sample distribution) is publicly auditable at [`autohorse.top/#live-board`](https://autohorse.top/#live-board).
-
-<p align="center">
-  <a href="https://autohorse.top">
-    <img src="./docs/preview-slip.png" width="460" alt="AutoHorse Workflow Inspection Slip Preview" />
-  </a>
-</p>
+A zero-dependency, Swiss print-inspired developer workbench, **edge-cached GitHub README SVG card service** (1-line drop-in fix for `github-readme-stats.vercel.app` `503 DEPLOYMENT_PAUSED` errors), 9 offline browser utilities, and 36 verified zero-cost automation tools.
 
 ---
 
-## Live GitHub Profile Spec-Sheet Card & Badge (Zero Signup, Zero Rate-Limits)
+## 1. GitHub Profile & Repo Spec-Sheet SVG Cards (Zero Rate-Limits, 4 Themes)
 
-Embed a **495×195 Swiss Spec-Sheet SVG Card** (with live 5-axis ink radar chart, edge-cached on Cloudflare Workers) or a compact 24px badge in your GitHub Profile `README.md` by replacing `YOUR_GITHUB_USERNAME`:
+内置 Cloudflare 全球边缘缓存 + D1 兜底，免登录、免自建、零 `503` 限流，支持 **4 套工业印刷主题**（`paper` 原浆档案纸 / `dark` 碳黑胶印 / `blueprint` 工程蓝图 / `terminal` 荧光终端），并自动兼容原 `github-readme-stats` 的 `tokyonight`、`dracula`、`nord`、`matrix` 参数：
 
 <p align="center">
   <a href="https://autohorse.top/u/torvalds">
-    <img src="https://autohorse.top/api/card/torvalds.svg" width="480" alt="AutoHorse Spec-Sheet Card (Paper)" />
+    <img src="https://autohorse.top/api/card/torvalds.svg?theme=paper" width="48%" alt="Paper Theme" />
   </a>
   <a href="https://autohorse.top/u/yyx990803">
-    <img src="https://autohorse.top/api/card/yyx990803.svg?theme=dark" width="480" alt="AutoHorse Spec-Sheet Card (Dark)" />
+    <img src="https://autohorse.top/api/card/yyx990803.svg?theme=dark" width="48%" alt="Dark Theme" />
+  </a>
+</p>
+<p align="center">
+  <a href="https://autohorse.top/en/guides/github-readme-stats-alternative">
+    <img src="https://autohorse.top/api/card/sindresorhus.svg?theme=blueprint" width="48%" alt="Blueprint Theme" />
+  </a>
+  <a href="https://autohorse.top/en/guides/github-repo-card-generator">
+    <img src="https://autohorse.top/api/repo/autohorsetoplab/autohorse.svg?theme=terminal" width="48%" alt="Terminal Repo Spec Card" />
   </a>
 </p>
 
-### 1. Full Spec-Sheet Card (`495×195` — Paper or Dark Theme)
+### 1-Line Drop-In Replacement for `github-readme-stats` (`503 DEPLOYMENT_PAUSED`)
 
-```markdown
-<!-- Archival Paper Theme (Default) -->
-[![AutoHorse Spec Sheet](https://autohorse.top/api/card/YOUR_GITHUB_USERNAME.svg)](https://autohorse.top/u/YOUR_GITHUB_USERNAME)
+```diff
+- ![Stats](https://github-readme-stats.vercel.app/api?username=YOUR_USERNAME&theme=tokyonight)
++ ![Stats](https://autohorse.top/api/card?username=YOUR_USERNAME&theme=tokyonight)
 
-<!-- Carbon Dark Theme -->
-[![AutoHorse Spec Sheet](https://autohorse.top/api/card/YOUR_GITHUB_USERNAME.svg?theme=dark)](https://autohorse.top/u/YOUR_GITHUB_USERNAME)
+- ![Pin](https://github-readme-stats.vercel.app/api/pin/?username=OWNER&repo=REPO&theme=nord)
++ ![Pin](https://autohorse.top/api/pin?username=OWNER&repo=REPO&theme=blueprint)
 ```
 
-### 2. Auto-Adaptive GitHub Light / Dark Mode (`<picture>`)
-
-```html
-<a href="https://autohorse.top/u/YOUR_GITHUB_USERNAME">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://autohorse.top/api/card/YOUR_GITHUB_USERNAME.svg?theme=dark" />
-    <img alt="AutoHorse GitHub Spec Sheet" src="https://autohorse.top/api/card/YOUR_GITHUB_USERNAME.svg" width="495" height="195" />
-  </picture>
-</a>
-```
-
-### 3. Compact 24px Spec-Plate Badge
+### Direct Markdown & Auto Light/Dark `<picture>` Embed
 
 ```markdown
+<!-- Profile Spec-Sheet Card (495×195): ?theme=paper | dark | blueprint | terminal -->
+[![GitHub Spec Sheet](https://autohorse.top/api/card/YOUR_GITHUB_USERNAME.svg?theme=blueprint)](https://autohorse.top/u/YOUR_GITHUB_USERNAME)
+
+<!-- Repository Spec-Sheet Card (495×148) -->
+[![Repo Spec Card](https://autohorse.top/api/repo/OWNER/REPO.svg?theme=dark)](https://github.com/OWNER/REPO)
+
+<!-- Compact 24px Badge -->
 [![AutoHorse Audit](https://autohorse.top/api/badge/YOUR_GITHUB_USERNAME.svg)](https://autohorse.top/u/YOUR_GITHUB_USERNAME)
 ```
 
----
-
-## Core Modules
-
-1. **30-Second Workflow Audit (`年终工时审计`)**
-   - 5 practical questions auditing how much of your week goes to manual copy-paste, repetitive spreadsheets, and unscripted toil.
-   - Renders a **paper inspection slip (`1080×1350` PNG)** locally via HTML5 `<canvas>` and mints a permanent `/r/:id` comparison link.
-2. **GitHub Public Spec Plate (`/u/:username`)**
-   - Summarizes public repositories, star totals, and primary language with Cloudflare edge caching (`caches.default`) and a flat-square SVG badge.
-3. **XKCD #1205 Script Payback Calculator (`脚本回本测算`)**
-   - Calculates net annual hours, 8-hour workdays, and cash value saved before you spend an afternoon scripting a recurring task.
-4. **Zero-Cost Automation Index (`24 款零成本自动化清单`, `/tools/:id`)**
-   - Curated open-source CLIs, self-hosted workflows, generous free-tier cloud infra, and raw prompts with signup-free D1 upvoting.
-5. **Open Traffic Ledger (`14天破万公开账本`)**
-   - Cookie-free SHA-256 daily visitor counting (zero PII, zero third-party trackers).
+- **在线实时调色预览器（Profile Card）**：[autohorse.top/guides/github-readme-stats-alternative](https://autohorse.top/guides/github-readme-stats-alternative)（[EN](https://autohorse.top/en/guides/github-readme-stats-alternative)）
+- **仓库置顶规格卡生成器（Repo Pin Card）**：[autohorse.top/guides/github-repo-card-generator](https://autohorse.top/guides/github-repo-card-generator)（[EN](https://autohorse.top/en/guides/github-repo-card-generator)）
+- **双人 GitHub 战力同屏 PK（VS Mode）**：[autohorse.top/vs/yyx990803/antfu](https://autohorse.top/vs/yyx990803/antfu)
 
 ---
 
-## Architecture & Self-Hosting
+## 2. Core Workbench & 9 Offline Developer Utilities
 
-- **Frontend**: Vanilla ES Modules + CSS (`~88 KB` uncompressed code, zero build step required, instant first paint)
-- **Compute & Static Hosting**: Cloudflare Workers + Workers Static Assets
-- **Database**: Cloudflare D1 (SQLite at the edge)
+所有在线小工具均在**浏览器本地离线执行（Zero Upload）**，免注册、无弹窗广告：
+
+1. **GitHub README Spec-Sheet & VS Compare** — 495×195 五维油墨雷达履历卡 + 双人同屏对比短链（`/vs/:userA/:userB`）
+2. **GitHub Repo Pin Card Generator** — 495×148 仓库星标/语言/协议工业铭牌 SVG 生成器
+3. **30-Second Workflow Audit (`年终工时审计`)** — 5 道实操题生成 `1080×1350` 档案纸质工单 PNG
+4. **XKCD #1205 Script ROI Calculator (`脚本回本测算`)** — 写脚本前先算清每年净省多少工时与现金价值
+5. **Cron Expression & Workers/Actions Schedule Builder** — 实时解析下 5 次触发时间并生成配置代码
+6. **Offline cURL to `fetch()` Converter** — 本地解析请求头、JSON 载荷与 Basic Auth
+7. **Interactive Linux `chmod` Octal Matrix** — 权限勾选与八进制指令双向速查
+8. **Offline JWT Decoder & Expiry Inspector** — 零网络上传解码 Header/Payload 与过期倒计时
+9. **JSON Validator, Minifier & TypeScript `interface` Generator** — 本地语法校验与嵌套 TS 类型推导
+10. **36 Zero-Cost Automation Arsenal (`/tools`)** — 严选 36 款开源 CLI、自托管工作流与高额度免费基建（含工程脱水 Prompt 与免登录投票）
+
+---
+
+## 3. Architecture & Self-Hosting (`$0/mo` Stack)
+
+- **Frontend**: Vanilla ES Modules + CSS (zero framework bundle bloat, instant first paint, Swiss print editorial typography)
+- **Compute & SSR**: Cloudflare Workers + Workers Static Assets (`118` bilingual `zh-CN` / `en` SSR routes)
+- **Database**: Cloudflare D1 (SQLite at the edge — cookie-free SHA-256 daily visitor ledger publicly auditable at [`autohorse.top/#live-board`](https://autohorse.top/#live-board))
 
 ```bash
-# 1. Install Wrangler
 npm install
-
-# 2. Initialize D1 schema
 npx wrangler d1 execute autohorse-db --remote --file=./schema.sql
-
-# 3. Local dev / Deploy
 npm run dev
 npm run deploy
 ```
 
 ---
 
-## Submit a Free / Open-Source Tool
+## License
 
-Know an open-source CLI, script, or genuinely usable free-tier tool that eliminates repetitive work?
-- Submit directly at **[autohorse.top/#arsenal](https://autohorse.top/#arsenal)**
-- Or open a pull request editing [`public/data.js`](./public/data.js).
+MIT © [AutoHorse Lab](https://github.com/autohorsetoplab/autohorse)
