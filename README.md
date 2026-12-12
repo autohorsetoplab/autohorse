@@ -76,6 +76,9 @@ A zero-dependency, Swiss print-inspired developer workbench, **edge-cached GitHu
 7. **Interactive Linux `chmod` Octal Matrix** — 权限勾选与八进制指令双向速查
 8. **Offline JWT Decoder & Expiry Inspector** — 零网络上传解码 Header/Payload 与过期倒计时
 9. **JSON Validator, Minifier & TypeScript `interface` Generator** — 本地语法校验与嵌套 TS 类型推导
+- **[Live Regex Tester & Capture Inspector](https://autohorse.top/guides/regex-tester-debugger)** — 浏览器本地正则表达式实时匹配、索引定位与捕获组拆解（Zero Upload）
+- **[UTF-8 Base64, URL & SHA-256 Codec](https://autohorse.top/guides/base64-url-sha256-encoder)** — 兼容中文/Emoji 的 UTF-8 Base64、URL 编解码与 WebCrypto SHA-256 哈希速算
+- **[Unix Epoch (s/ms) ↔ ISO-8601 Converter](https://autohorse.top/guides/unix-timestamp-converter)** — 自动识别 10 位秒级 / 13 位毫秒级时间戳，一键互转 UTC、ISO-8601 与本地时区
 10. **36 Zero-Cost Automation Arsenal (`/tools`)** — 严选 36 款开源 CLI、自托管工作流与高额度免费基建（含工程脱水 Prompt 与免登录投票）
 
 ---
