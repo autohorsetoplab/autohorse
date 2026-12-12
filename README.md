@@ -9,7 +9,7 @@
 
 **AutoHorse** 是一个瑞士纸媒工业风（Swiss Print Spec-Sheet）的极客效率工作台与 GitHub 动态卡片服务，100% 运行于 **Cloudflare Workers + Static Assets + D1 SQLite**（\$0/月免费额度，零第三方追踪）。
 
-A zero-dependency, Swiss print-inspired developer workbench, **edge-cached GitHub README SVG card service** (1-line drop-in fix for `github-readme-stats.vercel.app` `503 DEPLOYMENT_PAUSED` errors), 9 offline browser utilities, and 36 verified zero-cost automation tools.
+A zero-dependency, Swiss print-inspired developer workbench, **edge-cached GitHub README SVG card service** (1-line drop-in fix for `github-readme-stats.vercel.app` `503 DEPLOYMENT_PAUSED` errors), 12 offline browser utilities, and 36 verified zero-cost automation tools.
 
 ---
 
@@ -63,7 +63,7 @@ A zero-dependency, Swiss print-inspired developer workbench, **edge-cached GitHu
 
 ---
 
-## 2. Core Workbench & 9 Offline Developer Utilities
+## 2. Core Workbench & 12 Offline Developer Utilities
 
 所有在线小工具均在**浏览器本地离线执行（Zero Upload）**，免注册、无弹窗广告：
 
@@ -83,7 +83,7 @@ A zero-dependency, Swiss print-inspired developer workbench, **edge-cached GitHu
 ## 3. Architecture & Self-Hosting (`$0/mo` Stack)
 
 - **Frontend**: Vanilla ES Modules + CSS (zero framework bundle bloat, instant first paint, Swiss print editorial typography)
-- **Compute & SSR**: Cloudflare Workers + Workers Static Assets (`118` bilingual `zh-CN` / `en` SSR routes)
+- **Compute & SSR**: Cloudflare Workers + Workers Static Assets (`125` bilingual `zh-CN` / `en` SSR routes)
 - **Database**: Cloudflare D1 (SQLite at the edge — cookie-free SHA-256 daily visitor ledger publicly auditable at [`autohorse.top/#live-board`](https://autohorse.top/#live-board))
 
 ```bash
