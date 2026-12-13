@@ -9,7 +9,7 @@
 
 **AutoHorse** 是一个瑞士纸媒工业风（Swiss Print Spec-Sheet）的极客效率工作台与 GitHub 动态卡片服务，100% 运行于 **Cloudflare Workers + Static Assets + D1 SQLite**（\$0/月免费额度，零第三方追踪）。
 
-A zero-dependency, Swiss print-inspired developer workbench, **edge-cached GitHub README SVG card service** (1-line drop-in fix for `github-readme-stats.vercel.app` `503 DEPLOYMENT_PAUSED` errors), 12 offline browser utilities, and 36 verified zero-cost automation tools.
+A zero-dependency, Swiss print-inspired developer workbench, **edge-cached GitHub README SVG card service** (1-line drop-in fix for `github-readme-stats.vercel.app` `503 DEPLOYMENT_PAUSED` errors), 13 offline browser utilities, and 36 verified zero-cost automation tools.
 
 ---
 
@@ -53,6 +53,9 @@ A zero-dependency, Swiss print-inspired developer workbench, **edge-cached GitHu
 <!-- Repository Spec-Sheet Card (495×148) -->
 [![Repo Spec Card](https://autohorse.top/api/repo/OWNER/REPO.svg?theme=dark)](https://github.com/OWNER/REPO)
 
+<!-- 2026 GitHub Annual Spec-Sheet Receipt (495×236, Zero OAuth) -->
+[![2026 GitHub Spec Receipt](https://autohorse.top/api/wrapped/YOUR_USERNAME.svg?theme=dark)](https://autohorse.top/2026/YOUR_USERNAME)
+
 <!-- Compact 24px Badge -->
 [![AutoHorse Audit](https://autohorse.top/api/badge/YOUR_GITHUB_USERNAME.svg)](https://autohorse.top/u/YOUR_GITHUB_USERNAME)
 ```
@@ -63,7 +66,7 @@ A zero-dependency, Swiss print-inspired developer workbench, **edge-cached GitHu
 
 ---
 
-## 2. Core Workbench & 12 Offline Developer Utilities
+## 2. Core Workbench & 13 Offline Developer Utilities
 
 所有在线小工具均在**浏览器本地离线执行（Zero Upload）**，免注册、无弹窗广告：
 
@@ -79,6 +82,7 @@ A zero-dependency, Swiss print-inspired developer workbench, **edge-cached GitHu
 - **[Live Regex Tester & Capture Inspector](https://autohorse.top/guides/regex-tester-debugger)** — 浏览器本地正则表达式实时匹配、索引定位与捕获组拆解（Zero Upload）
 - **[UTF-8 Base64, URL & SHA-256 Codec](https://autohorse.top/guides/base64-url-sha256-encoder)** — 兼容中文/Emoji 的 UTF-8 Base64、URL 编解码与 WebCrypto SHA-256 哈希速算
 - **[Unix Epoch (s/ms) ↔ ISO-8601 Converter](https://autohorse.top/guides/unix-timestamp-converter)** — 自动识别 10 位秒级 / 13 位毫秒级时间戳，一键互转 UTC、ISO-8601 与本地时区
+- **[2026 GitHub Wrapped Spec Receipt](https://autohorse.top/guides/github-wrapped-2026-receipt)** — 免登录无 OAuth 生成你的 2026 GitHub 年度开源工单（[`autohorse.top/2026/YOUR_USERNAME`](https://autohorse.top/2026/YOUR_USERNAME) + 可嵌入 `495×236` 四主题 SVG 凭条）
 10. **36 Zero-Cost Automation Arsenal (`/tools`)** — 严选 36 款开源 CLI、自托管工作流与高额度免费基建（含工程脱水 Prompt 与免登录投票）
 
 ---
@@ -86,7 +90,7 @@ A zero-dependency, Swiss print-inspired developer workbench, **edge-cached GitHu
 ## 3. Architecture & Self-Hosting (`$0/mo` Stack)
 
 - **Frontend**: Vanilla ES Modules + CSS (zero framework bundle bloat, instant first paint, Swiss print editorial typography)
-- **Compute & SSR**: Cloudflare Workers + Workers Static Assets (`125` bilingual `zh-CN` / `en` SSR routes)
+- **Compute & SSR**: Cloudflare Workers + Workers Static Assets (`135` bilingual `zh-CN` / `en` SSR routes)
 - **Database**: Cloudflare D1 (SQLite at the edge — cookie-free SHA-256 daily visitor ledger publicly auditable at [`autohorse.top/#live-board`](https://autohorse.top/#live-board))
 
 ```bash
