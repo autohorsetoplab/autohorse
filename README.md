@@ -7,6 +7,8 @@
 [![AutoHorse Badge Demo](https://autohorse.top/api/badge/torvalds.svg)](https://autohorse.top/u/torvalds)
 [![License: MIT](https://img.shields.io/badge/license-MIT-DF3B1A?style=flat-square)](./LICENSE)
 
+**[Live Workbench](https://autohorse.top)** · **[Product Hunt Launch](https://www.producthunt.com/products/autohorse?launch=autohorse)**
+
 **AutoHorse** 是一个瑞士纸媒工业风（Swiss Print Spec-Sheet）的极客效率工作台与 GitHub 动态卡片服务，100% 运行于 **Cloudflare Workers + Static Assets + D1 SQLite**（\$0/月免费额度，零第三方追踪）。
 
 A zero-dependency, Swiss print-inspired developer workbench, **edge-cached GitHub README SVG card service** (1-line drop-in fix for `github-readme-stats.vercel.app` `503 DEPLOYMENT_PAUSED` errors), 13 offline browser utilities, and 36 verified zero-cost automation tools.
