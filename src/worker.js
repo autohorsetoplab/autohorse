@@ -13,14 +13,14 @@ const TIER_META = {
 };
 
 const GH_PRESETS = {
-  torvalds: { login: "torvalds", name: "Linus Torvalds", avatar_url: "https://avatars.githubusercontent.com/u/1024025?v=4", public_repos: 8, followers: 232000, total_stars: 196000, top_lang: "C", created_year: 2011 },
-  yyx990803: { login: "yyx990803", name: "Evan You", avatar_url: "https://avatars.githubusercontent.com/u/499550?v=4", public_repos: 198, followers: 111800, total_stars: 268000, top_lang: "TypeScript", created_year: 2010 },
-  sindresorhus: { login: "sindresorhus", name: "Sindre Sorhus", avatar_url: "https://avatars.githubusercontent.com/u/170270?v=4", public_repos: 1120, followers: 71500, total_stars: 540000, top_lang: "TypeScript", created_year: 2009 },
-  karpathy: { login: "karpathy", name: "Andrej Karpathy", avatar_url: "https://avatars.githubusercontent.com/u/241138?v=4", public_repos: 62, followers: 138000, total_stars: 185000, top_lang: "Python", created_year: 2010 },
-  antfu: { login: "antfu", name: "Anthony Fu", avatar_url: "https://avatars.githubusercontent.com/u/11247099?v=4", public_repos: 340, followers: 44000, total_stars: 145000, top_lang: "TypeScript", created_year: 2015 },
-  shadcn: { login: "shadcn", name: "shadcn", avatar_url: "https://avatars.githubusercontent.com/u/124599?v=4", public_repos: 48, followers: 39000, total_stars: 112000, top_lang: "TypeScript", created_year: 2009 },
-  gaearon: { login: "gaearon", name: "Dan Abramov", avatar_url: "https://avatars.githubusercontent.com/u/810438?v=4", public_repos: 270, followers: 89000, total_stars: 162000, top_lang: "JavaScript", created_year: 2011 },
-  tj: { login: "tj", name: "TJ Holowaychuk", avatar_url: "https://avatars.githubusercontent.com/u/25254?v=4", public_repos: 298, followers: 51000, total_stars: 198000, top_lang: "Go", created_year: 2008 }
+  torvalds: { login: "torvalds", name: "Linus Torvalds", avatar_url: "https://avatars.githubusercontent.com/u/1024025?v=4", public_repos: 8, followers: 232000, total_stars: 196000, total_forks: 59900, active_2026_repos: 5, top_lang: "C", top_langs: [{ lang: "C", pct: 86 }, { lang: "Shell", pct: 9 }, { lang: "Makefile", pct: 5 }], flagship_repo: { name: "linux", stars: 195000 }, created_year: 2011 },
+  yyx990803: { login: "yyx990803", name: "Evan You", avatar_url: "https://avatars.githubusercontent.com/u/499550?v=4", public_repos: 198, followers: 111800, total_stars: 268000, total_forks: 38200, active_2026_repos: 24, top_lang: "TypeScript", top_langs: [{ lang: "TypeScript", pct: 62 }, { lang: "JavaScript", pct: 28 }, { lang: "Vue", pct: 10 }], flagship_repo: { name: "vue", stars: 208000 }, created_year: 2010 },
+  sindresorhus: { login: "sindresorhus", name: "Sindre Sorhus", avatar_url: "https://avatars.githubusercontent.com/u/170270?v=4", public_repos: 1120, followers: 71500, total_stars: 540000, total_forks: 46500, active_2026_repos: 92, top_lang: "TypeScript", top_langs: [{ lang: "TypeScript", pct: 64 }, { lang: "Swift", pct: 21 }, { lang: "JavaScript", pct: 15 }], flagship_repo: { name: "awesome", stars: 345000 }, created_year: 2009 },
+  karpathy: { login: "karpathy", name: "Andrej Karpathy", avatar_url: "https://avatars.githubusercontent.com/u/241138?v=4", public_repos: 62, followers: 138000, total_stars: 185000, total_forks: 29400, active_2026_repos: 11, top_lang: "Python", top_langs: [{ lang: "Python", pct: 72 }, { lang: "C", pct: 18 }, { lang: "Jupyter", pct: 10 }], flagship_repo: { name: "nanoGPT", stars: 41000 }, created_year: 2010 },
+  antfu: { login: "antfu", name: "Anthony Fu", avatar_url: "https://avatars.githubusercontent.com/u/11247099?v=4", public_repos: 340, followers: 44000, total_stars: 145000, total_forks: 11200, active_2026_repos: 68, top_lang: "TypeScript", top_langs: [{ lang: "TypeScript", pct: 78 }, { lang: "Vue", pct: 15 }, { lang: "JavaScript", pct: 7 }], flagship_repo: { name: "slidev", stars: 35000 }, created_year: 2015 },
+  shadcn: { login: "shadcn", name: "shadcn", avatar_url: "https://avatars.githubusercontent.com/u/124599?v=4", public_repos: 48, followers: 39000, total_stars: 112000, total_forks: 8400, active_2026_repos: 9, top_lang: "TypeScript", top_langs: [{ lang: "TypeScript", pct: 84 }, { lang: "MDX", pct: 10 }, { lang: "CSS", pct: 6 }], flagship_repo: { name: "ui", stars: 82000 }, created_year: 2009 },
+  gaearon: { login: "gaearon", name: "Dan Abramov", avatar_url: "https://avatars.githubusercontent.com/u/810438?v=4", public_repos: 270, followers: 89000, total_stars: 162000, total_forks: 22100, active_2026_repos: 14, top_lang: "JavaScript", top_langs: [{ lang: "JavaScript", pct: 69 }, { lang: "TypeScript", pct: 23 }, { lang: "HTML", pct: 8 }], flagship_repo: { name: "redux", stars: 61000 }, created_year: 2011 },
+  tj: { login: "tj", name: "TJ Holowaychuk", avatar_url: "https://avatars.githubusercontent.com/u/25254?v=4", public_repos: 298, followers: 51000, total_stars: 198000, total_forks: 21800, active_2026_repos: 8, top_lang: "Go", top_langs: [{ lang: "Go", pct: 54 }, { lang: "JavaScript", pct: 36 }, { lang: "Shell", pct: 10 }], flagship_repo: { name: "commander.js", stars: 27000 }, created_year: 2008 }
 };
 
 function jsonResponse(data, status = 200, extraHeaders = {}) {
@@ -49,6 +49,8 @@ function classifyReferrer(refRaw) {
   if (r.includes("reddit.com")) return "reddit";
   if (r.includes("v2ex.com")) return "v2ex";
   if (r.includes("linux.do")) return "linux.do";
+  if (r.includes("producthunt.com")) return "producthunt";
+  if (r.includes("juejin.cn")) return "juejin";
   if (r.includes("dev.to")) return "dev.to";
   if (r.includes("ruanyifeng") || r.includes("weekly") || r.includes("ruanyf")) return "ruanyf-weekly";
   if (r.includes("hellogithub")) return "hellogithub";
@@ -113,13 +115,13 @@ async function fetchGithubSummary(username, env) {
   const lower = clean.toLowerCase();
   if (GH_PRESETS[lower]) return GH_PRESETS[lower];
 
-  const cacheKey = new Request(`https://autohorse.top/_internal_gh_cache_v3/${lower}`);
+  const cacheKey = new Request(`https://autohorse.top/_internal_gh_cache_v4/${lower}`);
   const cache = caches.default;
   const cached = await cache.match(cacheKey);
   if (cached) return cached.json();
 
   const headers = {
-    "User-Agent": "AutoHorse-SpecBadge/2.0 (+https://autohorse.top)",
+    "User-Agent": "AutoHorse-SpecBadge/4.1 (+https://autohorse.top)",
     "Accept": "application/vnd.github+json"
   };
   if (env?.GITHUB_API_TOKEN) {
@@ -136,14 +138,32 @@ async function fetchGithubSummary(username, env) {
   const repos = reposRes.ok ? await reposRes.json() : [];
 
   let totalStars = 0;
+  let totalForks = 0;
+  let active2026 = 0;
+  let flagship = null;
   const langCount = {};
   if (Array.isArray(repos)) {
     for (const r of repos) {
-      totalStars += Number(r.stargazers_count || 0);
+      const st = Number(r.stargazers_count || 0);
+      totalStars += st;
+      totalForks += Number(r.forks_count || 0);
+      if (String(r.pushed_at || "").startsWith("2026-")) active2026++;
       if (r.language) langCount[r.language] = (langCount[r.language] || 0) + 1;
+      if (!flagship || (!r.fork && flagship.isFork) || (Boolean(r.fork) === flagship.isFork && st > flagship.stars)) {
+        flagship = { name: r.name || "repository", stars: st, isFork: Boolean(r.fork) };
+      }
     }
   }
-  const topLang = Object.entries(langCount).sort((a, b) => b[1] - a[1])[0]?.[0] || "N/A";
+  const sortedLangs = Object.entries(langCount).sort((a, b) => b[1] - a[1]);
+  const topLang = sortedLangs[0]?.[0] || "N/A";
+  const top3Raw = sortedLangs.slice(0, 3);
+  const top3Sum = top3Raw.reduce((acc, [, c]) => acc + c, 0) || 1;
+  const topLangs = top3Raw.map(([lang, c], idx) => ({
+    lang,
+    pct: idx === top3Raw.length - 1
+      ? Math.max(1, 100 - top3Raw.slice(0, -1).reduce((s, [, x]) => s + Math.round((x / top3Sum) * 100), 0))
+      : Math.max(1, Math.round((c / top3Sum) * 100))
+  }));
 
   const summary = {
     login: user.login,
@@ -152,7 +172,11 @@ async function fetchGithubSummary(username, env) {
     public_repos: Number(user.public_repos || 0),
     followers: Number(user.followers || 0),
     total_stars: totalStars,
+    total_forks: totalForks,
+    active_2026_repos: active2026,
     top_lang: topLang,
+    top_langs: topLangs.length ? topLangs : [{ lang: topLang, pct: 100 }],
+    flagship_repo: flagship ? { name: flagship.name, stars: flagship.stars } : { name: "open-source", stars: totalStars },
     created_year: user.created_at ? new Date(user.created_at).getUTCFullYear() : 2024
   };
 
@@ -257,9 +281,9 @@ function normalizeCardTheme(raw) {
 const REPO_PRESETS = {
   "autohorsetoplab/autohorse": {
     full_name: "autohorsetoplab/autohorse",
-    description: "Swiss spec-sheet GitHub README SVG cards, 8 offline dev utilities & 36 zero-cost tools on Cloudflare Workers + D1.",
-    stargazers_count: 12,
-    forks_count: 2,
+    description: "Swiss spec-sheet GitHub README SVG cards, 9 offline dev utilities & 36 zero-cost tools on Cloudflare Workers + D1.",
+    stargazers_count: 0,
+    forks_count: 0,
     open_issues_count: 0,
     language: "JavaScript",
     license: "MIT"
@@ -298,23 +322,23 @@ async function fetchRepoSummary(owner, repo, env) {
   const cleanRepo = String(repo || "").replace(/[^a-zA-Z0-9._-]/g, "").slice(0, 80);
   if (!cleanOwner || !cleanRepo) return null;
   const key = `${cleanOwner}/${cleanRepo}`.toLowerCase();
-  if (REPO_PRESETS[key]) return REPO_PRESETS[key];
+  if (key !== "autohorsetoplab/autohorse" && REPO_PRESETS[key]) return REPO_PRESETS[key];
 
-  const cacheKey = new Request(`https://autohorse.top/_internal_repo_cache_v1/${key}`);
+  const cacheKey = new Request(`https://autohorse.top/_internal_repo_cache_v2/${key}`);
   const cache = caches.default;
   const cached = await cache.match(cacheKey);
   if (cached) return cached.json();
 
   const headers = {
-    "User-Agent": "AutoHorse-SpecBadge/3.8 (+https://autohorse.top)",
+    "User-Agent": "AutoHorse-SpecBadge/3.9 (+https://autohorse.top)",
     "Accept": "application/vnd.github+json"
   };
   if (env?.GITHUB_API_TOKEN) {
     headers.Authorization = `Bearer ${env.GITHUB_API_TOKEN}`;
   }
 
-  const res = await fetch(`https://api.github.com/repos/${encodeURIComponent(cleanOwner)}/${encodeURIComponent(cleanRepo)}`, { headers });
-  if (!res.ok) return null;
+  const res = await fetch(`https://api.github.com/repos/${encodeURIComponent(cleanOwner)}/${encodeURIComponent(cleanRepo)}`, { headers }).catch(() => null);
+  if (!res || !res.ok) return REPO_PRESETS[key] || null;
   const r = await res.json();
   const summary = {
     full_name: r.full_name || `${cleanOwner}/${cleanRepo}`,
@@ -457,6 +481,72 @@ function renderGithubCardSvg(gh, tierCode, score, axes, themeRaw = "paper") {
 </svg>`;
 }
 
+function renderWrappedSvg(gh, tierCode, score, themeRaw = "paper") {
+  const tier = TIER_META[tierCode] || TIER_META.B_WRANGLER;
+  const theme = normalizeCardTheme(themeRaw);
+  const { bg, ink, muted, ruleLight, cellBg, accent } = CARD_THEMES[theme];
+  const login = String(gh.login || "developer");
+  const displayName = String(gh.name || login);
+  const tenureYrs = Math.max(1, 2027 - Number(gh.created_year || 2024));
+  const active26 = gh.active_2026_repos ?? Math.min(gh.public_repos || 1, 12);
+  const flagName = gh.flagship_repo?.name || "repositories";
+  const flagStars = formatCompactNum(gh.flagship_repo?.stars ?? gh.total_stars ?? 0);
+  const langs = Array.isArray(gh.top_langs) && gh.top_langs.length
+    ? gh.top_langs
+    : [{ lang: gh.top_lang || "Code", pct: 100 }];
+
+  const barColors = [accent, ink, muted];
+  let curX = 18;
+  const barTotalW = 459;
+  const barRects = langs.map((item, idx) => {
+    const w = idx === langs.length - 1 ? Math.max(4, 18 + barTotalW - curX) : Math.max(8, Math.round((item.pct / 100) * barTotalW));
+    const rect = `<rect x="${curX}" y="148" width="${w}" height="9" fill="${barColors[idx % barColors.length]}"/>`;
+    curX += w;
+    return rect;
+  }).join("");
+  const langLegend = langs.map((item) => `${item.lang} ${item.pct}%`).join("  ·  ");
+
+  const cells = [
+    { k: "2026 ACTIVE", v: `${active26} REPOS` },
+    { k: "TOTAL STARS", v: formatCompactNum(gh.total_stars) },
+    { k: "PUBLIC REPOS", v: formatCompactNum(gh.public_repos) },
+    { k: "FOLLOWERS", v: formatCompactNum(gh.followers) }
+  ].map((c, idx) => {
+    const cx = 18 + idx * 116;
+    const valSize = c.v.length >= 9 ? "11" : "13";
+    return `<g>
+      <rect x="${cx}" y="86" width="111" height="44" fill="${cellBg}" stroke="${ruleLight}" stroke-width="0.75"/>
+      <text x="${cx + 7}" y="99" fill="${muted}" font-family="Menlo,Consolas,monospace" font-size="7.3" font-weight="bold">${c.k}</text>
+      <text x="${cx + 7}" y="120" fill="${ink}" font-family="Menlo,Consolas,monospace" font-size="${valSize}" font-weight="bold">${escapeXml(c.v)}</text>
+    </g>`;
+  }).join("");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="495" height="236" viewBox="0 0 495 236" role="img" aria-label="2026 GitHub Spec Receipt: @${escapeXml(login)}">
+  <rect width="495" height="236" fill="${bg}"/>
+  <rect x="6" y="6" width="483" height="224" fill="none" stroke="${ink}" stroke-width="2"/>
+  <rect x="10" y="10" width="475" height="216" fill="none" stroke="${ink}" stroke-width="0.75"/>
+  <rect x="18" y="17.5" width="8" height="8" fill="${accent}"/>
+  <text x="31" y="25" fill="${ink}" font-family="Menlo,Consolas,monospace" font-size="9.2" font-weight="bold" letter-spacing="0.4">AUTOHORSE.TOP // 2026 GITHUB ANNUAL RECEIPT</text>
+  <text x="476" y="25" text-anchor="end" fill="${muted}" font-family="Menlo,Consolas,monospace" font-size="8.2">DOC-2026-${escapeXml(login.slice(0, 12).toUpperCase())}</text>
+  <line x1="10" y1="35" x2="485" y2="35" stroke="${ink}" stroke-width="1.2"/>
+  <text x="18" y="58" fill="${ink}" font-family="Georgia,'Times New Roman',serif" font-size="18.5" font-weight="bold">@${escapeXml(login.slice(0, 20))}</text>
+  <text x="18" y="74" fill="${muted}" font-family="Menlo,Consolas,monospace" font-size="8.8">${escapeXml(displayName.slice(0, 22))} · EST. ${escapeXml(gh.created_year || 2024)} (${tenureYrs}Y) · ${escapeXml(tier.en.toUpperCase())}</text>
+  <g transform="translate(418, 56) rotate(-2.5)">
+    <rect x="-54" y="-13" width="108" height="24" fill="none" stroke="${accent}" stroke-width="1.6"/>
+    <text x="0" y="3" text-anchor="middle" fill="${accent}" font-family="Menlo,Consolas,monospace" font-size="9.6" font-weight="bold">${escapeXml(tier.badge)} · ${score}</text>
+  </g>
+  ${cells}
+  <text x="18" y="143" fill="${muted}" font-family="Menlo,Consolas,monospace" font-size="7.4" font-weight="bold">PRIMARY STACK DISTRIBUTION · ${escapeXml(langLegend.slice(0, 56))}</text>
+  ${barRects}
+  <rect x="18" y="148" width="${barTotalW}" height="9" fill="none" stroke="${ink}" stroke-width="0.6"/>
+  <text x="18" y="176" fill="${ink}" font-family="Menlo,Consolas,monospace" font-size="8.3" font-weight="bold">FLAGSHIP REPO: ${escapeXml(flagName.slice(0, 24))} (★ ${escapeXml(flagStars)}) · EST. +${Math.round(score * 4.1)}H RECLAIMED</text>
+  <text x="18" y="191" fill="${muted}" font-family="Menlo,Consolas,monospace" font-size="7.8">VERIFIED PUBLIC OPEN-SOURCE LEDGER · ZERO OAUTH REQUIRED</text>
+  <line x1="10" y1="203" x2="485" y2="203" stroke="${ruleLight}" stroke-width="0.75" stroke-dasharray="3,2"/>
+  <text x="18" y="216" fill="${muted}" font-family="Menlo,Consolas,monospace" font-size="7.8">MINT YOUR 2026 RECEIPT →</text>
+  <text x="476" y="216" text-anchor="end" fill="${ink}" font-family="Menlo,Consolas,monospace" font-size="8.2" font-weight="bold">autohorse.top/2026/${escapeXml(login.slice(0, 16))}</text>
+</svg>`;
+}
+
 function renderOgSvg(title, subtitle, badge, score, handle) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#F5F2EB"/>
@@ -555,7 +645,7 @@ function renderToolSsrPage(tool, idx, votes, related, isEn = false) {
       <div class="masthead-right">
         <a href="${isEn ? zhUrl : enUrl}" class="nav-btn">${isEn ? "中文" : "EN"}</a>
         <a href="${isEn ? "/en/tools" : "/tools"}" class="nav-btn">← ALL 36</a>
-        <a href="${isEn ? "/en/guides" : "/guides"}" class="nav-btn">8 UTILITIES</a>
+        <a href="${isEn ? "/en/guides" : "/guides"}" class="nav-btn">${GUIDE_PAGES.length} UTILITIES</a>
         <a href="${isEn ? "/en" : "/"}" class="nav-btn">GITHUB BADGE</a>
       </div>
     </div>
@@ -580,14 +670,25 @@ function renderToolSsrPage(tool, idx, votes, related, isEn = false) {
       ${promptSection}
 
       <div style="margin-top:26px;padding:18px;background:#EBE6DB;border-left:4px solid #DF3B1A;">
-        <div style="font-family:var(--mono);font-size:0.76rem;font-weight:700;color:#DF3B1A;margin-bottom:6px;">${isEn ? "INSTANT GITHUB README SPEC-SHEET CARD (495×195 SVG)" : "免限流 GITHUB 个人主页动态工单卡（495×195 SVG）"}</div>
-        <p style="font-size:0.9rem;margin-bottom:12px;">${isEn ? "Enter your GitHub username to mint a live Swiss spec-sheet SVG card (paper & dark themes, zero rate-limits) or calculate your XKCD 1205 script ROI:" : "输入 GitHub 用户名一键生成可嵌入 README 的瑞士工单风五维雷达动态卡片（支持亮/暗双主题，边缘缓存零限流）："}</p>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;align-items:center;">
-          <form onsubmit="event.preventDefault();const u=this.elements.u.value.trim().replace(/^@/,'')||'torvalds';location.href='/u/'+encodeURIComponent(u);" style="display:flex;flex-direction:column;gap:8px;">
-            <input name="u" type="text" class="text-input" maxlength="39" placeholder="${isEn ? "GitHub username (e.g. torvalds)" : "输入 GitHub 用户名（例：torvalds）"}" />
-            <button type="submit" class="primary-btn">${isEn ? "Mint My GitHub Card →" : "立即生成我的动态工单卡 →"}</button>
-          </form>
-          <a href="/u/torvalds"><img src="/api/card/torvalds.svg" alt="AutoHorse GitHub Spec-Sheet Card" style="width:100%;max-width:380px;height:auto;border:1px solid #C8C1B4;display:block;" /></a>
+        <div style="font-family:var(--mono);font-size:0.76rem;font-weight:700;color:#DF3B1A;margin-bottom:6px;">${isEn ? "ZERO-OAUTH 2026 GITHUB ANNUAL RECEIPT & 4-THEME README SVG CARD" : "免登录零授权 · 2026 GITHUB 年度开源凭条 & 4 主题主页动态卡片"}</div>
+        <p style="font-size:0.9rem;margin-bottom:12px;">${isEn ? "Enter any GitHub username to mint a 2026 Annual Open-Source Spec Receipt (active repos, top-3 language bar, flagship repo) or a 495×195 README SVG card:" : "输入任意 GitHub ID 秒级生成 2026 年度开源履历凭条（活跃仓库、主语言占比条、最高星代表作）或 495×195 主页动态卡片："}</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;align-items:center;">
+          <div>
+            <form onsubmit="event.preventDefault();const u=this.elements.u.value.trim().replace(/^@/,'')||'yyx990803';location.href='${isEn ? "/en/2026/" : "/2026/"}'+encodeURIComponent(u);" style="display:flex;flex-direction:column;gap:8px;">
+              <input id="t-gh-u" name="u" type="text" class="text-input" maxlength="39" placeholder="${isEn ? "GitHub username (e.g. yyx990803)" : "输入 GitHub 用户名（例：yyx990803）"}" />
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="submit" class="primary-btn">${isEn ? "★ Mint 2026 Receipt →" : "★ 生成 2026 年度凭条 →"}</button>
+                <button type="button" class="sec-btn" onclick="const u=(document.getElementById('t-gh-u').value.trim().replace(/^@/,'')||'torvalds');location.href='/u/'+encodeURIComponent(u);">${isEn ? "README Card →" : "主页 SVG 卡片 →"}</button>
+              </div>
+            </form>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;font-family:var(--mono);font-size:0.72rem;">
+              <a href="${isEn ? "/en/2026/yyx990803" : "/2026/yyx990803"}" class="nav-btn">@yyx990803</a>
+              <a href="${isEn ? "/en/2026/torvalds" : "/2026/torvalds"}" class="nav-btn">@torvalds</a>
+              <a href="${isEn ? "/en/2026/karpathy" : "/2026/karpathy"}" class="nav-btn">@karpathy</a>
+              <a href="/vs/torvalds/yyx990803" class="nav-btn">VS PK →</a>
+            </div>
+          </div>
+          <a href="${isEn ? "/en/2026/yyx990803" : "/2026/yyx990803"}"><img src="/api/wrapped/yyx990803.svg?theme=dark" alt="2026 GitHub Annual Spec Receipt" style="width:100%;max-width:400px;height:auto;border:1px solid #161614;display:block;" loading="lazy" /></a>
         </div>
       </div>
 
@@ -597,12 +698,16 @@ function renderToolSsrPage(tool, idx, votes, related, isEn = false) {
       </div>
 
       <div style="margin-top:20px;padding-top:14px;border-top:1px dashed #C8C1B4;display:flex;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:0.75rem;">
+        <a href="${isEn ? "/en/guides/github-wrapped-2026-receipt" : "/guides/github-wrapped-2026-receipt"}" style="text-decoration:underline;color:#DF3B1A;font-weight:700;">${isEn ? "★ 2026 GitHub Wrapped" : "★ 2026 GitHub 年度凭条"}</a>
+        <a href="${isEn ? "/en/guides/uuid-v7-ulid-generator" : "/guides/uuid-v7-ulid-generator"}" style="text-decoration:underline;">${isEn ? "→ UUIDv7 & ULID" : "→ UUIDv7 / ULID 生成"}</a>
+        <a href="${isEn ? "/en/guides/url-query-parser-builder" : "/guides/url-query-parser-builder"}" style="text-decoration:underline;">${isEn ? "→ URL & UTM Cleaner" : "→ URL 拆解与去追踪"}</a>
         <a href="${isEn ? "/en/guides/github-readme-stats-alternative" : "/guides/github-readme-stats-alternative"}" style="text-decoration:underline;">${isEn ? "→ GitHub README Card" : "→ GitHub 动态卡片"}</a>
-        <a href="${isEn ? "/en/guides/xkcd-1205-automation-calculator" : "/guides/xkcd-1205-automation-calculator"}" style="text-decoration:underline;">${isEn ? "→ XKCD #1205 Matrix" : "→ XKCD 1205 回本表"}</a>
-        <a href="${isEn ? "/en/guides/github-profile-vs-compare" : "/guides/github-profile-vs-compare"}" style="text-decoration:underline;">${isEn ? "→ GitHub @A vs @B" : "→ GitHub 双人 PK"}</a>
+        <a href="${isEn ? "/en/guides/github-repo-card-generator" : "/guides/github-repo-card-generator"}" style="text-decoration:underline;">${isEn ? "→ Repo Pin Card" : "→ 仓库规格卡"}</a>
+        <a href="${isEn ? "/en/guides/regex-tester-debugger" : "/guides/regex-tester-debugger"}" style="text-decoration:underline;">${isEn ? "→ Regex Tester" : "→ 正则实时测试"}</a>
+        <a href="${isEn ? "/en/guides/base64-url-sha256-encoder" : "/guides/base64-url-sha256-encoder"}" style="text-decoration:underline;">${isEn ? "→ Base64 & SHA-256" : "→ Base64 / SHA-256"}</a>
+        <a href="${isEn ? "/en/guides/unix-timestamp-converter" : "/guides/unix-timestamp-converter"}" style="text-decoration:underline;">${isEn ? "→ Unix Epoch Converter" : "→ Unix 时间戳转换"}</a>
         <a href="${isEn ? "/en/guides/cron-expression-generator" : "/guides/cron-expression-generator"}" style="text-decoration:underline;">${isEn ? "→ Cron Schedule Builder" : "→ Cron 表达式生成器"}</a>
         <a href="${isEn ? "/en/guides/curl-to-fetch-converter" : "/guides/curl-to-fetch-converter"}" style="text-decoration:underline;">${isEn ? "→ cURL to fetch()" : "→ cURL 转 fetch 代码"}</a>
-        <a href="${isEn ? "/en/guides/chmod-octal-calculator" : "/guides/chmod-octal-calculator"}" style="text-decoration:underline;">${isEn ? "→ chmod 755 Calculator" : "→ chmod 权限计算器"}</a>
         <a href="${isEn ? "/en/guides/jwt-decoder-inspector" : "/guides/jwt-decoder-inspector"}" style="text-decoration:underline;">${isEn ? "→ Offline JWT Decoder" : "→ JWT 离线解码器"}</a>
         <a href="${isEn ? "/en/guides/json-to-typescript-formatter" : "/guides/json-to-typescript-formatter"}" style="text-decoration:underline;">${isEn ? "→ JSON to TypeScript" : "→ JSON 转 TS 接口"}</a>
       </div>
@@ -614,12 +719,12 @@ function renderToolSsrPage(tool, idx, votes, related, isEn = false) {
     <div><a href="https://github.com/autohorsetoplab/autohorse" style="text-decoration:underline;">GitHub</a> · <a href="/sitemap.xml" style="text-decoration:underline;">Sitemap</a></div>
   </footer>
   <script>
-    fetch("/api/pulse", {
+      fetch("/api/pulse", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ path: location.pathname, ref: document.referrer || new URLSearchParams(location.search).get("utm_source") || "direct" })
     }).catch(() => {});
-  </script>
+  </script>${renderWebMcpInitScript()}
 </body>
 </html>`;
 }
@@ -642,6 +747,15 @@ const GUIDE_PAGES = [
     zhDesc: "为你的开源项目 README 或个人主页生成 495×148 瑞士工单风仓库动态卡片，实时展示 Star、Fork、Issues、主语言与开源协议，支持 4 套主题与 Cloudflare 边缘缓存。",
     enDesc: "Generate crisp 495×148 Swiss spec-sheet SVG cards for any GitHub repository (stars, forks, issues, language, license) with 4 themes and drop-in `/api/pin?username=OWNER&repo=REPO` compatibility.",
     kind: "repo"
+  },
+  {
+    slug: "github-wrapped-2026-receipt",
+    badge: "2026 ANNUAL RECEIPT",
+    zhTitle: "2026 GitHub 年度总结开源工单生成器（免登录无 OAuth · 4 主题 SVG 凭条）",
+    enTitle: "GitHub Wrapped 2026 Annual Spec-Sheet Receipt (Zero OAuth · 4-Theme SVG & Permalink)",
+    zhDesc: "无需授权隐私权限、输入 GitHub ID 即刻生成瑞士档案风 2026 年度开源履历凭条（含 2026 活跃仓库数、Top 3 编程语言占比条、最高星代表作与可嵌入 README 的 495×236 年度 SVG）。",
+    enDesc: "Generate your 2026 GitHub Wrapped archival spec-sheet receipt in 2 seconds with zero OAuth login: 2026 active repos, top-3 language distribution bar, flagship repo, and embeddable 495×236 SVG.",
+    kind: "wrapped"
   },
   {
     slug: "xkcd-1205-automation-calculator",
@@ -705,6 +819,51 @@ const GUIDE_PAGES = [
     zhDesc: "粘贴任意 API 响应或配置 JSON，毫秒级校验语法错误、美化缩进或单行压缩，并同步递归推导出可直接粘贴的 TypeScript interface 类型定义。",
     enDesc: "Paste raw API JSON to validate syntax, format or minify in 1ms, and automatically generate clean recursive TypeScript `interface` definitions locally in your browser.",
     kind: "json"
+  },
+  {
+    slug: "regex-tester-debugger",
+    badge: "OFFLINE REGEX",
+    zhTitle: "正则表达式实时匹配测试与捕获组拆解器（纯浏览器本地执行）",
+    enTitle: "Offline Regex Tester, Match Highlighter & Capture Group Inspector",
+    zhDesc: "毫秒级验证 JavaScript/ECMAScript 正则表达式：实时统计命中次数、逐条拆解捕获组索引与常用边界预设，生产日志文本零上传。",
+    enDesc: "Test regular expressions locally in your browser with instant match counts, indexed capture-group inspection, and common production presets — zero log data leaves your device.",
+    kind: "regex"
+  },
+  {
+    slug: "base64-url-sha256-encoder",
+    badge: "BASE64 & SHA-256",
+    zhTitle: "UTF-8 Base64 / URL 编解码与 WebCrypto SHA-256 哈希速算器",
+    enTitle: "Offline UTF-8 Base64, URL Encoder/Decoder & WebCrypto SHA-256 Generator",
+    zhDesc: "完美兼容中文与 Emoji 的 UTF-8 Base64 双向转换、URL 参数编解码及浏览器原生 WebCrypto SHA-256 / SHA-1 摘要计算，零网络外发。",
+    enDesc: "UTF-8 safe Base64 encode/decode, URL parameter escaping, and native browser WebCrypto SHA-256 / SHA-1 hex digest computation with zero server round-trips.",
+    kind: "codec"
+  },
+  {
+    slug: "unix-timestamp-converter",
+    badge: "EPOCH & ISO-8601",
+    zhTitle: "Unix 时间戳（秒 / 毫秒）与 UTC / 本地 / ISO-8601 双向转换器",
+    enTitle: "Unix Epoch Timestamp (s / ms) to ISO-8601, UTC & Local Time Converter",
+    zhDesc: "自动识别 10 位秒级与 13 位毫秒级 Unix 时间戳，一键互转 ISO-8601、UTC 与本地时区，并附 SQL / JavaScript / Python 获取当前时间戳代码。",
+    enDesc: "Auto-detect 10-digit second and 13-digit millisecond Unix epochs, convert two-way with ISO-8601 / UTC / Local time, and copy one-liner epoch snippets.",
+    kind: "epoch"
+  },
+  {
+    slug: "uuid-v7-ulid-generator",
+    badge: "UUIDv7 & ULID",
+    zhTitle: "UUID v7 / v4 与 ULID 在线批量生成器及时间戳反向解码器（RFC 9562 本地生成）",
+    enTitle: "Online UUIDv7, UUIDv4 & ULID Generator + Timestamp Decoder (RFC 9562 Client-Side)",
+    zhDesc: "基于浏览器原生 crypto.getRandomValues 本地生成数据库索引友好的时间有序主键 UUIDv7、标准 UUIDv4 与 26 位 ULID，支持粘贴任意 UUIDv7/ULID 反向提取毫秒级创建时间。",
+    enDesc: "Generate database-friendly time-ordered RFC 9562 UUIDv7, UUIDv4, and Crockford Base32 ULIDs locally via WebCrypto CSPRNG, or paste an existing ID to decode its embedded UTC millisecond timestamp.",
+    kind: "uuid"
+  },
+  {
+    slug: "url-query-parser-builder",
+    badge: "URL & UTM PARSER",
+    zhTitle: "URL 查询字符串在线拆解、JSON 转换与追踪参数（utm / spm / fbclid）清理工具",
+    enTitle: "Offline URL Query String Parser, JSON Inspector & UTM Tracker Cleaner",
+    zhDesc: "纯浏览器本地解析复杂的 OAuth 回调地址、Webhook 或推广长链：自动拆解协议、域名、路径与解码后的查询参数 JSON，一键清除 utm_*、fbclid、gclid、spm 等追踪后缀。",
+    enDesc: "Inspect OAuth redirect URLs, webhooks, and deep links 100% locally: decode query parameters into clean JSON and strip utm_*, fbclid, gclid, and spm tracking tags in one click.",
+    kind: "urlparse"
   }
 ];
 
@@ -828,6 +987,49 @@ function renderGuideSsrPage(guide, isEn = false) {
             const q = th === 'paper' ? '' : ('?theme=' + th);
             document.getElementById('rp-img').src = '/api/repo/' + slug + '.svg' + q;
             document.getElementById('rp-md').textContent = '[![Repo Spec Sheet](https://autohorse.top/api/repo/' + slug + '.svg' + q + ')](https://github.com/' + slug + ')';
+          };
+        </script>
+      </div>
+    `;
+  } else if (guide.kind === "wrapped") {
+    interactiveWidget = `
+      <div style="margin:22px 0;padding:20px;background:#fff;border:1.5px solid #161614;">
+        <div style="font-family:var(--mono);font-size:0.78rem;font-weight:700;margin-bottom:10px;">
+          ${isEn ? "2026 GITHUB ANNUAL SPEC-SHEET BUILDER (ZERO OAUTH)" : "2026 GITHUB 年度开源履历凭条生成器（免登录无 OAuth）"}
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+          <input id="wr-u" type="text" class="text-input" value="yyx990803" maxlength="39" style="max-width:220px;" placeholder="GitHub username" />
+          <select id="wr-th" class="text-input" style="max-width:155px;" onchange="window._uWrap()">
+            <option value="paper">Paper (Archival)</option>
+            <option value="dark">Carbon Dark</option>
+            <option value="blueprint">Blueprint</option>
+            <option value="terminal">Terminal</option>
+          </select>
+          <button type="button" class="primary-btn" onclick="window._uWrap()">${isEn ? "Preview SVG →" : "预览年度凭条 →"}</button>
+          <button type="button" class="sec-btn" onclick="location.href='${isEn ? "/en/2026/" : "/2026/"}'+encodeURIComponent(document.getElementById('wr-u').value.trim().replace(/^@/,'')||'yyx990803')">${isEn ? "Open Full Dossier Page ↗" : "打开独立年度档案页 ↗"}</button>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;">
+          <button type="button" class="nav-btn" onclick="document.getElementById('wr-u').value='torvalds';window._uWrap()">@torvalds</button>
+          <button type="button" class="nav-btn" onclick="document.getElementById('wr-u').value='yyx990803';window._uWrap()">@yyx990803</button>
+          <button type="button" class="nav-btn" onclick="document.getElementById('wr-u').value='sindresorhus';window._uWrap()">@sindresorhus</button>
+          <button type="button" class="nav-btn" onclick="document.getElementById('wr-u').value='karpathy';window._uWrap()">@karpathy</button>
+          <button type="button" class="nav-btn" onclick="document.getElementById('wr-u').value='antfu';window._uWrap()">@antfu</button>
+        </div>
+        <div style="max-width:495px;margin-bottom:14px;">
+          <img id="wr-img" src="/api/wrapped/yyx990803.svg" alt="2026 GitHub Annual Spec Receipt" style="width:100%;height:auto;border:1px solid #C8C1B4;display:block;" />
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-family:var(--mono);font-size:0.74rem;">
+          <strong>2026 RECEIPT MARKDOWN</strong>
+          <button type="button" class="nav-btn" onclick="navigator.clipboard.writeText(document.getElementById('wr-md').textContent).then(()=>{this.textContent='COPIED ✓'})">${isEn ? "COPY MARKDOWN" : "复制 Markdown"}</button>
+        </div>
+        <pre id="wr-md" style="padding:10px;background:#F5F2EB;border:1px solid #C8C1B4;font-family:var(--mono);font-size:0.79rem;overflow-x:auto;">[![2026 GitHub Spec Receipt](https://autohorse.top/api/wrapped/yyx990803.svg)](https://autohorse.top/2026/yyx990803)</pre>
+        <script>
+          window._uWrap = function() {
+            const u = (document.getElementById('wr-u').value.trim().replace(/^@/, '') || 'yyx990803');
+            const th = document.getElementById('wr-th').value || 'paper';
+            const q = th === 'paper' ? '' : ('?theme=' + th);
+            document.getElementById('wr-img').src = '/api/wrapped/' + encodeURIComponent(u) + '.svg' + q;
+            document.getElementById('wr-md').textContent = '[![2026 GitHub Spec Receipt](https://autohorse.top/api/wrapped/' + u + '.svg' + q + ')](https://autohorse.top/2026/' + u + ')';
           };
         </script>
       </div>
@@ -1078,6 +1280,245 @@ function renderGuideSsrPage(guide, isEn = false) {
         </script>
       </div>
     `;
+  } else if (guide.kind === "regex") {
+    interactiveWidget = `
+      <div style="margin:22px 0;padding:20px;background:#fff;border:1.5px solid #161614;">
+        <div style="font-family:var(--mono);font-size:0.78rem;font-weight:700;margin-bottom:10px;">
+          ${isEn ? "LIVE REGEX MATCH & CAPTURE GROUP INSPECTOR" : "正则表达式实时匹配与捕获组拆解"}
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <input id="rx-pat" type="text" class="text-input" value="([a-zA-Z0-9._+-]+)@([a-zA-Z0-9.-]+\\.[a-zA-Z]{2,})" oninput="window._uRx()" style="flex:1;min-width:220px;font-family:var(--mono);" placeholder="Pattern" />
+          <input id="rx-flg" type="text" class="text-input" value="gm" maxlength="6" oninput="window._uRx()" style="max-width:80px;font-family:var(--mono);" placeholder="Flags" />
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+          <button type="button" class="nav-btn" onclick="document.getElementById('rx-pat').value='\\\\b(?:\\\\d{1,3}\\\\.){3}\\\\d{1,3}\\\\b';window._uRx()">IPv4</button>
+          <button type="button" class="nav-btn" onclick="document.getElementById('rx-pat').value='https?:\\\\/\\\\/[^\\\\s/$.?#].[^\\\\s]*';window._uRx()">URL</button>
+          <button type="button" class="nav-btn" onclick="document.getElementById('rx-pat').value='(\\\\d{4})-(\\\\d{2})-(\\\\d{2})';window._uRx()">YYYY-MM-DD</button>
+        </div>
+        <textarea id="rx-txt" rows="4" class="text-input" oninput="window._uRx()" style="width:100%;font-family:var(--mono);font-size:0.82rem;margin-bottom:10px;">ops@autohorse.top deployed 2026-12-12 from 192.168.1.42 (backup: dev+ci@cloudflare.com)</textarea>
+        <pre id="rx-out" style="padding:12px;background:#161614;color:#F5F2EB;font-family:var(--mono);font-size:0.8rem;line-height:1.55;overflow-x:auto;"></pre>
+        <script>
+          window._uRx = function() {
+            const pat = document.getElementById('rx-pat').value;
+            const flg = document.getElementById('rx-flg').value;
+            const txt = document.getElementById('rx-txt').value;
+            const out = document.getElementById('rx-out');
+            try {
+              const rx = new RegExp(pat, flg.includes('g') ? flg : flg + 'g');
+              const matches = [...txt.matchAll(rx)];
+              if (!matches.length) { out.textContent = '0 matches.'; return; }
+              out.textContent = matches.length + ' match(es):\\n' + matches.slice(0, 25).map((m, i) => {
+                const grps = m.slice(1).map((g, gi) => '  $' + (gi + 1) + ': ' + JSON.stringify(g ?? null)).join('\\n');
+                return '#' + (i + 1) + ' @ index ' + m.index + ': ' + JSON.stringify(m[0]) + (grps ? '\\n' + grps : '');
+              }).join('\\n');
+            } catch (e) { out.textContent = 'Syntax Error: ' + e.message; }
+          };
+          window._uRx();
+        </script>
+      </div>
+    `;
+  } else if (guide.kind === "codec") {
+    interactiveWidget = `
+      <div style="margin:22px 0;padding:20px;background:#fff;border:1.5px solid #161614;">
+        <div style="font-family:var(--mono);font-size:0.78rem;font-weight:700;margin-bottom:10px;">
+          ${isEn ? "UTF-8 BASE64 · URL ESCAPE · WEBCRYPTO SHA-256" : "UTF-8 BASE64 / URL 编解码与 SHA-256 摘要速算"}
+        </div>
+        <textarea id="cd-in" rows="3" class="text-input" oninput="window._uCd()" style="width:100%;font-family:var(--mono);font-size:0.82rem;margin-bottom:10px;">https://autohorse.top/api/card?username=torvalds&theme=blueprint</textarea>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+          <button type="button" class="nav-btn" onclick="window._cdDecB64()">Decode Input as Base64 →</button>
+          <button type="button" class="nav-btn" onclick="window._cdDecUrl()">Decode Input as URL →</button>
+        </div>
+        <pre id="cd-out" style="padding:12px;background:#161614;color:#F5F2EB;font-family:var(--mono);font-size:0.79rem;line-height:1.6;overflow-x:auto;"></pre>
+        <script>
+          window._uCd = async function() {
+            const v = document.getElementById('cd-in').value;
+            const bytes = new TextEncoder().encode(v);
+            let bin = ''; for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+            const b64 = btoa(bin);
+            const urlEnc = encodeURIComponent(v);
+            const hashBuf = await crypto.subtle.digest('SHA-256', bytes);
+            const sha256 = [...new Uint8Array(hashBuf)].map(b => b.toString(16).padStart(2, '0')).join('');
+            document.getElementById('cd-out').textContent = 'Base64 (UTF-8):\\n' + b64 + '\\n\\nURL Encoded:\\n' + urlEnc + '\\n\\nSHA-256 Hex (' + bytes.length + ' bytes):\\n' + sha256;
+          };
+          window._cdDecB64 = function() {
+            try {
+              const bin = atob(document.getElementById('cd-in').value.trim());
+              const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+              document.getElementById('cd-in').value = new TextDecoder().decode(bytes);
+              window._uCd();
+            } catch (e) { document.getElementById('cd-out').textContent = 'Invalid Base64: ' + e.message; }
+          };
+          window._cdDecUrl = function() {
+            try { document.getElementById('cd-in').value = decodeURIComponent(document.getElementById('cd-in').value.trim()); window._uCd(); } catch {}
+          };
+          window._uCd();
+        </script>
+      </div>
+    `;
+  } else if (guide.kind === "epoch") {
+    interactiveWidget = `
+      <div style="margin:22px 0;padding:20px;background:#fff;border:1.5px solid #161614;">
+        <div style="font-family:var(--mono);font-size:0.78rem;font-weight:700;margin-bottom:10px;">
+          ${isEn ? "UNIX EPOCH (SECONDS / MS) ↔ ISO-8601 & LOCAL TIME" : "UNIX 时间戳（秒 / 毫秒）与标准时间互转"}
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <input id="ep-in" type="text" class="text-input" oninput="window._uEp()" style="flex:1;min-width:220px;font-family:var(--mono);" placeholder="Epoch (e.g. 1797072000) or ISO date" />
+          <button type="button" class="nav-btn" onclick="document.getElementById('ep-in').value=Math.floor(Date.now()/1000);window._uEp()">Now (s)</button>
+          <button type="button" class="nav-btn" onclick="document.getElementById('ep-in').value=Date.now();window._uEp()">Now (ms)</button>
+        </div>
+        <pre id="ep-out" style="padding:12px;background:#161614;color:#F5F2EB;font-family:var(--mono);font-size:0.81rem;line-height:1.65;overflow-x:auto;"></pre>
+        <script>
+          document.getElementById('ep-in').value = Math.floor(Date.now() / 1000);
+          window._uEp = function() {
+            const raw = document.getElementById('ep-in').value.trim();
+            let d;
+            if (/^-?\\d+$/.test(raw)) {
+              const n = Number(raw);
+              d = new Date(Math.abs(n) < 1e11 ? n * 1000 : n);
+            } else {
+              d = new Date(raw);
+            }
+            if (isNaN(d.getTime())) { document.getElementById('ep-out').textContent = 'Invalid timestamp or date string.'; return; }
+            const sec = Math.floor(d.getTime() / 1000);
+            document.getElementById('ep-out').textContent =
+              'Unix Seconds : ' + sec + '\\n' +
+              'Unix Millis  : ' + d.getTime() + '\\n' +
+              'ISO-8601 UTC : ' + d.toISOString() + '\\n' +
+              'UTC String   : ' + d.toUTCString() + '\\n' +
+              'Local Time   : ' + d.toString();
+          };
+          window._uEp();
+        </script>
+      </div>
+    `;
+  } else if (guide.kind === "uuid") {
+    interactiveWidget = `
+      <div style="margin:22px 0;padding:20px;background:#fff;border:1.5px solid #161614;">
+        <div style="font-family:var(--mono);font-size:0.78rem;font-weight:700;margin-bottom:10px;">
+          ${isEn ? "LOCAL CSPRNG GENERATOR (RFC 9562 UUIDv7 · UUIDv4 · ULID)" : "本地加密随机数生成器（RFC 9562 UUIDv7 · UUIDv4 · ULID）"}
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+          <select id="id-fmt" class="text-input" style="max-width:170px;" onchange="window._genIds()">
+            <option value="v7">UUID v7 (Time-Ordered)</option>
+            <option value="ulid">ULID (26-char Base32)</option>
+            <option value="v4">UUID v4 (Random)</option>
+          </select>
+          <select id="id-cnt" class="text-input" style="max-width:110px;" onchange="window._genIds()">
+            <option value="5">Batch: 5</option>
+            <option value="1">Batch: 1</option>
+            <option value="10">Batch: 10</option>
+          </select>
+          <button type="button" class="primary-btn" onclick="window._genIds()">${isEn ? "Regenerate →" : "重新生成 →"}</button>
+          <button type="button" class="sec-btn" onclick="navigator.clipboard.writeText(document.getElementById('id-out').textContent).then(()=>{this.textContent='COPIED ✓'})">${isEn ? "COPY ALL" : "复制全部"}</button>
+        </div>
+        <pre id="id-out" style="padding:12px;background:#161614;color:#F5F2EB;font-family:var(--mono);font-size:0.82rem;line-height:1.65;overflow-x:auto;margin-bottom:16px;"></pre>
+        <div style="padding-top:12px;border-top:1px dashed #C8C1B4;">
+          <div style="font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:6px;">${isEn ? "REVERSE TIMESTAMP DECODER (PASTE UUIDv7 OR ULID)" : "反向时间戳提取（粘贴任意 UUIDv7 或 ULID 提取创建时间）"}</div>
+          <input id="id-dec" type="text" class="text-input" style="width:100%;font-family:var(--mono);font-size:0.8rem;margin-bottom:8px;" placeholder="019b... or 01J..." oninput="window._decId()" />
+          <div id="id-dec-out" style="font-family:var(--mono);font-size:0.78rem;padding:8px 10px;background:#F5F2EB;border:1px solid #C8C1B4;"></div>
+        </div>
+        <script>
+          const _B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+          window._makeV7 = function(ms) {
+            const b = new Uint8Array(16);
+            crypto.getRandomValues(b);
+            let t = BigInt(ms);
+            for (let i = 5; i >= 0; i--) { b[i] = Number(t & 255n); t >>= 8n; }
+            b[6] = (b[6] & 0x0f) | 0x70;
+            b[8] = (b[8] & 0x3f) | 0x80;
+            const h = Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('');
+            return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);
+          };
+          window._makeUlid = function(ms) {
+            let t = ms, ts = '';
+            for (let i = 0; i < 10; i++) { ts = _B32[t % 32] + ts; t = Math.floor(t / 32); }
+            const r = new Uint8Array(16);
+            crypto.getRandomValues(r);
+            let rs = '';
+            for (let i = 0; i < 16; i++) rs += _B32[r[i] & 31];
+            return ts + rs;
+          };
+          window._genIds = function() {
+            const fmt = document.getElementById('id-fmt').value;
+            const n = Number(document.getElementById('id-cnt').value) || 5;
+            const now = Date.now();
+            const list = [];
+            for (let i = 0; i < n; i++) {
+              if (fmt === 'v7') list.push(window._makeV7(now + i));
+              else if (fmt === 'ulid') list.push(window._makeUlid(now + i));
+              else list.push(crypto.randomUUID());
+            }
+            document.getElementById('id-out').textContent = list.join('\\n');
+            if (fmt !== 'v4') { document.getElementById('id-dec').value = list[0]; window._decId(); }
+          };
+          window._decId = function() {
+            const raw = document.getElementById('id-dec').value.trim();
+            const el = document.getElementById('id-dec-out');
+            const hex = raw.replace(/-/g, '');
+            if (/^[0-9a-f]{32}$/i.test(hex) && hex[12] === '7') {
+              const ms = Number(BigInt('0x' + hex.slice(0, 12)));
+              el.textContent = 'UUIDv7 UTC: ' + new Date(ms).toISOString() + '  (epoch ms: ' + ms + ')';
+              return;
+            }
+            if (/^[0-9A-HJKMNP-TV-Z]{26}$/i.test(raw)) {
+              let ms = 0;
+              for (let i = 0; i < 10; i++) ms = ms * 32 + _B32.indexOf(raw[i].toUpperCase());
+              el.textContent = 'ULID UTC: ' + new Date(ms).toISOString() + '  (epoch ms: ' + ms + ')';
+              return;
+            }
+            el.textContent = 'Paste a valid 36-char UUIDv7 or 26-char ULID to extract timestamp.';
+          };
+          window._genIds();
+        </script>
+      </div>
+    `;
+  } else if (guide.kind === "urlparse") {
+    interactiveWidget = `
+      <div style="margin:22px 0;padding:20px;background:#fff;border:1.5px solid #161614;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <strong style="font-family:var(--mono);font-size:0.78rem;">${isEn ? "PASTE URL OR QUERY STRING (ZERO SERVER UPLOAD)" : "粘贴完整 URL 或查询串（纯本地拆解，零数据上传）"}</strong>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="nav-btn" onclick="window._stripUtm()">${isEn ? "STRIP UTM / TRACKERS" : "一键清理追踪参数"}</button>
+            <button type="button" class="nav-btn" onclick="navigator.clipboard.writeText(document.getElementById('up-clean').textContent).then(()=>{this.textContent='COPIED ✓'})">${isEn ? "COPY CLEAN URL" : "复制干净链接"}</button>
+          </div>
+        </div>
+        <textarea id="up-in" rows="3" class="text-input" style="width:100%;min-width:0;font-family:var(--mono);font-size:0.8rem;margin-bottom:10px;" oninput="window._uUrl()">https://autohorse.top/2026/torvalds?theme=dark&amp;utm_source=newsletter&amp;utm_medium=email&amp;fbclid=IwAR123#ledger</textarea>
+        <div style="font-family:var(--mono);font-size:0.73rem;font-weight:700;margin-bottom:4px;">CLEAN URL</div>
+        <pre id="up-clean" style="padding:10px;background:#F5F2EB;border:1px solid #C8C1B4;font-family:var(--mono);font-size:0.79rem;overflow-x:auto;margin-bottom:10px;"></pre>
+        <div style="font-family:var(--mono);font-size:0.73rem;font-weight:700;margin-bottom:4px;">DECODED COMPONENTS &amp; QUERY PARAMS (JSON)</div>
+        <pre id="up-out" style="padding:12px;background:#161614;color:#F5F2EB;font-family:var(--mono);font-size:0.79rem;line-height:1.55;overflow-x:auto;"></pre>
+        <script>
+          const _TRK = /^(utm_|fbclid$|gclid$|msclkid$|spm$|_hs|mc_)/i;
+          window._uUrl = function() {
+            const raw = document.getElementById('up-in').value.trim();
+            try {
+              const u = new URL(raw.startsWith('http') ? raw : ('https://example.com/' + raw.replace(/^\\?/, '?')));
+              const params = {};
+              u.searchParams.forEach((v, k) => { params[k] = v; });
+              const clean = new URL(u.toString());
+              [...clean.searchParams.keys()].forEach((k) => { if (_TRK.test(k)) clean.searchParams.delete(k); });
+              document.getElementById('up-clean').textContent = clean.toString();
+              document.getElementById('up-out').textContent = JSON.stringify({
+                origin: u.origin,
+                pathname: u.pathname,
+                hash: u.hash || null,
+                paramCount: Object.keys(params).length,
+                query: params
+              }, null, 2);
+            } catch (e) {
+              document.getElementById('up-clean').textContent = 'Invalid URL';
+              document.getElementById('up-out').textContent = e.message;
+            }
+          };
+          window._stripUtm = function() {
+            window._uUrl();
+            const c = document.getElementById('up-clean').textContent;
+            if (c.startsWith('http')) { document.getElementById('up-in').value = c; window._uUrl(); }
+          };
+          window._uUrl();
+        </script>
+      </div>
+    `;
   } else {
     interactiveWidget = `
       <div style="margin:22px 0;padding:20px;background:#fff;border:1.5px solid #161614;">
@@ -1113,20 +1554,33 @@ function renderGuideSsrPage(guide, isEn = false) {
     `;
   }
 
-  if (guide.kind !== "card") {
+  if (guide.kind !== "card" && guide.kind !== "wrapped") {
     interactiveWidget += `
       <div style="margin-top:22px;padding:16px;background:#EBE6DB;border-left:4px solid #DF3B1A;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
         <div>
-          <strong style="font-family:var(--mono);font-size:0.76rem;color:#DF3B1A;display:block;">${isEn ? "BONUS · ZERO RATE-LIMIT GITHUB README SVG CARD" : "顺手生成 · 免限流 GITHUB 个人主页动态工单卡"}</strong>
-          <span style="font-size:0.88rem;color:#161614;">${isEn ? "Mint a 495×195 Swiss spec-sheet SVG card (paper & dark themes) for your GitHub profile:" : "输入 GitHub 用户名一键生成 495×195 五维雷达动态卡片（支持亮/暗双主题）："}</span>
+          <strong style="font-family:var(--mono);font-size:0.76rem;color:#DF3B1A;display:block;">${isEn ? "BONUS · 2026 GITHUB ANNUAL SPEC RECEIPT & 4-THEME README CARD" : "顺手生成 · 2026 GITHUB 年度开源履历凭条 & 4 主题动态卡片"}</strong>
+          <span style="font-size:0.88rem;color:#161614;">${isEn ? "Zero OAuth login — inspect any developer's 2026 active repos, stack bar & README SVG card:" : "免登录零授权：输入任意 GitHub ID 一键生成 2026 年度开源凭条或 495×195 主页动态卡片："}</span>
         </div>
-        <form onsubmit="event.preventDefault();const u=this.elements.u.value.trim().replace(/^@/,'')||'torvalds';location.href='/u/'+encodeURIComponent(u);" style="display:flex;gap:8px;flex-wrap:wrap;">
-          <input name="u" type="text" class="text-input" maxlength="39" placeholder="GitHub username" style="max-width:180px;" />
-          <button type="submit" class="primary-btn">${isEn ? "Mint Card →" : "生成卡片 →"}</button>
+        <form onsubmit="event.preventDefault();const u=this.elements.u.value.trim().replace(/^@/,'')||'yyx990803';location.href='${isEn ? "/en/2026/" : "/2026/"}'+encodeURIComponent(u);" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <input id="g-b-u" name="u" type="text" class="text-input" maxlength="39" placeholder="GitHub username" style="max-width:175px;" />
+          <button type="submit" class="primary-btn">${isEn ? "★ 2026 Receipt →" : "★ 2026 年度凭条 →"}</button>
+          <button type="button" class="sec-btn" onclick="const u=(document.getElementById('g-b-u').value.trim().replace(/^@/,'')||'torvalds');location.href='/u/'+encodeURIComponent(u);">${isEn ? "README Card →" : "主页卡 →"}</button>
         </form>
       </div>
     `;
   }
+
+  const quickSwitchTabs = GUIDE_PAGES.map((g) => {
+    const active = g.slug === guide.slug;
+    const isWrapped = g.slug === "github-wrapped-2026-receipt";
+    const href = isEn ? `/en/guides/${g.slug}` : `/guides/${g.slug}`;
+    const style = active
+      ? "padding:4px 8px;background:#161614;color:#F5F2EB;border:1px solid #161614;text-decoration:none;font-weight:700;"
+      : isWrapped
+        ? "padding:4px 8px;background:#FFF7F4;color:#DF3B1A;border:1px solid #DF3B1A;text-decoration:none;font-weight:700;"
+        : "padding:4px 8px;background:#F5F2EB;color:#161614;border:1px solid #C8C1B4;text-decoration:none;";
+    return `<a href="${href}" style="${style}">${escapeXml(g.badge)}</a>`;
+  }).join("");
 
   const otherGuides = GUIDE_PAGES.filter((g) => g.slug !== guide.slug).map((g) => `
     <a href="${isEn ? `/en/guides/${g.slug}` : `/guides/${g.slug}`}" class="prescribed-item">
@@ -1211,7 +1665,10 @@ function renderGuideSsrPage(guide, isEn = false) {
       </div>
     </div>
   </header>
-  <main class="container" style="padding-top:36px;padding-bottom:48px;">
+  <main class="container" style="padding-top:24px;padding-bottom:48px;">
+    <nav aria-label="Developer utilities" style="max-width:880px;margin-bottom:14px;display:flex;gap:6px;flex-wrap:wrap;font-family:var(--mono);font-size:0.7rem;">
+      ${quickSwitchTabs}
+    </nav>
     <article class="workbench" style="padding:28px;max-width:880px;">
       <div style="font-family:var(--mono);font-size:0.75rem;color:#DF3B1A;font-weight:700;margin-bottom:8px;">[${escapeXml(guide.badge)}] · MIT OPEN SOURCE</div>
       <h1 style="font-family:var(--serif);font-size:clamp(1.65rem,3vw,2.25rem);margin-bottom:12px;">${escapeXml(isEn ? guide.enTitle : guide.zhTitle)}</h1>
@@ -1228,12 +1685,12 @@ function renderGuideSsrPage(guide, isEn = false) {
     <div><a href="https://github.com/autohorsetoplab/autohorse" style="text-decoration:underline;">GitHub</a> · <a href="/sitemap.xml" style="text-decoration:underline;">Sitemap</a></div>
   </footer>
   <script>
-    fetch("/api/pulse", {
+      fetch("/api/pulse", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ path: location.pathname, ref: document.referrer || new URLSearchParams(location.search).get("utm_source") || "direct" })
     }).catch(() => {});
-  </script>
+  </script>${renderWebMcpInitScript()}
 </body>
 </html>`;
 }
@@ -1306,7 +1763,7 @@ function renderToolsHubSsrPage(isEn = false) {
       </div>
       <div class="masthead-right">
         <a href="${isEn ? zhUrl : enUrl}" class="nav-btn">${isEn ? "中文" : "EN"}</a>
-        <a href="${isEn ? "/en/guides" : "/guides"}" class="nav-btn">8 UTILITIES</a>
+        <a href="${isEn ? "/en/guides" : "/guides"}" class="nav-btn">${GUIDE_PAGES.length} UTILITIES</a>
         <a href="${isEn ? "/en" : "/"}" class="nav-btn">GITHUB CARD →</a>
       </div>
     </div>
@@ -1321,7 +1778,7 @@ function renderToolsHubSsrPage(isEn = false) {
   </main>
   <footer class="container">
     <div><strong>AUTOHORSE.TOP</strong> · MIT Open Source · Cloudflare Workers + D1 SQLite</div>
-    <div><a href="${isEn ? "/en/guides" : "/guides"}" style="text-decoration:underline;">Utilities (8)</a> · <a href="https://github.com/autohorsetoplab/autohorse" style="text-decoration:underline;">GitHub</a> · <a href="/sitemap.xml" style="text-decoration:underline;">Sitemap</a></div>
+    <div><a href="${isEn ? "/en/guides" : "/guides"}" style="text-decoration:underline;">Utilities (${GUIDE_PAGES.length})</a> · <a href="https://github.com/autohorsetoplab/autohorse" style="text-decoration:underline;">GitHub</a> · <a href="/sitemap.xml" style="text-decoration:underline;">Sitemap</a></div>
   </footer>
   <script>
     fetch("/api/pulse", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ path: location.pathname, ref: document.referrer || "direct" }) }).catch(() => {});
@@ -1335,11 +1792,11 @@ function renderGuidesHubSsrPage(isEn = false) {
   const enUrl = "https://autohorse.top/en/guides";
   const canonical = isEn ? enUrl : zhUrl;
   const title = isEn
-    ? "8 Offline Browser Developer Utilities (SVG Card, Cron, cURL, JWT, JSON, chmod) | AutoHorse"
-    : "8 款免安装浏览器本地极客小工具（GitHub 动态卡片 / Cron / cURL / JWT / JSON / chmod）| AutoHorse";
+    ? "15 Developer Utilities (11 Browser-Local Tools + 4 GitHub SVG & 2026 Wrapped Cards) | AutoHorse"
+    : "15 款免安装开发者速查工具（11 款纯浏览器本地工具 + 4 款 GitHub 动态卡片与 2026 凭条）| AutoHorse";
   const desc = isEn
-    ? "Zero-signup, zero-upload developer micro-utilities: GitHub README 495x195 SVG spec card, XKCD 1205 ROI matrix, Cron builder, cURL to fetch, chmod octal matrix, offline JWT decoder, and JSON to TypeScript."
-    : "纯浏览器本地运行的免登录开发者速查工作台：GitHub 主页动态工单卡、XKCD 1205 回本矩阵、Cron 生成器、cURL 转 fetch、chmod 权限速算、JWT 离线解码与 JSON 转 TS 接口。";
+    ? "Zero-signup developer micro-utilities: 11 browser-local tools (UUIDv7/ULID, URL query parser, Regex, Base64/SHA-256, Unix epoch, XKCD 1205 ROI, Cron, cURL to fetch, chmod, JWT, JSON to TypeScript) plus 4 edge-cached GitHub SVG & 2026 Wrapped tools."
+    : "免登录开发者速查工作台：11 款纯浏览器本地工具（UUIDv7/ULID 生成解码、URL 参数清理、正则、Base64/SHA-256、Unix 时间戳、XKCD 1205 矩阵、Cron、cURL 转 fetch、chmod、JWT 解码、JSON 转 TS）及 4 款 GitHub 边缘缓存卡片与 2026 年度凭条。";
   const cards = GUIDE_PAGES.map((g, i) => {
     const num = String(i + 1).padStart(2, "0");
     const href = `${isEn ? "/en/guides/" : "/guides/"}${g.slug}`;
@@ -1369,7 +1826,7 @@ function renderGuidesHubSsrPage(isEn = false) {
     <div class="container masthead-inner">
       <div class="brand-lockup">
         <a href="${isEn ? "/en" : "/"}" class="brand-wordmark"><span class="brand-mark-dot"></span>AUTOHORSE.TOP</a>
-        <span class="issue-meta">WORKBENCH · 8 OFFLINE DEVELOPER UTILITIES</span>
+        <span class="issue-meta">WORKBENCH · ${GUIDE_PAGES.length} OFFLINE DEVELOPER UTILITIES</span>
       </div>
       <div class="masthead-right">
         <a href="${isEn ? zhUrl : enUrl}" class="nav-btn">${isEn ? "中文" : "EN"}</a>
@@ -1381,7 +1838,7 @@ function renderGuidesHubSsrPage(isEn = false) {
   <main class="container" style="padding-top:36px;padding-bottom:48px;">
     <div style="margin-bottom:24px;">
       <div style="font-family:var(--mono);font-size:0.75rem;color:#DF3B1A;font-weight:700;margin-bottom:6px;">[CLIENT-SIDE FIELD UTILITIES · ZERO TELEMETRY]</div>
-      <h1 style="font-family:var(--serif);font-size:clamp(1.7rem,3vw,2.3rem);margin-bottom:10px;">${escapeXml(isEn ? "8 Zero-Install Developer Utilities" : "8 款免安装极客速查小工具")}</h1>
+      <h1 style="font-family:var(--serif);font-size:clamp(1.7rem,3vw,2.3rem);margin-bottom:10px;">${escapeXml(isEn ? `${GUIDE_PAGES.length} Zero-Install Developer Utilities` : `${GUIDE_PAGES.length} 款免安装极客速查小工具`)}</h1>
       <p style="font-size:0.98rem;color:#3A3834;max-width:760px;">${escapeXml(desc)}</p>
     </div>
     <div class="tools-grid">${cards}</div>
@@ -1393,6 +1850,218 @@ function renderGuidesHubSsrPage(isEn = false) {
   <script>
     fetch("/api/pulse", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ path: location.pathname, ref: document.referrer || "direct" }) }).catch(() => {});
   </script>
+</body>
+</html>`;
+}
+
+function renderWrappedSsrPage(gh, audit, isEn = false) {
+  const login = String(gh.login || "developer");
+  const displayName = String(gh.name || login);
+  const tier = TIER_META[audit.tierCode] || TIER_META.B_WRANGLER;
+  const zhUrl = `https://autohorse.top/2026/${encodeURIComponent(login)}`;
+  const enUrl = `https://autohorse.top/en/2026/${encodeURIComponent(login)}`;
+  const canonical = isEn ? enUrl : zhUrl;
+  const tenureYrs = Math.max(1, 2027 - Number(gh.created_year || 2024));
+  const active26 = gh.active_2026_repos ?? Math.min(gh.public_repos || 1, 12);
+  const flagName = gh.flagship_repo?.name || "open-source";
+  const flagStars = (gh.flagship_repo?.stars ?? gh.total_stars ?? 0).toLocaleString();
+  const langs = Array.isArray(gh.top_langs) && gh.top_langs.length
+    ? gh.top_langs
+    : [{ lang: gh.top_lang || "Code", pct: 100 }];
+
+  const title = isEn
+    ? `@${login} — 2026 GitHub Wrapped & Annual Open-Source Spec Receipt (${audit.score}/100) | AutoHorse`
+    : `@${login} 的 2026 GitHub 年度开源履历工单（免登录年终总结 · ${audit.score}/100）| AutoHorse`;
+  const desc = isEn
+    ? `Verified 2026 GitHub Annual Spec-Sheet for @${login} (${displayName}): ${active26} active repos in 2026, ${gh.total_stars.toLocaleString()} stars across ${gh.public_repos} repos, primary stack ${langs.map((l) => `${l.lang} ${l.pct}%`).join("/")}, flagship ${flagName}. Zero OAuth required.`
+    : `@${login} (${displayName}) 的 2026 GitHub 年度开源档案核验单：2026 活跃推进 ${active26} 个仓库，累计维护 ${gh.public_repos} 仓获 ${gh.total_stars.toLocaleString()} 星标，主力技术栈 ${langs.map((l) => `${l.lang} ${l.pct}%`).join("/")}，代表作 ${flagName}。免登录一键生成本人年度凭条。`;
+
+  const barColors = ["#DF3B1A", "#161614", "#6B665E"];
+  const stackBarSegments = langs.map((l, i) => `<div style="width:${l.pct}%;background:${barColors[i % barColors.length]};height:12px;" title="${escapeXml(l.lang)} ${l.pct}%"></div>`).join("");
+  const stackLegend = langs.map((l, i) => `<span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:9px;height:9px;background:${barColors[i % barColors.length]};display:inline-block;"></span><strong>${escapeXml(l.lang)}</strong> ${l.pct}%</span>`).join("");
+
+  const jsonLd = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    name: title,
+    description: desc,
+    url: canonical,
+    mainEntity: { "@type": "Person", name: displayName, identifier: login, sameAs: `https://github.com/${login}` }
+  });
+
+  const specimenList = ["torvalds", "yyx990803", "karpathy", "antfu", "sindresorhus", "shadcn", "gaearon", "tj"];
+  const curIdx = specimenList.indexOf(login.toLowerCase());
+  const nextSpecimen = specimenList[(curIdx + 1) % specimenList.length];
+  const sampleLinks = specimenList.map((u) => (
+    `<a href="${isEn ? "/en/2026/" : "/2026/"}${u}" class="nav-btn" style="${u === login.toLowerCase() ? "background:#161614;color:#F5F2EB;" : ""}">@${u}</a>`
+  )).join("");
+
+  return `<!DOCTYPE html>
+<html lang="${isEn ? "en" : "zh-CN"}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeXml(title)}</title>
+  <meta name="description" content="${escapeXml(desc)}" />
+  <link rel="canonical" href="${escapeXml(canonical)}" />
+  <link rel="alternate" hreflang="zh-CN" href="${escapeXml(zhUrl)}" />
+  <link rel="alternate" hreflang="en" href="${escapeXml(enUrl)}" />
+  <link rel="alternate" hreflang="x-default" href="${escapeXml(enUrl)}" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="${escapeXml(title)}" />
+  <meta property="og:description" content="${escapeXml(desc)}" />
+  <meta property="og:url" content="${escapeXml(canonical)}" />
+  <meta property="og:image" content="https://autohorse.top/api/wrapped/${encodeURIComponent(login)}.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">${jsonLd}</script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <div class="brand-lockup">
+        <a href="${isEn ? "/en" : "/"}" class="brand-wordmark"><span class="brand-mark-dot"></span>AUTOHORSE.TOP</a>
+        <span class="issue-meta">2026 ANNUAL DOSSIER · ZERO OAUTH SPEC-SHEET</span>
+      </div>
+      <div class="masthead-right">
+        <a href="${isEn ? zhUrl : enUrl}" class="nav-btn">${isEn ? "中文" : "EN"}</a>
+        <a href="${isEn ? "/en/guides" : "/guides"}" class="nav-btn">${GUIDE_PAGES.length} UTILITIES</a>
+        <a href="${isEn ? "/en/tools" : "/tools"}" class="nav-btn">36 TOOLS</a>
+        <a href="${isEn ? "/en" : "/"}" class="nav-btn">WORKBENCH →</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:32px;padding-bottom:48px;">
+    <div style="max-width:860px;margin:0 auto;">
+      <!-- Top Instant Mint Bar + 1-Click Specimen Strip (Viral & Multi-Page Multiplier) -->
+      <div style="margin-bottom:20px;padding:14px 18px;background:#EBE6DB;border:1.5px solid #161614;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-bottom:12px;border-bottom:1px solid #C8C1B4;">
+          <div>
+            <strong style="font-family:var(--mono);font-size:0.76rem;color:#DF3B1A;display:block;">${isEn ? "MINT YOUR OWN 2026 GITHUB SPEC RECEIPT (ZERO LOGIN)" : "生成你自己的 2026 GITHUB 年度开源凭条（免登录零授权）"}</strong>
+            <span style="font-size:0.86rem;color:#161614;">${isEn ? "Enter any GitHub username to inspect 2026 active repos, stack share & flagship project:" : "输入任意 GitHub ID 即刻调取 2026 活跃仓库、技术栈占比与最高星代表作："}</span>
+          </div>
+          <form onsubmit="event.preventDefault();const u=this.elements.u.value.trim().replace(/^@/,'')||'torvalds';location.href='${isEn ? "/en/2026/" : "/2026/"}'+encodeURIComponent(u);" style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input name="u" type="text" class="text-input" maxlength="39" placeholder="${isEn ? "Your GitHub ID" : "输入你的 GitHub ID"}" style="max-width:190px;" />
+            <button type="submit" class="primary-btn">${isEn ? "Mint 2026 Receipt →" : "生成我的 2026 凭条 →"}</button>
+          </form>
+        </div>
+        <div style="padding-top:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-family:var(--mono);font-size:0.74rem;">
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <span style="color:#57534E;font-weight:700;">${isEn ? "SPECIMENS:" : "一键切换样本："}</span>
+            ${sampleLinks}
+          </div>
+          <a href="${isEn ? "/en/2026/" : "/2026/"}${nextSpecimen}" class="sec-btn" style="padding:5px 10px;font-size:0.74rem;">${isEn ? `NEXT: @${nextSpecimen} →` : `下一份样本：@${nextSpecimen} →`}</a>
+        </div>
+      </div>
+
+      <!-- Archival Inspection Receipt -->
+      <article class="workbench" style="padding:28px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-bottom:12px;margin-bottom:18px;border-bottom:2px solid #161614;font-family:var(--mono);font-size:0.76rem;">
+          <span><strong style="color:#DF3B1A;">■</strong> DOC-2026-${escapeXml(login.toUpperCase())} · ARCHIVAL OPEN-SOURCE LEDGER</span>
+          <span>ISSUED: 2026.12 · VERIFIED PUBLIC API</span>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;margin-bottom:20px;">
+          <div>
+            <h1 style="font-family:var(--serif);font-size:clamp(1.8rem,3.2vw,2.45rem);margin-bottom:6px;">@${escapeXml(login)}</h1>
+            <p style="font-family:var(--mono);font-size:0.84rem;color:#4A4843;">${escapeXml(displayName)} · EST. ${escapeXml(gh.created_year || 2024)} (${tenureYrs} ${isEn ? "YRS ON GITHUB" : "年开源资历"}) · <a href="https://github.com/${encodeURIComponent(login)}" target="_blank" rel="noopener" style="text-decoration:underline;">github.com/${escapeXml(login)} ↗</a></p>
+          </div>
+          <div style="border:2px solid #DF3B1A;padding:6px 14px;font-family:var(--mono);font-weight:800;color:#DF3B1A;transform:rotate(-2deg);">
+            ${escapeXml(tier.badge)} · ${audit.score}/100 (${escapeXml(isEn ? tier.en : tier.zh)})
+          </div>
+        </div>
+
+        <div class="spec-ledger" style="margin-bottom:20px;">
+          <div class="spec-cell">
+            <span>${isEn ? "2026 ACTIVE REPOS" : "2026 活跃推进仓库"}</span>
+            <strong>${active26} REPOS</strong>
+          </div>
+          <div class="spec-cell">
+            <span>${isEn ? "TOTAL STARS" : "累计获得星标"}</span>
+            <strong>★ ${gh.total_stars.toLocaleString()}</strong>
+          </div>
+          <div class="spec-cell">
+            <span>${isEn ? "PUBLIC REPOS / FORKS" : "公开仓库 / 被复刻"}</span>
+            <strong>${gh.public_repos} / ${(gh.total_forks || 0).toLocaleString()}</strong>
+          </div>
+          <div class="spec-cell">
+            <span>${isEn ? "FOLLOWERS" : "社区关注者"}</span>
+            <strong>${gh.followers.toLocaleString()}</strong>
+          </div>
+        </div>
+
+        <div style="padding:16px;background:#fff;border:1px solid #C8C1B4;margin-bottom:20px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;font-family:var(--mono);font-size:0.76rem;">
+            <strong>${isEn ? "PRIMARY LANGUAGE DISTRIBUTION" : "主力编程语言构成"}</strong>
+            <span>${isEn ? "FLAGSHIP:" : "最高星代表作："} <a href="https://github.com/${encodeURIComponent(login)}/${encodeURIComponent(flagName)}" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700;">${escapeXml(flagName)}</a> (★ ${flagStars})</span>
+          </div>
+          <div style="display:flex;width:100%;border:1px solid #161614;overflow:hidden;margin-bottom:10px;">${stackBarSegments}</div>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:0.78rem;">${stackLegend}</div>
+        </div>
+
+        <!-- Embeddable 495x236 SVG Receipt + 4-Theme Switcher -->
+        <div style="padding:18px;background:#fff;border:1.5px solid #161614;margin-bottom:20px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+            <strong style="font-family:var(--mono);font-size:0.78rem;">${isEn ? "EMBEDDABLE 2026 ANNUAL SVG CARD (495×236 · 4 THEMES)" : "可嵌入 README / 博客的 2026 年度 SVG 凭条（4 套主题切换）"}</strong>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="nav-btn" onclick="window._setWTh('paper')">PAPER</button>
+              <button type="button" class="nav-btn" onclick="window._setWTh('dark')">DARK</button>
+              <button type="button" class="nav-btn" onclick="window._setWTh('blueprint')">BLUEPRINT</button>
+              <button type="button" class="nav-btn" onclick="window._setWTh('terminal')">TERMINAL</button>
+            </div>
+          </div>
+          <div style="max-width:495px;margin-bottom:14px;">
+            <img id="w26-svg" src="/api/wrapped/${encodeURIComponent(login)}.svg?theme=dark" alt="@${escapeXml(login)} 2026 GitHub Wrapped SVG" width="495" height="236" style="width:100%;height:auto;display:block;border:1px solid #161614;" />
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;font-family:var(--mono);font-size:0.74rem;">
+            <strong>README / BLOG MARKDOWN</strong>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="primary-btn" style="padding:5px 12px;font-size:0.75rem;" onclick="navigator.clipboard.writeText(document.getElementById('w26-md').textContent).then(()=>{this.textContent='COPIED ✓'})">${isEn ? "COPY MARKDOWN" : "复制 Markdown 嵌入代码"}</button>
+              <button type="button" class="sec-btn" style="padding:5px 12px;font-size:0.75rem;" onclick="navigator.clipboard.writeText(location.href).then(()=>{this.textContent='LINK COPIED ✓'})">${isEn ? "COPY SHARE LINK" : "复制分享短链"}</button>
+            </div>
+          </div>
+          <pre id="w26-md" style="padding:10px;background:#F5F2EB;border:1px solid #C8C1B4;font-family:var(--mono);font-size:0.78rem;overflow-x:auto;">[![2026 GitHub Spec Receipt](https://autohorse.top/api/wrapped/${escapeXml(login)}.svg?theme=dark)](https://autohorse.top/2026/${escapeXml(login)})</pre>
+        </div>
+
+        <!-- Teammate Head-to-Head Challenge -->
+        <div style="padding:16px;background:#F5F2EB;border:1px dashed #161614;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div style="font-family:var(--mono);font-size:0.78rem;">
+            <strong>${isEn ? `HEAD-TO-HEAD PK · COMPARE @${escapeXml(login)} AGAINST A TEAMMATE:` : `双人同屏切磋 · 用 @${escapeXml(login)} 对比好友或同事的 GitHub 履历：`}</strong>
+          </div>
+          <form onsubmit="event.preventDefault();const b=this.elements.b.value.trim().replace(/^@/,'')||'torvalds';location.href='/vs/${encodeURIComponent(login)}/'+encodeURIComponent(b);" style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input name="b" type="text" class="text-input" maxlength="39" placeholder="${isEn ? "Teammate GitHub ID" : "输入对方 GitHub ID"}" style="max-width:185px;" />
+            <button type="submit" class="sec-btn">${isEn ? "Compare Side-by-Side →" : "发起双人同屏 PK →"}</button>
+          </form>
+        </div>
+
+        <div style="margin-top:18px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-family:var(--mono);font-size:0.75rem;">
+          <span style="color:var(--ink-muted);">${isEn ? "2026 SAMPLE DOSSIERS:" : "2026 年度档案样本："}</span>
+          ${sampleLinks}
+          <a href="/u/${encodeURIComponent(login)}" class="nav-btn">${isEn ? "Standard 495×195 Card →" : "标准 495×195 主页卡 →"}</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="container">
+    <div><strong>AUTOHORSE.TOP</strong> · MIT Open Source · Cloudflare Workers + D1 SQLite</div>
+    <div><a href="${isEn ? "/en/guides" : "/guides"}" style="text-decoration:underline;">Utilities (${GUIDE_PAGES.length})</a> · <a href="${isEn ? "/en/tools" : "/tools"}" style="text-decoration:underline;">Tools (36)</a> · <a href="https://github.com/autohorsetoplab/autohorse" style="text-decoration:underline;">GitHub</a></div>
+  </footer>
+  <script>
+    window._setWTh = function(th) {
+      const u = ${JSON.stringify(login)};
+      const q = th === 'paper' ? '' : ('?theme=' + th);
+      document.getElementById('w26-svg').src = '/api/wrapped/' + encodeURIComponent(u) + '.svg' + q;
+      document.getElementById('w26-md').textContent = '[![2026 GitHub Spec Receipt](https://autohorse.top/api/wrapped/' + u + '.svg' + q + ')](https://autohorse.top/2026/' + u + ')';
+    };
+      fetch("/api/pulse", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ path: location.pathname, ref: document.referrer || new URLSearchParams(location.search).get("utm_source") || "direct" })
+    }).catch(() => {});
+  </script>${renderWebMcpInitScript()}
 </body>
 </html>`;
 }
@@ -1416,6 +2085,8 @@ function getAllCanonicalUrls(recentRows = []) {
   }
   for (const ghUser of Object.keys(GH_PRESETS)) {
     urls.push(`https://autohorse.top/u/${encodeURIComponent(ghUser)}`);
+    urls.push(`https://autohorse.top/2026/${encodeURIComponent(ghUser)}`);
+    urls.push(`https://autohorse.top/en/2026/${encodeURIComponent(ghUser)}`);
   }
   const vsPresets = [
     ["torvalds", "yyx990803"],
@@ -1431,10 +2102,18 @@ function getAllCanonicalUrls(recentRows = []) {
     urls.push(`https://autohorse.top/vs/${a}/${b}`);
   }
   for (const r of recentRows) {
-    const loc = r.mode === "github"
-      ? `https://autohorse.top/u/${encodeURIComponent(r.handle)}`
-      : `https://autohorse.top/r/${encodeURIComponent(r.id)}`;
-    if (!urls.includes(loc)) urls.push(loc);
+    if (String(r.id || "").startsWith("ghr-")) continue;
+    if (r.mode === "github") {
+      const uLoc = `https://autohorse.top/u/${encodeURIComponent(r.handle)}`;
+      const wZh = `https://autohorse.top/2026/${encodeURIComponent(r.handle)}`;
+      const wEn = `https://autohorse.top/en/2026/${encodeURIComponent(r.handle)}`;
+      if (!urls.includes(uLoc)) urls.push(uLoc);
+      if (!urls.includes(wZh)) urls.push(wZh);
+      if (!urls.includes(wEn)) urls.push(wEn);
+    } else {
+      const loc = `https://autohorse.top/r/${encodeURIComponent(r.id)}`;
+      if (!urls.includes(loc)) urls.push(loc);
+    }
   }
   return urls;
 }
@@ -1475,6 +2154,454 @@ async function submitIndexNowUrls(env) {
   return { ok: resp.ok || resp.status === 202, status: resp.status, submitted: urlList.length };
 }
 
+const MCP_TOOLS_SPEC = [
+  {
+    name: "generate_uuidv7_ulid",
+    title: "Generate or Decode UUIDv7, UUIDv4, and ULID",
+    description: "Generate RFC 9562 time-ordered UUIDv7, UUIDv4, or Crockford Base32 ULID identifiers via CSPRNG, or decode the embedded UTC millisecond timestamp from an existing UUIDv7 or ULID.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        kind: { type: "string", enum: ["uuidv7", "uuidv4", "ulid", "decode"], description: "Operation mode: generate uuidv7, uuidv4, ulid, or decode an existing ID." },
+        count: { type: "integer", minimum: 1, maximum: 50, description: "Number of IDs to generate (1 to 50, default 5)." },
+        id: { type: "string", description: "Existing UUIDv7 or 26-char ULID string when kind is 'decode'." }
+      },
+      required: ["kind"],
+      additionalProperties: false
+    },
+    annotations: { title: "Generate or Decode UUIDv7/ULID", readOnlyHint: true, destructiveHint: false, idempotentHint: false, openWorldHint: false }
+  },
+  {
+    name: "clean_tracking_url",
+    title: "Parse URL Query Parameters & Strip Trackers",
+    description: "Parse any URL into origin, pathname, and decoded query parameter JSON, while stripping utm_*, fbclid, gclid, msclkid, and spm tracking tags.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        url: { type: "string", description: "Full HTTP/HTTPS URL to inspect and clean." }
+      },
+      required: ["url"],
+      additionalProperties: false
+    },
+    annotations: { title: "Clean Tracking URL", readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
+  },
+  {
+    name: "decode_jwt_payload",
+    title: "Inspect JWT Header, Payload & Expiration",
+    description: "Decode a JSON Web Token (JWT) header and payload via Base64URL without verifying secrets, returning human-readable iat/exp timestamps and expiration status.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        token: { type: "string", description: "Compact 3-part or 2-part JWT string (header.payload.signature)." }
+      },
+      required: ["token"],
+      additionalProperties: false
+    },
+    annotations: { title: "Inspect JWT Payload", readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
+  },
+  {
+    name: "calculate_automation_roi",
+    title: "Calculate XKCD 1205 Automation Payback",
+    description: "Compute 5-year total hours saved, net gain after engineering build cost, and break-even days for automating a recurring manual task.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        runsPerWeek: { type: "number", minimum: 0.1, maximum: 10000, description: "How many times the manual task runs per week." },
+        minutesSavedPerRun: { type: "number", minimum: 0.1, maximum: 1440, description: "Minutes saved each time the task runs." },
+        buildHours: { type: "number", minimum: 0.1, maximum: 2000, description: "Hours spent building and testing the automation." }
+      },
+      required: ["runsPerWeek", "minutesSavedPerRun", "buildHours"],
+      additionalProperties: false
+    },
+    annotations: { title: "Calculate Automation ROI", readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
+  },
+  {
+    name: "get_github_2026_receipt",
+    title: "Get 2026 GitHub Open-Source Spec Receipt",
+    description: "Fetch a developer's public 2026 GitHub open-source receipt summary (public repos, total stars, active 2026 repos, top languages, flagship repo, and embeddable SVG card URLs) with zero OAuth.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        username: { type: "string", description: "GitHub username (e.g. torvalds or yyx990803)." }
+      },
+      required: ["username"],
+      additionalProperties: false
+    },
+    annotations: { title: "Get 2026 GitHub Receipt", readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true }
+  }
+];
+
+function genUuidV7Server() {
+  const b = new Uint8Array(16);
+  crypto.getRandomValues(b);
+  const ms = BigInt(Date.now());
+  b[0] = Number((ms >> 40n) & 0xffn);
+  b[1] = Number((ms >> 32n) & 0xffn);
+  b[2] = Number((ms >> 24n) & 0xffn);
+  b[3] = Number((ms >> 16n) & 0xffn);
+  b[4] = Number((ms >> 8n) & 0xffn);
+  b[5] = Number(ms & 0xffn);
+  b[6] = (b[6] & 0x0f) | 0x70;
+  b[8] = (b[8] & 0x3f) | 0x80;
+  const h = Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+}
+
+function genUlidServer() {
+  const C32 = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+  let t = Date.now();
+  let ts = "";
+  for (let i = 9; i >= 0; i--) {
+    ts = C32[t % 32] + ts;
+    t = Math.floor(t / 32);
+  }
+  const r = new Uint8Array(16);
+  crypto.getRandomValues(r);
+  let rnd = "";
+  for (let i = 0; i < 16; i++) rnd += C32[r[i] & 31];
+  return ts + rnd;
+}
+
+function decodeIdTimestamp(raw) {
+  const s = String(raw || "").trim();
+  const hex = s.replace(/-/g, "");
+  if (/^[0-9a-f]{32}$/i.test(hex) && hex[12] === "7") {
+    const ms = Number(BigInt("0x" + hex.slice(0, 12)));
+    return { format: "UUIDv7", timestampMs: ms, isoUtc: new Date(ms).toISOString() };
+  }
+  const C32 = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+  if (/^[0-9A-HJKMNP-TV-Z]{26}$/i.test(s)) {
+    let ms = 0;
+    for (let i = 0; i < 10; i++) ms = ms * 32 + C32.indexOf(s[i].toUpperCase());
+    return { format: "ULID", timestampMs: ms, isoUtc: new Date(ms).toISOString() };
+  }
+  throw new Error("Input is neither a valid RFC 9562 UUIDv7 nor a 26-char Crockford Base32 ULID.");
+}
+
+async function executeMcpTool(name, args, env) {
+  const a = args || {};
+  if (name === "generate_uuidv7_ulid") {
+    if (a.kind === "decode") return decodeIdTimestamp(a.id);
+    const n = Math.min(50, Math.max(1, Number(a.count) || 5));
+    const ids = Array.from({ length: n }, () =>
+      a.kind === "uuidv4" ? crypto.randomUUID() : a.kind === "ulid" ? genUlidServer() : genUuidV7Server()
+    );
+    return { kind: a.kind || "uuidv7", count: ids.length, ids };
+  }
+  if (name === "clean_tracking_url") {
+    const u = new URL(String(a.url || ""));
+    const TRACKERS = /^(utm_|fbclid$|gclid$|dclid$|msclkid$|twclid$|yclid$|mc_cid$|mc_eid$|spm$|scm$|_hsenc$|_hsmi$|igshid$|si$)/i;
+    const params = {};
+    const removed = [];
+    for (const [k, v] of Array.from(u.searchParams.entries())) {
+      params[k] = v;
+      if (TRACKERS.test(k)) {
+        removed.push(k);
+        u.searchParams.delete(k);
+      }
+    }
+    return { cleanedUrl: u.toString(), origin: u.origin, pathname: u.pathname, removedTrackers: removed, allQueryParams: params };
+  }
+  if (name === "decode_jwt_payload") {
+    const parts = String(a.token || "").trim().replace(/^Bearer\s+/i, "").split(".");
+    if (parts.length < 2) throw new Error("Invalid JWT format: expected header.payload[.signature]");
+    const dec = (seg) => {
+      const b64 = seg.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(seg.length / 4) * 4, "=");
+      const bin = atob(b64);
+      const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+      return JSON.parse(new TextDecoder().decode(bytes));
+    };
+    const header = dec(parts[0]);
+    const payload = dec(parts[1]);
+    const nowSec = Math.floor(Date.now() / 1000);
+    return {
+      header,
+      payload,
+      issuedAtUtc: typeof payload.iat === "number" ? new Date(payload.iat * 1000).toISOString() : null,
+      expiresAtUtc: typeof payload.exp === "number" ? new Date(payload.exp * 1000).toISOString() : null,
+      isExpired: typeof payload.exp === "number" ? payload.exp <= nowSec : null
+    };
+  }
+  if (name === "calculate_automation_roi") {
+    const runs = Number(a.runsPerWeek);
+    const mins = Number(a.minutesSavedPerRun);
+    const build = Number(a.buildHours);
+    if (!(runs > 0 && mins > 0 && build >= 0)) throw new Error("runsPerWeek and minutesSavedPerRun must be > 0.");
+    const saved5YrHours = Number(((runs * mins * 52 * 5) / 60).toFixed(1));
+    const net5YrHours = Number((saved5YrHours - build).toFixed(1));
+    const weeklyHours = (runs * mins) / 60;
+    const breakEvenDays = weeklyHours > 0 ? Math.ceil((build / weeklyHours) * 7) : null;
+    return { saved5YrHours, buildHours: build, net5YrHours, breakEvenDays, worthAutomating5Yr: net5YrHours > 0 };
+  }
+  if (name === "get_github_2026_receipt") {
+    const clean = String(a.username || "").trim().replace(/^@/, "").replace(/[^a-zA-Z0-9-]/g, "").slice(0, 39);
+    if (!clean) throw new Error("Provide a valid GitHub username.");
+    const gh = await fetchGithubSummary(clean, env);
+    if (!gh) throw new Error(`GitHub user '${clean}' not found.`);
+    const audit = computeGithubAudit(gh);
+    return {
+      username: gh.login,
+      name: gh.name,
+      score: audit.score,
+      tier: audit.tierCode,
+      publicRepos: gh.public_repos,
+      totalStars: gh.total_stars,
+      active2026Repos: gh.active_2026_repos,
+      topLanguages: gh.top_langs,
+      flagshipRepo: gh.flagship_repo,
+      receiptPageUrl: `https://autohorse.top/en/2026/${encodeURIComponent(gh.login)}`,
+      wrappedSvgUrl: `https://autohorse.top/api/wrapped/${encodeURIComponent(gh.login)}.svg`,
+      readmeCardSvgUrl: `https://autohorse.top/api/card/${encodeURIComponent(gh.login)}.svg`
+    };
+  }
+  throw new Error(`Unknown tool: ${name}`);
+}
+
+function renderMcpDocsPage() {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoHorse Remote MCP Server &amp; WebMCP Spec Sheet | AutoHorse</title>
+  <meta name="description" content="Connect Claude Code, Cursor, VS Code, or WebMCP browser agents to AutoHorse (https://autohorse.top/mcp) with zero authentication." />
+  <link rel="canonical" href="https://autohorse.top/en/mcp" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <div class="brand-lockup">
+        <a href="/en" class="brand-wordmark"><span class="brand-mark-dot"></span>AUTOHORSE.TOP</a>
+        <span class="issue-meta">REMOTE MCP &amp; WEBMCP SPEC SHEET</span>
+      </div>
+      <div class="masthead-right">
+        <a href="/en/guides" class="nav-btn">ALL ${GUIDE_PAGES.length} UTILITIES</a>
+        <a href="/en" class="nav-btn">WORKBENCH →</a>
+      </div>
+    </div>
+  </header>
+  <main class="container" style="padding-top:32px;padding-bottom:48px;">
+    <article class="workbench" style="padding:28px;max-width:880px;">
+      <div style="font-family:var(--mono);font-size:0.75rem;color:#DF3B1A;font-weight:700;margin-bottom:8px;">[STREAMABLE HTTP MCP · ANONYMOUS · MIT OPEN SOURCE]</div>
+      <h1 style="font-family:var(--serif);font-size:clamp(1.65rem,3vw,2.2rem);margin-bottom:12px;">AutoHorse Remote MCP &amp; WebMCP Connector</h1>
+      <p style="font-size:1rem;line-height:1.7;color:#3A3834;margin-bottom:18px;">Connect any Model Context Protocol client anonymously over Streamable HTTP (<code>https://autohorse.top/mcp</code>) or inspect tools directly in WebMCP-enabled browsers via <code>document.modelContext</code>. Stateless execution: inputs are never logged or stored.</p>
+      <div style="padding:16px;background:#161614;color:#F5F2EB;font-family:var(--mono);font-size:0.82rem;margin-bottom:18px;overflow-x:auto;">
+claude mcp add --transport http autohorse https://autohorse.top/mcp
+
+# Or in Cursor / VS Code mcp.json:
+{
+  "mcpServers": {
+    "autohorse": { "url": "https://autohorse.top/mcp" }
+  }
+}</div>
+      <h2 style="font-family:var(--mono);font-size:0.88rem;margin:20px 0 10px;">EXPOSED TOOLS (5)</h2>
+      <ul style="line-height:1.75;padding-left:20px;margin-bottom:20px;">
+        <li><code>generate_uuidv7_ulid</code>: Generate RFC 9562 time-ordered UUIDv7, UUIDv4, or Crockford Base32 ULIDs, or decode embedded UTC millisecond timestamps.</li>
+        <li><code>clean_tracking_url</code>: Parse URL query parameters to JSON and strip <code>utm_*</code>, <code>fbclid</code>, <code>gclid</code>, and <code>spm</code> trackers.</li>
+        <li><code>decode_jwt_payload</code>: Inspect JWT headers, payloads, and <code>iat</code> / <code>exp</code> timestamps.</li>
+        <li><code>calculate_automation_roi</code>: Compute 5-year net hours saved and payback days (XKCD 1205 model).</li>
+        <li><code>get_github_2026_receipt</code>: Fetch any developer's public 2026 GitHub annual receipt metrics and SVG card URLs without OAuth.</li>
+      </ul>
+      <p style="font-size:0.92rem;color:#3A3834;">Test this server live in <a href="https://glama.ai/mcp/inspector" style="text-decoration:underline;font-weight:700;">Glama MCP Inspector</a>, browse connectors on <a href="https://glama.ai/mcp/connectors" style="text-decoration:underline;font-weight:700;">Glama MCP Connectors</a>, or open the interactive browser workbench at <a href="/en" style="text-decoration:underline;color:#DF3B1A;font-weight:700;">autohorse.top/en →</a>.</p>
+    </article>
+  </main>
+  <footer class="container">
+    <div><strong>AUTOHORSE.TOP</strong> · MIT Open Source · <a href="https://github.com/autohorsetoplab/autohorse" style="text-decoration:underline;">GitHub</a></div>
+    <div><a href="/en" style="text-decoration:underline;">Workbench</a> · <a href="/sitemap.xml" style="text-decoration:underline;">Sitemap</a></div>
+  </footer>${renderWebMcpInitScript()}
+</body>
+</html>`;
+}
+
+async function handleMcpRequest(request, env) {
+  const cors = {
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type, Accept, MCP-Protocol-Version, Mcp-Session-Id"
+  };
+  if (request.method === "OPTIONS") {
+    return new Response(null, { status: 204, headers: cors });
+  }
+  if (request.method === "DELETE") {
+    return new Response(null, { status: 204, headers: cors });
+  }
+  if (request.method === "GET") {
+    const accept = request.headers.get("Accept") || "";
+    if (accept.includes("text/html")) {
+      return new Response(renderMcpDocsPage(), { headers: { ...cors, "Content-Type": "text/html; charset=utf-8" } });
+    }
+    if (accept.includes("text/event-stream")) {
+      return new Response("Stateless Streamable HTTP MCP endpoint: send JSON-RPC POST requests to /mcp.", {
+        status: 405,
+        headers: { ...cors, Allow: "POST, OPTIONS", "Content-Type": "text/plain; charset=utf-8" }
+      });
+    }
+    return jsonResponse({
+      name: "autohorse-mcp",
+      version: "4.5.0",
+      transport: "streamable-http",
+      endpoint: "https://autohorse.top/mcp",
+      authentication: "none",
+      docs: "https://autohorse.top/en/mcp",
+      tools: MCP_TOOLS_SPEC.map((t) => t.name)
+    }, 200, cors);
+  }
+  if (request.method !== "POST") {
+    return new Response("Method Not Allowed", { status: 405, headers: { ...cors, Allow: "GET, POST, OPTIONS" } });
+  }
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return jsonResponse({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }, 400, cors);
+  }
+
+  const handleSingle = async (msg) => {
+    if (!msg || msg.jsonrpc !== "2.0" || typeof msg.method !== "string") {
+      return { jsonrpc: "2.0", id: msg?.id ?? null, error: { code: -32600, message: "Invalid Request" } };
+    }
+    if (msg.id === undefined) return null;
+    if (msg.method === "initialize") {
+      const clientVer = String(msg.params?.protocolVersion || "");
+      const supported = ["2025-06-18", "2025-03-26", "2024-11-05"];
+      const protocolVersion = supported.includes(clientVer) ? clientVer : "2025-03-26";
+      return {
+        jsonrpc: "2.0",
+        id: msg.id,
+        result: {
+          protocolVersion,
+          capabilities: { tools: { listChanged: false } },
+          serverInfo: {
+            name: "autohorse-mcp",
+            title: "AutoHorse Developer Utilities & GitHub Spec-Sheet MCP",
+            version: "4.5.0"
+          },
+          instructions: "Stateless developer utilities (UUIDv7/ULID generator & decoder, URL tracker cleaner, JWT payload inspector, XKCD 1205 ROI calculator) and zero-OAuth 2026 GitHub receipts."
+        }
+      };
+    }
+    if (msg.method === "ping") {
+      return { jsonrpc: "2.0", id: msg.id, result: {} };
+    }
+    if (msg.method === "tools/list") {
+      return { jsonrpc: "2.0", id: msg.id, result: { tools: MCP_TOOLS_SPEC } };
+    }
+    if (msg.method === "tools/call") {
+      try {
+        const out = await executeMcpTool(msg.params?.name, msg.params?.arguments || {}, env);
+        return {
+          jsonrpc: "2.0",
+          id: msg.id,
+          result: { content: [{ type: "text", text: JSON.stringify(out, null, 2) }], isError: false }
+        };
+      } catch (err) {
+        return {
+          jsonrpc: "2.0",
+          id: msg.id,
+          result: { content: [{ type: "text", text: String(err.message || err) }], isError: true }
+        };
+      }
+    }
+    return { jsonrpc: "2.0", id: msg.id, error: { code: -32601, message: `Method not found: ${msg.method}` } };
+  };
+
+  if (Array.isArray(body)) {
+    const responses = (await Promise.all(body.map(handleSingle))).filter(Boolean);
+    if (responses.length === 0) return new Response(null, { status: 202, headers: cors });
+    return jsonResponse(responses, 200, cors);
+  }
+  const singleResp = await handleSingle(body);
+  if (!singleResp) return new Response(null, { status: 202, headers: cors });
+  return jsonResponse(singleResp, 200, cors);
+}
+
+function renderWebMcpInitScript() {
+  return `<script>
+(() => {
+  const mc = (typeof navigator !== "undefined" && navigator.modelContext) || (typeof document !== "undefined" && document.modelContext);
+  if (!mc || typeof mc.registerTool !== "function") return;
+  const C32 = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+  const genV7 = () => {
+    const b = new Uint8Array(16); crypto.getRandomValues(b);
+    const ms = BigInt(Date.now());
+    b[0]=Number((ms>>40n)&255n); b[1]=Number((ms>>32n)&255n); b[2]=Number((ms>>24n)&255n);
+    b[3]=Number((ms>>16n)&255n); b[4]=Number((ms>>8n)&255n); b[5]=Number(ms&255n);
+    b[6]=(b[6]&15)|112; b[8]=(b[8]&63)|128;
+    const h = Array.from(b, x => x.toString(16).padStart(2, "0")).join("");
+    return h.slice(0,8)+"-"+h.slice(8,12)+"-"+h.slice(12,16)+"-"+h.slice(16,20)+"-"+h.slice(20);
+  };
+  const genUlid = () => {
+    let t = Date.now(), ts = "";
+    for (let i=9;i>=0;i--) { ts = C32[t%32]+ts; t = Math.floor(t/32); }
+    const r = new Uint8Array(16); crypto.getRandomValues(r);
+    let rnd = ""; for (let i=0;i<16;i++) rnd += C32[r[i]&31];
+    return ts + rnd;
+  };
+  const tools = [
+    {
+      name: "generate_uuidv7_ulid",
+      description: "Generate RFC 9562 time-ordered UUIDv7, UUIDv4, or Crockford Base32 ULID identifiers locally in the browser, or decode the UTC timestamp of an existing UUIDv7/ULID.",
+      inputSchema: { type: "object", properties: { kind: { type: "string", enum: ["uuidv7", "uuidv4", "ulid", "decode"] }, count: { type: "integer" }, id: { type: "string" } }, required: ["kind"] },
+      execute: async ({ kind, count = 5, id = "" }) => {
+        if (kind === "decode") {
+          const s = String(id).trim(), hex = s.replace(/-/g, "");
+          if (/^[0-9a-f]{32}$/i.test(hex) && hex[12] === "7") { const ms = Number(BigInt("0x"+hex.slice(0,12))); return { format: "UUIDv7", timestampMs: ms, isoUtc: new Date(ms).toISOString() }; }
+          if (/^[0-9A-HJKMNP-TV-Z]{26}$/i.test(s)) { let ms = 0; for (let i=0;i<10;i++) ms = ms*32 + C32.indexOf(s[i].toUpperCase()); return { format: "ULID", timestampMs: ms, isoUtc: new Date(ms).toISOString() }; }
+          throw new Error("Invalid UUIDv7 or ULID");
+        }
+        const n = Math.min(50, Math.max(1, Number(count) || 5));
+        return { kind, ids: Array.from({ length: n }, () => kind === "uuidv4" ? crypto.randomUUID() : kind === "ulid" ? genUlid() : genV7()) };
+      }
+    },
+    {
+      name: "clean_tracking_url",
+      description: "Parse URL query parameters into JSON and strip utm_*, fbclid, gclid, and spm tracking tags locally without sending the URL over the network.",
+      inputSchema: { type: "object", properties: { url: { type: "string" } }, required: ["url"] },
+      execute: async ({ url }) => {
+        const u = new URL(url), re = /^(utm_|fbclid$|gclid$|dclid$|msclkid$|spm$|scm$|igshid$|si$)/i, params = {}, removed = [];
+        for (const [k, v] of Array.from(u.searchParams.entries())) { params[k] = v; if (re.test(k)) { removed.push(k); u.searchParams.delete(k); } }
+        return { cleanedUrl: u.toString(), removedTrackers: removed, params };
+      }
+    },
+    {
+      name: "decode_jwt_payload",
+      description: "Decode a JWT header and payload locally in the browser and check iat/exp expiration timestamps without uploading credentials.",
+      inputSchema: { type: "object", properties: { token: { type: "string" } }, required: ["token"] },
+      execute: async ({ token }) => {
+        const p = String(token).trim().replace(/^Bearer\\s+/i, "").split(".");
+        const dec = s => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/").padEnd(Math.ceil(s.length/4)*4,"=")), c => c.charCodeAt(0))));
+        const header = dec(p[0]), payload = dec(p[1]);
+        return { header, payload, isExpired: typeof payload.exp === "number" ? payload.exp * 1000 <= Date.now() : null };
+      }
+    },
+    {
+      name: "calculate_automation_roi",
+      description: "Calculate 5-year hours saved, net gain, and break-even days for automating a recurring task (XKCD 1205 model).",
+      inputSchema: { type: "object", properties: { runsPerWeek: { type: "number" }, minutesSavedPerRun: { type: "number" }, buildHours: { type: "number" } }, required: ["runsPerWeek", "minutesSavedPerRun", "buildHours"] },
+      execute: async ({ runsPerWeek, minutesSavedPerRun, buildHours }) => {
+        const saved5YrHours = Number(((runsPerWeek * minutesSavedPerRun * 260) / 60).toFixed(1));
+        return { saved5YrHours, net5YrHours: Number((saved5YrHours - buildHours).toFixed(1)), breakEvenDays: Math.ceil((buildHours / ((runsPerWeek * minutesSavedPerRun) / 60)) * 7) };
+      }
+    },
+    {
+      name: "get_github_2026_receipt",
+      description: "Fetch a developer's public 2026 GitHub annual receipt metrics and embeddable SVG card URLs without OAuth.",
+      inputSchema: { type: "object", properties: { username: { type: "string" } }, required: ["username"] },
+      execute: async ({ username }) => {
+        const u = String(username).trim().replace(/^@/, "");
+        const r = await fetch("/api/audit?type=github&target=" + encodeURIComponent(u));
+        return r.json();
+      }
+    }
+  ];
+  for (const t of tools) { try { mc.registerTool(t); } catch {} }
+})();
+</script>`;
+}
+
 export default {
   async scheduled(_controller, env, ctx) {
     ctx.waitUntil(submitIndexNowUrls(env).catch(() => {}));
@@ -1484,9 +2611,29 @@ export default {
     const { pathname } = url;
 
     const uaRaw = request.headers.get("User-Agent") || "";
-    const isCrawler = /bot|spider|crawl|slurp|curl|wget|headless|facebookexternalhit|Bytespider|GPTBot|ClaudeBot|Perplexity|Yandex|BingPreview/i.test(uaRaw);
+    const isCrawler = /bot|spider|crawl|slurp|curl|wget|headless|verifier|Playwright|Lighthouse|glama|facebookexternalhit|Bytespider|GPTBot|ClaudeBot|Perplexity|Yandex|BingPreview/i.test(uaRaw);
 
     try {
+      if (pathname === "/mcp" || pathname === "/mcp/") {
+        return handleMcpRequest(request, env);
+      }
+      if (pathname === "/en/mcp" || pathname === "/en/mcp/") {
+        return new Response(renderMcpDocsPage(), {
+          headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=600" }
+        });
+      }
+      if (pathname === "/.well-known/mcp.json") {
+        return jsonResponse({
+          mcpVersion: "2025-03-26",
+          name: "autohorse-mcp",
+          title: "AutoHorse Developer Utilities & GitHub Spec-Sheet MCP",
+          url: "https://autohorse.top/mcp",
+          transport: "streamable-http",
+          authentication: "none",
+          documentationUrl: "https://autohorse.top/en/mcp"
+        });
+      }
+
       if (isCrawler && !pathname.startsWith("/api/")) {
         ctx.waitUntil(
           env.DB.prepare("INSERT INTO site_metrics (key, value) VALUES ('crawler_hits', 1) ON CONFLICT(key) DO UPDATE SET value = value + 1")
@@ -1530,7 +2677,7 @@ export default {
           "@type": "WebSite",
           name: "AutoHorse",
           url: "https://autohorse.top/",
-          description: "2026 自动化工时审计、免限流 GitHub README SVG 动态工单卡片、8 款离线开发者速查工具与 36 款零成本自动化索引。"
+          description: "2026 GitHub 年度开源履历工单、免限流 GitHub README SVG 动态卡片、15 款开发者速查工具（11 款纯本地）与 36 款零成本自动化索引。"
         });
         html = html
           .replace(
@@ -1538,7 +2685,8 @@ export default {
             '<link rel="canonical" href="https://autohorse.top/" />\n  <link rel="alternate" hreflang="zh-CN" href="https://autohorse.top/" />\n  <link rel="alternate" hreflang="en" href="https://autohorse.top/en" />\n  <link rel="alternate" hreflang="x-default" href="https://autohorse.top/en" />'
           )
           .replace("</head>", `  <script type="application/ld+json">${homeJsonLd}</script>\n</head>`)
-          .replace('<div class="tools-grid" id="tools-grid"></div>', `<div class="tools-grid" id="tools-grid">${renderArsenalSsrCards(false)}</div>`);
+          .replace('<div class="tools-grid" id="tools-grid"></div>', `<div class="tools-grid" id="tools-grid">${renderArsenalSsrCards(false)}</div>`)
+          .replace("</body>", `${renderWebMcpInitScript()}\n</body>`);
         return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" } });
       }
 
@@ -1550,22 +2698,24 @@ export default {
           "@type": "WebSite",
           name: "AutoHorse",
           url: "https://autohorse.top/en",
-          description: "Mint a 495x195 Swiss spec-sheet SVG card for your GitHub README, calculate XKCD 1205 script ROI, run 8 offline developer utilities, and browse 36 free open-source automation tools."
+          description: "Mint a 495x195 Swiss spec-sheet SVG card or 2026 GitHub Wrapped receipt, calculate XKCD 1205 script ROI, run 15 developer utilities (11 client-side), and browse 36 free open-source automation tools."
         });
         html = html
           .replace('<html lang="zh-CN">', '<html lang="en">')
-          .replace(/<title>.*?<\/title>/, "<title>AutoHorse — GitHub README Spec-Sheet SVG Card, XKCD 1205 ROI Calc &amp; 36 Free Automation Tools</title>")
-          .replace(/name="description" content="[^"]*"/, 'name="description" content="Mint a 495x195 Swiss spec-sheet SVG card (paper &amp; dark themes) for your GitHub README, compare GitHub profiles side-by-side, run 8 offline dev tools, and explore 36 free open-source tools."')
+          .replace(/<title>.*?<\/title>/, "<title>AutoHorse — 2026 GitHub Wrapped Receipt, README SVG Cards &amp; 36 Free Automation Tools</title>")
+          .replace(/name="description" content="[^"]*"/, 'name="description" content="Mint a 2026 GitHub Wrapped spec-sheet receipt or 4-theme 495x195 SVG card for your README, compare GitHub profiles, run 15 dev utilities, and explore 36 free open-source tools."')
           .replace('<link rel="canonical" href="https://autohorse.top/" />', '<link rel="canonical" href="https://autohorse.top/en" />\n  <link rel="alternate" hreflang="zh-CN" href="https://autohorse.top/" />\n  <link rel="alternate" hreflang="en" href="https://autohorse.top/en" />\n  <link rel="alternate" hreflang="x-default" href="https://autohorse.top/en" />')
-          .replace(/property="og:title" content="[^"]*"/, 'property="og:title" content="AutoHorse — Swiss Spec-Sheet GitHub README Card &amp; 36 Free Automation Tools"')
-          .replace(/property="og:description" content="[^"]*"/, 'property="og:description" content="Mint a 495x195 Swiss spec-sheet SVG card (paper &amp; dark themes) for your GitHub README, calculate XKCD 1205 ROI, and explore 36 free open-source tools."')
+          .replace(/property="og:title" content="[^"]*"/, 'property="og:title" content="AutoHorse — 2026 GitHub Wrapped Receipt, README SVG Card &amp; 36 Free Tools"')
+          .replace(/property="og:description" content="[^"]*"/, 'property="og:description" content="Mint a 4-theme Swiss spec-sheet SVG card or 2026 GitHub Wrapped receipt (zero OAuth), calculate XKCD 1205 ROI, and explore 36 free open-source tools."')
           .replace(/property="og:url" content="[^"]*"/, 'property="og:url" content="https://autohorse.top/en"')
           .replace("</head>", `  <script type="application/ld+json">${enJsonLd}</script>\n</head>`)
           .replace(/href="\/guides\//g, 'href="/en/guides/')
+          .replace('href="/2026/yyx990803"', 'href="/en/2026/yyx990803"')
           .replace('href="/guides"', 'href="/en/guides"')
           .replace('href="/tools"', 'href="/en/tools"')
           .replace('<div class="tools-grid" id="tools-grid"></div>', `<div class="tools-grid" id="tools-grid">${renderArsenalSsrCards(true)}</div>`)
-          .replace('<script type="module" src="/app.js"></script>', '<script>localStorage.setItem("ah_lang","en");</script><script type="module" src="/app.js"></script>');
+          .replace(/<script type="module" src="\/app\.js[^"]*"><\/script>/, '<script>localStorage.setItem("ah_lang","en");</script><script type="module" src="/app.js?v=440"></script>')
+          .replace("</body>", `${renderWebMcpInitScript()}\n</body>`);
         return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" } });
       }
 
@@ -1633,6 +2783,7 @@ export default {
         const rawPath = String(body.path || "/");
         const pathBucket = (rawPath === "/tools" || rawPath === "/en/tools" || rawPath.startsWith("/tools/") || rawPath.startsWith("/en/tools/")) ? "path:/tools/*"
           : (rawPath === "/guides" || rawPath === "/en/guides" || rawPath.startsWith("/guides/") || rawPath.startsWith("/en/guides/")) ? "path:/guides/*"
+          : (rawPath.startsWith("/2026/") || rawPath.startsWith("/en/2026/") || rawPath.startsWith("/wrapped/")) ? "path:/2026/*"
           : rawPath.startsWith("/u/") ? "path:/u/*"
           : rawPath.startsWith("/vs/") ? "path:/vs/*"
           : rawPath.startsWith("/r/") ? "path:/r/*"
@@ -1810,6 +2961,77 @@ export default {
         const row = await env.DB.prepare("SELECT * FROM reports WHERE id = ?").bind(id).first();
         if (!row) return jsonResponse({ error: "not found" }, 404);
         return jsonResponse({ report: row });
+      }
+
+      if (pathname === "/api/wrapped" || pathname.startsWith("/api/wrapped/")) {
+        const rawUser = pathname === "/api/wrapped"
+          ? (url.searchParams.get("username") || "yyx990803").replace(/^@/, "").trim()
+          : decodeURIComponent(pathname.slice("/api/wrapped/".length)).replace(/\.svg$/i, "").replace(/^@/, "").trim();
+        const theme = normalizeCardTheme(url.searchParams.get("theme"));
+        const wrapRef = (request.headers.get("Referer") || "").toLowerCase();
+        if (!wrapRef.includes("autohorse.top")) {
+          ctx.waitUntil(
+            env.DB.prepare("INSERT INTO site_metrics (key, value) VALUES ('badge_renders', 1) ON CONFLICT(key) DO UPDATE SET value = value + 1")
+              .run()
+              .catch(() => {})
+          );
+        }
+        let gh = await fetchGithubSummary(rawUser, env);
+        if (!gh) {
+          gh = {
+            login: rawUser || "developer",
+            name: rawUser || "developer",
+            public_repos: 0,
+            total_stars: 0,
+            total_forks: 0,
+            active_2026_repos: 0,
+            followers: 0,
+            top_lang: "N/A",
+            top_langs: [{ lang: "Code", pct: 100 }],
+            flagship_repo: { name: "repositories", stars: 0 },
+            created_year: 2024
+          };
+        }
+        const audit = computeGithubAudit(gh);
+        return new Response(renderWrappedSvg(gh, audit.tierCode, audit.score, theme), {
+          headers: {
+            "Content-Type": "image/svg+xml; charset=utf-8",
+            "Cache-Control": "public, max-age=1800, s-maxage=1800"
+          }
+        });
+      }
+
+      if (pathname === "/2026" || pathname === "/2026/" || pathname === "/wrapped" || pathname === "/wrapped/") {
+        return Response.redirect("https://autohorse.top/guides/github-wrapped-2026-receipt", 302);
+      }
+
+      if (pathname.startsWith("/2026/") || pathname.startsWith("/en/2026/") || pathname.startsWith("/wrapped/")) {
+        const isEn = pathname.startsWith("/en/2026/");
+        const prefix = isEn ? "/en/2026/" : (pathname.startsWith("/wrapped/") ? "/wrapped/" : "/2026/");
+        const rawUser = decodeURIComponent(pathname.slice(prefix.length).split("/")[0] || "").replace(/^@/, "").trim() || "yyx990803";
+        if (pathname.startsWith("/wrapped/")) {
+          return Response.redirect(`https://autohorse.top/2026/${encodeURIComponent(rawUser)}`, 301);
+        }
+        let gh = await fetchGithubSummary(rawUser, env).catch(() => null);
+        if (!gh) {
+          gh = {
+            login: rawUser,
+            name: rawUser,
+            public_repos: 0,
+            total_stars: 0,
+            total_forks: 0,
+            active_2026_repos: 0,
+            followers: 0,
+            top_lang: "N/A",
+            top_langs: [{ lang: "Code", pct: 100 }],
+            flagship_repo: { name: "repositories", stars: 0 },
+            created_year: 2024
+          };
+        }
+        const audit = computeGithubAudit(gh);
+        return new Response(renderWrappedSsrPage(gh, audit, isEn), {
+          headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=600" }
+        });
       }
 
       if (pathname === "/api/pin" || pathname.startsWith("/api/repo/")) {
@@ -2123,6 +3345,7 @@ export default {
         <img src="/api/card/${encodeURIComponent(row.handle)}.svg" alt="@${escapeXml(row.handle)} GitHub README SVG Spec-Sheet" width="495" height="195" style="width:100%;height:auto;display:block;" loading="lazy" />
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;font-family:var(--mono);font-size:0.76rem;">
+        <a href="/2026/${encodeURIComponent(row.handle)}" class="primary-btn" style="padding:5px 10px;font-size:0.75rem;">2026 Annual Receipt →</a>
         <a href="/vs/${encodeURIComponent(row.handle)}/torvalds" class="nav-btn">VS @torvalds →</a>
         <a href="/vs/${encodeURIComponent(row.handle)}/yyx990803" class="nav-btn">VS @yyx990803 →</a>
         <a href="/guides/github-readme-stats-alternative" class="nav-btn">Embed SVG Card in README →</a>
@@ -2147,7 +3370,13 @@ export default {
         });
       }
 
-      return env.ASSETS.fetch(request);
+      const assetOut = await env.ASSETS.fetch(request);
+      if (pathname.endsWith(".js") && !assetOut.headers.get("Content-Type")) {
+        const hdrs = new Headers(assetOut.headers);
+        hdrs.set("Content-Type", "application/javascript; charset=utf-8");
+        return new Response(assetOut.body, { status: assetOut.status, headers: hdrs });
+      }
+      return assetOut;
     } catch (err) {
       console.error(JSON.stringify({
         message: "worker_unhandled_error",

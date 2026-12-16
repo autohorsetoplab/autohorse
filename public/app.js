@@ -1,4 +1,4 @@
-// AutoHorse V3.6 — Client Workbench, Micro-Utilities & Telemetry
+// AutoHorse V4.3 — Client Workbench, SPA Route Telemetry, 2026 Wrapped Receipt & 13 Utilities
 import { I18N, QUIZ_QUESTIONS, TIERS, ARSENAL_TOOLS } from "./data.js";
 
 const state = {
@@ -9,8 +9,22 @@ const state = {
   activeCat: "all",
   searchQuery: "",
   voteCounts: {},
+  lastTrackedPath: "",
   votedIds: new Set(JSON.parse(localStorage.getItem("ah_voted") || "[]"))
 };
+
+function navigateSpaRoute(nextPath) {
+  if (!nextPath || nextPath === window.location.pathname) return;
+  window.history.pushState({}, "", nextPath);
+  if (nextPath !== state.lastTrackedPath) {
+    state.lastTrackedPath = nextPath;
+    fetch("/api/pulse", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ path: nextPath, ref: "https://autohorse.top" })
+    }).catch(() => {});
+  }
+}
 
 function detectInitialLang() {
   const params = new URLSearchParams(window.location.search);
@@ -45,7 +59,17 @@ function applyLanguage() {
   });
   const isEn = state.lang === "en";
   const utilTitle = document.getElementById("util-sec-title");
-  if (utilTitle) utilTitle.textContent = isEn ? "Field Utilities · Zero-Install Developer Micro-Tools (8)" : "在线速查工作台 · 免安装极客小工具 (8)";
+  if (utilTitle) utilTitle.textContent = isEn ? "Field Utilities · Zero-Install Developer Micro-Tools (15)" : "在线速查工作台 · 免安装极客小工具 (15)";
+  const wrappedQuick = document.getElementById("wrapped-quick-link");
+  if (wrappedQuick) {
+    wrappedQuick.textContent = isEn ? "★ 2026 Wrapped →" : "★ 2026 年度凭条 →";
+    wrappedQuick.setAttribute("href", isEn ? "/en/2026/yyx990803" : "/2026/yyx990803");
+  }
+  const repoQuick = document.getElementById("repo-card-quick-link");
+  if (repoQuick) {
+    repoQuick.textContent = isEn ? "+ Repo Pin Card (495×148) →" : "+ 仓库规格卡 (495×148) →";
+    repoQuick.setAttribute("href", isEn ? "/en/guides/github-repo-card-generator" : "/guides/github-repo-card-generator");
+  }
   const utilSub = document.getElementById("util-sec-sub");
   if (utilSub) utilSub.textContent = isEn ? "100% browser-side utilities with zero popups, zero signups, and zero third-party trackers." : "纯浏览器本地执行，无弹窗广告、无追踪脚本，点开即用。";
   const allGuidesLink = document.getElementById("all-guides-link");
@@ -145,7 +169,7 @@ async function submitQuiz() {
     const data = await res.json();
     if (data.report) {
       state.currentReport = data.report;
-      window.history.replaceState({}, "", `/r/${data.report.id}`);
+      navigateSpaRoute(`/r/${data.report.id}`);
       renderReportCard(data.report);
       fetchLiveStats();
     }
@@ -175,7 +199,7 @@ async function submitGithub(usernameRaw) {
       return;
     }
     state.currentReport = data.report;
-    window.history.replaceState({}, "", `/u/${encodeURIComponent(data.report.handle)}`);
+    navigateSpaRoute(`/u/${encodeURIComponent(data.report.handle)}`);
     renderReportCard(data.report);
     fetchLiveStats();
   } catch {
@@ -204,7 +228,7 @@ async function submitGithubVs(rawA, rawB) {
       showToast("GitHub user not found");
       return;
     }
-    window.history.replaceState({}, "", `/vs/${encodeURIComponent(resA.report.handle)}/${encodeURIComponent(resB.report.handle)}`);
+    navigateSpaRoute(`/vs/${encodeURIComponent(resA.report.handle)}/${encodeURIComponent(resB.report.handle)}`);
     renderVsCard(resA.report, resB.report);
     fetchLiveStats();
   } catch {
@@ -324,6 +348,8 @@ function renderReportCard(rep) {
     const encHandle = encodeURIComponent(rep.handle);
     const cardPaperMd = `[![AutoHorse Spec Sheet](${window.location.origin}/api/card/${rep.handle}.svg)](${window.location.origin}/u/${rep.handle})`;
     const cardDarkMd = `[![AutoHorse Spec Sheet](${window.location.origin}/api/card/${rep.handle}.svg?theme=dark)](${window.location.origin}/u/${rep.handle})`;
+    const cardBlueMd = `[![AutoHorse Spec Sheet](${window.location.origin}/api/card/${rep.handle}.svg?theme=blueprint)](${window.location.origin}/u/${rep.handle})`;
+    const cardTermMd = `[![AutoHorse Spec Sheet](${window.location.origin}/api/card/${rep.handle}.svg?theme=terminal)](${window.location.origin}/u/${rep.handle})`;
     const badgeMd = `[![AutoHorse](${window.location.origin}/api/badge/${rep.handle}.svg)](${window.location.origin}/u/${rep.handle})`;
     ghBlock = `
       <div class="gh-metrics">
@@ -334,10 +360,12 @@ function renderReportCard(rep) {
       </div>
       <div class="badge-embed-box">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
-          <span style="font-family:var(--mono);font-size:0.74rem;font-weight:700;color:var(--ink);">01 · FULL README SPEC-SHEET CARD (495×195 SVG)</span>
-          <div style="display:flex;gap:6px;">
-            <button type="button" class="nav-btn" id="theme-paper-btn" data-md="${escapeAttr(cardPaperMd)}" data-src="/api/card/${encHandle}.svg" style="padding:3px 8px;font-size:0.7rem;background:#161614;color:#F5F2EB;">PAPER</button>
-            <button type="button" class="nav-btn" id="theme-dark-btn" data-md="${escapeAttr(cardDarkMd)}" data-src="/api/card/${encHandle}.svg?theme=dark" style="padding:3px 8px;font-size:0.7rem;">DARK</button>
+          <span style="font-family:var(--mono);font-size:0.74rem;font-weight:700;color:var(--ink);">01 · FULL README SPEC-SHEET CARD (495×195 SVG · 4 THEMES)</span>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <button type="button" class="nav-btn card-theme-opt" data-md="${escapeAttr(cardPaperMd)}" data-src="/api/card/${encHandle}.svg?theme=paper" style="padding:3px 7px;font-size:0.68rem;background:#161614;color:#F5F2EB;">PAPER</button>
+            <button type="button" class="nav-btn card-theme-opt" data-md="${escapeAttr(cardDarkMd)}" data-src="/api/card/${encHandle}.svg?theme=dark" style="padding:3px 7px;font-size:0.68rem;">DARK</button>
+            <button type="button" class="nav-btn card-theme-opt" data-md="${escapeAttr(cardBlueMd)}" data-src="/api/card/${encHandle}.svg?theme=blueprint" style="padding:3px 7px;font-size:0.68rem;">BLUEPRINT</button>
+            <button type="button" class="nav-btn card-theme-opt" data-md="${escapeAttr(cardTermMd)}" data-src="/api/card/${encHandle}.svg?theme=terminal" style="padding:3px 7px;font-size:0.68rem;">TERMINAL</button>
           </div>
         </div>
         <img id="gh-card-svg-preview" src="/api/card/${encHandle}.svg" alt="GitHub Spec-Sheet Card" style="width:100%;max-width:460px;height:auto;display:block;margin-bottom:8px;border:1px solid var(--rule-light);" />
@@ -350,6 +378,10 @@ function renderReportCard(rep) {
         <div class="badge-code-row">
           <input type="text" readonly value="${escapeAttr(badgeMd)}" id="badge-md-input" />
           <button type="button" class="nav-btn" id="copy-badge-btn">${t("copyMarkdown")}</button>
+        </div>
+        <div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--rule-light);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <span style="font-family:var(--mono);font-size:0.73rem;color:var(--vermilion);font-weight:700;">03 · 2026 ANNUAL OPEN-SOURCE RECEIPT</span>
+          <a href="${state.lang === "en" ? "/en/2026/" : "/2026/"}${encHandle}" class="sec-btn" style="padding:5px 10px;font-size:0.74rem;border-color:var(--vermilion);color:var(--vermilion);">${state.lang === "zh" ? `查看 @${escapeHtml(rep.handle)} 的 2026 年度凭条 →` : `Open @${escapeHtml(rep.handle)}'s 2026 Receipt →`}</a>
         </div>
       </div>
     `;
@@ -401,7 +433,8 @@ function renderReportCard(rep) {
           <div class="roast-quote">${escapeHtml(summary)}</div>
           ${ghBlock}
           <div class="share-actions">
-            <button type="button" class="primary-btn" id="btn-dl-poster">${t("downloadPoster")}</button>
+            <button type="button" class="primary-btn" id="btn-copy-poster">${state.lang === "zh" ? "复制高清工单图" : "Copy Slip Image"}</button>
+            <button type="button" class="sec-btn" id="btn-dl-poster">${t("downloadPoster")}</button>
             <button type="button" class="sec-btn" id="btn-copy-link">${t("copyShareLink")}</button>
             <button type="button" class="sec-btn" id="btn-reset-quiz">${t("retakeBtn")}</button>
           </div>
@@ -428,19 +461,20 @@ function renderReportCard(rep) {
     });
   }
 
-  const paperBtn = document.getElementById("theme-paper-btn");
-  const darkBtn = document.getElementById("theme-dark-btn");
-  if (paperBtn && darkBtn) {
-    const switchCardTheme = (activeBtn, inactiveBtn) => {
-      document.getElementById("gh-card-svg-preview").src = activeBtn.getAttribute("data-src");
-      document.getElementById("card-md-input").value = activeBtn.getAttribute("data-md");
-      activeBtn.style.background = "#161614";
-      activeBtn.style.color = "#F5F2EB";
-      inactiveBtn.style.background = "transparent";
-      inactiveBtn.style.color = "var(--ink)";
-    };
-    paperBtn.addEventListener("click", () => switchCardTheme(paperBtn, darkBtn));
-    darkBtn.addEventListener("click", () => switchCardTheme(darkBtn, paperBtn));
+  const themeBtns = container.querySelectorAll(".card-theme-opt");
+  if (themeBtns.length) {
+    themeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.getElementById("gh-card-svg-preview").src = btn.getAttribute("data-src");
+        document.getElementById("card-md-input").value = btn.getAttribute("data-md");
+        themeBtns.forEach((b) => {
+          b.style.background = "transparent";
+          b.style.color = "var(--ink)";
+        });
+        btn.style.background = "#161614";
+        btn.style.color = "#F5F2EB";
+      });
+    });
   }
 
   const copyBadgeBtn = document.getElementById("copy-badge-btn");
@@ -501,12 +535,18 @@ function renderReportCard(rep) {
   }
 
   document.getElementById("btn-dl-poster").addEventListener("click", () => {
-    downloadPosterPng(rep, tier, title, tag, summary, axes, labels);
+    downloadPosterPng(rep, tier, title, tag, summary, axes, labels, false);
   });
+  const copyPosterBtn = document.getElementById("btn-copy-poster");
+  if (copyPosterBtn) {
+    copyPosterBtn.addEventListener("click", () => {
+      downloadPosterPng(rep, tier, title, tag, summary, axes, labels, true);
+    });
+  }
 }
 
 /* ---------------- Paper Inspection-Ticket Poster (1080x1350) ---------------- */
-function downloadPosterPng(rep, tier, title, tag, summary, axes, labels) {
+function downloadPosterPng(rep, tier, title, tag, summary, axes, labels, copyOnly = false) {
   const canvas = document.getElementById("poster-canvas");
   const ctx = canvas.getContext("2d");
   const W = 1080, H = 1350;
@@ -642,11 +682,26 @@ function downloadPosterPng(rep, tier, title, tag, summary, axes, labels) {
   ctx.font = "20px -apple-system, 'PingFang SC', sans-serif";
   ctx.fillText(
     state.lang === "zh"
-      ? "访问 autohorse.top · 30秒核算工单并查阅 24 款免费自动化工具"
-      : "Visit autohorse.top · Workflow Audit & 24 Zero-Cost Automation Tools",
+      ? "访问 autohorse.top · 生成 GitHub 工单卡 & 查阅 36 款免费效率工具"
+      : "Visit autohorse.top · GitHub Spec Cards & 36 Zero-Cost Dev Tools",
     352,
     1236
   );
+
+  if (copyOnly && navigator.clipboard && window.ClipboardItem) {
+    canvas.toBlob(async (blob) => {
+      try {
+        await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+        showToast(state.lang === "zh" ? "高清工单图已复制，可直接粘贴发群！" : "Slip PNG copied to clipboard!");
+      } catch {
+        const link = document.createElement("a");
+        link.download = `autohorse-slip-${rep.id}.png`;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+      }
+    }, "image/png");
+    return;
+  }
 
   const link = document.createElement("a");
   link.download = `autohorse-slip-${rep.id}.png`;
@@ -790,6 +845,7 @@ function renderArsenal() {
 /* ---------------- Live Telemetry & Deep Links ---------------- */
 async function trackVisitAndLoadInitial() {
   const path = window.location.pathname;
+  state.lastTrackedPath = path;
   const ref = document.referrer || new URLSearchParams(window.location.search).get("utm_source") || "direct";
   try {
     await fetch("/api/pulse", {
@@ -880,6 +936,7 @@ async function fetchLiveStats() {
         const r = await fetch(`/api/report/item?id=${encodeURIComponent(id)}`).then((x) => x.json()).catch(() => null);
         if (r?.report) {
           state.currentReport = r.report;
+          navigateSpaRoute(r.report.mode === "github" ? `/u/${encodeURIComponent(r.report.handle)}` : `/r/${encodeURIComponent(r.report.id)}`);
           renderReportCard(r.report);
           document.getElementById("workbench").scrollIntoView({ behavior: "smooth" });
         }
@@ -941,6 +998,23 @@ function init() {
   document.querySelectorAll(".gh-demo").forEach((btn) => {
     btn.addEventListener("click", () => submitGithub(btn.getAttribute("data-user")));
   });
+  const heroPreview = document.getElementById("hero-card-preview");
+  const heroThemeBtns = document.querySelectorAll(".hero-theme-btn");
+  if (heroPreview && heroThemeBtns.length) {
+    heroThemeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const th = btn.getAttribute("data-theme") || "paper";
+        const curUser = (document.getElementById("gh-username")?.value || "").trim().replace(/^@/, "") || "torvalds";
+        heroPreview.src = `/api/card/${encodeURIComponent(curUser)}.svg?theme=${encodeURIComponent(th)}`;
+        heroThemeBtns.forEach((b) => {
+          b.style.background = "transparent";
+          b.style.color = "var(--ink)";
+        });
+        btn.style.background = "#161614";
+        btn.style.color = "#F5F2EB";
+      });
+    });
+  }
   const vsBtn = document.getElementById("vs-submit-btn");
   if (vsBtn) {
     vsBtn.addEventListener("click", () => submitGithubVs());

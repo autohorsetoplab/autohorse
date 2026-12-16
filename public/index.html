@@ -4,15 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AutoHorse — 自动化工时审计 · GitHub 极客徽章 · 零成本工具索引</title>
-  <meta name="description" content="Stop pulling the cart. Put repetitive work in a script. 2026 Workflow Audit, live GitHub README SVG Spec-Sheet Card, XKCD 1205 ROI Calculator, 8 offline developer utilities, and 36 verified zero-cost automation tools." />
-  <meta name="keywords" content="AutoHorse, 自动化工具, GitHub Badge, GitHub README Card, XKCD 1205, 开源效率工具, Cloudflare Workers, Cron, JWT, JSON" />
+  <meta name="description" content="Stop pulling the cart. Put repetitive work in a script. 2026 GitHub Wrapped Spec-Sheet Receipt, live GitHub README SVG Card, XKCD 1205 ROI Calculator, 13 offline developer utilities, and 36 verified zero-cost automation tools." />
+  <meta name="keywords" content="AutoHorse, GitHub Wrapped 2026, GitHub 年度总结, 自动化工具, GitHub Badge, GitHub README Card, XKCD 1205, 开源效率工具, Cloudflare Workers, Cron, JWT, JSON, Regex, Base64, Unix Timestamp" />
   <link rel="canonical" href="https://autohorse.top/" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="AutoHorse.top" />
-  <meta property="og:title" content="AutoHorse — 2026 自动化工时审计 · GitHub 动态卡片 & 36款零成本工具索引" />
-  <meta property="og:description" content="别给算法拉磨，把重复的杂活写成自动脚本。30秒生成工单徽章 + 8款本地速查工具 + 36款开源免登录效率工具。" />
+  <meta property="og:title" content="AutoHorse — 2026 GitHub 年度开源工单 · 动态卡片 & 36款零成本工具索引" />
+  <meta property="og:description" content="别给算法拉磨，把重复的杂活写成自动脚本。免登录生成 2026 GitHub 年度凭条 + 13款本地速查工具 + 36款开源免登录效率工具。" />
   <meta property="og:url" content="https://autohorse.top/" />
   <meta property="og:image" content="https://autohorse.top/api/og/default.svg" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -87,8 +87,12 @@
           <!-- Panel 1 (Default): GitHub Badge & VS Mode -->
           <div class="panel active" id="panel-github">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px dashed var(--rule-light);">
-              <span style="font-family:var(--mono);font-size:0.76rem;color:var(--ink-soft);">INSTANT README SPEC-SHEET · 免登录生成可嵌入 GitHub 主页的全尺寸工单卡与极客徽章</span>
-              <img src="/api/badge/torvalds.svg" alt="Badge Sample" style="height:22px;" />
+              <span style="font-family:var(--mono);font-size:0.75rem;color:var(--ink-soft);">FIX GITHUB-README-STATS 503 · 零限流 4 主题动态工单卡 &amp; 仓库置顶卡</span>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <a href="/2026/yyx990803" id="wrapped-quick-link" class="nav-btn" style="padding:3px 8px;font-size:0.72rem;background:var(--vermilion);color:#F5F2EB;border-color:var(--vermilion);">★ 2026 年度凭条 →</a>
+                <a href="/guides/github-repo-card-generator" id="repo-card-quick-link" class="nav-btn" style="padding:3px 8px;font-size:0.72rem;border-color:var(--vermilion);color:var(--vermilion);">+ 仓库规格卡 (495×148) →</a>
+                <img src="/api/badge/torvalds.svg" alt="Badge Sample" style="height:22px;" />
+              </div>
             </div>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;align-items:center;margin-bottom:14px;">
               <div>
@@ -101,13 +105,18 @@
                   <button type="button" class="nav-btn gh-demo" data-user="torvalds">torvalds</button>
                   <button type="button" class="nav-btn gh-demo" data-user="yyx990803">yyx990803</button>
                   <button type="button" class="nav-btn gh-demo" data-user="sindresorhus">sindresorhus</button>
-                  <button type="button" class="nav-btn gh-demo" data-user="karpathy">karpathy</button>
+                  <button type="button" class="nav-btn gh-demo" data-user="jaywcjlove">jaywcjlove</button>
                   <button type="button" class="nav-btn gh-demo" data-user="antfu">antfu</button>
                 </div>
               </div>
               <div style="text-align:center;background:var(--paper-warm,#EFECE3);padding:10px;border:1px solid var(--rule-light);">
-                <img src="/api/card/torvalds.svg" alt="GitHub Spec-Sheet Card Preview" style="width:100%;max-width:440px;height:auto;display:block;margin:0 auto;" />
-                <div style="font-family:var(--mono);font-size:0.68rem;color:var(--ink-muted);margin-top:5px;">LIVE README SVG · 495×195 · PAPER &amp; DARK THEMES</div>
+                <img id="hero-card-preview" src="/api/card/torvalds.svg?theme=paper" alt="GitHub Spec-Sheet Card Preview" style="width:100%;max-width:440px;height:auto;display:block;margin:0 auto;" />
+                <div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:8px;">
+                  <button type="button" class="nav-btn hero-theme-btn" data-theme="paper" style="padding:2px 8px;font-size:0.68rem;background:#161614;color:#F5F2EB;">PAPER</button>
+                  <button type="button" class="nav-btn hero-theme-btn" data-theme="dark" style="padding:2px 8px;font-size:0.68rem;">DARK</button>
+                  <button type="button" class="nav-btn hero-theme-btn" data-theme="blueprint" style="padding:2px 8px;font-size:0.68rem;">BLUEPRINT</button>
+                  <button type="button" class="nav-btn hero-theme-btn" data-theme="terminal" style="padding:2px 8px;font-size:0.68rem;">TERMINAL</button>
+                </div>
               </div>
             </div>
             <div style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule-light);">
@@ -190,22 +199,43 @@
     <section class="section" id="micro-utilities">
       <div class="section-head">
         <div>
-          <h2 id="util-sec-title">在线速查工作台 · 免安装极客小工具 (8)</h2>
+          <h2 id="util-sec-title">在线速查工作台 · 免安装极客小工具 (15)</h2>
           <p id="util-sec-sub">纯浏览器本地执行，无弹窗广告、无追踪脚本，点开即用。</p>
         </div>
         <a href="/guides" class="sec-btn" id="all-guides-link">全部小工具索引 →</a>
       </div>
 
       <div class="tools-grid">
-        <a href="/guides/github-readme-stats-alternative" class="tool-card guide-link-card" data-slug="github-readme-stats-alternative" data-zh-title="GitHub 动态工单卡片生成器" data-en-title="GitHub README Spec-Sheet SVG" data-zh-desc="免 403 限流裂图：一键生成 495×195 五维油墨雷达 SVG 动态卡片，支持原浆纸色与碳黑双主题。" data-en-desc="Zero rate-limit 495×195 Swiss spec-sheet SVG card with 5-axis radar chart (paper & dark themes)." style="text-decoration:none;color:inherit;">
+        <a href="/guides/github-wrapped-2026-receipt" class="tool-card guide-link-card" data-slug="github-wrapped-2026-receipt" data-zh-title="2026 GitHub 年度开源履历凭条" data-en-title="2026 GitHub Wrapped Spec Receipt" data-zh-desc="免 OAuth 登录零隐私风险：输入 GitHub ID 即刻生成 2026 活跃仓库、技术栈占比与代表作瑞士档案凭条 (495×236 SVG)。" data-en-desc="Zero OAuth login: mint a 2026 GitHub Annual Spec Receipt with active repos, top-3 stack bar, flagship repo & 495×236 SVG." style="text-decoration:none;color:inherit;">
           <div>
             <div class="tool-top">
-              <div class="tool-name guide-card-title">GitHub 动态工单卡片生成器</div>
+              <div class="tool-name guide-card-title">2026 GitHub 年度开源履历凭条</div>
+              <span class="tool-badge" style="border-color:var(--vermilion);color:var(--vermilion);">2026 WRAPPED</span>
+            </div>
+            <p class="tool-desc guide-card-desc">免 OAuth 登录零隐私风险：输入 GitHub ID 即刻生成 2026 活跃仓库、技术栈占比与代表作瑞士档案凭条 (495×236 SVG)。</p>
+          </div>
+          <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">ZERO OAUTH</span><span class="tool-link guide-card-cta">打开工具 →</span></div>
+        </a>
+        <a href="/guides/github-readme-stats-alternative" class="tool-card guide-link-card" data-slug="github-readme-stats-alternative" data-zh-title="GitHub 动态工单卡片生成器 (4主题)" data-en-title="GitHub README Spec-Sheet SVG (4 Themes)" data-zh-desc="替代 github-readme-stats 503 裂图：一键生成 495×195 五维油墨雷达 SVG 卡片，支持纸色/碳黑/蓝图/终端 4 主题。" data-en-desc="Drop-in fix for github-readme-stats 503: 495×195 Swiss SVG card in paper, dark, blueprint & terminal themes." style="text-decoration:none;color:inherit;">
+          <div>
+            <div class="tool-top">
+              <div class="tool-name guide-card-title">GitHub 动态工单卡片生成器 (4主题)</div>
               <span class="tool-badge">495×195 SVG</span>
             </div>
-            <p class="tool-desc guide-card-desc">免 403 限流裂图：一键生成 495×195 五维油墨雷达 SVG 动态卡片，支持原浆纸色与碳黑双主题。</p>
+            <p class="tool-desc guide-card-desc">替代 github-readme-stats 503 裂图：一键生成 495×195 五维油墨雷达 SVG 卡片，支持纸色/碳黑/蓝图/终端 4 主题。</p>
           </div>
           <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">EDGE CACHED</span><span class="tool-link guide-card-cta">打开工具 →</span></div>
+        </a>
+
+        <a href="/guides/github-repo-card-generator" class="tool-card guide-link-card" data-slug="github-repo-card-generator" data-zh-title="GitHub 仓库置顶规格卡生成器" data-en-title="GitHub Repo Spec-Sheet Pin Card" data-zh-desc="替代 /api/pin 503 宕机：输入 owner/repo 即刻生成 495×148 开源仓库星标、语言与协议工业铭牌 SVG。" data-en-desc="Drop-in /api/pin replacement: mint a 495×148 repository stars, forks, language & license SVG spec card." style="text-decoration:none;color:inherit;">
+          <div>
+            <div class="tool-top">
+              <div class="tool-name guide-card-title">GitHub 仓库置顶规格卡生成器</div>
+              <span class="tool-badge">495×148 SVG</span>
+            </div>
+            <p class="tool-desc guide-card-desc">替代 /api/pin 503 宕机：输入 owner/repo 即刻生成 495×148 开源仓库星标、语言与协议工业铭牌 SVG。</p>
+          </div>
+          <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">REPO PIN</span><span class="tool-link guide-card-cta">打开工具 →</span></div>
         </a>
 
         <a href="/guides/cron-expression-generator" class="tool-card guide-link-card" data-slug="cron-expression-generator" data-zh-title="Cron 表达式与定时配置生成器" data-en-title="Cron & GitHub Actions Builder" data-zh-desc="实时拼接 5 位 Cron 定时表达式，同步导出 GitHub Actions schedule YAML 与 Cloudflare Workers 配置。" data-en-desc="Interactive 5-field cron builder outputting copy-ready GitHub Actions YAML & Cloudflare Workers crons." style="text-decoration:none;color:inherit;">
@@ -283,6 +313,61 @@
             <p class="tool-desc guide-card-desc">一键美化、压缩并校验任意接口 JSON 响应，同步递归推导出可直接粘贴的 TypeScript interface 定义。</p>
           </div>
           <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">1MS PARSE</span><span class="tool-link guide-card-cta">打开工具 →</span></div>
+        </a>
+
+        <a href="/guides/regex-tester-debugger" class="tool-card guide-link-card" data-slug="regex-tester-debugger" data-zh-title="正则表达式实时匹配与捕获组拆解" data-en-title="Live Regex Tester & Capture Inspector" data-zh-desc="输入正则与 Flags 毫秒级高亮全部匹配项与 $1/$2 捕获组，内置 IPv4、URL 与日期常用预设。" data-en-desc="Test JavaScript RegExp patterns and flags locally with live match index & capture-group breakdown." style="text-decoration:none;color:inherit;">
+          <div>
+            <div class="tool-top">
+              <div class="tool-name guide-card-title">正则表达式实时匹配与捕获组拆解</div>
+              <span class="tool-badge">REGEX</span>
+            </div>
+            <p class="tool-desc guide-card-desc">输入正则与 Flags 毫秒级高亮全部匹配项与 $1/$2 捕获组，内置 IPv4、URL 与日期常用预设。</p>
+          </div>
+          <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">ZERO UPLOAD</span><span class="tool-link guide-card-cta">打开工具 →</span></div>
+        </a>
+
+        <a href="/guides/base64-url-sha256-encoder" class="tool-card guide-link-card" data-slug="base64-url-sha256-encoder" data-zh-title="Base64 / URL 编解码与 SHA-256 速算" data-en-title="UTF-8 Base64, URL & SHA-256 Codec" data-zh-desc="原生 UTF-8 安全 Base64 双向编解码、URL 转义还原，以及基于浏览器 WebCrypto 的 SHA-256 哈希计算。" data-en-desc="UTF-8 safe Base64 encode/decode, URL escape, and WebCrypto SHA-256 hex digest with zero server uploads." style="text-decoration:none;color:inherit;">
+          <div>
+            <div class="tool-top">
+              <div class="tool-name guide-card-title">Base64 / URL 编解码与 SHA-256 速算</div>
+              <span class="tool-badge">SHA-256</span>
+            </div>
+            <p class="tool-desc guide-card-desc">原生 UTF-8 安全 Base64 双向编解码、URL 转义还原，以及基于浏览器 WebCrypto 的 SHA-256 哈希计算。</p>
+          </div>
+          <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">WEBCRYPTO</span><span class="tool-link guide-card-cta">打开工具 →</span></div>
+        </a>
+
+        <a href="/guides/unix-timestamp-converter" class="tool-card guide-link-card" data-slug="unix-timestamp-converter" data-zh-title="Unix 时间戳 (秒/毫秒) 与 ISO 互转" data-en-title="Unix Epoch (s/ms) ↔ ISO-8601 Converter" data-zh-desc="自动识别 10 位秒级或 13 位毫秒级时间戳与日期字符串，即时互转 ISO-8601 UTC 与本地时区时间。" data-en-desc="Auto-detect 10-digit seconds or 13-digit ms Unix timestamps and convert to/from ISO-8601 UTC & local time." style="text-decoration:none;color:inherit;">
+          <div>
+            <div class="tool-top">
+              <div class="tool-name guide-card-title">Unix 时间戳 (秒/毫秒) 与 ISO 互转</div>
+              <span class="tool-badge">EPOCH ↔ ISO</span>
+            </div>
+            <p class="tool-desc guide-card-desc">自动识别 10 位秒级或 13 位毫秒级时间戳与日期字符串，即时互转 ISO-8601 UTC 与本地时区时间。</p>
+          </div>
+          <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">AUTO-DETECT</span><span class="tool-link guide-card-cta">打开工具 →</span></div>
+        </a>
+
+        <a href="/guides/uuid-v7-ulid-generator" class="tool-card guide-link-card" data-slug="uuid-v7-ulid-generator" data-zh-title="UUID v4 / v7 与 ULID 批量生成解码器" data-en-title="UUID v4 / v7 & ULID Generator + Decoder" data-zh-desc="基于浏览器 CSPRNG 生成有序主键 UUIDv7、UUIDv4 与 ULID，支持反向解析提取内嵌毫秒级时间戳。" data-en-desc="Generate RFC 9562 time-ordered UUIDv7, UUIDv4, and ULID locally via WebCrypto, or decode embedded UTC ms timestamps." style="text-decoration:none;color:inherit;">
+          <div>
+            <div class="tool-top">
+              <div class="tool-name guide-card-title">UUID v4 / v7 与 ULID 批量生成解码器</div>
+              <span class="tool-badge">UUIDv7 / ULID</span>
+            </div>
+            <p class="tool-desc guide-card-desc">基于浏览器 CSPRNG 生成有序主键 UUIDv7、UUIDv4 与 ULID，支持反向解析提取内嵌毫秒级时间戳。</p>
+          </div>
+          <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">CSPRNG LOCAL</span><span class="tool-link guide-card-cta">打开工具 →</span></div>
+        </a>
+
+        <a href="/guides/url-query-parser-builder" class="tool-card guide-link-card" data-slug="url-query-parser-builder" data-zh-title="URL 查询参数拆解与追踪后缀清理器" data-en-title="URL Query Parser & Tracker Cleaner" data-zh-desc="粘贴回调或长链接，本地拆解协议、路径与全部 Query 键值 JSON，一键剥离 utm/spm/fbclid 追踪参数。" data-en-desc="Parse callback URLs into clean query-param JSON locally and strip utm_*, fbclid, gclid, and spm tracking params in one click." style="text-decoration:none;color:inherit;">
+          <div>
+            <div class="tool-top">
+              <div class="tool-name guide-card-title">URL 查询参数拆解与追踪后缀清理器</div>
+              <span class="tool-badge">URL PARSER</span>
+            </div>
+            <p class="tool-desc guide-card-desc">粘贴回调或长链接，本地拆解协议、路径与全部 Query 键值 JSON，一键剥离 utm/spm/fbclid 追踪参数。</p>
+          </div>
+          <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">ZERO UPLOAD</span><span class="tool-link guide-card-cta">打开工具 →</span></div>
         </a>
       </div>
 
@@ -408,12 +493,13 @@
     <div>
       <a href="/en" style="text-decoration:underline;">English</a> ·
       <a href="/tools" style="text-decoration:underline;">Tools (36)</a> ·
-      <a href="/guides" style="text-decoration:underline;">Utilities (8)</a> ·
+      <a href="/guides" style="text-decoration:underline;">Utilities (15)</a> ·
       <a href="https://github.com/autohorsetoplab/autohorse" target="_blank" rel="noopener" style="text-decoration:underline;">GitHub</a> ·
+      <a href="https://www.producthunt.com/products/autohorse?launch=autohorse" target="_blank" rel="noopener" style="text-decoration:underline;">Product Hunt</a> ·
       <a href="/sitemap.xml" style="text-decoration:underline;">Sitemap</a>
     </div>
   </footer>
 
-  <script type="module" src="/app.js"></script>
+  <script type="module" src="/app.js?v=440"></script>
 </body>
 </html>
