@@ -2070,6 +2070,7 @@ function getAllCanonicalUrls(recentRows = []) {
   const urls = [
     "https://autohorse.top/",
     "https://autohorse.top/en",
+    "https://autohorse.top/en/mcp",
     "https://autohorse.top/tools",
     "https://autohorse.top/en/tools",
     "https://autohorse.top/guides",
@@ -2357,7 +2358,36 @@ async function executeMcpTool(name, args, env) {
   throw new Error(`Unknown tool: ${name}`);
 }
 
+function renderLlmsTxt() {
+  const guideLines = GUIDE_PAGES.map(
+    (g) => `- [${g.enTitle}](https://autohorse.top/en/guides/${g.slug}): ${g.enDesc}`
+  ).join("\n");
+  return `# AutoHorse
+
+> AutoHorse is an MIT open-source developer utility workbench and edge-cached GitHub SVG service running on Cloudflare Workers and D1 SQLite with plain ES modules and zero npm runtime dependencies.
+
+## Core Surfaces
+
+- [English Workbench](https://autohorse.top/en): Browser-local developer utilities, XKCD 1205 automation ROI calculator, and 4-theme GitHub SVG card builder.
+- [2026 GitHub Annual Spec-Sheet Receipt](https://autohorse.top/en/2026/torvalds): Zero-OAuth annual GitHub activity receipt and embeddable SVG card (/api/wrapped/USERNAME.svg).
+- [Remote MCP & WebMCP Spec Sheet](https://autohorse.top/en/mcp): Anonymous Streamable HTTP MCP server at https://autohorse.top/mcp exposing 5 stateless developer tools.
+- [36 Free Open-Source Automation Tools](https://autohorse.top/en/tools): Curated index of open-source CLI, workflow, and developer automation tools.
+- [Source Repository (MIT)](https://github.com/autohorsetoplab/autohorse): Complete Cloudflare Workers + D1 + Vanilla ES Module source code.
+
+## Developer Utilities (11 Client-Side + 4 Edge-Cached GitHub SVG Tools)
+
+${guideLines}
+`;
+}
+
 function renderMcpDocsPage() {
+  const quickTabs = GUIDE_PAGES.map((g) => {
+    const isWrapped = g.slug === "github-wrapped-2026-receipt";
+    const style = isWrapped
+      ? "padding:4px 8px;background:#FFF7F4;color:#DF3B1A;border:1px solid #DF3B1A;text-decoration:none;font-weight:700;"
+      : "padding:4px 8px;background:#F5F2EB;color:#161614;border:1px solid #C8C1B4;text-decoration:none;";
+    return `<a href="/en/guides/${g.slug}" style="${style}">${escapeXml(g.badge)}</a>`;
+  }).join("");
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -2382,7 +2412,10 @@ function renderMcpDocsPage() {
       </div>
     </div>
   </header>
-  <main class="container" style="padding-top:32px;padding-bottom:48px;">
+  <main class="container" style="padding-top:24px;padding-bottom:48px;">
+    <nav aria-label="Developer utilities" style="max-width:880px;margin-bottom:14px;display:flex;gap:6px;flex-wrap:wrap;font-family:var(--mono);font-size:0.7rem;">
+      ${quickTabs}
+    </nav>
     <article class="workbench" style="padding:28px;max-width:880px;">
       <div style="font-family:var(--mono);font-size:0.75rem;color:#DF3B1A;font-weight:700;margin-bottom:8px;">[STREAMABLE HTTP MCP · ANONYMOUS · MIT OPEN SOURCE]</div>
       <h1 style="font-family:var(--serif);font-size:clamp(1.65rem,3vw,2.2rem);margin-bottom:12px;">AutoHorse Remote MCP &amp; WebMCP Connector</h1>
@@ -2409,8 +2442,17 @@ claude mcp add --transport http autohorse https://autohorse.top/mcp
   </main>
   <footer class="container">
     <div><strong>AUTOHORSE.TOP</strong> · MIT Open Source · <a href="https://github.com/autohorsetoplab/autohorse" style="text-decoration:underline;">GitHub</a></div>
-    <div><a href="/en" style="text-decoration:underline;">Workbench</a> · <a href="/sitemap.xml" style="text-decoration:underline;">Sitemap</a></div>
-  </footer>${renderWebMcpInitScript()}
+    <div><a href="/en" style="text-decoration:underline;">Workbench</a> · <a href="/llms.txt" style="text-decoration:underline;">llms.txt</a> · <a href="/sitemap.xml" style="text-decoration:underline;">Sitemap</a></div>
+  </footer>
+  <script>
+    if (!navigator.webdriver) {
+      fetch("/api/pulse", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ path: location.pathname, ref: document.referrer || new URLSearchParams(location.search).get("utm_source") || "direct" })
+      }).catch(() => {});
+    }
+  </script>${renderWebMcpInitScript()}
 </body>
 </html>`;
 }
@@ -2622,6 +2664,11 @@ export default {
           headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=600" }
         });
       }
+      if (pathname === "/llms.txt" || pathname === "/llms-full.txt") {
+        return new Response(renderLlmsTxt(), {
+          headers: { "Content-Type": "text/markdown; charset=utf-8", "Cache-Control": "public, max-age=3600" }
+        });
+      }
       if (pathname === "/.well-known/mcp.json") {
         return jsonResponse({
           mcpVersion: "2025-03-26",
@@ -2787,7 +2834,7 @@ export default {
           : rawPath.startsWith("/u/") ? "path:/u/*"
           : rawPath.startsWith("/vs/") ? "path:/vs/*"
           : rawPath.startsWith("/r/") ? "path:/r/*"
-          : (rawPath === "/en" || rawPath === "/en/") ? "path:/en"
+          : (rawPath === "/en" || rawPath === "/en/" || rawPath.startsWith("/en/mcp")) ? "path:/en"
           : "path:/";
         const visitorHash = await sha256Short(`${day}|${ip}|${ua}|autohorse-salt`);
 
