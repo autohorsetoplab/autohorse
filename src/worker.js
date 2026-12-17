@@ -2017,23 +2017,31 @@ function renderWrappedSsrPage(gh, audit, isEn = false) {
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;font-family:var(--mono);font-size:0.74rem;">
             <strong>README / BLOG MARKDOWN</strong>
-            <div style="display:flex;gap:8px;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button type="button" class="primary-btn" style="padding:5px 12px;font-size:0.75rem;" onclick="navigator.clipboard.writeText(document.getElementById('w26-md').textContent).then(()=>{this.textContent='COPIED ✓'})">${isEn ? "COPY MARKDOWN" : "复制 Markdown 嵌入代码"}</button>
               <button type="button" class="sec-btn" style="padding:5px 12px;font-size:0.75rem;" onclick="navigator.clipboard.writeText(location.href).then(()=>{this.textContent='LINK COPIED ✓'})">${isEn ? "COPY SHARE LINK" : "复制分享短链"}</button>
+              <button type="button" class="sec-btn" style="padding:5px 12px;font-size:0.75rem;" onclick="window._copyW26Post(this)">${isEn ? "COPY SOCIAL POST" : "复制晒单配文"}</button>
+              <a id="w26-x-share" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(isEn ? `My 2026 GitHub Receipt (@${login}): ${active26} active repos, ${gh.total_stars.toLocaleString()} stars, primary stack ${gh.top_lang || "Code"}. Zero OAuth required:` : `我的 2026 GitHub 年度收据 (@${login})：${active26} 个活跃仓库，${gh.total_stars.toLocaleString()} ★，主力语言 ${gh.top_lang || "Code"}。免授权直接生成：`)}" target="_blank" rel="noopener" class="nav-btn" style="padding:5px 12px;font-size:0.75rem;">${isEn ? "SHARE ON X ↗" : "发 X 晒单 ↗"}</a>
             </div>
           </div>
           <pre id="w26-md" style="padding:10px;background:#F5F2EB;border:1px solid #C8C1B4;font-family:var(--mono);font-size:0.78rem;overflow-x:auto;">[![2026 GitHub Spec Receipt](https://autohorse.top/api/wrapped/${escapeXml(login)}.svg?theme=dark)](https://autohorse.top/2026/${escapeXml(login)})</pre>
         </div>
 
         <!-- Teammate Head-to-Head Challenge -->
-        <div style="padding:16px;background:#F5F2EB;border:1px dashed #161614;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
-          <div style="font-family:var(--mono);font-size:0.78rem;">
-            <strong>${isEn ? `HEAD-TO-HEAD PK · COMPARE @${escapeXml(login)} AGAINST A TEAMMATE:` : `双人同屏切磋 · 用 @${escapeXml(login)} 对比好友或同事的 GitHub 履历：`}</strong>
+        <div style="padding:16px;background:#F5F2EB;border:1px dashed #161614;display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <div style="font-family:var(--mono);font-size:0.78rem;">
+              <strong>${isEn ? `HEAD-TO-HEAD PK · COMPARE @${escapeXml(login)} AGAINST A TEAMMATE:` : `双人同屏切磋 · 用 @${escapeXml(login)} 对比好友或同事的 GitHub 履历：`}</strong>
+            </div>
+            <form onsubmit="event.preventDefault();const b=this.elements.b.value.trim().replace(/^@/,'')||'torvalds';location.href='/vs/${encodeURIComponent(login)}/'+encodeURIComponent(b);" style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input name="b" type="text" class="text-input" maxlength="39" placeholder="${isEn ? "Teammate GitHub ID" : "输入对方 GitHub ID"}" style="max-width:185px;" />
+              <button type="submit" class="sec-btn">${isEn ? "Compare Side-by-Side →" : "发起双人同屏 PK →"}</button>
+            </form>
           </div>
-          <form onsubmit="event.preventDefault();const b=this.elements.b.value.trim().replace(/^@/,'')||'torvalds';location.href='/vs/${encodeURIComponent(login)}/'+encodeURIComponent(b);" style="display:flex;gap:8px;flex-wrap:wrap;">
-            <input name="b" type="text" class="text-input" maxlength="39" placeholder="${isEn ? "Teammate GitHub ID" : "输入对方 GitHub ID"}" style="max-width:185px;" />
-            <button type="submit" class="sec-btn">${isEn ? "Compare Side-by-Side →" : "发起双人同屏 PK →"}</button>
-          </form>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-family:var(--mono);font-size:0.73rem;">
+            <span style="color:#57534E;">${isEn ? "1-CLICK BENCHMARK:" : "一键跨界对比："}</span>
+            ${["torvalds", "yyx990803", "karpathy", "antfu"].filter((x) => x !== login.toLowerCase()).map((x) => `<a href="/vs/${encodeURIComponent(login)}/${x}" class="nav-btn">VS @${x} →</a>`).join("")}
+          </div>
         </div>
 
         <div style="margin-top:18px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-family:var(--mono);font-size:0.75rem;">
@@ -2055,6 +2063,16 @@ function renderWrappedSsrPage(gh, audit, isEn = false) {
       const q = th === 'paper' ? '' : ('?theme=' + th);
       document.getElementById('w26-svg').src = '/api/wrapped/' + encodeURIComponent(u) + '.svg' + q;
       document.getElementById('w26-md').textContent = '[![2026 GitHub Spec Receipt](https://autohorse.top/api/wrapped/' + u + '.svg' + q + ')](https://autohorse.top/2026/' + u + ')';
+    };
+    (function(){
+      var xBtn = document.getElementById('w26-x-share');
+      if (xBtn) xBtn.href += '&url=' + encodeURIComponent(location.href);
+    })();
+    window._copyW26Post = function(btn) {
+      var txt = ${JSON.stringify(isEn
+        ? `2026 GitHub Receipt for @${login}: ${active26} active repos, ${gh.total_stars.toLocaleString()} stars, top stack ${gh.top_lang || "Code"}.\nGenerated without OAuth -> `
+        : `我的 2026 GitHub 年度收据 (@${login})：${active26} 个活跃仓库，${gh.total_stars.toLocaleString()} 星标，主力语言 ${gh.top_lang || "Code"}。\n免 OAuth 授权直接生成 -> `)} + location.href;
+      navigator.clipboard.writeText(txt).then(function(){ btn.textContent = ${JSON.stringify(isEn ? "POST COPIED ✓" : "配文已复制 ✓")}; });
     };
       fetch("/api/pulse", {
       method: "POST",
