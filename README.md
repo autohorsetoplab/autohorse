@@ -3,6 +3,8 @@
 > Stop pulling the cart. Put repetitive work in a script.  
 > 别给算法拉磨，把重复的杂活写成自动脚本。
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-autohorsetoplab-autohorse-a94af0b6/badge.svg)](https://www.tensorblock.co/mcp/servers/github-autohorsetoplab-autohorse-a94af0b6)
+
 [![Live Site](https://img.shields.io/badge/site-autohorse.top-161614?style=flat-square)](https://autohorse.top/en)
 [![AutoHorse Badge Demo](https://autohorse.top/api/badge/torvalds.svg)](https://autohorse.top/u/torvalds)
 [![Listed on Awesome WebMCP Sites](https://img.shields.io/badge/Listed_on-Awesome_WebMCP_Sites-0b6e4f?style=flat-square)](https://github.com/LF3551/awesome-webmcp-sites)
