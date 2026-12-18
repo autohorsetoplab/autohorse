@@ -2092,7 +2092,13 @@ function getAllCanonicalUrls(recentRows = []) {
     "https://autohorse.top/tools",
     "https://autohorse.top/en/tools",
     "https://autohorse.top/guides",
-    "https://autohorse.top/en/guides"
+    "https://autohorse.top/en/guides",
+    "https://autohorse.top/calc",
+    "https://autohorse.top/en/calc",
+    "https://autohorse.top/calc/llm-api-cost",
+    "https://autohorse.top/en/calc/llm-api-cost",
+    "https://autohorse.top/calc/hosting-cost",
+    "https://autohorse.top/en/calc/hosting-cost"
   ];
   for (const g of GUIDE_PAGES) {
     urls.push(`https://autohorse.top/guides/${g.slug}`);
@@ -2135,6 +2141,314 @@ function getAllCanonicalUrls(recentRows = []) {
     }
   }
   return urls;
+}
+
+const AFFILIATE_TARGETS = {
+  cloudflare: "https://www.cloudflare.com/developer-platform/products/workers/",
+  vercel: "https://vercel.com/pricing",
+  railway: "https://railway.com/pricing",
+  render: "https://render.com/pricing",
+  flyio: "https://fly.io/pricing",
+  openai: "https://platform.openai.com/pricing",
+  anthropic: "https://www.anthropic.com/pricing#api",
+  gemini: "https://ai.google.dev/gemini-api/docs/pricing",
+  deepseek: "https://api-docs.deepseek.com/quick_start/pricing",
+  openrouter: "https://openrouter.ai/models"
+};
+
+function renderCalcPage(slug, isEn = false) {
+  const isLlm = slug === "llm-api-cost";
+  const isHost = slug === "hosting-cost";
+  const isHub = !isLlm && !isHost;
+  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : "/calc");
+  const zhUrl = `https://autohorse.top${pageSlug}`;
+  const enUrl = `https://autohorse.top/en${pageSlug}`;
+  const canonical = isEn ? enUrl : zhUrl;
+
+  const title = isLlm
+    ? (isEn ? "2026 LLM API Cost Calculator: OpenAI vs Claude vs Gemini vs DeepSeek | AutoHorse" : "2026 大模型 API 月度成本计算器：GPT-4o / Claude / Gemini / DeepSeek 对比 | AutoHorse")
+    : isHost
+    ? (isEn ? "2026 Serverless & Cloud Hosting Cost Calculator: Cloudflare Workers vs Vercel vs Railway | AutoHorse" : "2026 云托管与 Serverless 账单计算器：Cloudflare Workers vs Vercel vs Railway | AutoHorse")
+    : (isEn ? "AI & Cloud Cost Calculators & Tool Alternatives | AutoHorse" : "AI 模型与云主机成本计算器 · 商业选型参考 | AutoHorse");
+
+  const desc = isLlm
+    ? (isEn ? "Calculate real monthly LLM API spend across GPT-4.1, GPT-4o, Claude Sonnet 4, Gemini 2.5 Pro/Flash, and DeepSeek V3/R1 with prompt-caching savings." : "输入每月 Input/Output Token 与缓存命中率，实时测算 GPT-4.1、GPT-4o、Claude Sonnet 4、Gemini 2.5 与 DeepSeek V3/R1 的真实月账单。")
+    : isHost
+    ? (isEn ? "Estimate monthly serverless and container hosting bills across Cloudflare Workers, Vercel Pro, Railway, Render, and Fly.io including egress overages and team seats." : "按月请求量、出站流量（GB）与团队席位实时测算 Cloudflare Workers、Vercel Pro、Railway、Render、Fly.io 的真实月费与超额陷阱。")
+    : (isEn ? "Interactive commercial cost calculators for LLM APIs and serverless cloud hosting, built on zero-telemetry Cloudflare Workers." : "面向独立开发者与技术团队的 AI 模型 API 与云托管账单对比计算器。");
+
+  const leadBlock = `
+    <section class="workbench" style="padding:24px;margin-top:24px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-bottom:10px;margin-bottom:14px;border-bottom:1.5px solid #161614;font-family:var(--mono);font-size:0.76rem;">
+        <strong>${isEn ? "SPONSOR SLOT & CUSTOM COST AUDIT" : "工具推荐位赞助 / 定制成本审计"}</strong>
+        <span style="color:#DF3B1A;font-weight:700;">DIRECT INQUIRY</span>
+      </div>
+      <p style="font-size:0.9rem;color:#3A3834;margin-bottom:14px;">${isEn
+        ? "Want to feature your developer tool/API on AutoHorse ($49/mo) or request a custom cloud & LLM cost-reduction audit? Leave your work email and URL."
+        : "如果你希望在 AutoHorse 推荐位展示你的开发工具/API（$49/月），或需要针对云账单与 LLM API 的降本审计，请留下邮箱与项目链接："}</p>
+      <form onsubmit="return window._submitLead(event, this)" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;align-items:end;">
+        <div>
+          <label style="display:block;font-family:var(--mono);font-size:0.72rem;margin-bottom:4px;">${isEn ? "INQUIRY TYPE" : "合作类型"}</label>
+          <select name="lead_type" class="text-input" style="width:100%;">
+            <option value="sponsor">${isEn ? "Featured Tool Sponsor ($49/mo)" : "工具推荐位赞助 ($49/月)"}</option>
+            <option value="audit">${isEn ? "Cloud / LLM Cost Audit" : "云账单 / LLM 降本审计"}</option>
+          </select>
+        </div>
+        <div>
+          <label style="display:block;font-family:var(--mono);font-size:0.72rem;margin-bottom:4px;">${isEn ? "WORK EMAIL" : "联系邮箱"}</label>
+          <input name="email" type="email" required placeholder="you@company.com" class="text-input" style="width:100%;" />
+        </div>
+        <div>
+          <label style="display:block;font-family:var(--mono);font-size:0.72rem;margin-bottom:4px;">${isEn ? "PRODUCT / REPO URL" : "产品或仓库链接"}</label>
+          <input name="url" type="url" placeholder="https://..." class="text-input" style="width:100%;" />
+        </div>
+        <button type="submit" class="primary-btn" style="height:40px;">${isEn ? "Send Request →" : "提交联系 →"}</button>
+      </form>
+      <div id="lead-status" style="margin-top:8px;font-family:var(--mono);font-size:0.76rem;color:#0F5E38;"></div>
+    </section>`;
+
+  let bodyHtml = "";
+  let scriptHtml = "";
+
+  if (isHub) {
+    bodyHtml = `
+      <div style="margin-bottom:24px;">
+        <div style="font-family:var(--mono);font-size:0.75rem;color:#DF3B1A;font-weight:700;margin-bottom:6px;">[COMMERCIAL BENCHMARK · COST CALCULATORS]</div>
+        <h1 style="font-family:var(--serif);font-size:clamp(1.8rem,3.4vw,2.6rem);margin-bottom:10px;">${isEn ? "AI & Cloud Cost Calculators" : "AI 模型与云托管真实账单计算器"}</h1>
+        <p style="font-size:0.96rem;color:#3A3834;max-width:72ch;">${escapeXml(desc)}</p>
+      </div>
+      <div class="tools-grid">
+        <a href="${isEn ? "/en/calc/llm-api-cost" : "/calc/llm-api-cost"}" class="tool-card" style="text-decoration:none;color:inherit;">
+          <div>
+            <div class="tool-top"><div><span class="tool-index">#01</span><span class="tool-name">${isEn ? "LLM API Monthly Cost Calculator" : "大模型 API 月度成本对比"}</span></div><span class="tool-badge">9 MODELS</span></div>
+            <p class="tool-desc">${isEn ? "Compare GPT-4.1, GPT-4o, Claude Sonnet 4, Gemini 2.5 Pro/Flash, and DeepSeek V3/R1 with prompt-cache savings." : "实时对比 GPT-4.1、GPT-4o、Claude Sonnet 4、Gemini 2.5 与 DeepSeek V3/R1 的每月 API 开销与缓存省钱比例。"}</p>
+          </div>
+          <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">LIVE PRICING</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
+        </a>
+        <a href="${isEn ? "/en/calc/hosting-cost" : "/calc/hosting-cost"}" class="tool-card" style="text-decoration:none;color:inherit;">
+          <div>
+            <div class="tool-top"><div><span class="tool-index">#02</span><span class="tool-name">${isEn ? "Serverless & Cloud Hosting Calculator" : "Serverless 与云主机月费计算器"}</span></div><span class="tool-badge">5 PROVIDERS</span></div>
+            <p class="tool-desc">${isEn ? "Estimate monthly bills across Cloudflare Workers, Vercel Pro, Railway, Render, and Fly.io including egress bandwidth overages." : "按请求数、出站流量（GB）与团队席位测算 Cloudflare Workers、Vercel Pro、Railway、Render、Fly.io 的真实月费。"}</p>
+          </div>
+          <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">EGRESS MATH</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
+        </a>
+      </div>`;
+  } else if (isLlm) {
+    bodyHtml = `
+      <div style="margin-bottom:20px;">
+        <div style="font-family:var(--mono);font-size:0.75rem;color:#DF3B1A;font-weight:700;margin-bottom:6px;">[CALCULATOR 01 · PER 1M TOKENS USD]</div>
+        <h1 style="font-family:var(--serif);font-size:clamp(1.7rem,3.2vw,2.4rem);margin-bottom:8px;">${isEn ? "LLM API Monthly Cost Calculator" : "大模型 API 月度真实成本计算器"}</h1>
+        <p style="font-size:0.94rem;color:#3A3834;max-width:74ch;">${escapeXml(desc)}</p>
+      </div>
+      <section class="workbench" style="padding:22px;margin-bottom:20px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px;">
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "MONTHLY INPUT (M TOKENS)" : "每月输入量（百万 Tokens）"}</label>
+            <input id="c-in" type="number" min="0.1" step="0.5" value="25" class="text-input" style="width:100%;" oninput="window._calcLlm()" />
+          </div>
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "MONTHLY OUTPUT (M TOKENS)" : "每月输出量（百万 Tokens）"}</label>
+            <input id="c-out" type="number" min="0.1" step="0.5" value="5" class="text-input" style="width:100%;" oninput="window._calcLlm()" />
+          </div>
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "PROMPT CACHE HIT (%)" : "Prompt 缓存命中率（%）"}</label>
+            <input id="c-cache" type="number" min="0" max="95" step="5" value="30" class="text-input" style="width:100%;" oninput="window._calcLlm()" />
+          </div>
+        </div>
+        <div id="llm-summary" style="padding:10px 12px;background:#F5F2EB;border:1px solid #161614;font-family:var(--mono);font-size:0.8rem;margin-bottom:14px;"></div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-family:var(--mono);font-size:0.8rem;">
+            <thead>
+              <tr style="border-bottom:2px solid #161614;text-align:left;">
+                <th style="padding:8px 6px;">MODEL</th>
+                <th style="padding:8px 6px;">IN / OUT ($/1M)</th>
+                <th style="padding:8px 6px;">EST. MONTHLY</th>
+                <th style="padding:8px 6px;">VS GPT-4O</th>
+                <th style="padding:8px 6px;">OFFICIAL PRICING</th>
+              </tr>
+            </thead>
+            <tbody id="llm-rows"></tbody>
+          </table>
+        </div>
+      </section>`;
+    scriptHtml = `
+    window._calcLlm = function() {
+      var inM = Math.max(0, parseFloat(document.getElementById('c-in').value) || 0);
+      var outM = Math.max(0, parseFloat(document.getElementById('c-out').value) || 0);
+      var cachePct = Math.min(95, Math.max(0, parseFloat(document.getElementById('c-cache').value) || 0)) / 100;
+      var models = [
+        { name: "DeepSeek V3", inP: 0.27, cacheP: 0.07, outP: 1.10, go: "deepseek" },
+        { name: "Gemini 2.5 Flash", inP: 0.15, cacheP: 0.0375, outP: 0.60, go: "gemini" },
+        { name: "GPT-4.1 mini", inP: 0.40, cacheP: 0.10, outP: 1.60, go: "openai" },
+        { name: "DeepSeek R1", inP: 0.55, cacheP: 0.14, outP: 2.19, go: "deepseek" },
+        { name: "Claude Haiku 3.5", inP: 0.80, cacheP: 0.08, outP: 4.00, go: "anthropic" },
+        { name: "Gemini 2.5 Pro", inP: 1.25, cacheP: 0.31, outP: 10.00, go: "gemini" },
+        { name: "GPT-4.1", inP: 2.00, cacheP: 0.50, outP: 8.00, go: "openai" },
+        { name: "GPT-4o", inP: 2.50, cacheP: 1.25, outP: 10.00, go: "openai" },
+        { name: "Claude Sonnet 4", inP: 3.00, cacheP: 0.30, outP: 15.00, go: "anthropic" }
+      ];
+      var base = 0;
+      var rows = models.map(function(m) {
+        var cost = inM * ((1 - cachePct) * m.inP + cachePct * m.cacheP) + outM * m.outP;
+        if (m.name === "GPT-4o") base = cost;
+        return { m: m, cost: cost };
+      }).sort(function(a, b) { return a.cost - b.cost; });
+      var cheapest = rows[0];
+      var expensive = rows[rows.length - 1];
+      document.getElementById('llm-summary').innerHTML = ${JSON.stringify(isEn ? "CHEAPEST: " : "最低月费：")} +
+        '<strong>' + cheapest.m.name + ' ($' + cheapest.cost.toFixed(2) + '/mo)</strong> · ' +
+        ${JSON.stringify(isEn ? "MAX SPREAD: " : "最高可省：")} + '<strong>$' + (expensive.cost - cheapest.cost).toFixed(2) + '/mo</strong> · ' +
+        '<a href="/go/openrouter" target="_blank" rel="noopener" style="text-decoration:underline;color:#DF3B1A;font-weight:700;">' + ${JSON.stringify(isEn ? "Route all models via OpenRouter ↗" : "通过 OpenRouter 统一路由对比 ↗")} + '</a>';
+      document.getElementById('llm-rows').innerHTML = rows.map(function(r) {
+        var diff = base > 0 ? (((r.cost - base) / base) * 100) : 0;
+        var diffStr = (diff <= 0 ? diff.toFixed(0) : ('+' + diff.toFixed(0))) + '%';
+        return '<tr style="border-bottom:1px solid #C8C1B4;">' +
+          '<td style="padding:8px 6px;font-weight:700;">' + r.m.name + '</td>' +
+          '<td style="padding:8px 6px;">$' + r.m.inP.toFixed(2) + ' / $' + r.m.outP.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;font-weight:800;">$' + r.cost.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;color:' + (diff <= 0 ? '#0F5E38' : '#DF3B1A') + ';">' + diffStr + '</td>' +
+          '<td style="padding:8px 6px;"><a href="/go/' + r.m.go + '" target="_blank" rel="noopener" class="nav-btn">Pricing ↗</a></td>' +
+        '</tr>';
+      }).join('');
+    };
+    window._calcLlm();`;
+  } else {
+    bodyHtml = `
+      <div style="margin-bottom:20px;">
+        <div style="font-family:var(--mono);font-size:0.75rem;color:#DF3B1A;font-weight:700;margin-bottom:6px;">[CALCULATOR 02 · MONTHLY INFRASTRUCTURE BILL]</div>
+        <h1 style="font-family:var(--serif);font-size:clamp(1.7rem,3.2vw,2.4rem);margin-bottom:8px;">${isEn ? "Serverless & Cloud Hosting Cost Calculator" : "Serverless 与云托管月度账单计算器"}</h1>
+        <p style="font-size:0.94rem;color:#3A3834;max-width:74ch;">${escapeXml(desc)}</p>
+      </div>
+      <section class="workbench" style="padding:22px;margin-bottom:20px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px;">
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "MONTHLY REQUESTS (MILLIONS)" : "每月请求量（百万次）"}</label>
+            <input id="h-req" type="number" min="0.1" step="1" value="10" class="text-input" style="width:100%;" oninput="window._calcHost()" />
+          </div>
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "EGRESS BANDWIDTH (GB/MO)" : "出站流量（GB/月）"}</label>
+            <input id="h-gb" type="number" min="1" step="50" value="1200" class="text-input" style="width:100%;" oninput="window._calcHost()" />
+          </div>
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "TEAM SEATS" : "团队席位数"}</label>
+            <input id="h-seats" type="number" min="1" step="1" value="2" class="text-input" style="width:100%;" oninput="window._calcHost()" />
+          </div>
+        </div>
+        <div id="host-summary" style="padding:10px 12px;background:#F5F2EB;border:1px solid #161614;font-family:var(--mono);font-size:0.8rem;margin-bottom:14px;"></div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-family:var(--mono);font-size:0.8rem;">
+            <thead>
+              <tr style="border-bottom:2px solid #161614;text-align:left;">
+                <th style="padding:8px 6px;">PROVIDER</th>
+                <th style="padding:8px 6px;">BASE + SEATS</th>
+                <th style="padding:8px 6px;">OVERAGES (REQ + EGRESS)</th>
+                <th style="padding:8px 6px;">EST. MONTHLY</th>
+                <th style="padding:8px 6px;">OFFICIAL PLAN</th>
+              </tr>
+            </thead>
+            <tbody id="host-rows"></tbody>
+          </table>
+        </div>
+      </section>`;
+    scriptHtml = `
+    window._calcHost = function() {
+      var reqM = Math.max(0, parseFloat(document.getElementById('h-req').value) || 0);
+      var gb = Math.max(0, parseFloat(document.getElementById('h-gb').value) || 0);
+      var seats = Math.max(1, parseInt(document.getElementById('h-seats').value, 10) || 1);
+      var items = [
+        { name: "Cloudflare Workers Paid", base: 5, over: Math.max(0, reqM - 10) * 0.30, go: "cloudflare" },
+        { name: "Fly.io (2x shared-1x + egress)", base: 10, over: Math.max(0, gb - 100) * 0.02, go: "flyio" },
+        { name: "Railway Pro", base: 20 * seats, over: gb * 0.05, go: "railway" },
+        { name: "Render Team", base: 19 * seats + 7, over: Math.max(0, gb - 500) * 0.10, go: "render" },
+        { name: "Vercel Pro", base: 20 * seats, over: Math.max(0, gb - 1000) * 0.15 + Math.max(0, reqM - 10) * 0.60, go: "vercel" }
+      ].map(function(x) { return { name: x.name, base: x.base, over: x.over, total: x.base + x.over, go: x.go }; })
+       .sort(function(a, b) { return a.total - b.total; });
+      document.getElementById('host-summary').innerHTML = ${JSON.stringify(isEn ? "LOWEST BILL: " : "最低月费：")} +
+        '<strong>' + items[0].name + ' ($' + items[0].total.toFixed(2) + '/mo)</strong> · ' +
+        ${JSON.stringify(isEn ? "SAVES VS HIGHEST: " : "相比最高可省：")} + '<strong>$' + (items[items.length - 1].total - items[0].total).toFixed(2) + '/mo</strong>';
+      document.getElementById('host-rows').innerHTML = items.map(function(r) {
+        return '<tr style="border-bottom:1px solid #C8C1B4;">' +
+          '<td style="padding:8px 6px;font-weight:700;">' + r.name + '</td>' +
+          '<td style="padding:8px 6px;">$' + r.base.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;">$' + r.over.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;font-weight:800;">$' + r.total.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;"><a href="/go/' + r.go + '" target="_blank" rel="noopener" class="nav-btn">View Plan ↗</a></td>' +
+        '</tr>';
+      }).join('');
+    };
+    window._calcHost();`;
+  }
+
+  return `<!DOCTYPE html>
+<html lang="${isEn ? "en" : "zh-CN"}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeXml(title)}</title>
+  <meta name="description" content="${escapeXml(desc)}" />
+  <link rel="canonical" href="${canonical}" />
+  <link rel="alternate" hreflang="zh-CN" href="${zhUrl}" />
+  <link rel="alternate" hreflang="en" href="${enUrl}" />
+  <link rel="alternate" hreflang="x-default" href="${enUrl}" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="${escapeXml(title)}" />
+  <meta property="og:description" content="${escapeXml(desc)}" />
+  <meta property="og:url" content="${canonical}" />
+  <meta property="og:image" content="https://autohorse.top/api/og/default.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <div class="brand-lockup">
+        <a href="${isEn ? "/en" : "/"}" class="brand-wordmark"><span class="brand-mark-dot"></span>AUTOHORSE.TOP</a>
+        <span class="issue-meta">COST BENCHMARK · ZERO TELEMETRY</span>
+      </div>
+      <div class="masthead-right">
+        <a href="${isEn ? zhUrl : enUrl}" class="nav-btn">${isEn ? "中文" : "EN"}</a>
+        <a href="${isEn ? "/en/calc/llm-api-cost" : "/calc/llm-api-cost"}" class="nav-btn">LLM COST</a>
+        <a href="${isEn ? "/en/calc/hosting-cost" : "/calc/hosting-cost"}" class="nav-btn">CLOUD COST</a>
+        <a href="${isEn ? "/en/guides" : "/guides"}" class="nav-btn">UTILITIES</a>
+      </div>
+    </div>
+  </header>
+  <main class="container" style="padding-top:34px;padding-bottom:48px;">
+    ${bodyHtml}
+    ${leadBlock}
+  </main>
+  <footer class="container">
+    <div><strong>AUTOHORSE.TOP</strong> · MIT Open Source · Cloudflare Workers + D1 SQLite</div>
+    <div><a href="${isEn ? "/en/calc" : "/calc"}" style="text-decoration:underline;">Cost Calculators</a> · <a href="${isEn ? "/en/guides" : "/guides"}" style="text-decoration:underline;">Utilities (${GUIDE_PAGES.length})</a> · <a href="${isEn ? "/en/tools" : "/tools"}" style="text-decoration:underline;">Tools (36)</a></div>
+  </footer>
+  <script>
+    ${scriptHtml}
+    window._submitLead = function(e, form) {
+      e.preventDefault();
+      var st = document.getElementById('lead-status');
+      st.textContent = 'Submitting...';
+      fetch('/api/lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          lead_type: form.elements.lead_type.value,
+          email: form.elements.email.value,
+          url: form.elements.url.value
+        })
+      }).then(function(r) { return r.json(); }).then(function(d) {
+        st.textContent = d.ok ? ${JSON.stringify(isEn ? "Received ✓ We will follow up via email." : "已收到 ✓ 我们会尽快通过邮件联系你。")} : ('Error: ' + (d.error || 'failed'));
+        if (d.ok) form.reset();
+      }).catch(function() { st.textContent = 'Network error'; });
+      return false;
+    };
+    fetch("/api/pulse", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ path: location.pathname, ref: document.referrer || new URLSearchParams(location.search).get("utm_source") || "direct" })
+    }).catch(() => {});
+  </script>${renderWebMcpInitScript()}
+</body>
+</html>`;
 }
 
 async function submitIndexNowUrls(env) {
@@ -2798,6 +3112,43 @@ export default {
         });
       }
 
+      if (pathname.startsWith("/go/")) {
+        const slug = decodeURIComponent(pathname.slice(4).split("/")[0] || "").toLowerCase();
+        const dest = AFFILIATE_TARGETS[slug];
+        if (!dest) return Response.redirect("https://autohorse.top/calc", 302);
+        if (!isCrawler) {
+          ctx.waitUntil(
+            env.DB.prepare("INSERT INTO site_metrics (key, value) VALUES (?, 1) ON CONFLICT(key) DO UPDATE SET value = value + 1")
+              .bind(`go:${slug}`)
+              .run()
+              .catch(() => {})
+          );
+        }
+        return Response.redirect(dest, 302);
+      }
+
+      if (pathname === "/api/lead" && request.method === "POST") {
+        const body = await request.json().catch(() => ({}));
+        const email = String(body.email || "").trim().slice(0, 120);
+        const leadType = String(body.lead_type || "sponsor").trim().slice(0, 32);
+        const url = String(body.url || "").trim().slice(0, 240);
+        if (!email || !email.includes("@")) return jsonResponse({ ok: false, error: "invalid_email" }, 400);
+        await env.DB.prepare("INSERT INTO leads (lead_type, email, url, note, created_at) VALUES (?, ?, ?, ?, ?)")
+          .bind(leadType, email, url, "", new Date().toISOString())
+          .run();
+        await env.DB.prepare("INSERT INTO site_metrics (key, value) VALUES ('leads_total', 1) ON CONFLICT(key) DO UPDATE SET value = value + 1").run().catch(() => {});
+        return jsonResponse({ ok: true });
+      }
+
+      if (pathname === "/calc" || pathname === "/calc/" || pathname === "/en/calc" || pathname === "/en/calc/" || pathname.startsWith("/calc/") || pathname.startsWith("/en/calc/")) {
+        const isEn = pathname.startsWith("/en/calc");
+        const prefix = isEn ? "/en/calc/" : "/calc/";
+        const slug = pathname.startsWith(prefix) ? decodeURIComponent(pathname.slice(prefix.length).split("/")[0] || "") : "";
+        return new Response(renderCalcPage(slug, isEn), {
+          headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=600" }
+        });
+      }
+
       if (pathname.startsWith("/guides/") || pathname.startsWith("/en/guides/")) {
         const isEn = pathname.startsWith("/en/guides/");
         const prefix = isEn ? "/en/guides/" : "/guides/";
@@ -2847,6 +3198,7 @@ export default {
         const refKey = `ref:${classifyReferrer(body.ref)}`;
         const rawPath = String(body.path || "/");
         const pathBucket = (rawPath === "/tools" || rawPath === "/en/tools" || rawPath.startsWith("/tools/") || rawPath.startsWith("/en/tools/")) ? "path:/tools/*"
+          : (rawPath === "/calc" || rawPath === "/en/calc" || rawPath.startsWith("/calc/") || rawPath.startsWith("/en/calc/")) ? "path:/calc/*"
           : (rawPath === "/guides" || rawPath === "/en/guides" || rawPath.startsWith("/guides/") || rawPath.startsWith("/en/guides/")) ? "path:/guides/*"
           : (rawPath.startsWith("/2026/") || rawPath.startsWith("/en/2026/") || rawPath.startsWith("/wrapped/")) ? "path:/2026/*"
           : rawPath.startsWith("/u/") ? "path:/u/*"

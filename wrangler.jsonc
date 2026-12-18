@@ -24,6 +24,9 @@
     "run_worker_first": [
       "/",
       "/api/*",
+      "/calc",
+      "/calc/*",
+      "/go/*",
       "/2026",
       "/2026/*",
       "/wrapped",
