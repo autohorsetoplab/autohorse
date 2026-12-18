@@ -2105,7 +2105,9 @@ function getAllCanonicalUrls(recentRows = []) {
     "https://autohorse.top/calc/coding-agent-cost",
     "https://autohorse.top/en/calc/coding-agent-cost",
     "https://autohorse.top/calc/rag-vector-cost",
-    "https://autohorse.top/en/calc/rag-vector-cost"
+    "https://autohorse.top/en/calc/rag-vector-cost",
+    "https://autohorse.top/calc/gpu-cloud-cost",
+    "https://autohorse.top/en/calc/gpu-cloud-cost"
   ];
   for (const g of GUIDE_PAGES) {
     urls.push(`https://autohorse.top/guides/${g.slug}`);
@@ -2166,7 +2168,12 @@ const AFFILIATE_TARGETS = {
   copilot: "https://github.com/features/copilot/plans",
   pinecone: "https://www.pinecone.io/pricing/",
   qdrant: "https://qdrant.tech/pricing/",
-  supabase: "https://supabase.com/pricing"
+  supabase: "https://supabase.com/pricing",
+  runpod: "https://www.runpod.io/pricing",
+  vastai: "https://vast.ai/pricing",
+  modal: "https://modal.com/pricing",
+  lambda: "https://lambda.ai/pricing",
+  aws: "https://aws.amazon.com/ec2/pricing/on-demand/"
 };
 
 function renderCalcPage(slug, isEn = false) {
@@ -2174,8 +2181,9 @@ function renderCalcPage(slug, isEn = false) {
   const isHost = slug === "hosting-cost";
   const isCoding = slug === "coding-agent-cost";
   const isRag = slug === "rag-vector-cost";
-  const isHub = !isLlm && !isHost && !isCoding && !isRag;
-  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : (isRag ? "/calc/rag-vector-cost" : "/calc")));
+  const isGpu = slug === "gpu-cloud-cost";
+  const isHub = !isLlm && !isHost && !isCoding && !isRag && !isGpu;
+  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : (isRag ? "/calc/rag-vector-cost" : (isGpu ? "/calc/gpu-cloud-cost" : "/calc"))));
   const zhUrl = `https://autohorse.top${pageSlug}`;
   const enUrl = `https://autohorse.top/en${pageSlug}`;
   const canonical = isEn ? enUrl : zhUrl;
@@ -2188,6 +2196,8 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "2026 AI Coding Agent Team Cost Calculator: Cursor vs Windsurf vs Copilot vs BYOK | AutoHorse" : "2026 AI 编程工具团队月费计算器：Cursor vs Windsurf vs Copilot vs BYOK | AutoHorse")
     : isRag
     ? (isEn ? "2026 RAG & Vector Database Cost Calculator: Pinecone vs Qdrant vs pgvector vs Vectorize | AutoHorse" : "2026 RAG 向量数据库月费计算器：Pinecone vs Qdrant vs pgvector vs Vectorize | AutoHorse")
+    : isGpu
+    ? (isEn ? "2026 GPU Cloud Cost Calculator: RunPod vs Vast.ai vs Lambda vs Modal vs AWS | AutoHorse" : "2026 GPU 云算力月费计算器：RunPod vs Vast.ai vs Lambda vs Modal vs AWS | AutoHorse")
     : (isEn ? "AI & Cloud Cost Calculators & Tool Alternatives | AutoHorse" : "AI 模型与云主机成本计算器 · 商业选型参考 | AutoHorse");
 
   const desc = isLlm
@@ -2198,7 +2208,9 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "Compare monthly team budgets across Cursor Pro/Business, Windsurf Pro, GitHub Copilot Business, and BYOK API coding agents by seat count and heavy usage." : "按研发人数、重度用户比例与额外请求次数，实时测算 Cursor、Windsurf、GitHub Copilot 与 BYOK API 编程助手的月度团队总预算。")
     : isRag
     ? (isEn ? "Estimate monthly RAG vector storage and query costs across Cloudflare Vectorize, Supabase pgvector, Qdrant Cloud, and Pinecone Serverless." : "按向量总条数、维度（1536/3072）与月查询次数，实时测算 Cloudflare Vectorize、Supabase pgvector、Qdrant 与 Pinecone 的月度账单。")
-    : (isEn ? "Interactive commercial cost calculators for LLM APIs, AI coding agents, vector databases, and serverless cloud hosting." : "面向独立开发者与技术团队的 AI 模型 API、编程助手、向量库与云托管账单对比计算器。");
+    : isGpu
+    ? (isEn ? "Compare monthly GPU cloud rental spend across RunPod, Vast.ai, Lambda Labs, Modal, and AWS EC2 for H100, A100, L40S, and RTX 4090." : "按 GPU 型号（H100 / A100 / L40S / RTX 4090）、卡数与每月运行时长，对比 RunPod、Vast.ai、Lambda、Modal 与 AWS 的真实算力账单。")
+    : (isEn ? "Interactive commercial cost calculators for LLM APIs, AI coding agents, GPU clouds, vector databases, and serverless cloud hosting." : "面向独立开发者与技术团队的 AI 模型 API、编程助手、GPU 算力、向量库与云托管账单对比计算器。");
 
   const leadBlock = `
     <section class="workbench" style="padding:24px;margin-top:24px;">
@@ -2268,6 +2280,13 @@ function renderCalcPage(slug, isEn = false) {
             <p class="tool-desc">${isEn ? "Compare monthly storage and query spend across Cloudflare Vectorize, Supabase pgvector, Qdrant Cloud, and Pinecone Serverless." : "按向量条数、维度与月查询量对比 Cloudflare Vectorize、Supabase pgvector、Qdrant 与 Pinecone 的月费。"}</p>
           </div>
           <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">VECTOR MATH</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
+        </a>
+        <a href="${isEn ? "/en/calc/gpu-cloud-cost" : "/calc/gpu-cloud-cost"}" class="tool-card" style="text-decoration:none;color:inherit;">
+          <div>
+            <div class="tool-top"><div><span class="tool-index">#05</span><span class="tool-name">${isEn ? "GPU Cloud Rental Cost Calculator" : "GPU 云算力租赁月费计算器"}</span></div><span class="tool-badge">5 CLOUDS</span></div>
+            <p class="tool-desc">${isEn ? "Compare H100, A100, L40S, and RTX 4090 hourly & monthly bills across RunPod, Vast.ai, Lambda Labs, Modal, and AWS EC2." : "按 GPU 型号、卡数与月运行时长对比 RunPod、Vast.ai、Lambda、Modal 与 AWS 的算力账单。"}</p>
+          </div>
+          <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">GPU HOURS</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
         </a>
       </div>`;
   } else if (isLlm) {
@@ -2516,6 +2535,109 @@ function renderCalcPage(slug, isEn = false) {
       }).join('');
     };
     window._calcRag();`;
+  } else if (isGpu) {
+    bodyHtml = `
+      <div style="margin-bottom:20px;">
+        <div style="font-family:var(--mono);font-size:0.75rem;color:#DF3B1A;font-weight:700;margin-bottom:6px;">[CALCULATOR 05 · GPU CLOUD RENTAL BENCHMARK]</div>
+        <h1 style="font-family:var(--serif);font-size:clamp(1.7rem,3.2vw,2.4rem);margin-bottom:8px;">${isEn ? "GPU Cloud Rental Cost Calculator" : "GPU 云算力租赁月费计算器"}</h1>
+        <p style="font-size:0.94rem;color:#3A3834;max-width:74ch;">${escapeXml(desc)}</p>
+      </div>
+      <section class="workbench" style="padding:22px;margin-bottom:20px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px;">
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "GPU MODEL" : "GPU 型号"}</label>
+            <select id="g-gpu" class="text-input" style="width:100%;" onchange="window._calcGpu()">
+              <option value="h100">H100 (80GB)</option>
+              <option value="a100" selected>A100 (80GB)</option>
+              <option value="l40s">L40S (48GB)</option>
+              <option value="4090">RTX 4090 (24GB)</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "GPU COUNT" : "GPU 卡数"}</label>
+            <input id="g-cnt" type="number" min="1" step="1" value="1" class="text-input" style="width:100%;" oninput="window._calcGpu()" />
+          </div>
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "HOURS / MONTH" : "每月运行时长（小时）"}</label>
+            <input id="g-hrs" type="number" min="1" step="10" value="300" class="text-input" style="width:100%;" oninput="window._calcGpu()" />
+          </div>
+        </div>
+        <div id="gpu-summary" style="padding:10px 12px;background:#F5F2EB;border:1px solid #161614;font-family:var(--mono);font-size:0.8rem;margin-bottom:14px;"></div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-family:var(--mono);font-size:0.8rem;">
+            <thead>
+              <tr style="border-bottom:2px solid #161614;text-align:left;">
+                <th style="padding:8px 6px;">GPU CLOUD</th>
+                <th style="padding:8px 6px;">$/GPU/HR</th>
+                <th style="padding:8px 6px;">EST. MONTHLY</th>
+                <th style="padding:8px 6px;">EST. ANNUAL</th>
+                <th style="padding:8px 6px;">OFFICIAL PRICING</th>
+              </tr>
+            </thead>
+            <tbody id="gpu-rows"></tbody>
+          </table>
+        </div>
+      </section>`;
+    scriptHtml = `
+    (function(){
+      var p = new URLSearchParams(location.search);
+      if (p.get('gpu')) document.getElementById('g-gpu').value = p.get('gpu');
+      if (p.get('n')) document.getElementById('g-cnt').value = p.get('n');
+      if (p.get('h')) document.getElementById('g-hrs').value = p.get('h');
+    })();
+    window._calcGpu = function() {
+      var gpu = document.getElementById('g-gpu').value || 'a100';
+      var cnt = Math.max(1, parseInt(document.getElementById('g-cnt').value, 10) || 1);
+      var hrs = Math.max(1, parseFloat(document.getElementById('g-hrs').value) || 1);
+      var table = {
+        h100: [
+          { name: "Vast.ai (Verified Marketplace)", rate: 1.85, go: "vastai" },
+          { name: "RunPod Secure Cloud", rate: 2.69, go: "runpod" },
+          { name: "Lambda Labs On-Demand", rate: 2.99, go: "lambda" },
+          { name: "Modal Serverless H100", rate: 3.95, go: "modal" },
+          { name: "AWS EC2 p5.48xlarge (per GPU)", rate: 6.88, go: "aws" }
+        ],
+        a100: [
+          { name: "Vast.ai (Verified Marketplace)", rate: 0.99, go: "vastai" },
+          { name: "Lambda Labs On-Demand", rate: 1.29, go: "lambda" },
+          { name: "RunPod Secure Cloud", rate: 1.64, go: "runpod" },
+          { name: "Modal Serverless A100-80G", rate: 2.50, go: "modal" },
+          { name: "AWS EC2 p4de.24xlarge (per GPU)", rate: 5.12, go: "aws" }
+        ],
+        l40s: [
+          { name: "Vast.ai (Verified Marketplace)", rate: 0.68, go: "vastai" },
+          { name: "RunPod Secure Cloud", rate: 0.89, go: "runpod" },
+          { name: "Lambda Labs On-Demand", rate: 1.15, go: "lambda" },
+          { name: "Modal Serverless L40S", rate: 1.95, go: "modal" },
+          { name: "AWS EC2 g6e.xlarge (per GPU)", rate: 2.24, go: "aws" }
+        ],
+        "4090": [
+          { name: "Vast.ai (Verified Marketplace)", rate: 0.34, go: "vastai" },
+          { name: "RunPod Secure Cloud", rate: 0.59, go: "runpod" },
+          { name: "Modal Serverless L4 (Alt.)", rate: 0.80, go: "modal" }
+        ]
+      };
+      var rows = (table[gpu] || table.a100).map(function(x) {
+        var mo = x.rate * cnt * hrs;
+        return { name: x.name, rate: x.rate, mo: mo, yr: mo * 12, go: x.go };
+      }).sort(function(a, b) { return a.mo - b.mo; });
+      window._lastCalcHeaders = ['GPU Cloud', '$/GPU/hr', 'Est. Monthly', 'Est. Annual'];
+      window._lastCalcRows = rows.map(function(r) { return [r.name, '$' + r.rate.toFixed(2), '$' + r.mo.toFixed(2) + '/mo', '$' + r.yr.toFixed(0) + '/yr']; });
+      history.replaceState(null, '', location.pathname + '?gpu=' + gpu + '&n=' + cnt + '&h=' + hrs);
+      document.getElementById('gpu-summary').innerHTML = ${JSON.stringify(isEn ? "TOTAL GPU-HOURS: " : "总计算力时：")} +
+        '<strong>' + (cnt * hrs) + ' GPU·h/mo</strong> · ' +
+        ${JSON.stringify(isEn ? "LOWEST BILL: " : "最低月费：")} + '<strong>' + rows[0].name + ' ($' + rows[0].mo.toFixed(2) + '/mo)</strong>';
+      document.getElementById('gpu-rows').innerHTML = rows.map(function(r) {
+        return '<tr style="border-bottom:1px solid #C8C1B4;">' +
+          '<td style="padding:8px 6px;font-weight:700;">' + r.name + '</td>' +
+          '<td style="padding:8px 6px;">$' + r.rate.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;font-weight:800;">$' + r.mo.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;">$' + r.yr.toFixed(0) + '</td>' +
+          '<td style="padding:8px 6px;"><a href="/go/' + r.go + '" target="_blank" rel="noopener" class="nav-btn">Pricing ↗</a></td>' +
+        '</tr>';
+      }).join('');
+    };
+    window._calcGpu();`;
   } else {
     bodyHtml = `
       <div style="margin-bottom:20px;">
@@ -2634,6 +2756,7 @@ function renderCalcPage(slug, isEn = false) {
         <a href="${isEn ? "/en/calc/hosting-cost" : "/calc/hosting-cost"}" class="nav-btn">CLOUD COST</a>
         <a href="${isEn ? "/en/calc/coding-agent-cost" : "/calc/coding-agent-cost"}" class="nav-btn">AGENT COST</a>
         <a href="${isEn ? "/en/calc/rag-vector-cost" : "/calc/rag-vector-cost"}" class="nav-btn">VECTOR DB</a>
+        <a href="${isEn ? "/en/calc/gpu-cloud-cost" : "/calc/gpu-cloud-cost"}" class="nav-btn">GPU COST</a>
         <a href="${isEn ? "/en/guides" : "/guides"}" class="nav-btn">UTILITIES</a>
       </div>
     </div>
@@ -2944,6 +3067,7 @@ function renderLlmsTxt() {
 - [Serverless & Cloud Hosting Cost Calculator](https://autohorse.top/en/calc/hosting-cost): Monthly bill & egress overage comparison for Cloudflare Workers, Vercel Pro, Railway, Render, and Fly.io.
 - [AI Coding Agent Team Cost Calculator](https://autohorse.top/en/calc/coding-agent-cost): Team seat & overage budget calculator for Cursor, Windsurf, GitHub Copilot Business, and BYOK API coding agents.
 - [RAG & Vector Database Cost Calculator](https://autohorse.top/en/calc/rag-vector-cost): Storage and query cost calculator for Cloudflare Vectorize, Supabase pgvector, Qdrant Cloud, and Pinecone Serverless.
+- [GPU Cloud Rental Cost Calculator](https://autohorse.top/en/calc/gpu-cloud-cost): H100, A100, L40S, and RTX 4090 monthly rental comparison across RunPod, Vast.ai, Lambda Labs, Modal, and AWS EC2.
 - [2026 GitHub Annual Spec-Sheet Receipt](https://autohorse.top/en/2026/torvalds): Zero-OAuth annual GitHub activity receipt and embeddable SVG card (/api/wrapped/USERNAME.svg).
 - [Remote MCP & WebMCP Spec Sheet](https://autohorse.top/en/mcp): Anonymous Streamable HTTP MCP server at https://autohorse.top/mcp exposing 5 stateless developer tools.
 - [36 Free Open-Source Automation Tools](https://autohorse.top/en/tools): Curated index of open-source CLI, workflow, and developer automation tools.
@@ -3332,6 +3456,22 @@ export default {
           .replace(/property="og:url" content="[^"]*"/, 'property="og:url" content="https://autohorse.top/en"')
           .replace("</head>", `  <script type="application/ld+json">${enJsonLd}</script>\n</head>`)
           .replace(/href="\/guides\//g, 'href="/en/guides/')
+          .replace(/href="\/calc\//g, 'href="/en/calc/')
+          .replace('href="/calc"', 'href="/en/calc"')
+          .replace('<h2>AI 与云托管真实账单计算器 (5) · Cost Benchmarks</h2>', '<h2>AI &amp; Cloud Cost Benchmarks (5)</h2>')
+          .replace('<p>实时测算大模型 API、AI 编程团队席位、Serverless 出站流量、RAG 向量库与 GPU 算力月费，支持一键导出 Markdown 预算表。</p>', '<p>Calculate real monthly spend across LLM APIs, AI coding seats, serverless egress, vector databases, and GPU clouds with 1-click Markdown export.</p>')
+          .replace('全部成本计算器 →', 'All Calculators →')
+          .replace('大模型 API 月度成本对比', 'LLM API Monthly Cost Calculator')
+          .replace('对比 GPT-4.1/4o、Claude Sonnet 4、Gemini 2.5 与 DeepSeek V3/R1 的真实月费与 Prompt 缓存省钱率。', 'Compare GPT-4.1/4o, Claude Sonnet 4, Gemini 2.5, and DeepSeek V3/R1 with prompt-cache savings.')
+          .replace('AI 编程助手团队月费计算', 'AI Coding Agent Team Budget')
+          .replace('按研发人数与超额请求量对比 Cursor、Windsurf、Copilot Business 与 BYOK API 方案年化预算。', 'Compare Cursor, Windsurf, Copilot Business, and BYOK API agents by seats and overages.')
+          .replace('Serverless 与云托管月费', 'Serverless &amp; Cloud Hosting')
+          .replace('测算 Cloudflare Workers、Vercel Pro、Railway、Render、Fly.io 的请求与出站流量超额账单。', 'Estimate Cloudflare Workers, Vercel Pro, Railway, Render, and Fly.io monthly egress bills.')
+          .replace('RAG 向量数据库月费计算', 'RAG &amp; Vector DB Cost')
+          .replace('按向量条数、维度与月查询量对比 Cloudflare Vectorize、Supabase pgvector、Qdrant 与 Pinecone。', 'Compare Cloudflare Vectorize, Supabase pgvector, Qdrant, and Pinecone storage &amp; query costs.')
+          .replace('GPU 云算力租赁月费计算', 'GPU Cloud Rental Cost')
+          .replace('按卡型（H100/A100/L40S/4090）与月时长对比 RunPod、Vast.ai、Lambda、Modal 与 AWS。', 'Compare H100, A100, L40S, and RTX 4090 across RunPod, Vast.ai, Lambda, Modal, and AWS.')
+          .replace(/打开计算器 →/g, 'Open Calculator →')
           .replace('href="/2026/yyx990803"', 'href="/en/2026/yyx990803"')
           .replace('href="/guides"', 'href="/en/guides"')
           .replace('href="/tools"', 'href="/en/tools"')
