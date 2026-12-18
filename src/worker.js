@@ -2098,7 +2098,9 @@ function getAllCanonicalUrls(recentRows = []) {
     "https://autohorse.top/calc/llm-api-cost",
     "https://autohorse.top/en/calc/llm-api-cost",
     "https://autohorse.top/calc/hosting-cost",
-    "https://autohorse.top/en/calc/hosting-cost"
+    "https://autohorse.top/en/calc/hosting-cost",
+    "https://autohorse.top/calc/coding-agent-cost",
+    "https://autohorse.top/en/calc/coding-agent-cost"
   ];
   for (const g of GUIDE_PAGES) {
     urls.push(`https://autohorse.top/guides/${g.slug}`);
@@ -2153,14 +2155,18 @@ const AFFILIATE_TARGETS = {
   anthropic: "https://www.anthropic.com/pricing#api",
   gemini: "https://ai.google.dev/gemini-api/docs/pricing",
   deepseek: "https://api-docs.deepseek.com/quick_start/pricing",
-  openrouter: "https://openrouter.ai/models"
+  openrouter: "https://openrouter.ai/models",
+  cursor: "https://www.cursor.com/pricing",
+  windsurf: "https://windsurf.com/pricing",
+  copilot: "https://github.com/features/copilot/plans"
 };
 
 function renderCalcPage(slug, isEn = false) {
   const isLlm = slug === "llm-api-cost";
   const isHost = slug === "hosting-cost";
-  const isHub = !isLlm && !isHost;
-  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : "/calc");
+  const isCoding = slug === "coding-agent-cost";
+  const isHub = !isLlm && !isHost && !isCoding;
+  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : "/calc"));
   const zhUrl = `https://autohorse.top${pageSlug}`;
   const enUrl = `https://autohorse.top/en${pageSlug}`;
   const canonical = isEn ? enUrl : zhUrl;
@@ -2169,13 +2175,17 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "2026 LLM API Cost Calculator: OpenAI vs Claude vs Gemini vs DeepSeek | AutoHorse" : "2026 大模型 API 月度成本计算器：GPT-4o / Claude / Gemini / DeepSeek 对比 | AutoHorse")
     : isHost
     ? (isEn ? "2026 Serverless & Cloud Hosting Cost Calculator: Cloudflare Workers vs Vercel vs Railway | AutoHorse" : "2026 云托管与 Serverless 账单计算器：Cloudflare Workers vs Vercel vs Railway | AutoHorse")
+    : isCoding
+    ? (isEn ? "2026 AI Coding Agent Team Cost Calculator: Cursor vs Windsurf vs Copilot vs BYOK | AutoHorse" : "2026 AI 编程工具团队月费计算器：Cursor vs Windsurf vs Copilot vs BYOK | AutoHorse")
     : (isEn ? "AI & Cloud Cost Calculators & Tool Alternatives | AutoHorse" : "AI 模型与云主机成本计算器 · 商业选型参考 | AutoHorse");
 
   const desc = isLlm
     ? (isEn ? "Calculate real monthly LLM API spend across GPT-4.1, GPT-4o, Claude Sonnet 4, Gemini 2.5 Pro/Flash, and DeepSeek V3/R1 with prompt-caching savings." : "输入每月 Input/Output Token 与缓存命中率，实时测算 GPT-4.1、GPT-4o、Claude Sonnet 4、Gemini 2.5 与 DeepSeek V3/R1 的真实月账单。")
     : isHost
     ? (isEn ? "Estimate monthly serverless and container hosting bills across Cloudflare Workers, Vercel Pro, Railway, Render, and Fly.io including egress overages and team seats." : "按月请求量、出站流量（GB）与团队席位实时测算 Cloudflare Workers、Vercel Pro、Railway、Render、Fly.io 的真实月费与超额陷阱。")
-    : (isEn ? "Interactive commercial cost calculators for LLM APIs and serverless cloud hosting, built on zero-telemetry Cloudflare Workers." : "面向独立开发者与技术团队的 AI 模型 API 与云托管账单对比计算器。");
+    : isCoding
+    ? (isEn ? "Compare monthly team budgets across Cursor Pro/Business, Windsurf Pro, GitHub Copilot Business, and BYOK API coding agents by seat count and heavy usage." : "按研发人数、重度用户比例与额外请求次数，实时测算 Cursor、Windsurf、GitHub Copilot 与 BYOK API 编程助手的月度团队总预算。")
+    : (isEn ? "Interactive commercial cost calculators for LLM APIs, AI coding agents, and serverless cloud hosting, built on zero-telemetry Cloudflare Workers." : "面向独立开发者与技术团队的 AI 模型 API、编程助手与云托管账单对比计算器。");
 
   const leadBlock = `
     <section class="workbench" style="padding:24px;margin-top:24px;">
@@ -2231,6 +2241,13 @@ function renderCalcPage(slug, isEn = false) {
             <p class="tool-desc">${isEn ? "Estimate monthly bills across Cloudflare Workers, Vercel Pro, Railway, Render, and Fly.io including egress bandwidth overages." : "按请求数、出站流量（GB）与团队席位测算 Cloudflare Workers、Vercel Pro、Railway、Render、Fly.io 的真实月费。"}</p>
           </div>
           <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">EGRESS MATH</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
+        </a>
+        <a href="${isEn ? "/en/calc/coding-agent-cost" : "/calc/coding-agent-cost"}" class="tool-card" style="text-decoration:none;color:inherit;">
+          <div>
+            <div class="tool-top"><div><span class="tool-index">#03</span><span class="tool-name">${isEn ? "AI Coding Agent Team Budget" : "AI 编程助手团队月费计算器"}</span></div><span class="tool-badge">5 PLANS</span></div>
+            <p class="tool-desc">${isEn ? "Compare Cursor Pro/Business, Windsurf Pro, GitHub Copilot Business, and BYOK API agents by seats and overage requests." : "按研发席位数、重度用户比例与额外请求量，测算 Cursor、Windsurf、Copilot 与 BYOK API 编程方案的团队月账单。"}</p>
+          </div>
+          <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">TEAM SEATS</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
         </a>
       </div>`;
   } else if (isLlm) {
@@ -2310,8 +2327,95 @@ function renderCalcPage(slug, isEn = false) {
           '<td style="padding:8px 6px;"><a href="/go/' + r.m.go + '" target="_blank" rel="noopener" class="nav-btn">Pricing ↗</a></td>' +
         '</tr>';
       }).join('');
+      window._lastCalcHeaders = ['Model', 'In/Out ($/1M)', 'Est. Monthly', 'vs GPT-4o'];
+      window._lastCalcRows = rows.map(function(r) {
+        var diff = base > 0 ? (((r.cost - base) / base) * 100) : 0;
+        return [r.m.name, '$' + r.m.inP.toFixed(2) + '/$' + r.m.outP.toFixed(2), '$' + r.cost.toFixed(2) + '/mo', (diff <= 0 ? diff.toFixed(0) : '+' + diff.toFixed(0)) + '%'];
+      });
+      history.replaceState(null, '', location.pathname + '?in=' + inM + '&out=' + outM + '&cache=' + Math.round(cachePct * 100));
     };
+    (function(){
+      var p = new URLSearchParams(location.search);
+      if (p.get('in')) document.getElementById('c-in').value = p.get('in');
+      if (p.get('out')) document.getElementById('c-out').value = p.get('out');
+      if (p.get('cache')) document.getElementById('c-cache').value = p.get('cache');
+    })();
     window._calcLlm();`;
+  } else if (isCoding) {
+    bodyHtml = `
+      <div style="margin-bottom:20px;">
+        <div style="font-family:var(--mono);font-size:0.75rem;color:#DF3B1A;font-weight:700;margin-bottom:6px;">[CALCULATOR 03 · TEAM SEAT & OVERAGE BUDGET]</div>
+        <h1 style="font-family:var(--serif);font-size:clamp(1.7rem,3.2vw,2.4rem);margin-bottom:8px;">${isEn ? "AI Coding Agent Team Cost Calculator" : "AI 编程助手团队月度成本计算器"}</h1>
+        <p style="font-size:0.94rem;color:#3A3834;max-width:74ch;">${escapeXml(desc)}</p>
+      </div>
+      <section class="workbench" style="padding:22px;margin-bottom:20px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px;">
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "DEVELOPER SEATS" : "研发团队席位数"}</label>
+            <input id="a-seats" type="number" min="1" step="1" value="10" class="text-input" style="width:100%;" oninput="window._calcAgent()" />
+          </div>
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "HEAVY USERS (%)" : "重度使用成员比例（%）"}</label>
+            <input id="a-heavy" type="number" min="0" max="100" step="10" value="30" class="text-input" style="width:100%;" oninput="window._calcAgent()" />
+          </div>
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "EXTRA FAST REQS / HEAVY USER" : "重度成员月超额请求数"}</label>
+            <input id="a-extra" type="number" min="0" step="100" value="500" class="text-input" style="width:100%;" oninput="window._calcAgent()" />
+          </div>
+        </div>
+        <div id="agent-summary" style="padding:10px 12px;background:#F5F2EB;border:1px solid #161614;font-family:var(--mono);font-size:0.8rem;margin-bottom:14px;"></div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-family:var(--mono);font-size:0.8rem;">
+            <thead>
+              <tr style="border-bottom:2px solid #161614;text-align:left;">
+                <th style="padding:8px 6px;">PLAN / STACK</th>
+                <th style="padding:8px 6px;">SEAT COST</th>
+                <th style="padding:8px 6px;">OVERAGE / API</th>
+                <th style="padding:8px 6px;">EST. MONTHLY</th>
+                <th style="padding:8px 6px;">OFFICIAL PLAN</th>
+              </tr>
+            </thead>
+            <tbody id="agent-rows"></tbody>
+          </table>
+        </div>
+      </section>`;
+    scriptHtml = `
+    (function(){
+      var p = new URLSearchParams(location.search);
+      if (p.get('s')) document.getElementById('a-seats').value = p.get('s');
+      if (p.get('h')) document.getElementById('a-heavy').value = p.get('h');
+      if (p.get('e')) document.getElementById('a-extra').value = p.get('e');
+    })();
+    window._calcAgent = function() {
+      var seats = Math.max(1, parseInt(document.getElementById('a-seats').value, 10) || 1);
+      var heavyPct = Math.min(100, Math.max(0, parseFloat(document.getElementById('a-heavy').value) || 0)) / 100;
+      var extraReqs = Math.max(0, parseFloat(document.getElementById('a-extra').value) || 0);
+      var heavyUsers = Math.round(seats * heavyPct);
+      var plans = [
+        { name: "BYOK (Cline/Roo + DeepSeek V3)", seat: 0, over: seats * 4.5 + heavyUsers * (extraReqs * 0.004), go: "deepseek" },
+        { name: "Windsurf Pro ($15/seat)", seat: seats * 15, over: heavyUsers * (extraReqs / 100) * 3.0, go: "windsurf" },
+        { name: "GitHub Copilot Business ($19/seat)", seat: seats * 19, over: 0, go: "copilot" },
+        { name: "Cursor Pro ($20/seat)", seat: seats * 20, over: heavyUsers * (extraReqs / 500) * 20, go: "cursor" },
+        { name: "Cursor Business ($40/seat)", seat: seats * 40, over: heavyUsers * (extraReqs / 500) * 20, go: "cursor" }
+      ].map(function(x) { return { name: x.name, seat: x.seat, over: x.over, total: x.seat + x.over, go: x.go }; })
+       .sort(function(a, b) { return a.total - b.total; });
+      window._lastCalcRows = plans.map(function(r) { return [r.name, '$' + r.seat.toFixed(2), '$' + r.over.toFixed(2), '$' + r.total.toFixed(2) + '/mo']; });
+      window._lastCalcHeaders = ['Plan / Stack', 'Seat Cost', 'Overage / API', 'Est. Monthly'];
+      history.replaceState(null, '', location.pathname + '?s=' + seats + '&h=' + Math.round(heavyPct*100) + '&e=' + extraReqs);
+      document.getElementById('agent-summary').innerHTML = ${JSON.stringify(isEn ? "LOWEST TEAM BILL: " : "最低团队月费：")} +
+        '<strong>' + plans[0].name + ' ($' + plans[0].total.toFixed(2) + '/mo)</strong> · ' +
+        ${JSON.stringify(isEn ? "ANNUAL SAVINGS VS TOP: " : "年化最高可省：")} + '<strong>$' + ((plans[plans.length - 1].total - plans[0].total) * 12).toFixed(0) + '/yr</strong>';
+      document.getElementById('agent-rows').innerHTML = plans.map(function(r) {
+        return '<tr style="border-bottom:1px solid #C8C1B4;">' +
+          '<td style="padding:8px 6px;font-weight:700;">' + r.name + '</td>' +
+          '<td style="padding:8px 6px;">$' + r.seat.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;">$' + r.over.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;font-weight:800;">$' + r.total.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;"><a href="/go/' + r.go + '" target="_blank" rel="noopener" class="nav-btn">View Plan ↗</a></td>' +
+        '</tr>';
+      }).join('');
+    };
+    window._calcAgent();`;
   } else {
     bodyHtml = `
       <div style="margin-bottom:20px;">
@@ -2375,7 +2479,16 @@ function renderCalcPage(slug, isEn = false) {
           '<td style="padding:8px 6px;"><a href="/go/' + r.go + '" target="_blank" rel="noopener" class="nav-btn">View Plan ↗</a></td>' +
         '</tr>';
       }).join('');
+      window._lastCalcHeaders = ['Provider', 'Base + Seats', 'Overages', 'Est. Monthly'];
+      window._lastCalcRows = items.map(function(r) { return [r.name, '$' + r.base.toFixed(2), '$' + r.over.toFixed(2), '$' + r.total.toFixed(2) + '/mo']; });
+      history.replaceState(null, '', location.pathname + '?req=' + reqM + '&gb=' + gb + '&seats=' + seats);
     };
+    (function(){
+      var p = new URLSearchParams(location.search);
+      if (p.get('req')) document.getElementById('h-req').value = p.get('req');
+      if (p.get('gb')) document.getElementById('h-gb').value = p.get('gb');
+      if (p.get('seats')) document.getElementById('h-seats').value = p.get('seats');
+    })();
     window._calcHost();`;
   }
 
@@ -2409,12 +2522,17 @@ function renderCalcPage(slug, isEn = false) {
         <a href="${isEn ? zhUrl : enUrl}" class="nav-btn">${isEn ? "中文" : "EN"}</a>
         <a href="${isEn ? "/en/calc/llm-api-cost" : "/calc/llm-api-cost"}" class="nav-btn">LLM COST</a>
         <a href="${isEn ? "/en/calc/hosting-cost" : "/calc/hosting-cost"}" class="nav-btn">CLOUD COST</a>
+        <a href="${isEn ? "/en/calc/coding-agent-cost" : "/calc/coding-agent-cost"}" class="nav-btn">AGENT COST</a>
         <a href="${isEn ? "/en/guides" : "/guides"}" class="nav-btn">UTILITIES</a>
       </div>
     </div>
   </header>
   <main class="container" style="padding-top:34px;padding-bottom:48px;">
     ${bodyHtml}
+    ${!isHub ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;">
+      <button type="button" class="sec-btn" onclick="window._copyCalcLink(this)">${isEn ? "Copy Shareable Estimate Link" : "复制带参数预算链接"}</button>
+      <button type="button" class="sec-btn" onclick="window._copyCalcMd(this)">${isEn ? "Copy Markdown Budget Table" : "复制 Markdown 选型对比表"}</button>
+    </div>` : ""}
     ${leadBlock}
   </main>
   <footer class="container">
@@ -2423,6 +2541,16 @@ function renderCalcPage(slug, isEn = false) {
   </footer>
   <script>
     ${scriptHtml}
+    window._copyCalcLink = function(btn) {
+      navigator.clipboard.writeText(location.href).then(function() { btn.textContent = 'LINK COPIED ✓'; });
+    };
+    window._copyCalcMd = function(btn) {
+      if (!window._lastCalcRows || !window._lastCalcHeaders) return;
+      var h = '| ' + window._lastCalcHeaders.join(' | ') + ' |\n| ' + window._lastCalcHeaders.map(function(){return '---';}).join(' | ') + ' |\n';
+      var b = window._lastCalcRows.map(function(r){ return '| ' + r.join(' | ') + ' |'; }).join('\n');
+      var md = h + b + '\n\nSource: ' + location.href;
+      navigator.clipboard.writeText(md).then(function() { btn.textContent = 'MARKDOWN COPIED ✓'; });
+    };
     window._submitLead = function(e, form) {
       e.preventDefault();
       var st = document.getElementById('lead-status');
