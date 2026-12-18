@@ -1660,6 +1660,7 @@ function renderGuideSsrPage(guide, isEn = false) {
       <div class="masthead-right">
         <a href="${isEn ? zhUrl : enUrl}" class="nav-btn">${isEn ? "中文" : "EN"}</a>
         <a href="${isEn ? "/en/guides" : "/guides"}" class="nav-btn">ALL ${GUIDE_PAGES.length} UTILITIES</a>
+        <a href="${isEn ? "/en/calc" : "/calc"}" class="nav-btn">COST CALC</a>
         <a href="${isEn ? "/en/tools" : "/tools"}" class="nav-btn">36 TOOLS</a>
         <a href="${isEn ? "/en" : "/"}" class="nav-btn">WORKBENCH →</a>
       </div>
@@ -1830,6 +1831,7 @@ function renderGuidesHubSsrPage(isEn = false) {
       </div>
       <div class="masthead-right">
         <a href="${isEn ? zhUrl : enUrl}" class="nav-btn">${isEn ? "中文" : "EN"}</a>
+        <a href="${isEn ? "/en/calc" : "/calc"}" class="nav-btn">COST CALC</a>
         <a href="${isEn ? "/en/tools" : "/tools"}" class="nav-btn">36 TOOLS</a>
         <a href="${isEn ? "/en" : "/"}" class="nav-btn">WORKBENCH →</a>
       </div>
@@ -1927,6 +1929,7 @@ function renderWrappedSsrPage(gh, audit, isEn = false) {
       <div class="masthead-right">
         <a href="${isEn ? zhUrl : enUrl}" class="nav-btn">${isEn ? "中文" : "EN"}</a>
         <a href="${isEn ? "/en/guides" : "/guides"}" class="nav-btn">${GUIDE_PAGES.length} UTILITIES</a>
+        <a href="${isEn ? "/en/calc" : "/calc"}" class="nav-btn">COST CALC</a>
         <a href="${isEn ? "/en/tools" : "/tools"}" class="nav-btn">36 TOOLS</a>
         <a href="${isEn ? "/en" : "/"}" class="nav-btn">WORKBENCH →</a>
       </div>
@@ -2510,6 +2513,16 @@ function renderCalcPage(slug, isEn = false) {
   <meta property="og:url" content="${canonical}" />
   <meta property="og:image" content="https://autohorse.top/api/og/default.svg" />
   <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">${JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: title,
+    url: canonical,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    description: desc
+  })}</script>
 </head>
 <body>
   <header class="masthead">
@@ -2829,6 +2842,9 @@ function renderLlmsTxt() {
 ## Core Surfaces
 
 - [English Workbench](https://autohorse.top/en): Browser-local developer utilities, XKCD 1205 automation ROI calculator, and 4-theme GitHub SVG card builder.
+- [LLM API Monthly Cost Calculator](https://autohorse.top/en/calc/llm-api-cost): Interactive cost comparison across DeepSeek V3/R1, Gemini 2.5 Pro/Flash, GPT-4.1/4o, and Claude Sonnet 4/Haiku 3.5 with prompt-caching math.
+- [Serverless & Cloud Hosting Cost Calculator](https://autohorse.top/en/calc/hosting-cost): Monthly bill & egress overage comparison for Cloudflare Workers, Vercel Pro, Railway, Render, and Fly.io.
+- [AI Coding Agent Team Cost Calculator](https://autohorse.top/en/calc/coding-agent-cost): Team seat & overage budget calculator for Cursor, Windsurf, GitHub Copilot Business, and BYOK API coding agents.
 - [2026 GitHub Annual Spec-Sheet Receipt](https://autohorse.top/en/2026/torvalds): Zero-OAuth annual GitHub activity receipt and embeddable SVG card (/api/wrapped/USERNAME.svg).
 - [Remote MCP & WebMCP Spec Sheet](https://autohorse.top/en/mcp): Anonymous Streamable HTTP MCP server at https://autohorse.top/mcp exposing 5 stateless developer tools.
 - [36 Free Open-Source Automation Tools](https://autohorse.top/en/tools): Curated index of open-source CLI, workflow, and developer automation tools.
