@@ -2103,7 +2103,9 @@ function getAllCanonicalUrls(recentRows = []) {
     "https://autohorse.top/calc/hosting-cost",
     "https://autohorse.top/en/calc/hosting-cost",
     "https://autohorse.top/calc/coding-agent-cost",
-    "https://autohorse.top/en/calc/coding-agent-cost"
+    "https://autohorse.top/en/calc/coding-agent-cost",
+    "https://autohorse.top/calc/rag-vector-cost",
+    "https://autohorse.top/en/calc/rag-vector-cost"
   ];
   for (const g of GUIDE_PAGES) {
     urls.push(`https://autohorse.top/guides/${g.slug}`);
@@ -2161,15 +2163,19 @@ const AFFILIATE_TARGETS = {
   openrouter: "https://openrouter.ai/models",
   cursor: "https://www.cursor.com/pricing",
   windsurf: "https://windsurf.com/pricing",
-  copilot: "https://github.com/features/copilot/plans"
+  copilot: "https://github.com/features/copilot/plans",
+  pinecone: "https://www.pinecone.io/pricing/",
+  qdrant: "https://qdrant.tech/pricing/",
+  supabase: "https://supabase.com/pricing"
 };
 
 function renderCalcPage(slug, isEn = false) {
   const isLlm = slug === "llm-api-cost";
   const isHost = slug === "hosting-cost";
   const isCoding = slug === "coding-agent-cost";
-  const isHub = !isLlm && !isHost && !isCoding;
-  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : "/calc"));
+  const isRag = slug === "rag-vector-cost";
+  const isHub = !isLlm && !isHost && !isCoding && !isRag;
+  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : (isRag ? "/calc/rag-vector-cost" : "/calc")));
   const zhUrl = `https://autohorse.top${pageSlug}`;
   const enUrl = `https://autohorse.top/en${pageSlug}`;
   const canonical = isEn ? enUrl : zhUrl;
@@ -2180,6 +2186,8 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "2026 Serverless & Cloud Hosting Cost Calculator: Cloudflare Workers vs Vercel vs Railway | AutoHorse" : "2026 云托管与 Serverless 账单计算器：Cloudflare Workers vs Vercel vs Railway | AutoHorse")
     : isCoding
     ? (isEn ? "2026 AI Coding Agent Team Cost Calculator: Cursor vs Windsurf vs Copilot vs BYOK | AutoHorse" : "2026 AI 编程工具团队月费计算器：Cursor vs Windsurf vs Copilot vs BYOK | AutoHorse")
+    : isRag
+    ? (isEn ? "2026 RAG & Vector Database Cost Calculator: Pinecone vs Qdrant vs pgvector vs Vectorize | AutoHorse" : "2026 RAG 向量数据库月费计算器：Pinecone vs Qdrant vs pgvector vs Vectorize | AutoHorse")
     : (isEn ? "AI & Cloud Cost Calculators & Tool Alternatives | AutoHorse" : "AI 模型与云主机成本计算器 · 商业选型参考 | AutoHorse");
 
   const desc = isLlm
@@ -2188,7 +2196,9 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "Estimate monthly serverless and container hosting bills across Cloudflare Workers, Vercel Pro, Railway, Render, and Fly.io including egress overages and team seats." : "按月请求量、出站流量（GB）与团队席位实时测算 Cloudflare Workers、Vercel Pro、Railway、Render、Fly.io 的真实月费与超额陷阱。")
     : isCoding
     ? (isEn ? "Compare monthly team budgets across Cursor Pro/Business, Windsurf Pro, GitHub Copilot Business, and BYOK API coding agents by seat count and heavy usage." : "按研发人数、重度用户比例与额外请求次数，实时测算 Cursor、Windsurf、GitHub Copilot 与 BYOK API 编程助手的月度团队总预算。")
-    : (isEn ? "Interactive commercial cost calculators for LLM APIs, AI coding agents, and serverless cloud hosting, built on zero-telemetry Cloudflare Workers." : "面向独立开发者与技术团队的 AI 模型 API、编程助手与云托管账单对比计算器。");
+    : isRag
+    ? (isEn ? "Estimate monthly RAG vector storage and query costs across Cloudflare Vectorize, Supabase pgvector, Qdrant Cloud, and Pinecone Serverless." : "按向量总条数、维度（1536/3072）与月查询次数，实时测算 Cloudflare Vectorize、Supabase pgvector、Qdrant 与 Pinecone 的月度账单。")
+    : (isEn ? "Interactive commercial cost calculators for LLM APIs, AI coding agents, vector databases, and serverless cloud hosting." : "面向独立开发者与技术团队的 AI 模型 API、编程助手、向量库与云托管账单对比计算器。");
 
   const leadBlock = `
     <section class="workbench" style="padding:24px;margin-top:24px;">
@@ -2251,6 +2261,13 @@ function renderCalcPage(slug, isEn = false) {
             <p class="tool-desc">${isEn ? "Compare Cursor Pro/Business, Windsurf Pro, GitHub Copilot Business, and BYOK API agents by seats and overage requests." : "按研发席位数、重度用户比例与额外请求量，测算 Cursor、Windsurf、Copilot 与 BYOK API 编程方案的团队月账单。"}</p>
           </div>
           <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">TEAM SEATS</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
+        </a>
+        <a href="${isEn ? "/en/calc/rag-vector-cost" : "/calc/rag-vector-cost"}" class="tool-card" style="text-decoration:none;color:inherit;">
+          <div>
+            <div class="tool-top"><div><span class="tool-index">#04</span><span class="tool-name">${isEn ? "RAG & Vector DB Cost Calculator" : "RAG 向量数据库月费计算器"}</span></div><span class="tool-badge">4 STACKS</span></div>
+            <p class="tool-desc">${isEn ? "Compare monthly storage and query spend across Cloudflare Vectorize, Supabase pgvector, Qdrant Cloud, and Pinecone Serverless." : "按向量条数、维度与月查询量对比 Cloudflare Vectorize、Supabase pgvector、Qdrant 与 Pinecone 的月费。"}</p>
+          </div>
+          <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">VECTOR MATH</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
         </a>
       </div>`;
   } else if (isLlm) {
@@ -2419,6 +2436,86 @@ function renderCalcPage(slug, isEn = false) {
       }).join('');
     };
     window._calcAgent();`;
+  } else if (isRag) {
+    bodyHtml = `
+      <div style="margin-bottom:20px;">
+        <div style="font-family:var(--mono);font-size:0.75rem;color:#DF3B1A;font-weight:700;margin-bottom:6px;">[CALCULATOR 04 · VECTOR STORAGE &amp; QUERY BILL]</div>
+        <h1 style="font-family:var(--serif);font-size:clamp(1.7rem,3.2vw,2.4rem);margin-bottom:8px;">${isEn ? "RAG & Vector Database Cost Calculator" : "RAG 向量数据库月度成本计算器"}</h1>
+        <p style="font-size:0.94rem;color:#3A3834;max-width:74ch;">${escapeXml(desc)}</p>
+      </div>
+      <section class="workbench" style="padding:22px;margin-bottom:20px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px;">
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "TOTAL VECTORS (MILLIONS)" : "向量总条数（百万条）"}</label>
+            <input id="r-vec" type="number" min="0.1" step="0.5" value="5" class="text-input" style="width:100%;" oninput="window._calcRag()" />
+          </div>
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "DIMENSIONS" : "向量维度"}</label>
+            <select id="r-dim" class="text-input" style="width:100%;" onchange="window._calcRag()">
+              <option value="1536" selected>1536 (OpenAI small / standard)</option>
+              <option value="3072">3072 (OpenAI large)</option>
+              <option value="768">768 (Open-source BGE / E5)</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "MONTHLY QUERIES (MILLIONS)" : "每月查询量（百万次）"}</label>
+            <input id="r-q" type="number" min="0.1" step="1" value="10" class="text-input" style="width:100%;" oninput="window._calcRag()" />
+          </div>
+        </div>
+        <div id="rag-summary" style="padding:10px 12px;background:#F5F2EB;border:1px solid #161614;font-family:var(--mono);font-size:0.8rem;margin-bottom:14px;"></div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-family:var(--mono);font-size:0.8rem;">
+            <thead>
+              <tr style="border-bottom:2px solid #161614;text-align:left;">
+                <th style="padding:8px 6px;">VECTOR DB</th>
+                <th style="padding:8px 6px;">STORAGE</th>
+                <th style="padding:8px 6px;">QUERIES</th>
+                <th style="padding:8px 6px;">EST. MONTHLY</th>
+                <th style="padding:8px 6px;">OFFICIAL PLAN</th>
+              </tr>
+            </thead>
+            <tbody id="rag-rows"></tbody>
+          </table>
+        </div>
+      </section>`;
+    scriptHtml = `
+    (function(){
+      var p = new URLSearchParams(location.search);
+      if (p.get('v')) document.getElementById('r-vec').value = p.get('v');
+      if (p.get('d')) document.getElementById('r-dim').value = p.get('d');
+      if (p.get('q')) document.getElementById('r-q').value = p.get('q');
+    })();
+    window._calcRag = function() {
+      var vecM = Math.max(0.1, parseFloat(document.getElementById('r-vec').value) || 1);
+      var dim = parseInt(document.getElementById('r-dim').value, 10) || 1536;
+      var qM = Math.max(0.1, parseFloat(document.getElementById('r-q').value) || 1);
+      var gb = vecM * 1000000 * dim * 4 / (1024 * 1024 * 1024);
+      var dStoredM = vecM * dim;
+      var dReadM = qM * dim;
+      var dbs = [
+        { name: "Cloudflare Vectorize (Paid)", stor: 5 + Math.max(0, dStoredM - 10) * 0.05, qry: Math.max(0, dReadM - 50) * 0.01, go: "cloudflare" },
+        { name: "Supabase Pro + pgvector", stor: 25 + Math.max(0, gb * 1.5 - 8) * 0.125, qry: 0, go: "supabase" },
+        { name: "Qdrant Cloud (Managed)", stor: gb * 1.8, qry: qM * 1.2, go: "qdrant" },
+        { name: "Pinecone Serverless", stor: gb * 0.33 * 12 + 0, qry: qM * 8.25, go: "pinecone" }
+      ].map(function(x) { return { name: x.name, stor: x.stor, qry: x.qry, total: x.stor + x.qry, go: x.go }; })
+       .sort(function(a, b) { return a.total - b.total; });
+      window._lastCalcHeaders = ['Vector DB', 'Storage', 'Queries', 'Est. Monthly'];
+      window._lastCalcRows = dbs.map(function(r) { return [r.name, '$' + r.stor.toFixed(2), '$' + r.qry.toFixed(2), '$' + r.total.toFixed(2) + '/mo']; });
+      history.replaceState(null, '', location.pathname + '?v=' + vecM + '&d=' + dim + '&q=' + qM);
+      document.getElementById('rag-summary').innerHTML = ${JSON.stringify(isEn ? "RAW FLOAT32 SIZE: " : "原始向量体积：")} +
+        '<strong>' + gb.toFixed(1) + ' GB</strong> · ' +
+        ${JSON.stringify(isEn ? "LOWEST BILL: " : "最低月费：")} + '<strong>' + dbs[0].name + ' ($' + dbs[0].total.toFixed(2) + '/mo)</strong>';
+      document.getElementById('rag-rows').innerHTML = dbs.map(function(r) {
+        return '<tr style="border-bottom:1px solid #C8C1B4;">' +
+          '<td style="padding:8px 6px;font-weight:700;">' + r.name + '</td>' +
+          '<td style="padding:8px 6px;">$' + r.stor.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;">$' + r.qry.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;font-weight:800;">$' + r.total.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;"><a href="/go/' + r.go + '" target="_blank" rel="noopener" class="nav-btn">Pricing ↗</a></td>' +
+        '</tr>';
+      }).join('');
+    };
+    window._calcRag();`;
   } else {
     bodyHtml = `
       <div style="margin-bottom:20px;">
@@ -2536,6 +2633,7 @@ function renderCalcPage(slug, isEn = false) {
         <a href="${isEn ? "/en/calc/llm-api-cost" : "/calc/llm-api-cost"}" class="nav-btn">LLM COST</a>
         <a href="${isEn ? "/en/calc/hosting-cost" : "/calc/hosting-cost"}" class="nav-btn">CLOUD COST</a>
         <a href="${isEn ? "/en/calc/coding-agent-cost" : "/calc/coding-agent-cost"}" class="nav-btn">AGENT COST</a>
+        <a href="${isEn ? "/en/calc/rag-vector-cost" : "/calc/rag-vector-cost"}" class="nav-btn">VECTOR DB</a>
         <a href="${isEn ? "/en/guides" : "/guides"}" class="nav-btn">UTILITIES</a>
       </div>
     </div>
@@ -2845,6 +2943,7 @@ function renderLlmsTxt() {
 - [LLM API Monthly Cost Calculator](https://autohorse.top/en/calc/llm-api-cost): Interactive cost comparison across DeepSeek V3/R1, Gemini 2.5 Pro/Flash, GPT-4.1/4o, and Claude Sonnet 4/Haiku 3.5 with prompt-caching math.
 - [Serverless & Cloud Hosting Cost Calculator](https://autohorse.top/en/calc/hosting-cost): Monthly bill & egress overage comparison for Cloudflare Workers, Vercel Pro, Railway, Render, and Fly.io.
 - [AI Coding Agent Team Cost Calculator](https://autohorse.top/en/calc/coding-agent-cost): Team seat & overage budget calculator for Cursor, Windsurf, GitHub Copilot Business, and BYOK API coding agents.
+- [RAG & Vector Database Cost Calculator](https://autohorse.top/en/calc/rag-vector-cost): Storage and query cost calculator for Cloudflare Vectorize, Supabase pgvector, Qdrant Cloud, and Pinecone Serverless.
 - [2026 GitHub Annual Spec-Sheet Receipt](https://autohorse.top/en/2026/torvalds): Zero-OAuth annual GitHub activity receipt and embeddable SVG card (/api/wrapped/USERNAME.svg).
 - [Remote MCP & WebMCP Spec Sheet](https://autohorse.top/en/mcp): Anonymous Streamable HTTP MCP server at https://autohorse.top/mcp exposing 5 stateless developer tools.
 - [36 Free Open-Source Automation Tools](https://autohorse.top/en/tools): Curated index of open-source CLI, workflow, and developer automation tools.
