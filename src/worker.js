@@ -564,6 +564,211 @@ function renderOgSvg(title, subtitle, badge, score, handle) {
 </svg>`;
 }
 
+function renderCostCtaStrip(isEn = false) {
+  const p = isEn ? "/en" : "";
+  return `
+    <div style="margin-top:24px;padding:16px 18px;background:#F5F2EB;border:1.5px solid #161614;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+        <strong style="font-family:var(--mono);font-size:0.78rem;color:#DF3B1A;">${isEn ? "[COMMERCIAL COST BENCHMARKS · 2026 PRICING]" : "[2026 商业选型与真实月费账单计算器]"}</strong>
+        <a href="${p}/calc" class="nav-btn">${isEn ? "ALL 5 CALCULATORS →" : "全部 5 款计算器 →"}</a>
+      </div>
+      <p style="font-size:0.88rem;color:#3A3834;margin-bottom:10px;">${isEn
+        ? "Estimate real monthly spend before committing to an API, coding seat, vector DB, GPU cloud, or serverless host:"
+        : "接入生产前先算清真实月账单，支持 URL 参数分享与一键导出 Markdown 选型对比表："}</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;font-family:var(--mono);font-size:0.74rem;">
+        <a href="${p}/calc/llm-api-cost" class="nav-btn">LLM API</a>
+        <a href="${p}/calc/coding-agent-cost" class="nav-btn">Cursor vs Windsurf</a>
+        <a href="${p}/calc/hosting-cost" class="nav-btn">Cloudflare vs Vercel</a>
+        <a href="${p}/calc/rag-vector-cost" class="nav-btn">Vector DB</a>
+        <a href="${p}/calc/gpu-cloud-cost" class="nav-btn">GPU Cloud</a>
+        <a href="${p}/vs/deepseek-vs-openai" class="nav-btn">DeepSeek vs OpenAI →</a>
+      </div>
+    </div>`;
+}
+
+const COMMERCIAL_VS_PAGES = [
+  {
+    slug: "cursor-vs-windsurf",
+    calcSlug: "coding-agent-cost",
+    zhTitle: "2026 Cursor vs Windsurf vs Copilot 团队月费与超额对比",
+    enTitle: "Cursor vs Windsurf vs Copilot (2026 Pricing & Team Cost Breakdown)",
+    zhDesc: "实测对比 Cursor Pro/Business（$20/$40）、Windsurf Pro（$15）、GitHub Copilot（$19）与 BYOK DeepSeek 的团队月费与重度请求超额陷阱。",
+    enDesc: "Side-by-side 2026 cost comparison of Cursor Pro/Business ($20/$40), Windsurf Pro ($15), GitHub Copilot ($19), and BYOK Cline/Roo + DeepSeek.",
+    rows: [
+      ["Cursor Pro", "$20 / seat / mo", "500 fast premium reqs (+$0.04/req overage)", "cursor"],
+      ["Cursor Business", "$40 / seat / mo", "500 fast reqs + org privacy & SSO", "cursor"],
+      ["Windsurf Pro", "$15 / seat / mo", "500 prompt credits (+$10/300 credits)", "windsurf"],
+      ["GitHub Copilot Business", "$19 / seat / mo", "Unlimited inline + 300 premium reqs", "copilot"],
+      ["BYOK (Cline / Roo + DeepSeek)", "$0 seat + ~$3-6 API", "Pay-as-you-go token billing", "deepseek"]
+    ],
+    zhVerdict: "10 人以下追求极限性价比可选 Windsurf Pro（$15/席）或 BYOK DeepSeek；重度重构团队若每日超额，Cursor Business 需预留额外请求预算。",
+    enVerdict: "Windsurf Pro ($15/seat) or BYOK Cline + DeepSeek V3 cuts team spend by 25%-70%, while Cursor remains strongest for heavy multi-file Composer workflows."
+  },
+  {
+    slug: "deepseek-vs-openai",
+    calcSlug: "llm-api-cost",
+    zhTitle: "DeepSeek V3/R1 vs OpenAI GPT-4.1/4o API 真实月费与缓存省钱对比",
+    enTitle: "DeepSeek V3/R1 vs OpenAI GPT-4.1/4o: 2026 API Cost & Cache Math",
+    zhDesc: "按百万 Token 输入输出量与 Prompt 缓存命中率，直观对比 DeepSeek V3/R1、GPT-4.1、GPT-4o 与 Claude Sonnet 4 的每月 API 账单差距。",
+    enDesc: "Compare per-1M token pricing, prompt-cache discounts, and real monthly API bills across DeepSeek V3/R1, GPT-4.1, GPT-4o, and Claude Sonnet 4.",
+    rows: [
+      ["DeepSeek V3", "$0.27 / 1M in", "$1.10 / 1M out (75%+ cache hit discount)", "deepseek"],
+      ["DeepSeek R1", "$0.55 / 1M in", "$2.19 / 1M out (reasoning)", "deepseek"],
+      ["OpenAI GPT-4.1", "$2.00 / 1M in", "$8.00 / 1M out (75% cache discount)", "openai"],
+      ["OpenAI GPT-4o", "$2.50 / 1M in", "$10.00 / 1M out (50% cache discount)", "openai"],
+      ["OpenRouter Multi-Model", "Unified API", "Zero lock-in routing across 200+ models", "openrouter"]
+    ],
+    zhVerdict: "在 25M 输入 + 5M 输出规模下，DeepSeek V3 月费约 $10-12，而 GPT-4o 高达 $110+，通过 OpenRouter 路由可在保留容灾的同时节省 80%+ 账单。",
+    enVerdict: "At 25M input + 5M output tokens/mo, DeepSeek V3 runs ~$10-$12/mo vs $110+ on GPT-4o. Routing non-critical tasks via OpenRouter cuts spend 80%+."
+  },
+  {
+    slug: "cloudflare-vs-vercel",
+    calcSlug: "hosting-cost",
+    zhTitle: "Cloudflare Workers vs Vercel Pro 真实账单与出站流量超额对比",
+    enTitle: "Cloudflare Workers vs Vercel Pro (2026 Egress & Seat Cost Comparison)",
+    zhDesc: "拆解 Cloudflare Workers（$5 零流量费）与 Vercel Pro（$20/席 + $0.15/GB 超额流量）在中高流量 SaaS 与 API 场景下的真实月费差距。",
+    enDesc: "Compare Cloudflare Workers Paid ($5 flat + $0 egress) against Vercel Pro ($20/seat + $0.15/GB egress overage) and Railway/Render/Fly.io.",
+    rows: [
+      ["Cloudflare Workers Paid", "$5 / mo flat", "$0.30 / M extra reqs · $0 egress", "cloudflare"],
+      ["Fly.io", "~$10 / mo (2x shared)", "$0.02 / GB egress after 100 GB", "flyio"],
+      ["Railway Pro", "$20 / seat / mo", "$0.05 / GB egress + usage", "railway"],
+      ["Render Team", "$19 / seat + $7", "$0.10 / GB egress after 500 GB", "render"],
+      ["Vercel Pro", "$20 / seat / mo", "$0.15 / GB egress after 1 TB + $0.60/M reqs", "vercel"]
+    ],
+    zhVerdict: "对于高频 API、动态 SVG 或高流量站点，Cloudflare Workers 的 $0 出站流量费可避免 Vercel Pro 在突发流量下的天价超额账单。",
+    enVerdict: "Cloudflare Workers' $0 egress policy eliminates bandwidth shock on media/API workloads, saving 70%-95% vs seat-plus-egress PaaS plans."
+  },
+  {
+    slug: "pinecone-vs-pgvector",
+    calcSlug: "rag-vector-cost",
+    zhTitle: "Pinecone Serverless vs Supabase pgvector vs Cloudflare Vectorize 成本对比",
+    enTitle: "Pinecone Serverless vs Supabase pgvector vs Cloudflare Vectorize (2026)",
+    zhDesc: "对比百万级 1536 维向量的存储费与百万次检索费，帮你选出最省钱的 RAG 向量数据库方案。",
+    enDesc: "Compare monthly storage and query costs for 1M-10M 1536-dim vectors across Cloudflare Vectorize, Supabase pgvector, Qdrant Cloud, and Pinecone.",
+    rows: [
+      ["Cloudflare Vectorize", "$5 base + $0.04/M dims", "$0.01 / 1M queried dims", "cloudflare"],
+      ["Supabase Pro + pgvector", "$25 / mo base", "Included 8 GB Postgres + $0.125/GB", "supabase"],
+      ["Qdrant Cloud", "~$25 / mo cluster", "Predictable RAM/disk node pricing", "qdrant"],
+      ["Pinecone Serverless", "$0.33 / GB / mo", "$8.25 / 1M read units + $2/1M writes", "pinecone"]
+    ],
+    zhVerdict: "中小规模 RAG（<500 万条）用 Cloudflare Vectorize 或已有的 Supabase pgvector 最省钱；高 QPS 隔离检索可上 Qdrant 或 Pinecone。",
+    enVerdict: "Cloudflare Vectorize and Supabase pgvector win for <5M vectors by bundling compute/DB; Qdrant and Pinecone shine at high-throughput isolated workloads."
+  },
+  {
+    slug: "runpod-vs-vastai",
+    calcSlug: "gpu-cloud-cost",
+    zhTitle: "RunPod vs Vast.ai vs Lambda Labs vs Modal GPU 算力月费对比",
+    enTitle: "RunPod vs Vast.ai vs Lambda Labs vs Modal (2026 GPU Cloud Pricing)",
+    zhDesc: "按 H100、A100、L40S 与 RTX 4090 每小时单价，对比主流 GPU 云平台与 AWS EC2 的月度/年度算力预算。",
+    enDesc: "Compare hourly and monthly H100, A100, L40S, and RTX 4090 costs across Vast.ai, RunPod, Lambda Labs, Modal Serverless, and AWS EC2.",
+    rows: [
+      ["Vast.ai (Verified)", "$1.85/hr H100 · $0.99/hr A100", "Lowest spot/marketplace rates", "vastai"],
+      ["RunPod Secure Cloud", "$2.69/hr H100 · $1.64/hr A100", "Fast pod startup + serverless GPUs", "runpod"],
+      ["Lambda Labs", "$2.99/hr H100 · $1.29/hr A100", "Dedicated bare-metal clusters", "lambda"],
+      ["Modal Serverless", "$3.95/hr H100 · $2.50/hr A100", "Pay-per-second autoscaling to zero", "modal"],
+      ["AWS EC2 (p5/p4de)", "$6.88/hr H100 · $5.12/hr A100", "Enterprise VPC & compliance", "aws"]
+    ],
+    zhVerdict: "间歇性推理用 Modal 按秒计费最省；长时微调用 Vast.ai 或 RunPod 可比 AWS EC2 直接省下 60%-75% 算力费。",
+    enVerdict: "Modal wins for bursty inference with scale-to-zero; RunPod and Vast.ai cut long-running training & fine-tuning bills 60%-75% vs AWS EC2."
+  }
+];
+
+function renderCommercialVsPage(entry, isEn = false) {
+  const zhUrl = `https://autohorse.top/vs/${entry.slug}`;
+  const enUrl = `https://autohorse.top/en/vs/${entry.slug}`;
+  const canonical = isEn ? enUrl : zhUrl;
+  const title = `${isEn ? entry.enTitle : entry.zhTitle} | AutoHorse`;
+  const desc = isEn ? entry.enDesc : entry.zhDesc;
+  const verdict = isEn ? entry.enVerdict : entry.zhVerdict;
+  const calcHref = `${isEn ? "/en" : ""}/calc/${entry.calcSlug}`;
+  const rowsHtml = entry.rows.map(([name, col1, col2, go]) => `
+    <tr style="border-bottom:1px solid #C8C1B4;">
+      <td style="padding:10px 8px;font-weight:700;">${escapeXml(name)}</td>
+      <td style="padding:10px 8px;">${escapeXml(col1)}</td>
+      <td style="padding:10px 8px;">${escapeXml(col2)}</td>
+      <td style="padding:10px 8px;"><a href="/go/${escapeXml(go)}" target="_blank" rel="noopener" class="nav-btn">Pricing ↗</a></td>
+    </tr>`).join("");
+  const otherLinks = COMMERCIAL_VS_PAGES.filter((x) => x.slug !== entry.slug)
+    .map((x) => `<a href="${isEn ? "/en" : ""}/vs/${x.slug}" class="nav-btn">${escapeXml(x.slug.replace(/-/g, " "))}</a>`)
+    .join("");
+  const jsonLd = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: title,
+    description: desc,
+    url: canonical
+  });
+  return `<!DOCTYPE html>
+<html lang="${isEn ? "en" : "zh-CN"}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeXml(title)}</title>
+  <meta name="description" content="${escapeXml(desc)}" />
+  <link rel="canonical" href="${canonical}" />
+  <link rel="alternate" hreflang="zh-CN" href="${zhUrl}" />
+  <link rel="alternate" hreflang="en" href="${enUrl}" />
+  <link rel="alternate" hreflang="x-default" href="${enUrl}" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">${jsonLd}</script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <div class="brand-lockup">
+        <a href="${isEn ? "/en" : "/"}" class="brand-wordmark"><span class="brand-mark-dot"></span>AUTOHORSE.TOP</a>
+        <span class="issue-meta">COMMERCIAL COMPARISON · 2026</span>
+      </div>
+      <div class="masthead-right">
+        <a href="${isEn ? zhUrl : enUrl}" class="nav-btn">${isEn ? "中文" : "EN"}</a>
+        <a href="${calcHref}" class="nav-btn">OPEN CALCULATOR →</a>
+        <a href="${isEn ? "/en/calc" : "/calc"}" class="nav-btn">ALL 5 CALCS</a>
+      </div>
+    </div>
+  </header>
+  <main class="container" style="padding-top:32px;padding-bottom:48px;">
+    <article class="workbench" style="padding:28px;max-width:900px;">
+      <div style="font-family:var(--mono);font-size:0.75rem;color:#DF3B1A;font-weight:700;margin-bottom:8px;">[2026 PRICING BENCHMARK · SIDE-BY-SIDE]</div>
+      <h1 style="font-family:var(--serif);font-size:clamp(1.65rem,3.1vw,2.3rem);margin-bottom:10px;">${escapeXml(isEn ? entry.enTitle : entry.zhTitle)}</h1>
+      <p style="font-size:0.96rem;color:#3A3834;margin-bottom:18px;">${escapeXml(desc)}</p>
+      <div style="overflow-x:auto;margin-bottom:18px;">
+        <table style="width:100%;border-collapse:collapse;font-family:var(--mono);font-size:0.8rem;">
+          <thead>
+            <tr style="border-bottom:2px solid #161614;text-align:left;">
+              <th style="padding:8px;">PROVIDER / PLAN</th>
+              <th style="padding:8px;">BASE RATE</th>
+              <th style="padding:8px;">LIMITS / OVERAGES</th>
+              <th style="padding:8px;">OFFICIAL</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      </div>
+      <div style="padding:14px 16px;background:#EBE6DB;border-left:4px solid #DF3B1A;margin-bottom:18px;">
+        <strong style="font-family:var(--mono);font-size:0.76rem;color:#DF3B1A;">${isEn ? "ENGINEERING VERDICT" : "工程选型结论"}</strong>
+        <p style="font-size:0.92rem;margin-top:4px;color:#161614;">${escapeXml(verdict)}</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;">
+        <a href="${calcHref}" class="primary-btn">${isEn ? "Run Interactive Cost Calculator →" : "打开交互式月费计算器 →"}</a>
+        <a href="${isEn ? "/en/calc" : "/calc"}" class="sec-btn">${isEn ? "Sponsor / Request Cost Audit" : "工具赞助 / 定制成本审计"}</a>
+      </div>
+      <div style="padding-top:14px;border-top:1px dashed #C8C1B4;display:flex;gap:8px;flex-wrap:wrap;font-family:var(--mono);font-size:0.74rem;">
+        ${otherLinks}
+      </div>
+    </article>
+  </main>
+  <footer class="container">
+    <div><strong>AUTOHORSE.TOP</strong> · MIT Open Source · Cloudflare Workers + D1 SQLite</div>
+    <div><a href="${isEn ? "/en/calc" : "/calc"}" style="text-decoration:underline;">Cost Calculators</a> · <a href="/sitemap.xml" style="text-decoration:underline;">Sitemap</a></div>
+  </footer>
+  <script>
+    fetch("/api/pulse",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({path:location.pathname,ref:document.referrer||"direct"})}).catch(()=>{});
+  </script>
+</body>
+</html>`;
+}
+
 function renderToolSsrPage(tool, idx, votes, related, isEn = false) {
   const num = String(idx + 1).padStart(2, "0");
   const catLabel = {
@@ -645,6 +850,7 @@ function renderToolSsrPage(tool, idx, votes, related, isEn = false) {
       <div class="masthead-right">
         <a href="${isEn ? zhUrl : enUrl}" class="nav-btn">${isEn ? "中文" : "EN"}</a>
         <a href="${isEn ? "/en/tools" : "/tools"}" class="nav-btn">← ALL 36</a>
+        <a href="${isEn ? "/en/calc" : "/calc"}" class="nav-btn">COST CALC</a>
         <a href="${isEn ? "/en/guides" : "/guides"}" class="nav-btn">${GUIDE_PAGES.length} UTILITIES</a>
         <a href="${isEn ? "/en" : "/"}" class="nav-btn">GITHUB BADGE</a>
       </div>
@@ -691,6 +897,8 @@ function renderToolSsrPage(tool, idx, votes, related, isEn = false) {
           <a href="${isEn ? "/en/2026/yyx990803" : "/2026/yyx990803"}"><img src="/api/wrapped/yyx990803.svg?theme=dark" alt="2026 GitHub Annual Spec Receipt" style="width:100%;max-width:400px;height:auto;border:1px solid #161614;display:block;" loading="lazy" /></a>
         </div>
       </div>
+
+      ${renderCostCtaStrip(isEn)}
 
       <div class="prescribed-box" style="margin-top:26px;">
         <strong style="font-family:var(--mono);font-size:0.78rem;">${isEn ? "RELATED ZERO-COST TOOLS:" : "同类免登录 / 开源工具："}</strong>
@@ -1675,6 +1883,7 @@ function renderGuideSsrPage(guide, isEn = false) {
       <h1 style="font-family:var(--serif);font-size:clamp(1.65rem,3vw,2.25rem);margin-bottom:12px;">${escapeXml(isEn ? guide.enTitle : guide.zhTitle)}</h1>
       <p style="font-size:1rem;line-height:1.7;color:#3A3834;">${escapeXml(desc)}</p>
       ${interactiveWidget}
+      ${renderCostCtaStrip(isEn)}
       <div class="prescribed-box" style="margin-top:24px;">
         <strong style="font-family:var(--mono);font-size:0.78rem;">${isEn ? "MORE DEVELOPER UTILITIES:" : "更多开发者实用工具："}</strong>
         <div class="prescribed-list" style="margin-top:10px;">${otherGuides}</div>
@@ -1764,6 +1973,7 @@ function renderToolsHubSsrPage(isEn = false) {
       </div>
       <div class="masthead-right">
         <a href="${isEn ? zhUrl : enUrl}" class="nav-btn">${isEn ? "中文" : "EN"}</a>
+        <a href="${isEn ? "/en/calc" : "/calc"}" class="nav-btn">COST CALC</a>
         <a href="${isEn ? "/en/guides" : "/guides"}" class="nav-btn">${GUIDE_PAGES.length} UTILITIES</a>
         <a href="${isEn ? "/en" : "/"}" class="nav-btn">GITHUB CARD →</a>
       </div>
@@ -2134,6 +2344,10 @@ function getAllCanonicalUrls(recentRows = []) {
   ];
   for (const [a, b] of vsPresets) {
     urls.push(`https://autohorse.top/vs/${a}/${b}`);
+  }
+  for (const cv of COMMERCIAL_VS_PAGES) {
+    urls.push(`https://autohorse.top/vs/${cv.slug}`);
+    urls.push(`https://autohorse.top/en/vs/${cv.slug}`);
   }
   for (const r of recentRows) {
     if (String(r.id || "").startsWith("ghr-")) continue;
@@ -3068,6 +3282,9 @@ function renderLlmsTxt() {
 - [AI Coding Agent Team Cost Calculator](https://autohorse.top/en/calc/coding-agent-cost): Team seat & overage budget calculator for Cursor, Windsurf, GitHub Copilot Business, and BYOK API coding agents.
 - [RAG & Vector Database Cost Calculator](https://autohorse.top/en/calc/rag-vector-cost): Storage and query cost calculator for Cloudflare Vectorize, Supabase pgvector, Qdrant Cloud, and Pinecone Serverless.
 - [GPU Cloud Rental Cost Calculator](https://autohorse.top/en/calc/gpu-cloud-cost): H100, A100, L40S, and RTX 4090 monthly rental comparison across RunPod, Vast.ai, Lambda Labs, Modal, and AWS EC2.
+- [Cursor vs Windsurf vs Copilot Pricing](https://autohorse.top/en/vs/cursor-vs-windsurf): Side-by-side 2026 coding agent team budget comparison.
+- [DeepSeek vs OpenAI API Cost](https://autohorse.top/en/vs/deepseek-vs-openai): Per-1M token & prompt cache savings breakdown.
+- [Cloudflare Workers vs Vercel Pro Cost](https://autohorse.top/en/vs/cloudflare-vs-vercel): Serverless egress & seat overage comparison.
 - [2026 GitHub Annual Spec-Sheet Receipt](https://autohorse.top/en/2026/torvalds): Zero-OAuth annual GitHub activity receipt and embeddable SVG card (/api/wrapped/USERNAME.svg).
 - [Remote MCP & WebMCP Spec Sheet](https://autohorse.top/en/mcp): Anonymous Streamable HTTP MCP server at https://autohorse.top/mcp exposing 5 stateless developer tools.
 - [36 Free Open-Source Automation Tools](https://autohorse.top/en/tools): Curated index of open-source CLI, workflow, and developer automation tools.
@@ -4032,8 +4249,18 @@ export default {
         return jsonResponse({ ok: true });
       }
 
-      if (pathname.startsWith("/vs/")) {
-        const parts = pathname.slice(4).split("/").filter(Boolean).map(decodeURIComponent);
+      if (pathname.startsWith("/vs/") || pathname.startsWith("/en/vs/")) {
+        const isEnVs = pathname.startsWith("/en/vs/");
+        const rawRest = isEnVs ? pathname.slice(7) : pathname.slice(4);
+        const parts = rawRest.split("/").filter(Boolean).map(decodeURIComponent);
+        if (parts.length === 1) {
+          const cv = COMMERCIAL_VS_PAGES.find((x) => x.slug === parts[0]);
+          if (cv) {
+            return new Response(renderCommercialVsPage(cv, isEnVs), {
+              headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=600" }
+            });
+          }
+        }
         const assetResp = await env.ASSETS.fetch(new URL("/index.html", request.url));
         if (parts.length < 2) return assetResp;
         const cleanA = parts[0].replace(/[^a-zA-Z0-9-]/g, "").slice(0, 39) || "torvalds";
