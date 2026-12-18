@@ -670,6 +670,23 @@ const COMMERCIAL_VS_PAGES = [
     ],
     zhVerdict: "间歇性推理用 Modal 按秒计费最省；长时微调用 Vast.ai 或 RunPod 可比 AWS EC2 直接省下 60%-75% 算力费。",
     enVerdict: "Modal wins for bursty inference with scale-to-zero; RunPod and Vast.ai cut long-running training & fine-tuning bills 60%-75% vs AWS EC2."
+  },
+  {
+    slug: "elevenlabs-vs-openai-realtime",
+    calcSlug: "voice-ai-cost",
+    zhTitle: "2026 ElevenLabs vs OpenAI Realtime API vs Vapi 语音 Agent 月费对比",
+    enTitle: "ElevenLabs vs OpenAI Realtime API vs Vapi (2026 Voice AI Pricing)",
+    zhDesc: "按每月通话分钟数拆解 OpenAI Realtime、ElevenLabs Conversational、Vapi 与 Deepgram + Cartesia BYOK 语音 Agent 的真实每分钟成本。",
+    enDesc: "Compare per-minute and monthly costs for Voice AI agents across OpenAI Realtime API, ElevenLabs, Vapi, Gemini Live, and Deepgram + Cartesia BYOK.",
+    rows: [
+      ["Deepgram + Cartesia BYOK", "~$0.032 / min", "STT + LLM + Sonic TTS modular stack", "deepgram"],
+      ["Gemini Live API", "~$0.045 / min", "Native multimodal audio-in/audio-out", "gemini"],
+      ["ElevenLabs Conversational", "$0.08 / min", "Turnkey voice + turn detection + studio TTS", "elevenlabs"],
+      ["Vapi Managed Platform", "$0.05 + model/TTS (~$0.13/min)", "Orchestration + telephony + analytics", "vapi"],
+      ["OpenAI Realtime API (gpt-4o)", "~$0.22 / min", "Native speech-to-speech (~$0.06 in + $0.16 out)", "openai"]
+    ],
+    zhVerdict: "10,000 分钟/月以下用 ElevenLabs 或 Vapi 上线最快；超过 30,000 分钟/月切到 Deepgram + Cartesia BYOK 可省 65%-80% 账单。",
+    enVerdict: "ElevenLabs or Vapi ships fastest under 10k mins/mo; above 30k mins/mo, switching to Deepgram + Cartesia BYOK saves 65%-80%."
   }
 ];
 
@@ -1986,6 +2003,7 @@ function renderToolsHubSsrPage(isEn = false) {
       <p style="font-size:0.98rem;color:#3A3834;max-width:760px;">${escapeXml(desc)}</p>
     </div>
     <div class="tools-grid">${renderArsenalSsrCards(isEn)}</div>
+    ${renderCostCtaStrip(isEn)}
   </main>
   <footer class="container">
     <div><strong>AUTOHORSE.TOP</strong> · MIT Open Source · Cloudflare Workers + D1 SQLite</div>
@@ -2054,6 +2072,7 @@ function renderGuidesHubSsrPage(isEn = false) {
       <p style="font-size:0.98rem;color:#3A3834;max-width:760px;">${escapeXml(desc)}</p>
     </div>
     <div class="tools-grid">${cards}</div>
+    ${renderCostCtaStrip(isEn)}
   </main>
   <footer class="container">
     <div><strong>AUTOHORSE.TOP</strong> · MIT Open Source · Cloudflare Workers + D1 SQLite</div>
@@ -2317,7 +2336,9 @@ function getAllCanonicalUrls(recentRows = []) {
     "https://autohorse.top/calc/rag-vector-cost",
     "https://autohorse.top/en/calc/rag-vector-cost",
     "https://autohorse.top/calc/gpu-cloud-cost",
-    "https://autohorse.top/en/calc/gpu-cloud-cost"
+    "https://autohorse.top/en/calc/gpu-cloud-cost",
+    "https://autohorse.top/calc/voice-ai-cost",
+    "https://autohorse.top/en/calc/voice-ai-cost"
   ];
   for (const g of GUIDE_PAGES) {
     urls.push(`https://autohorse.top/guides/${g.slug}`);
@@ -2387,7 +2408,11 @@ const AFFILIATE_TARGETS = {
   vastai: "https://vast.ai/pricing",
   modal: "https://modal.com/pricing",
   lambda: "https://lambda.ai/pricing",
-  aws: "https://aws.amazon.com/ec2/pricing/on-demand/"
+  aws: "https://aws.amazon.com/ec2/pricing/on-demand/",
+  elevenlabs: "https://elevenlabs.io/pricing",
+  deepgram: "https://deepgram.com/pricing",
+  vapi: "https://vapi.ai/pricing",
+  cartesia: "https://cartesia.ai/pricing"
 };
 
 function renderCalcPage(slug, isEn = false) {
@@ -2396,8 +2421,9 @@ function renderCalcPage(slug, isEn = false) {
   const isCoding = slug === "coding-agent-cost";
   const isRag = slug === "rag-vector-cost";
   const isGpu = slug === "gpu-cloud-cost";
-  const isHub = !isLlm && !isHost && !isCoding && !isRag && !isGpu;
-  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : (isRag ? "/calc/rag-vector-cost" : (isGpu ? "/calc/gpu-cloud-cost" : "/calc"))));
+  const isVoice = slug === "voice-ai-cost";
+  const isHub = !isLlm && !isHost && !isCoding && !isRag && !isGpu && !isVoice;
+  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : (isRag ? "/calc/rag-vector-cost" : (isGpu ? "/calc/gpu-cloud-cost" : (isVoice ? "/calc/voice-ai-cost" : "/calc")))));
   const zhUrl = `https://autohorse.top${pageSlug}`;
   const enUrl = `https://autohorse.top/en${pageSlug}`;
   const canonical = isEn ? enUrl : zhUrl;
@@ -2412,6 +2438,8 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "2026 RAG & Vector Database Cost Calculator: Pinecone vs Qdrant vs pgvector vs Vectorize | AutoHorse" : "2026 RAG 向量数据库月费计算器：Pinecone vs Qdrant vs pgvector vs Vectorize | AutoHorse")
     : isGpu
     ? (isEn ? "2026 GPU Cloud Cost Calculator: RunPod vs Vast.ai vs Lambda vs Modal vs AWS | AutoHorse" : "2026 GPU 云算力月费计算器：RunPod vs Vast.ai vs Lambda vs Modal vs AWS | AutoHorse")
+    : isVoice
+    ? (isEn ? "2026 Voice AI & Realtime Audio Cost Calculator: OpenAI Realtime vs ElevenLabs vs Vapi | AutoHorse" : "2026 语音 AI Agent 月费计算器：OpenAI Realtime vs ElevenLabs vs Vapi | AutoHorse")
     : (isEn ? "AI & Cloud Cost Calculators & Tool Alternatives | AutoHorse" : "AI 模型与云主机成本计算器 · 商业选型参考 | AutoHorse");
 
   const desc = isLlm
@@ -2424,7 +2452,9 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "Estimate monthly RAG vector storage and query costs across Cloudflare Vectorize, Supabase pgvector, Qdrant Cloud, and Pinecone Serverless." : "按向量总条数、维度（1536/3072）与月查询次数，实时测算 Cloudflare Vectorize、Supabase pgvector、Qdrant 与 Pinecone 的月度账单。")
     : isGpu
     ? (isEn ? "Compare monthly GPU cloud rental spend across RunPod, Vast.ai, Lambda Labs, Modal, and AWS EC2 for H100, A100, L40S, and RTX 4090." : "按 GPU 型号（H100 / A100 / L40S / RTX 4090）、卡数与每月运行时长，对比 RunPod、Vast.ai、Lambda、Modal 与 AWS 的真实算力账单。")
-    : (isEn ? "Interactive commercial cost calculators for LLM APIs, AI coding agents, GPU clouds, vector databases, and serverless cloud hosting." : "面向独立开发者与技术团队的 AI 模型 API、编程助手、GPU 算力、向量库与云托管账单对比计算器。");
+    : isVoice
+    ? (isEn ? "Estimate monthly Voice AI agent spend by call minutes across Deepgram + Cartesia BYOK, Gemini Live, ElevenLabs, Vapi, and OpenAI Realtime API." : "按每月通话分钟数与并发路数，实时对比 Deepgram + Cartesia BYOK、Gemini Live、ElevenLabs、Vapi 与 OpenAI Realtime 的月度账单。")
+    : (isEn ? "Interactive commercial cost calculators for LLM APIs, AI coding agents, voice AI, GPU clouds, vector databases, and serverless cloud hosting." : "面向独立开发者与技术团队的 AI 模型 API、编程助手、语音 Agent、GPU 算力、向量库与云托管账单对比计算器。");
 
   const leadBlock = `
     <section class="workbench" style="padding:24px;margin-top:24px;">
@@ -2502,6 +2532,19 @@ function renderCalcPage(slug, isEn = false) {
           </div>
           <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">GPU HOURS</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
         </a>
+        <a href="${isEn ? "/en/calc/voice-ai-cost" : "/calc/voice-ai-cost"}" class="tool-card" style="text-decoration:none;color:inherit;">
+          <div>
+            <div class="tool-top"><div><span class="tool-index">#06</span><span class="tool-name">${isEn ? "Voice AI & Realtime Audio Cost" : "语音 AI Agent 月费计算器"}</span></div><span class="tool-badge">5 STACKS</span></div>
+            <p class="tool-desc">${isEn ? "Compare per-minute & monthly bills across OpenAI Realtime, ElevenLabs, Vapi, Gemini Live, and Deepgram + Cartesia BYOK." : "按每月通话分钟数对比 OpenAI Realtime、ElevenLabs、Vapi、Gemini Live 与 Deepgram BYOK。"}</p>
+          </div>
+          <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">PER MINUTE</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
+        </a>
+      </div>
+      <div style="margin-top:22px;padding:16px;background:#F5F2EB;border:1.5px solid #161614;">
+        <div style="font-family:var(--mono);font-size:0.75rem;font-weight:700;color:#DF3B1A;margin-bottom:10px;">${isEn ? "[SIDE-BY-SIDE COMMERCIAL COMPARISONS · /VS/*]" : "[2026 商业选型横评专页 · /VS/*]"}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;font-family:var(--mono);font-size:0.74rem;">
+          ${COMMERCIAL_VS_PAGES.map((x) => `<a href="${isEn ? "/en" : ""}/vs/${x.slug}" class="nav-btn">${escapeXml(x.slug.replace(/-/g, " "))} →</a>`).join("")}
+        </div>
       </div>`;
   } else if (isLlm) {
     bodyHtml = `
@@ -2852,6 +2895,80 @@ function renderCalcPage(slug, isEn = false) {
       }).join('');
     };
     window._calcGpu();`;
+  } else if (isVoice) {
+    bodyHtml = `
+      <div style="margin-bottom:20px;">
+        <div style="font-family:var(--mono);font-size:0.75rem;color:#DF3B1A;font-weight:700;margin-bottom:6px;">[CALCULATOR 06 · REALTIME VOICE AI BENCHMARK]</div>
+        <h1 style="font-family:var(--serif);font-size:clamp(1.7rem,3.2vw,2.4rem);margin-bottom:8px;">${isEn ? "Voice AI & Realtime Audio Cost Calculator" : "语音 AI Agent 月度成本计算器"}</h1>
+        <p style="font-size:0.94rem;color:#3A3834;max-width:74ch;">${escapeXml(desc)}</p>
+      </div>
+      <section class="workbench" style="padding:22px;margin-bottom:20px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px;">
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "MONTHLY CALL MINUTES" : "每月通话分钟数"}</label>
+            <input id="v-min" type="number" min="100" step="1000" value="20000" class="text-input" style="width:100%;" oninput="window._calcVoice()" />
+          </div>
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "TELEPHONY ($0.013/MIN)?" : "含 PSTN 电话线路（+$0.013/分）"}</label>
+            <select id="v-tel" class="text-input" style="width:100%;" onchange="window._calcVoice()">
+              <option value="0" selected>${isEn ? "WebRTC Only ($0)" : "纯 WebRTC（$0）"}</option>
+              <option value="0.013">${isEn ? "Include PSTN (+$0.013/min)" : "含外呼电话（+$0.013/分）"}</option>
+            </select>
+          </div>
+        </div>
+        <div id="voice-summary" style="padding:10px 12px;background:#F5F2EB;border:1px solid #161614;font-family:var(--mono);font-size:0.8rem;margin-bottom:14px;"></div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-family:var(--mono);font-size:0.8rem;">
+            <thead>
+              <tr style="border-bottom:2px solid #161614;text-align:left;">
+                <th style="padding:8px 6px;">VOICE STACK</th>
+                <th style="padding:8px 6px;">$/MIN</th>
+                <th style="padding:8px 6px;">EST. MONTHLY</th>
+                <th style="padding:8px 6px;">EST. ANNUAL</th>
+                <th style="padding:8px 6px;">OFFICIAL PRICING</th>
+              </tr>
+            </thead>
+            <tbody id="voice-rows"></tbody>
+          </table>
+        </div>
+      </section>`;
+    scriptHtml = `
+    (function(){
+      var p = new URLSearchParams(location.search);
+      if (p.get('m')) document.getElementById('v-min').value = p.get('m');
+      if (p.get('tel')) document.getElementById('v-tel').value = p.get('tel');
+    })();
+    window._calcVoice = function() {
+      var mins = Math.max(10, parseFloat(document.getElementById('v-min').value) || 100);
+      var tel = parseFloat(document.getElementById('v-tel').value) || 0;
+      var stacks = [
+        { name: "Deepgram Nova-2 + Cartesia Sonic (BYOK)", rate: 0.032, go: "deepgram" },
+        { name: "Gemini Live API (Native Audio)", rate: 0.045, go: "gemini" },
+        { name: "ElevenLabs Conversational AI", rate: 0.080, go: "elevenlabs" },
+        { name: "Vapi Managed Orchestration", rate: 0.130, go: "vapi" },
+        { name: "OpenAI Realtime API (gpt-4o)", rate: 0.220, go: "openai" }
+      ].map(function(x) {
+        var r = x.rate + tel;
+        var mo = r * mins;
+        return { name: x.name, rate: r, mo: mo, yr: mo * 12, go: x.go };
+      }).sort(function(a, b) { return a.mo - b.mo; });
+      window._lastCalcHeaders = ['Voice Stack', '$/min', 'Est. Monthly', 'Est. Annual'];
+      window._lastCalcRows = stacks.map(function(r) { return [r.name, '$' + r.rate.toFixed(3), '$' + r.mo.toFixed(2) + '/mo', '$' + r.yr.toFixed(0) + '/yr']; });
+      history.replaceState(null, '', location.pathname + '?m=' + mins + '&tel=' + tel);
+      document.getElementById('voice-summary').innerHTML = ${JSON.stringify(isEn ? "LOWEST BILL: " : "最低月费：")} +
+        '<strong>' + stacks[0].name + ' ($' + stacks[0].mo.toFixed(2) + '/mo)</strong> · ' +
+        ${JSON.stringify(isEn ? "SAVES VS HIGHEST: " : "相比最高可省：")} + '<strong>$' + (stacks[stacks.length - 1].mo - stacks[0].mo).toFixed(2) + '/mo</strong>';
+      document.getElementById('voice-rows').innerHTML = stacks.map(function(r) {
+        return '<tr style="border-bottom:1px solid #C8C1B4;">' +
+          '<td style="padding:8px 6px;font-weight:700;">' + r.name + '</td>' +
+          '<td style="padding:8px 6px;">$' + r.rate.toFixed(3) + '</td>' +
+          '<td style="padding:8px 6px;font-weight:800;">$' + r.mo.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;">$' + r.yr.toFixed(0) + '</td>' +
+          '<td style="padding:8px 6px;"><a href="/go/' + r.go + '" target="_blank" rel="noopener nofollow sponsored" class="nav-btn">Pricing ↗</a></td>' +
+        '</tr>';
+      }).join('');
+    };
+    window._calcVoice();`;
   } else {
     bodyHtml = `
       <div style="margin-bottom:20px;">
@@ -2971,6 +3088,7 @@ function renderCalcPage(slug, isEn = false) {
         <a href="${isEn ? "/en/calc/coding-agent-cost" : "/calc/coding-agent-cost"}" class="nav-btn">AGENT COST</a>
         <a href="${isEn ? "/en/calc/rag-vector-cost" : "/calc/rag-vector-cost"}" class="nav-btn">VECTOR DB</a>
         <a href="${isEn ? "/en/calc/gpu-cloud-cost" : "/calc/gpu-cloud-cost"}" class="nav-btn">GPU COST</a>
+        <a href="${isEn ? "/en/calc/voice-ai-cost" : "/calc/voice-ai-cost"}" class="nav-btn">VOICE AI</a>
         <a href="${isEn ? "/en/guides" : "/guides"}" class="nav-btn">UTILITIES</a>
       </div>
     </div>
@@ -3282,6 +3400,7 @@ function renderLlmsTxt() {
 - [AI Coding Agent Team Cost Calculator](https://autohorse.top/en/calc/coding-agent-cost): Team seat & overage budget calculator for Cursor, Windsurf, GitHub Copilot Business, and BYOK API coding agents.
 - [RAG & Vector Database Cost Calculator](https://autohorse.top/en/calc/rag-vector-cost): Storage and query cost calculator for Cloudflare Vectorize, Supabase pgvector, Qdrant Cloud, and Pinecone Serverless.
 - [GPU Cloud Rental Cost Calculator](https://autohorse.top/en/calc/gpu-cloud-cost): H100, A100, L40S, and RTX 4090 monthly rental comparison across RunPod, Vast.ai, Lambda Labs, Modal, and AWS EC2.
+- [Voice AI & Realtime Audio Cost Calculator](https://autohorse.top/en/calc/voice-ai-cost): Monthly per-minute comparison for OpenAI Realtime API, ElevenLabs, Vapi, Gemini Live, and Deepgram + Cartesia BYOK.
 - [Cursor vs Windsurf vs Copilot Pricing](https://autohorse.top/en/vs/cursor-vs-windsurf): Side-by-side 2026 coding agent team budget comparison.
 - [DeepSeek vs OpenAI API Cost](https://autohorse.top/en/vs/deepseek-vs-openai): Per-1M token & prompt cache savings breakdown.
 - [Cloudflare Workers vs Vercel Pro Cost](https://autohorse.top/en/vs/cloudflare-vs-vercel): Serverless egress & seat overage comparison.
@@ -3675,8 +3794,8 @@ export default {
           .replace(/href="\/guides\//g, 'href="/en/guides/')
           .replace(/href="\/calc\//g, 'href="/en/calc/')
           .replace('href="/calc"', 'href="/en/calc"')
-          .replace('<h2>AI 与云托管真实账单计算器 (5) · Cost Benchmarks</h2>', '<h2>AI &amp; Cloud Cost Benchmarks (5)</h2>')
-          .replace('<p>实时测算大模型 API、AI 编程团队席位、Serverless 出站流量、RAG 向量库与 GPU 算力月费，支持一键导出 Markdown 预算表。</p>', '<p>Calculate real monthly spend across LLM APIs, AI coding seats, serverless egress, vector databases, and GPU clouds with 1-click Markdown export.</p>')
+          .replace('<h2>AI 与云托管真实账单计算器 (6) · Cost Benchmarks</h2>', '<h2>AI &amp; Cloud Cost Benchmarks (6)</h2>')
+          .replace('<p>实时测算大模型 API、AI 编程团队席位、Serverless 出站流量、RAG 向量库、GPU 算力与语音 AI 月费，支持一键导出 Markdown 预算表。</p>', '<p>Calculate real monthly spend across LLM APIs, AI coding seats, serverless egress, vector DBs, GPU clouds, and Voice AI with 1-click Markdown export.</p>')
           .replace('全部成本计算器 →', 'All Calculators →')
           .replace('大模型 API 月度成本对比', 'LLM API Monthly Cost Calculator')
           .replace('对比 GPT-4.1/4o、Claude Sonnet 4、Gemini 2.5 与 DeepSeek V3/R1 的真实月费与 Prompt 缓存省钱率。', 'Compare GPT-4.1/4o, Claude Sonnet 4, Gemini 2.5, and DeepSeek V3/R1 with prompt-cache savings.')
@@ -3688,6 +3807,8 @@ export default {
           .replace('按向量条数、维度与月查询量对比 Cloudflare Vectorize、Supabase pgvector、Qdrant 与 Pinecone。', 'Compare Cloudflare Vectorize, Supabase pgvector, Qdrant, and Pinecone storage &amp; query costs.')
           .replace('GPU 云算力租赁月费计算', 'GPU Cloud Rental Cost')
           .replace('按卡型（H100/A100/L40S/4090）与月时长对比 RunPod、Vast.ai、Lambda、Modal 与 AWS。', 'Compare H100, A100, L40S, and RTX 4090 across RunPod, Vast.ai, Lambda, Modal, and AWS.')
+          .replace('语音 AI Agent 月费计算', 'Voice AI &amp; Realtime Cost')
+          .replace('按月通话分钟数对比 OpenAI Realtime、ElevenLabs、Vapi、Gemini Live 与 Deepgram BYOK。', 'Compare OpenAI Realtime, ElevenLabs, Vapi, Gemini Live, and Deepgram BYOK per-minute spend.')
           .replace(/打开计算器 →/g, 'Open Calculator →')
           .replace('href="/2026/yyx990803"', 'href="/en/2026/yyx990803"')
           .replace('href="/guides"', 'href="/en/guides"')
