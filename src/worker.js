@@ -580,7 +580,8 @@ function renderCostCtaStrip(isEn = false) {
         <a href="${p}/calc/coding-agent-cost" class="nav-btn">Cursor vs Windsurf</a>
         <a href="${p}/calc/hosting-cost" class="nav-btn">Cloudflare vs Vercel</a>
         <a href="${p}/calc/rag-vector-cost" class="nav-btn">Vector DB</a>
-        <a href="${p}/calc/gpu-cloud-cost" class="nav-btn">GPU Cloud</a>
+        <a href="${p}/calc/voice-ai-cost" class="nav-btn">Voice AI</a>
+        <a href="${p}/calc/browser-scraping-cost" class="nav-btn">Scraping API</a>
         <a href="${p}/vs/deepseek-vs-openai" class="nav-btn">DeepSeek vs OpenAI →</a>
       </div>
     </div>`;
@@ -687,6 +688,23 @@ const COMMERCIAL_VS_PAGES = [
     ],
     zhVerdict: "10,000 分钟/月以下用 ElevenLabs 或 Vapi 上线最快；超过 30,000 分钟/月切到 Deepgram + Cartesia BYOK 可省 65%-80% 账单。",
     enVerdict: "ElevenLabs or Vapi ships fastest under 10k mins/mo; above 30k mins/mo, switching to Deepgram + Cartesia BYOK saves 65%-80%."
+  },
+  {
+    slug: "firecrawl-vs-apify",
+    calcSlug: "browser-scraping-cost",
+    zhTitle: "2026 Firecrawl vs Apify vs Browserless vs Cloudflare 网页抓取月费对比",
+    enTitle: "Firecrawl vs Apify vs Browserless vs Cloudflare (2026 Scraping Cost)",
+    zhDesc: "按每月抓取网页数与无头浏览器渲染比例，对比 Firecrawl、Apify、Browserless、Bright Data 与 Cloudflare Browser Rendering 的真实月费。",
+    enDesc: "Compare monthly web scraping & headless browser costs across Cloudflare Browser Rendering, Browserless, Apify, Firecrawl, and Bright Data.",
+    rows: [
+      ["Cloudflare Browser Rendering", "$5/mo Workers + $0.09/browser hr", "Lowest cost for custom Playwright/Puppeteer", "cloudflare"],
+      ["Browserless.io", "$50/mo (40k units) · $0.00125/page", "Managed Chrome fleet + stealth", "browserless"],
+      ["Apify Platform", "$49/mo Starter + ~$0.002/page", "1,500+ ready-made actors + proxy pool", "apify"],
+      ["Firecrawl API", "$16/mo (3k) · $83/mo (100k pages)", "Clean LLM-ready Markdown + /crawl", "firecrawl"],
+      ["Bright Data Web Unlocker", "~$1.50 / 1k reqs ($0.0015/page)", "Residential proxies + CAPTCHA-heavy sites", "brightdata"]
+    ],
+    zhVerdict: "自写 Playwright 跑在 Cloudflare Browser Rendering 成本最低；要省掉解析清洗直接喂给 RAG/LLM，10 万页级别用 Firecrawl 最省人效。",
+    enVerdict: "Cloudflare Browser Rendering wins on raw compute cost for custom Playwright; Firecrawl saves the most engineering time for LLM-ready Markdown."
   }
 ];
 
@@ -2338,7 +2356,9 @@ function getAllCanonicalUrls(recentRows = []) {
     "https://autohorse.top/calc/gpu-cloud-cost",
     "https://autohorse.top/en/calc/gpu-cloud-cost",
     "https://autohorse.top/calc/voice-ai-cost",
-    "https://autohorse.top/en/calc/voice-ai-cost"
+    "https://autohorse.top/en/calc/voice-ai-cost",
+    "https://autohorse.top/calc/browser-scraping-cost",
+    "https://autohorse.top/en/calc/browser-scraping-cost"
   ];
   for (const g of GUIDE_PAGES) {
     urls.push(`https://autohorse.top/guides/${g.slug}`);
@@ -2412,7 +2432,11 @@ const AFFILIATE_TARGETS = {
   elevenlabs: "https://elevenlabs.io/pricing",
   deepgram: "https://deepgram.com/pricing",
   vapi: "https://vapi.ai/pricing",
-  cartesia: "https://cartesia.ai/pricing"
+  cartesia: "https://cartesia.ai/pricing",
+  firecrawl: "https://www.firecrawl.dev/pricing",
+  apify: "https://apify.com/pricing",
+  browserless: "https://www.browserless.io/pricing",
+  brightdata: "https://brightdata.com/pricing"
 };
 
 function renderCalcPage(slug, isEn = false) {
@@ -2422,8 +2446,9 @@ function renderCalcPage(slug, isEn = false) {
   const isRag = slug === "rag-vector-cost";
   const isGpu = slug === "gpu-cloud-cost";
   const isVoice = slug === "voice-ai-cost";
-  const isHub = !isLlm && !isHost && !isCoding && !isRag && !isGpu && !isVoice;
-  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : (isRag ? "/calc/rag-vector-cost" : (isGpu ? "/calc/gpu-cloud-cost" : (isVoice ? "/calc/voice-ai-cost" : "/calc")))));
+  const isScrape = slug === "browser-scraping-cost";
+  const isHub = !isLlm && !isHost && !isCoding && !isRag && !isGpu && !isVoice && !isScrape;
+  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : (isRag ? "/calc/rag-vector-cost" : (isGpu ? "/calc/gpu-cloud-cost" : (isVoice ? "/calc/voice-ai-cost" : (isScrape ? "/calc/browser-scraping-cost" : "/calc"))))));
   const zhUrl = `https://autohorse.top${pageSlug}`;
   const enUrl = `https://autohorse.top/en${pageSlug}`;
   const canonical = isEn ? enUrl : zhUrl;
@@ -2440,6 +2465,8 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "2026 GPU Cloud Cost Calculator: RunPod vs Vast.ai vs Lambda vs Modal vs AWS | AutoHorse" : "2026 GPU 云算力月费计算器：RunPod vs Vast.ai vs Lambda vs Modal vs AWS | AutoHorse")
     : isVoice
     ? (isEn ? "2026 Voice AI & Realtime Audio Cost Calculator: OpenAI Realtime vs ElevenLabs vs Vapi | AutoHorse" : "2026 语音 AI Agent 月费计算器：OpenAI Realtime vs ElevenLabs vs Vapi | AutoHorse")
+    : isScrape
+    ? (isEn ? "2026 Web Scraping & Headless Browser API Cost Calculator: Firecrawl vs Apify vs Browserless | AutoHorse" : "2026 网页抓取与无头浏览器 API 月费计算器：Firecrawl vs Apify vs Browserless | AutoHorse")
     : (isEn ? "AI & Cloud Cost Calculators & Tool Alternatives | AutoHorse" : "AI 模型与云主机成本计算器 · 商业选型参考 | AutoHorse");
 
   const desc = isLlm
@@ -2454,7 +2481,9 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "Compare monthly GPU cloud rental spend across RunPod, Vast.ai, Lambda Labs, Modal, and AWS EC2 for H100, A100, L40S, and RTX 4090." : "按 GPU 型号（H100 / A100 / L40S / RTX 4090）、卡数与每月运行时长，对比 RunPod、Vast.ai、Lambda、Modal 与 AWS 的真实算力账单。")
     : isVoice
     ? (isEn ? "Estimate monthly Voice AI agent spend by call minutes across Deepgram + Cartesia BYOK, Gemini Live, ElevenLabs, Vapi, and OpenAI Realtime API." : "按每月通话分钟数与并发路数，实时对比 Deepgram + Cartesia BYOK、Gemini Live、ElevenLabs、Vapi 与 OpenAI Realtime 的月度账单。")
-    : (isEn ? "Interactive commercial cost calculators for LLM APIs, AI coding agents, voice AI, GPU clouds, vector databases, and serverless cloud hosting." : "面向独立开发者与技术团队的 AI 模型 API、编程助手、语音 Agent、GPU 算力、向量库与云托管账单对比计算器。");
+    : isScrape
+    ? (isEn ? "Estimate monthly web scraping & headless browser costs by pages/mo across Cloudflare Browser Rendering, Browserless, Apify, Firecrawl, and Bright Data." : "按每月抓取网页数量，实时对比 Cloudflare Browser Rendering、Browserless、Apify、Firecrawl 与 Bright Data 的月度账单。")
+    : (isEn ? "Interactive commercial cost calculators for LLM APIs, AI coding agents, voice AI, web scraping, GPU clouds, vector DBs, and serverless hosting." : "面向独立开发者与技术团队的 AI 模型 API、编程助手、语音 Agent、网页抓取、GPU 算力、向量库与云托管账单对比计算器。");
 
   const leadBlock = `
     <section class="workbench" style="padding:24px;margin-top:24px;">
@@ -2538,6 +2567,13 @@ function renderCalcPage(slug, isEn = false) {
             <p class="tool-desc">${isEn ? "Compare per-minute & monthly bills across OpenAI Realtime, ElevenLabs, Vapi, Gemini Live, and Deepgram + Cartesia BYOK." : "按每月通话分钟数对比 OpenAI Realtime、ElevenLabs、Vapi、Gemini Live 与 Deepgram BYOK。"}</p>
           </div>
           <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">PER MINUTE</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
+        </a>
+        <a href="${isEn ? "/en/calc/browser-scraping-cost" : "/calc/browser-scraping-cost"}" class="tool-card" style="text-decoration:none;color:inherit;">
+          <div>
+            <div class="tool-top"><div><span class="tool-index">#07</span><span class="tool-name">${isEn ? "Web Scraping & Browser API Cost" : "网页抓取与无头浏览器月费"}</span></div><span class="tool-badge">5 APIS</span></div>
+            <p class="tool-desc">${isEn ? "Compare monthly scraping spend across Cloudflare Browser Rendering, Browserless, Apify, Firecrawl, and Bright Data." : "按月抓取网页数对比 Cloudflare Browser、Browserless、Apify、Firecrawl 与 Bright Data。"}</p>
+          </div>
+          <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">PER 1K PAGES</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
         </a>
       </div>
       <div style="margin-top:22px;padding:16px;background:#F5F2EB;border:1.5px solid #161614;">
@@ -2969,6 +3005,77 @@ function renderCalcPage(slug, isEn = false) {
       }).join('');
     };
     window._calcVoice();`;
+  } else if (isScrape) {
+    bodyHtml = `
+      <div style="margin-bottom:20px;">
+        <div style="font-family:var(--mono);font-size:0.75rem;color:#DF3B1A;font-weight:700;margin-bottom:6px;">[CALCULATOR 07 · WEB SCRAPING &amp; BROWSER API BENCHMARK]</div>
+        <h1 style="font-family:var(--serif);font-size:clamp(1.7rem,3.2vw,2.4rem);margin-bottom:8px;">${isEn ? "Web Scraping & Headless Browser API Cost Calculator" : "网页抓取与无头浏览器 API 月费计算器"}</h1>
+        <p style="font-size:0.94rem;color:#3A3834;max-width:74ch;">${escapeXml(desc)}</p>
+      </div>
+      <section class="workbench" style="padding:22px;margin-bottom:20px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px;">
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "PAGES SCRAPED / MONTH (K)" : "每月抓取网页数（千页）"}</label>
+            <input id="s-k" type="number" min="1" step="10" value="100" class="text-input" style="width:100%;" oninput="window._calcScrape()" />
+          </div>
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "AVG RENDER TIME (SEC/PAGE)" : "单页平均渲染耗时（秒）"}</label>
+            <input id="s-sec" type="number" min="1" step="1" value="4" class="text-input" style="width:100%;" oninput="window._calcScrape()" />
+          </div>
+        </div>
+        <div id="scrape-summary" style="padding:10px 12px;background:#F5F2EB;border:1px solid #161614;font-family:var(--mono);font-size:0.8rem;margin-bottom:14px;"></div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-family:var(--mono);font-size:0.8rem;">
+            <thead>
+              <tr style="border-bottom:2px solid #161614;text-align:left;">
+                <th style="padding:8px 6px;">SCRAPING STACK</th>
+                <th style="padding:8px 6px;">$/1K PAGES</th>
+                <th style="padding:8px 6px;">EST. MONTHLY</th>
+                <th style="padding:8px 6px;">EST. ANNUAL</th>
+                <th style="padding:8px 6px;">OFFICIAL PRICING</th>
+              </tr>
+            </thead>
+            <tbody id="scrape-rows"></tbody>
+          </table>
+        </div>
+      </section>`;
+    scriptHtml = `
+    (function(){
+      var p = new URLSearchParams(location.search);
+      if (p.get('k')) document.getElementById('s-k').value = p.get('k');
+      if (p.get('sec')) document.getElementById('s-sec').value = p.get('sec');
+    })();
+    window._calcScrape = function() {
+      var k = Math.max(1, parseFloat(document.getElementById('s-k').value) || 10);
+      var sec = Math.max(1, parseFloat(document.getElementById('s-sec').value) || 4);
+      var cfHrs = (k * 1000 * sec) / 3600;
+      var cfMo = 5 + Math.max(0, cfHrs - 10) * 0.09;
+      var stacks = [
+        { name: "Cloudflare Browser Rendering", mo: cfMo, go: "cloudflare" },
+        { name: "Firecrawl API (LLM Markdown)", mo: k * 0.83, go: "firecrawl" },
+        { name: "Browserless Managed Chrome", mo: Math.max(50, k * 1.25), go: "browserless" },
+        { name: "Bright Data Web Unlocker", mo: k * 1.50, go: "brightdata" },
+        { name: "Apify Platform (Actors + Proxy)", mo: 49 + Math.max(0, k - 25) * 1.80, go: "apify" }
+      ].map(function(x) {
+        return { name: x.name, per1k: x.mo / k, mo: x.mo, yr: x.mo * 12, go: x.go };
+      }).sort(function(a, b) { return a.mo - b.mo; });
+      window._lastCalcHeaders = ['Scraping Stack', '$/1k pages', 'Est. Monthly', 'Est. Annual'];
+      window._lastCalcRows = stacks.map(function(r) { return [r.name, '$' + r.per1k.toFixed(2), '$' + r.mo.toFixed(2) + '/mo', '$' + r.yr.toFixed(0) + '/yr']; });
+      history.replaceState(null, '', location.pathname + '?k=' + k + '&sec=' + sec);
+      document.getElementById('scrape-summary').innerHTML = ${JSON.stringify(isEn ? "LOWEST BILL: " : "最低月费：")} +
+        '<strong>' + stacks[0].name + ' ($' + stacks[0].mo.toFixed(2) + '/mo)</strong> · ' +
+        ${JSON.stringify(isEn ? "SAVES VS HIGHEST: " : "相比最高可省：")} + '<strong>$' + (stacks[stacks.length - 1].mo - stacks[0].mo).toFixed(2) + '/mo</strong>';
+      document.getElementById('scrape-rows').innerHTML = stacks.map(function(r) {
+        return '<tr style="border-bottom:1px solid #C8C1B4;">' +
+          '<td style="padding:8px 6px;font-weight:700;">' + r.name + '</td>' +
+          '<td style="padding:8px 6px;">$' + r.per1k.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;font-weight:800;">$' + r.mo.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;">$' + r.yr.toFixed(0) + '</td>' +
+          '<td style="padding:8px 6px;"><a href="/go/' + r.go + '" target="_blank" rel="noopener nofollow sponsored" class="nav-btn">Pricing ↗</a></td>' +
+        '</tr>';
+      }).join('');
+    };
+    window._calcScrape();`;
   } else {
     bodyHtml = `
       <div style="margin-bottom:20px;">
@@ -3089,6 +3196,7 @@ function renderCalcPage(slug, isEn = false) {
         <a href="${isEn ? "/en/calc/rag-vector-cost" : "/calc/rag-vector-cost"}" class="nav-btn">VECTOR DB</a>
         <a href="${isEn ? "/en/calc/gpu-cloud-cost" : "/calc/gpu-cloud-cost"}" class="nav-btn">GPU COST</a>
         <a href="${isEn ? "/en/calc/voice-ai-cost" : "/calc/voice-ai-cost"}" class="nav-btn">VOICE AI</a>
+        <a href="${isEn ? "/en/calc/browser-scraping-cost" : "/calc/browser-scraping-cost"}" class="nav-btn">SCRAPING</a>
         <a href="${isEn ? "/en/guides" : "/guides"}" class="nav-btn">UTILITIES</a>
       </div>
     </div>
@@ -3401,6 +3509,7 @@ function renderLlmsTxt() {
 - [RAG & Vector Database Cost Calculator](https://autohorse.top/en/calc/rag-vector-cost): Storage and query cost calculator for Cloudflare Vectorize, Supabase pgvector, Qdrant Cloud, and Pinecone Serverless.
 - [GPU Cloud Rental Cost Calculator](https://autohorse.top/en/calc/gpu-cloud-cost): H100, A100, L40S, and RTX 4090 monthly rental comparison across RunPod, Vast.ai, Lambda Labs, Modal, and AWS EC2.
 - [Voice AI & Realtime Audio Cost Calculator](https://autohorse.top/en/calc/voice-ai-cost): Monthly per-minute comparison for OpenAI Realtime API, ElevenLabs, Vapi, Gemini Live, and Deepgram + Cartesia BYOK.
+- [Web Scraping & Headless Browser API Cost Calculator](https://autohorse.top/en/calc/browser-scraping-cost): Monthly page-volume comparison for Cloudflare Browser Rendering, Firecrawl, Browserless, Apify, and Bright Data.
 - [Cursor vs Windsurf vs Copilot Pricing](https://autohorse.top/en/vs/cursor-vs-windsurf): Side-by-side 2026 coding agent team budget comparison.
 - [DeepSeek vs OpenAI API Cost](https://autohorse.top/en/vs/deepseek-vs-openai): Per-1M token & prompt cache savings breakdown.
 - [Cloudflare Workers vs Vercel Pro Cost](https://autohorse.top/en/vs/cloudflare-vs-vercel): Serverless egress & seat overage comparison.
@@ -3793,6 +3902,8 @@ export default {
           .replace("</head>", `  <script type="application/ld+json">${enJsonLd}</script>\n</head>`)
           .replace(/href="\/guides\//g, 'href="/en/guides/')
           .replace(/href="\/calc\//g, 'href="/en/calc/')
+          .replace(/href="\/vs\//g, 'href="/en/vs/')
+          .replace('#07 网页抓取 API 成本 →', '#07 Scraping API Cost →')
           .replace('href="/calc"', 'href="/en/calc"')
           .replace('<h2>AI 与云托管真实账单计算器 (6) · Cost Benchmarks</h2>', '<h2>AI &amp; Cloud Cost Benchmarks (6)</h2>')
           .replace('<p>实时测算大模型 API、AI 编程团队席位、Serverless 出站流量、RAG 向量库、GPU 算力与语音 AI 月费，支持一键导出 Markdown 预算表。</p>', '<p>Calculate real monthly spend across LLM APIs, AI coding seats, serverless egress, vector DBs, GPU clouds, and Voice AI with 1-click Markdown export.</p>')
