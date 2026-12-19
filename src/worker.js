@@ -583,6 +583,7 @@ function renderCostCtaStrip(isEn = false) {
         <a href="${p}/calc/voice-ai-cost" class="nav-btn">Voice AI</a>
         <a href="${p}/calc/browser-scraping-cost" class="nav-btn">Scraping API</a>
         <a href="${p}/calc/postgres-db-cost" class="nav-btn">Postgres DB</a>
+        <a href="${p}/calc/media-gen-cost" class="nav-btn">Image/Video AI</a>
         <a href="${p}/vs/deepseek-vs-openai" class="nav-btn">DeepSeek vs OpenAI →</a>
       </div>
     </div>`;
@@ -723,6 +724,23 @@ const COMMERCIAL_VS_PAGES = [
     ],
     zhVerdict: "读多写少的边缘应用选 Cloudflare D1 最省；需要完整 Postgres + Auth/Storage 全家桶选 Supabase Pro；多分支预览环境选 Neon。",
     enVerdict: "Cloudflare D1 wins on edge read-heavy apps; Supabase Pro bundles Auth/Storage/pgvector cleanly; Neon shines for scale-to-zero and preview branching."
+  },
+  {
+    slug: "fal-vs-replicate",
+    calcSlug: "media-gen-cost",
+    zhTitle: "2026 Fal.ai vs Replicate vs Runware AI 生图与视频 API 成本对比",
+    enTitle: "Fal.ai vs Replicate vs Runware (2026 AI Image & Video API Pricing)",
+    zhDesc: "按每月 Flux/SDXL 生图张数与 AI 视频生成秒数，对比 Runware、Fal.ai、Replicate、OpenAI GPT-Image-1 与 Runway 的真实月费。",
+    enDesc: "Compare monthly AI image & video API costs across Runware, Fal.ai, Replicate, OpenAI GPT-Image-1, and Runway Gen-4.",
+    rows: [
+      ["Runware (Flux Dev/Schnell)", "~$0.002 - $0.006 / img", "Lowest per-image inference via custom hardware", "runware"],
+      ["Fal.ai (Flux Pro / Kling)", "$0.04/MP img · $0.07/sec vid", "Fastest serverless media endpoints + queues", "fal"],
+      ["Replicate (Flux / SDXL)", "~$0.05/img · $0.09/sec vid", "1000s of community & fine-tuned LoRA models", "replicate"],
+      ["OpenAI GPT-Image-1", "$0.04 - $0.17 / img", "Best text rendering & instruction following", "openai"],
+      ["Runway API (Gen-4 Turbo)", "$0.05 / sec video", "Production-grade commercial video generation", "runway"]
+    ],
+    zhVerdict: "大批量 Flux 生图选 Runware 或 Fal.ai 成本最低；跑自定义 LoRA 选 Replicate；商业视频生成直接上 Runway Gen-4 或 Fal。",
+    enVerdict: "Runware and Fal.ai minimize bulk Flux image costs; Replicate wins for custom LoRAs; Runway Gen-4 leads commercial video APIs."
   }
 ];
 
@@ -2401,7 +2419,9 @@ function getAllCanonicalUrls(recentRows = []) {
     "https://autohorse.top/calc/browser-scraping-cost",
     "https://autohorse.top/en/calc/browser-scraping-cost",
     "https://autohorse.top/calc/postgres-db-cost",
-    "https://autohorse.top/en/calc/postgres-db-cost"
+    "https://autohorse.top/en/calc/postgres-db-cost",
+    "https://autohorse.top/calc/media-gen-cost",
+    "https://autohorse.top/en/calc/media-gen-cost"
   ];
   for (const g of GUIDE_PAGES) {
     urls.push(`https://autohorse.top/guides/${g.slug}`);
@@ -2481,7 +2501,11 @@ const AFFILIATE_TARGETS = {
   browserless: "https://www.browserless.io/pricing",
   brightdata: "https://brightdata.com/pricing",
   neon: "https://neon.tech/pricing",
-  turso: "https://turso.tech/pricing"
+  turso: "https://turso.tech/pricing",
+  fal: "https://fal.ai/pricing",
+  replicate: "https://replicate.com/pricing",
+  runware: "https://runware.ai/pricing",
+  runway: "https://docs.dev.runwayml.com/guides/pricing/"
 };
 
 function renderCalcPage(slug, isEn = false) {
@@ -2493,8 +2517,9 @@ function renderCalcPage(slug, isEn = false) {
   const isVoice = slug === "voice-ai-cost";
   const isScrape = slug === "browser-scraping-cost";
   const isDb = slug === "postgres-db-cost";
-  const isHub = !isLlm && !isHost && !isCoding && !isRag && !isGpu && !isVoice && !isScrape && !isDb;
-  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : (isRag ? "/calc/rag-vector-cost" : (isGpu ? "/calc/gpu-cloud-cost" : (isVoice ? "/calc/voice-ai-cost" : (isScrape ? "/calc/browser-scraping-cost" : (isDb ? "/calc/postgres-db-cost" : "/calc")))))));
+  const isMedia = slug === "media-gen-cost";
+  const isHub = !isLlm && !isHost && !isCoding && !isRag && !isGpu && !isVoice && !isScrape && !isDb && !isMedia;
+  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : (isRag ? "/calc/rag-vector-cost" : (isGpu ? "/calc/gpu-cloud-cost" : (isVoice ? "/calc/voice-ai-cost" : (isScrape ? "/calc/browser-scraping-cost" : (isDb ? "/calc/postgres-db-cost" : (isMedia ? "/calc/media-gen-cost" : "/calc"))))))));
   const zhUrl = `https://autohorse.top${pageSlug}`;
   const enUrl = `https://autohorse.top/en${pageSlug}`;
   const canonical = isEn ? enUrl : zhUrl;
@@ -2515,6 +2540,8 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "2026 Web Scraping & Headless Browser API Cost Calculator: Firecrawl vs Apify vs Browserless | AutoHorse" : "2026 网页抓取与无头浏览器 API 月费计算器：Firecrawl vs Apify vs Browserless | AutoHorse")
     : isDb
     ? (isEn ? "2026 Serverless Postgres & Edge DB Cost Calculator: Neon vs Supabase vs D1 vs Turso | AutoHorse" : "2026 Serverless 数据库月费计算器：Neon vs Supabase vs Cloudflare D1 vs Turso | AutoHorse")
+    : isMedia
+    ? (isEn ? "2026 AI Image & Video API Cost Calculator: Fal.ai vs Replicate vs Runware vs Runway | AutoHorse" : "2026 AI 生图与视频 API 月费计算器：Fal.ai vs Replicate vs Runware vs Runway | AutoHorse")
     : (isEn ? "AI & Cloud Cost Calculators & Tool Alternatives | AutoHorse" : "AI 模型与云主机成本计算器 · 商业选型参考 | AutoHorse");
 
   const desc = isLlm
@@ -2533,7 +2560,9 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "Estimate monthly web scraping & headless browser costs by pages/mo across Cloudflare Browser Rendering, Browserless, Apify, Firecrawl, and Bright Data." : "按每月抓取网页数量，实时对比 Cloudflare Browser Rendering、Browserless、Apify、Firecrawl 与 Bright Data 的月度账单。")
     : isDb
     ? (isEn ? "Compare monthly serverless database bills across Cloudflare D1, Neon Postgres, Supabase Pro, Turso, and AWS RDS by storage GB, compute hours, and egress." : "按存储容量（GB）、活跃计算小时与出站流量，实时对比 Cloudflare D1、Neon、Supabase、Turso 与 AWS RDS 的月度账单。")
-    : (isEn ? "Interactive commercial cost calculators for LLM APIs, AI coding agents, voice AI, web scraping, serverless DBs, GPU clouds, vector DBs, and hosting." : "面向独立开发者与技术团队的 AI 模型 API、编程助手、语音 Agent、网页抓取、Serverless 数据库、GPU 算力与云托管账单对比计算器。");
+    : isMedia
+    ? (isEn ? "Estimate monthly AI image & video generation API bills across Runware, Fal.ai, Replicate, OpenAI GPT-Image-1, and Runway Gen-4." : "按每月 AI 生图张数（千张）与视频生成秒数，实时对比 Runware、Fal.ai、Replicate、OpenAI 与 Runway 的月度账单。")
+    : (isEn ? "Interactive commercial cost calculators for LLM APIs, AI coding agents, voice AI, image/video AI, web scraping, serverless DBs, GPU clouds, and hosting." : "面向独立开发者与技术团队的 AI 模型 API、编程助手、语音 Agent、生图视频 API、网页抓取、数据库、GPU 算力与云托管账单计算器。");
 
   const leadBlock = `
     <section class="workbench" style="padding:24px;margin-top:24px;">
@@ -2631,6 +2660,13 @@ function renderCalcPage(slug, isEn = false) {
             <p class="tool-desc">${isEn ? "Compare monthly DB bills across Cloudflare D1, Neon Postgres, Supabase Pro, Turso, and AWS RDS." : "按存储 GB、计算小时与流量对比 Cloudflare D1、Neon、Supabase、Turso 与 AWS RDS。"}</p>
           </div>
           <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">DB STORAGE</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
+        </a>
+        <a href="${isEn ? "/en/calc/media-gen-cost" : "/calc/media-gen-cost"}" class="tool-card" style="text-decoration:none;color:inherit;">
+          <div>
+            <div class="tool-top"><div><span class="tool-index">#09</span><span class="tool-name">${isEn ? "AI Image & Video API Cost" : "AI 生图与视频 API 月费"}</span></div><span class="tool-badge">5 APIS</span></div>
+            <p class="tool-desc">${isEn ? "Compare monthly Flux image & video generation bills across Runware, Fal.ai, Replicate, OpenAI, and Runway." : "按月生图张数与视频秒数对比 Runware、Fal.ai、Replicate、OpenAI 与 Runway。"}</p>
+          </div>
+          <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">IMG / VIDEO</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
         </a>
       </div>
       <div style="margin-top:22px;padding:16px;background:#F5F2EB;border:1.5px solid #161614;">
@@ -3207,6 +3243,74 @@ function renderCalcPage(slug, isEn = false) {
       }).join('');
     };
     window._calcDb();`;
+  } else if (isMedia) {
+    bodyHtml = `
+      <div style="margin-bottom:20px;">
+        <div style="font-family:var(--mono);font-size:0.75rem;color:#DF3B1A;font-weight:700;margin-bottom:6px;">[CALCULATOR 09 · AI IMAGE &amp; VIDEO GENERATION API]</div>
+        <h1 style="font-family:var(--serif);font-size:clamp(1.7rem,3.2vw,2.4rem);margin-bottom:8px;">${isEn ? "AI Image & Video API Cost Calculator" : "AI 生图与视频 API 月费计算器"}</h1>
+        <p style="font-size:0.94rem;color:#3A3834;max-width:74ch;">${escapeXml(desc)}</p>
+      </div>
+      <section class="workbench" style="padding:22px;margin-bottom:20px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px;">
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "IMAGES / MONTH (K)" : "每月生图张数（千张）"}</label>
+            <input id="m-img" type="number" min="0" step="5" value="20" class="text-input" style="width:100%;" oninput="window._calcMedia()" />
+          </div>
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "VIDEO SECONDS / MONTH" : "每月 AI 视频秒数"}</label>
+            <input id="m-vid" type="number" min="0" step="100" value="1000" class="text-input" style="width:100%;" oninput="window._calcMedia()" />
+          </div>
+        </div>
+        <div id="media-summary" style="padding:10px 12px;background:#F5F2EB;border:1px solid #161614;font-family:var(--mono);font-size:0.8rem;margin-bottom:14px;"></div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-family:var(--mono);font-size:0.8rem;">
+            <thead>
+              <tr style="border-bottom:2px solid #161614;text-align:left;">
+                <th style="padding:8px 6px;">MEDIA API</th>
+                <th style="padding:8px 6px;">IMAGE COST</th>
+                <th style="padding:8px 6px;">VIDEO COST</th>
+                <th style="padding:8px 6px;">EST. MONTHLY</th>
+                <th style="padding:8px 6px;">OFFICIAL PRICING</th>
+              </tr>
+            </thead>
+            <tbody id="media-rows"></tbody>
+          </table>
+        </div>
+      </section>`;
+    scriptHtml = `
+    (function(){
+      var p = new URLSearchParams(location.search);
+      if (p.get('img')) document.getElementById('m-img').value = p.get('img');
+      if (p.get('vid')) document.getElementById('m-vid').value = p.get('vid');
+    })();
+    window._calcMedia = function() {
+      var imgK = Math.max(0, parseFloat(document.getElementById('m-img').value) || 0);
+      var vidS = Math.max(0, parseFloat(document.getElementById('m-vid').value) || 0);
+      var rows = [
+        { name: "Runware (Flux Dev + Video)", img: imgK * 1000 * 0.004, vid: vidS * 0.04, go: "runware" },
+        { name: "Fal.ai (Flux Pro + Kling)", img: imgK * 1000 * 0.04, vid: vidS * 0.07, go: "fal" },
+        { name: "Replicate (Flux + Wan)", img: imgK * 1000 * 0.05, vid: vidS * 0.09, go: "replicate" },
+        { name: "Runway API (Gen-4 Turbo Video)", img: imgK * 1000 * 0.05, vid: vidS * 0.05, go: "runway" },
+        { name: "OpenAI GPT-Image-1 (Medium)", img: imgK * 1000 * 0.042, vid: vidS * 0.12, go: "openai" }
+      ].map(function(x) { return { name: x.name, img: x.img, vid: x.vid, mo: x.img + x.vid, go: x.go }; })
+       .sort(function(a, b) { return a.mo - b.mo; });
+      window._lastCalcHeaders = ['Media API', 'Image Cost', 'Video Cost', 'Est. Monthly'];
+      window._lastCalcRows = rows.map(function(r) { return [r.name, '$' + r.img.toFixed(2), '$' + r.vid.toFixed(2), '$' + r.mo.toFixed(2) + '/mo']; });
+      history.replaceState(null, '', location.pathname + '?img=' + imgK + '&vid=' + vidS);
+      document.getElementById('media-summary').innerHTML = ${JSON.stringify(isEn ? "LOWEST BILL: " : "最低月费：")} +
+        '<strong>' + rows[0].name + ' ($' + rows[0].mo.toFixed(2) + '/mo)</strong> · ' +
+        ${JSON.stringify(isEn ? "SAVES VS HIGHEST: " : "相比最高可省：")} + '<strong>$' + (rows[rows.length - 1].mo - rows[0].mo).toFixed(2) + '/mo</strong>';
+      document.getElementById('media-rows').innerHTML = rows.map(function(r) {
+        return '<tr style="border-bottom:1px solid #C8C1B4;">' +
+          '<td style="padding:8px 6px;font-weight:700;">' + r.name + '</td>' +
+          '<td style="padding:8px 6px;">$' + r.img.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;">$' + r.vid.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;font-weight:800;">$' + r.mo.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;"><a href="/go/' + r.go + '" target="_blank" rel="noopener nofollow sponsored" class="nav-btn">Pricing ↗</a></td>' +
+        '</tr>';
+      }).join('');
+    };
+    window._calcMedia();`;
   } else {
     bodyHtml = `
       <div style="margin-bottom:20px;">
@@ -3329,6 +3433,7 @@ function renderCalcPage(slug, isEn = false) {
         <a href="${isEn ? "/en/calc/voice-ai-cost" : "/calc/voice-ai-cost"}" class="nav-btn">VOICE AI</a>
         <a href="${isEn ? "/en/calc/browser-scraping-cost" : "/calc/browser-scraping-cost"}" class="nav-btn">SCRAPING</a>
         <a href="${isEn ? "/en/calc/postgres-db-cost" : "/calc/postgres-db-cost"}" class="nav-btn">POSTGRES DB</a>
+        <a href="${isEn ? "/en/calc/media-gen-cost" : "/calc/media-gen-cost"}" class="nav-btn">MEDIA AI</a>
         <a href="${isEn ? "/en/guides" : "/guides"}" class="nav-btn">UTILITIES</a>
       </div>
     </div>
@@ -3338,6 +3443,7 @@ function renderCalcPage(slug, isEn = false) {
     ${!isHub ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;">
       <button type="button" class="sec-btn" onclick="window._copyCalcLink(this)">${isEn ? "Copy Shareable Estimate Link" : "复制带参数预算链接"}</button>
       <button type="button" class="sec-btn" onclick="window._copyCalcMd(this)">${isEn ? "Copy Markdown Budget Table" : "复制 Markdown 选型对比表"}</button>
+      ${COMMERCIAL_VS_PAGES.find((x) => x.calcSlug === slug) ? `<a href="${isEn ? "/en" : ""}/vs/${COMMERCIAL_VS_PAGES.find((x) => x.calcSlug === slug).slug}" class="sec-btn">${isEn ? "Read Side-by-Side Breakdown →" : "查看横评与选型结论 →"}</a>` : ""}
     </div>` : ""}
     ${leadBlock}
   </main>
@@ -3643,6 +3749,7 @@ function renderLlmsTxt() {
 - [Voice AI & Realtime Audio Cost Calculator](https://autohorse.top/en/calc/voice-ai-cost): Monthly per-minute comparison for OpenAI Realtime API, ElevenLabs, Vapi, Gemini Live, and Deepgram + Cartesia BYOK.
 - [Web Scraping & Headless Browser API Cost Calculator](https://autohorse.top/en/calc/browser-scraping-cost): Monthly page-volume comparison for Cloudflare Browser Rendering, Firecrawl, Browserless, Apify, and Bright Data.
 - [Serverless Postgres & Edge DB Cost Calculator](https://autohorse.top/en/calc/postgres-db-cost): Storage, compute-hour, and egress comparison for Cloudflare D1, Neon, Supabase, Turso, and AWS RDS.
+- [AI Image & Video API Cost Calculator](https://autohorse.top/en/calc/media-gen-cost): Monthly Flux image and AI video generation comparison for Runware, Fal.ai, Replicate, OpenAI, and Runway.
 - [Cursor vs Windsurf vs Copilot Pricing](https://autohorse.top/en/vs/cursor-vs-windsurf): Side-by-side 2026 coding agent team budget comparison.
 - [DeepSeek vs OpenAI API Cost](https://autohorse.top/en/vs/deepseek-vs-openai): Per-1M token & prompt cache savings breakdown.
 - [Cloudflare Workers vs Vercel Pro Cost](https://autohorse.top/en/vs/cloudflare-vs-vercel): Serverless egress & seat overage comparison.
@@ -4038,6 +4145,7 @@ export default {
           .replace(/href="\/vs\//g, 'href="/en/vs/')
           .replace('#07 网页抓取 API 成本 →', '#07 Scraping API Cost →')
           .replace('#08 Serverless DB 成本 →', '#08 Serverless DB Cost →')
+          .replace('#09 生图/视频 AI 成本 →', '#09 Image/Video AI Cost →')
           .replace('href="/calc"', 'href="/en/calc"')
           .replace('<h2>AI 与云托管真实账单计算器 (6) · Cost Benchmarks</h2>', '<h2>AI &amp; Cloud Cost Benchmarks (6)</h2>')
           .replace('<p>实时测算大模型 API、AI 编程团队席位、Serverless 出站流量、RAG 向量库、GPU 算力与语音 AI 月费，支持一键导出 Markdown 预算表。</p>', '<p>Calculate real monthly spend across LLM APIs, AI coding seats, serverless egress, vector DBs, GPU clouds, and Voice AI with 1-click Markdown export.</p>')
@@ -4168,7 +4276,7 @@ export default {
           : (rawPath === "/guides" || rawPath === "/en/guides" || rawPath.startsWith("/guides/") || rawPath.startsWith("/en/guides/")) ? "path:/guides/*"
           : (rawPath.startsWith("/2026/") || rawPath.startsWith("/en/2026/") || rawPath.startsWith("/wrapped/")) ? "path:/2026/*"
           : rawPath.startsWith("/u/") ? "path:/u/*"
-          : rawPath.startsWith("/vs/") ? "path:/vs/*"
+          : (rawPath.startsWith("/vs/") || rawPath.startsWith("/en/vs/")) ? "path:/vs/*"
           : rawPath.startsWith("/r/") ? "path:/r/*"
           : (rawPath === "/en" || rawPath === "/en/" || rawPath.startsWith("/en/mcp")) ? "path:/en"
           : "path:/";
