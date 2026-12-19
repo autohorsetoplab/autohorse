@@ -584,7 +584,8 @@ function renderCostCtaStrip(isEn = false) {
         <a href="${p}/calc/browser-scraping-cost" class="nav-btn">Scraping API</a>
         <a href="${p}/calc/postgres-db-cost" class="nav-btn">Postgres DB</a>
         <a href="${p}/calc/media-gen-cost" class="nav-btn">Image/Video AI</a>
-        <a href="${p}/vs/deepseek-vs-openai" class="nav-btn">DeepSeek vs OpenAI →</a>
+        <a href="${p}/calc/email-api-cost" class="nav-btn">Email API</a>
+        <a href="${p}/vs" class="nav-btn">All 10 Comparisons →</a>
       </div>
     </div>`;
 }
@@ -741,8 +742,87 @@ const COMMERCIAL_VS_PAGES = [
     ],
     zhVerdict: "大批量 Flux 生图选 Runware 或 Fal.ai 成本最低；跑自定义 LoRA 选 Replicate；商业视频生成直接上 Runway Gen-4 或 Fal。",
     enVerdict: "Runware and Fal.ai minimize bulk Flux image costs; Replicate wins for custom LoRAs; Runway Gen-4 leads commercial video APIs."
+  },
+  {
+    slug: "resend-vs-postmark",
+    calcSlug: "email-api-cost",
+    zhTitle: "2026 Resend vs Postmark vs AWS SES 事务邮件 API 月费对比",
+    enTitle: "Resend vs Postmark vs AWS SES (2026 Transactional Email Pricing)",
+    zhDesc: "按每月发送邮件量（万封）对比 Resend、Postmark、SendGrid、Loops 与 AWS SES 的真实月度账单与送达率定位。",
+    enDesc: "Compare monthly transactional email API spend across AWS SES, Resend, Postmark, SendGrid, and Loops by monthly email volume.",
+    rows: [
+      ["AWS SES", "$0.10 / 1,000 emails", "Lowest raw cost · requires own DKIM/bounce setup", "aws"],
+      ["Resend Pro", "$20/mo (50k) · $90/mo (100k+)", "Best React Email DX + webhooks", "resend"],
+      ["Postmark", "$15/mo (10k) · $55/mo (50k)", "Industry-best transactional inbox deliverability", "postmark"],
+      ["SendGrid Essentials", "$19.95/mo (50k) · $89.95/mo (100k)", "Legacy enterprise scale + marketing campaigns", "sendgrid"],
+      ["Loops.so", "$49/mo+ (audience-based)", "Built for SaaS onboarding & product emails", "loops"]
+    ],
+    zhVerdict: "注重 React Email 开发体验选 Resend；关键验证码与高送达率选 Postmark；百万封以上大流量直接接 AWS SES 最省。",
+    enVerdict: "Resend wins on React Email DX; Postmark leads transactional deliverability; AWS SES cuts costs 90%+ above 500k emails/mo."
   }
 ];
+
+function renderVsHubSsrPage(isEn = false) {
+  const zhUrl = "https://autohorse.top/vs";
+  const enUrl = "https://autohorse.top/en/vs";
+  const canonical = isEn ? enUrl : zhUrl;
+  const title = isEn
+    ? "10 AI & Cloud Pricing Comparisons (2026 Side-by-Side Breakdowns) | AutoHorse"
+    : "10 组 2026 AI 与云服务商业选型横评对比 | AutoHorse";
+  const desc = isEn
+    ? "Side-by-side 2026 cost breakdowns for Cursor vs Windsurf, DeepSeek vs OpenAI, Cloudflare vs Vercel, Neon vs Supabase, Fal.ai vs Replicate, and more."
+    : "覆盖大模型 API、AI 编程席位、Serverless 托管、向量库、GPU 算力、语音与生图 API 的 10 组真实账单横评对比。";
+  const cards = COMMERCIAL_VS_PAGES.map((x, i) => {
+    const num = String(i + 1).padStart(2, "0");
+    const href = `${isEn ? "/en" : ""}/vs/${x.slug}`;
+    return `<a href="${href}" class="tool-card" style="text-decoration:none;color:inherit;"><div><div class="tool-top"><div><span class="tool-index">#${num}</span><span class="tool-name">${escapeXml(isEn ? x.enTitle : x.zhTitle)}</span></div><span class="tool-badge">2026 VS</span></div><p class="tool-desc">${escapeXml(isEn ? x.enDesc : x.zhDesc)}</p></div><div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">PRICING BENCHMARK</span><span class="tool-link">${isEn ? "Read Breakdown →" : "查看横评 →"}</span></div></a>`;
+  }).join("");
+  return `<!DOCTYPE html>
+<html lang="${isEn ? "en" : "zh-CN"}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeXml(title)}</title>
+  <meta name="description" content="${escapeXml(desc)}" />
+  <link rel="canonical" href="${canonical}" />
+  <link rel="alternate" hreflang="zh-CN" href="${zhUrl}" />
+  <link rel="alternate" hreflang="en" href="${enUrl}" />
+  <link rel="alternate" hreflang="x-default" href="${enUrl}" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <div class="brand-lockup">
+        <a href="${isEn ? "/en" : "/"}" class="brand-wordmark"><span class="brand-mark-dot"></span>AUTOHORSE.TOP</a>
+        <span class="issue-meta">COMMERCIAL COMPARISONS · 2026</span>
+      </div>
+      <div class="masthead-right">
+        <a href="${isEn ? zhUrl : enUrl}" class="nav-btn">${isEn ? "中文" : "EN"}</a>
+        <a href="${isEn ? "/en/calc" : "/calc"}" class="nav-btn">ALL 10 CALCS</a>
+        <a href="${isEn ? "/en/guides" : "/guides"}" class="nav-btn">UTILITIES</a>
+      </div>
+    </div>
+  </header>
+  <main class="container" style="padding-top:36px;padding-bottom:48px;">
+    <div style="margin-bottom:24px;">
+      <div style="font-family:var(--mono);font-size:0.75rem;color:#DF3B1A;font-weight:700;margin-bottom:6px;">[2026 COMMERCIAL COMPARISONS · SIDE-BY-SIDE]</div>
+      <h1 style="font-family:var(--serif);font-size:clamp(1.7rem,3vw,2.3rem);margin-bottom:10px;">${escapeXml(isEn ? "10 AI & Cloud Pricing Comparisons" : "10 组 AI 与云服务商业选型横评")}</h1>
+      <p style="font-size:0.98rem;color:#3A3834;max-width:760px;">${escapeXml(desc)}</p>
+    </div>
+    <div class="tools-grid">${cards}</div>
+  </main>
+  <footer class="container">
+    <div><strong>AUTOHORSE.TOP</strong> · MIT Open Source · Cloudflare Workers + D1 SQLite</div>
+    <div><a href="${isEn ? "/en/calc" : "/calc"}" style="text-decoration:underline;">Cost Calculators (10)</a> · <a href="/sitemap.xml" style="text-decoration:underline;">Sitemap</a></div>
+  </footer>
+  <script>
+    fetch("/api/pulse",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({path:location.pathname,ref:document.referrer||"direct"})}).catch(()=>{});
+  </script>
+</body>
+</html>`;
+}
 
 function renderCommercialVsPage(entry, isEn = false) {
   const zhUrl = `https://autohorse.top/vs/${entry.slug}`;
@@ -2421,7 +2501,11 @@ function getAllCanonicalUrls(recentRows = []) {
     "https://autohorse.top/calc/postgres-db-cost",
     "https://autohorse.top/en/calc/postgres-db-cost",
     "https://autohorse.top/calc/media-gen-cost",
-    "https://autohorse.top/en/calc/media-gen-cost"
+    "https://autohorse.top/en/calc/media-gen-cost",
+    "https://autohorse.top/calc/email-api-cost",
+    "https://autohorse.top/en/calc/email-api-cost",
+    "https://autohorse.top/vs",
+    "https://autohorse.top/en/vs"
   ];
   for (const g of GUIDE_PAGES) {
     urls.push(`https://autohorse.top/guides/${g.slug}`);
@@ -2505,7 +2589,11 @@ const AFFILIATE_TARGETS = {
   fal: "https://fal.ai/pricing",
   replicate: "https://replicate.com/pricing",
   runware: "https://runware.ai/pricing",
-  runway: "https://docs.dev.runwayml.com/guides/pricing/"
+  runway: "https://docs.dev.runwayml.com/guides/pricing/",
+  resend: "https://resend.com/pricing",
+  postmark: "https://postmarkapp.com/pricing",
+  sendgrid: "https://sendgrid.com/en-us/pricing",
+  loops: "https://loops.so/pricing"
 };
 
 function renderCalcPage(slug, isEn = false) {
@@ -2518,8 +2606,9 @@ function renderCalcPage(slug, isEn = false) {
   const isScrape = slug === "browser-scraping-cost";
   const isDb = slug === "postgres-db-cost";
   const isMedia = slug === "media-gen-cost";
-  const isHub = !isLlm && !isHost && !isCoding && !isRag && !isGpu && !isVoice && !isScrape && !isDb && !isMedia;
-  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : (isRag ? "/calc/rag-vector-cost" : (isGpu ? "/calc/gpu-cloud-cost" : (isVoice ? "/calc/voice-ai-cost" : (isScrape ? "/calc/browser-scraping-cost" : (isDb ? "/calc/postgres-db-cost" : (isMedia ? "/calc/media-gen-cost" : "/calc"))))))));
+  const isEmail = slug === "email-api-cost";
+  const isHub = !isLlm && !isHost && !isCoding && !isRag && !isGpu && !isVoice && !isScrape && !isDb && !isMedia && !isEmail;
+  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : (isRag ? "/calc/rag-vector-cost" : (isGpu ? "/calc/gpu-cloud-cost" : (isVoice ? "/calc/voice-ai-cost" : (isScrape ? "/calc/browser-scraping-cost" : (isDb ? "/calc/postgres-db-cost" : (isMedia ? "/calc/media-gen-cost" : (isEmail ? "/calc/email-api-cost" : "/calc")))))))));
   const zhUrl = `https://autohorse.top${pageSlug}`;
   const enUrl = `https://autohorse.top/en${pageSlug}`;
   const canonical = isEn ? enUrl : zhUrl;
@@ -2542,6 +2631,8 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "2026 Serverless Postgres & Edge DB Cost Calculator: Neon vs Supabase vs D1 vs Turso | AutoHorse" : "2026 Serverless 数据库月费计算器：Neon vs Supabase vs Cloudflare D1 vs Turso | AutoHorse")
     : isMedia
     ? (isEn ? "2026 AI Image & Video API Cost Calculator: Fal.ai vs Replicate vs Runware vs Runway | AutoHorse" : "2026 AI 生图与视频 API 月费计算器：Fal.ai vs Replicate vs Runware vs Runway | AutoHorse")
+    : isEmail
+    ? (isEn ? "2026 Transactional Email API Cost Calculator: Resend vs Postmark vs AWS SES | AutoHorse" : "2026 事务邮件 API 月费计算器：Resend vs Postmark vs AWS SES | AutoHorse")
     : (isEn ? "AI & Cloud Cost Calculators & Tool Alternatives | AutoHorse" : "AI 模型与云主机成本计算器 · 商业选型参考 | AutoHorse");
 
   const desc = isLlm
@@ -2562,7 +2653,9 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "Compare monthly serverless database bills across Cloudflare D1, Neon Postgres, Supabase Pro, Turso, and AWS RDS by storage GB, compute hours, and egress." : "按存储容量（GB）、活跃计算小时与出站流量，实时对比 Cloudflare D1、Neon、Supabase、Turso 与 AWS RDS 的月度账单。")
     : isMedia
     ? (isEn ? "Estimate monthly AI image & video generation API bills across Runware, Fal.ai, Replicate, OpenAI GPT-Image-1, and Runway Gen-4." : "按每月 AI 生图张数（千张）与视频生成秒数，实时对比 Runware、Fal.ai、Replicate、OpenAI 与 Runway 的月度账单。")
-    : (isEn ? "Interactive commercial cost calculators for LLM APIs, AI coding agents, voice AI, image/video AI, web scraping, serverless DBs, GPU clouds, and hosting." : "面向独立开发者与技术团队的 AI 模型 API、编程助手、语音 Agent、生图视频 API、网页抓取、数据库、GPU 算力与云托管账单计算器。");
+    : isEmail
+    ? (isEn ? "Estimate monthly transactional email API spend by monthly email volume across AWS SES, Resend, Postmark, SendGrid, and Loops." : "按每月发送邮件量（千封），实时对比 AWS SES、Resend、Postmark、SendGrid 与 Loops 的月度账单。")
+    : (isEn ? "10 interactive commercial cost calculators for LLM APIs, coding agents, voice AI, image/video AI, email APIs, scraping, DBs, GPUs, and cloud hosting." : "面向独立开发者与技术团队的 10 款 AI 模型 API、编程助手、语音/生图、邮件 API、抓取、数据库、GPU 与云托管账单计算器。");
 
   const leadBlock = `
     <section class="workbench" style="padding:24px;margin-top:24px;">
@@ -2667,6 +2760,13 @@ function renderCalcPage(slug, isEn = false) {
             <p class="tool-desc">${isEn ? "Compare monthly Flux image & video generation bills across Runware, Fal.ai, Replicate, OpenAI, and Runway." : "按月生图张数与视频秒数对比 Runware、Fal.ai、Replicate、OpenAI 与 Runway。"}</p>
           </div>
           <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">IMG / VIDEO</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
+        </a>
+        <a href="${isEn ? "/en/calc/email-api-cost" : "/calc/email-api-cost"}" class="tool-card" style="text-decoration:none;color:inherit;">
+          <div>
+            <div class="tool-top"><div><span class="tool-index">#10</span><span class="tool-name">${isEn ? "Transactional Email API Cost" : "事务邮件 API 月费计算器"}</span></div><span class="tool-badge">5 APIS</span></div>
+            <p class="tool-desc">${isEn ? "Compare monthly transactional email spend across AWS SES, Resend, Postmark, SendGrid, and Loops." : "按每月发送邮件量对比 AWS SES、Resend、Postmark、SendGrid 与 Loops。"}</p>
+          </div>
+          <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">EMAILS / MO</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
         </a>
       </div>
       <div style="margin-top:22px;padding:16px;background:#F5F2EB;border:1.5px solid #161614;">
@@ -3311,6 +3411,68 @@ function renderCalcPage(slug, isEn = false) {
       }).join('');
     };
     window._calcMedia();`;
+  } else if (isEmail) {
+    bodyHtml = `
+      <div style="margin-bottom:20px;">
+        <div style="font-family:var(--mono);font-size:0.75rem;color:#DF3B1A;font-weight:700;margin-bottom:6px;">[CALCULATOR 10 · TRANSACTIONAL EMAIL API BENCHMARK]</div>
+        <h1 style="font-family:var(--serif);font-size:clamp(1.7rem,3.2vw,2.4rem);margin-bottom:8px;">${isEn ? "Transactional Email API Cost Calculator" : "事务邮件 API 月度账单计算器"}</h1>
+        <p style="font-size:0.94rem;color:#3A3834;max-width:74ch;">${escapeXml(desc)}</p>
+      </div>
+      <section class="workbench" style="padding:22px;margin-bottom:20px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px;">
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "EMAILS SENT / MONTH (K)" : "每月发送邮件量（千封）"}</label>
+            <input id="e-k" type="number" min="1" step="10" value="100" class="text-input" style="width:100%;" oninput="window._calcEmail()" />
+          </div>
+        </div>
+        <div id="email-summary" style="padding:10px 12px;background:#F5F2EB;border:1px solid #161614;font-family:var(--mono);font-size:0.8rem;margin-bottom:14px;"></div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-family:var(--mono);font-size:0.8rem;">
+            <thead>
+              <tr style="border-bottom:2px solid #161614;text-align:left;">
+                <th style="padding:8px 6px;">EMAIL PROVIDER</th>
+                <th style="padding:8px 6px;">$/1K EMAILS</th>
+                <th style="padding:8px 6px;">EST. MONTHLY</th>
+                <th style="padding:8px 6px;">EST. ANNUAL</th>
+                <th style="padding:8px 6px;">OFFICIAL PRICING</th>
+              </tr>
+            </thead>
+            <tbody id="email-rows"></tbody>
+          </table>
+        </div>
+      </section>`;
+    scriptHtml = `
+    (function(){
+      var p = new URLSearchParams(location.search);
+      if (p.get('k')) document.getElementById('e-k').value = p.get('k');
+    })();
+    window._calcEmail = function() {
+      var k = Math.max(1, parseFloat(document.getElementById('e-k').value) || 50);
+      var rows = [
+        { name: "AWS SES", mo: k * 0.10, go: "aws" },
+        { name: "Resend Pro", mo: k <= 50 ? 20 : (k <= 100 ? 90 : 90 + (k - 100) * 0.90), go: "resend" },
+        { name: "SendGrid Essentials", mo: k <= 50 ? 19.95 : 89.95 + Math.max(0, k - 100) * 0.85, go: "sendgrid" },
+        { name: "Postmark", mo: k <= 10 ? 15 : (k <= 50 ? 55 : 115 + Math.max(0, k - 125) * 1.20), go: "postmark" },
+        { name: "Loops.so (SaaS Lifecycle)", mo: k <= 25 ? 49 : 99 + Math.max(0, k - 100) * 0.80, go: "loops" }
+      ].map(function(x) { return { name: x.name, per1k: x.mo / k, mo: x.mo, yr: x.mo * 12, go: x.go }; })
+       .sort(function(a, b) { return a.mo - b.mo; });
+      window._lastCalcHeaders = ['Email Provider', '$/1k emails', 'Est. Monthly', 'Est. Annual'];
+      window._lastCalcRows = rows.map(function(r) { return [r.name, '$' + r.per1k.toFixed(2), '$' + r.mo.toFixed(2) + '/mo', '$' + r.yr.toFixed(0) + '/yr']; });
+      history.replaceState(null, '', location.pathname + '?k=' + k);
+      document.getElementById('email-summary').innerHTML = ${JSON.stringify(isEn ? "LOWEST BILL: " : "最低月费：")} +
+        '<strong>' + rows[0].name + ' ($' + rows[0].mo.toFixed(2) + '/mo)</strong> · ' +
+        ${JSON.stringify(isEn ? "SAVES VS HIGHEST: " : "相比最高可省：")} + '<strong>$' + (rows[rows.length - 1].mo - rows[0].mo).toFixed(2) + '/mo</strong>';
+      document.getElementById('email-rows').innerHTML = rows.map(function(r) {
+        return '<tr style="border-bottom:1px solid #C8C1B4;">' +
+          '<td style="padding:8px 6px;font-weight:700;">' + r.name + '</td>' +
+          '<td style="padding:8px 6px;">$' + r.per1k.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;font-weight:800;">$' + r.mo.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;">$' + r.yr.toFixed(0) + '</td>' +
+          '<td style="padding:8px 6px;"><a href="/go/' + r.go + '" target="_blank" rel="noopener nofollow sponsored" class="nav-btn">Pricing ↗</a></td>' +
+        '</tr>';
+      }).join('');
+    };
+    window._calcEmail();`;
   } else {
     bodyHtml = `
       <div style="margin-bottom:20px;">
@@ -3750,6 +3912,8 @@ function renderLlmsTxt() {
 - [Web Scraping & Headless Browser API Cost Calculator](https://autohorse.top/en/calc/browser-scraping-cost): Monthly page-volume comparison for Cloudflare Browser Rendering, Firecrawl, Browserless, Apify, and Bright Data.
 - [Serverless Postgres & Edge DB Cost Calculator](https://autohorse.top/en/calc/postgres-db-cost): Storage, compute-hour, and egress comparison for Cloudflare D1, Neon, Supabase, Turso, and AWS RDS.
 - [AI Image & Video API Cost Calculator](https://autohorse.top/en/calc/media-gen-cost): Monthly Flux image and AI video generation comparison for Runware, Fal.ai, Replicate, OpenAI, and Runway.
+- [Transactional Email API Cost Calculator](https://autohorse.top/en/calc/email-api-cost): Monthly email-volume comparison for AWS SES, Resend, Postmark, SendGrid, and Loops.
+- [10 Commercial Pricing Comparisons](https://autohorse.top/en/vs): Side-by-side 2026 pricing breakdowns with FAQ structured data.
 - [Cursor vs Windsurf vs Copilot Pricing](https://autohorse.top/en/vs/cursor-vs-windsurf): Side-by-side 2026 coding agent team budget comparison.
 - [DeepSeek vs OpenAI API Cost](https://autohorse.top/en/vs/deepseek-vs-openai): Per-1M token & prompt cache savings breakdown.
 - [Cloudflare Workers vs Vercel Pro Cost](https://autohorse.top/en/vs/cloudflare-vs-vercel): Serverless egress & seat overage comparison.
@@ -4146,6 +4310,7 @@ export default {
           .replace('#07 网页抓取 API 成本 →', '#07 Scraping API Cost →')
           .replace('#08 Serverless DB 成本 →', '#08 Serverless DB Cost →')
           .replace('#09 生图/视频 AI 成本 →', '#09 Image/Video AI Cost →')
+          .replace('#10 邮件 API 成本 →', '#10 Email API Cost →')
           .replace('href="/calc"', 'href="/en/calc"')
           .replace('<h2>AI 与云托管真实账单计算器 (6) · Cost Benchmarks</h2>', '<h2>AI &amp; Cloud Cost Benchmarks (6)</h2>')
           .replace('<p>实时测算大模型 API、AI 编程团队席位、Serverless 出站流量、RAG 向量库、GPU 算力与语音 AI 月费，支持一键导出 Markdown 预算表。</p>', '<p>Calculate real monthly spend across LLM APIs, AI coding seats, serverless egress, vector DBs, GPU clouds, and Voice AI with 1-click Markdown export.</p>')
@@ -4721,6 +4886,12 @@ export default {
         ).bind(name, toolUrl, cat, desc, desc, new Date().toISOString()).run();
         console.log(JSON.stringify({ message: "tool_submitted", name, url: toolUrl }));
         return jsonResponse({ ok: true });
+      }
+
+      if (pathname === "/vs" || pathname === "/vs/" || pathname === "/en/vs" || pathname === "/en/vs/") {
+        return new Response(renderVsHubSsrPage(pathname.startsWith("/en/")), {
+          headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=600" }
+        });
       }
 
       if (pathname.startsWith("/vs/") || pathname.startsWith("/en/vs/")) {
