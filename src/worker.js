@@ -587,7 +587,8 @@ function renderCostCtaStrip(isEn = false) {
         <a href="${p}/calc/email-api-cost" class="nav-btn">Email API</a>
         <a href="${p}/calc/auth-billing-cost" class="nav-btn">Auth / MAU</a>
         <a href="${p}/calc/workflow-queue-cost" class="nav-btn">Workflows</a>
-        <a href="${p}/vs" class="nav-btn">All 13 Comparisons →</a>
+        <a href="${p}/calc/cicd-runner-cost" class="nav-btn">CI/CD Runners</a>
+        <a href="${p}/vs" class="nav-btn">All 14 Comparisons →</a>
       </div>
     </div>`;
 }
@@ -812,6 +813,23 @@ const COMMERCIAL_VS_PAGES = [
     ],
     zhVerdict: "纯边缘调度与轻量队列首选 Cloudflare Workflows（$5 起几乎无溢价）；需要完整 Node/Python 长时间运行 AI Agent 任务时 Trigger.dev 与 Inngest 最省运维。",
     enVerdict: "Cloudflare Workflows + Queues wins on raw cost ($5/mo base); Trigger.dev and Inngest lead when running long Node/Python AI agent tasks without managing workers."
+  },
+  {
+    slug: "github-actions-vs-depot",
+    calcSlug: "cicd-runner-cost",
+    zhTitle: "2026 GitHub Actions vs Depot vs Blacksmith CI/CD 构建分钟成本对比",
+    enTitle: "GitHub Actions vs Depot vs Blacksmith (2026 CI/CD Runner Pricing)",
+    zhDesc: "按每月 CI 构建分钟数与 vCPU 规格（4/8/16 核），对比 GitHub Actions、GitLab SaaS、Depot、Blacksmith 与 BuildJet 的真实月账单。",
+    enDesc: "Compare monthly CI/CD runner bills by build minutes and vCPU tier across GitHub Actions, GitLab SaaS, Depot, Blacksmith, and BuildJet.",
+    rows: [
+      ["BuildJet (4/8 vCPU)", "$0.004 – $0.008 / min", "50% cheaper than GitHub Larger Runners · NVMe cache", "buildjet"],
+      ["Blacksmith (Gaming-grade CPU)", "$0.004 / min (2 vCPU) · $0.008 (4 vCPU)", "Up to 2x faster Docker & Jest builds · 3k free min", "blacksmith"],
+      ["Depot Managed Runners", "$0.004 / min (2 vCPU) + Remote Docker", "Ultra-fast Docker layer cache · $20/mo starter", "depot"],
+      ["GitHub Actions Larger Runners", "$0.008 (2-core) → $0.032 (8-core) / min", "Native default · 2,000 free min/mo (2-core only)", "githubactions"],
+      ["GitLab SaaS Runners", "$10 per 1,000 compute mins (Premium)", "Integrated GitLab CI · $29/seat/mo base", "gitlab"]
+    ],
+    zhVerdict: "中小团队用 GitHub Actions 免费额度够用；一旦 Docker 镜像或测试超时突破 10,000 分钟/月，切到 Depot、Blacksmith 或 BuildJet 可省 50% 费用并提速 2 倍。",
+    enVerdict: "GitHub Actions free tier works early on; past 10k build mins/mo, Depot, Blacksmith, or BuildJet cut CI bills by ~50% while running ~2x faster."
   }
 ];
 
@@ -978,8 +996,26 @@ function renderCommercialVsPage(entry, isEn = false) {
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;">
         <a href="${calcHref}" class="primary-btn">${isEn ? "Run Interactive Cost Calculator →" : "打开交互式月费计算器 →"}</a>
-        <a href="${isEn ? "/en/calc" : "/calc"}" class="sec-btn">${isEn ? "Sponsor / Request Cost Audit" : "工具赞助 / 定制成本审计"}</a>
       </div>
+      <section style="padding:18px;background:#F5F2EB;border:1.5px solid #161614;margin-bottom:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;font-family:var(--mono);font-size:0.75rem;">
+          <strong>${isEn ? "SPONSOR SLOT & CUSTOM COST AUDIT" : "工具推荐位赞助 / 定制成本审计"}</strong>
+          <span style="color:#DF3B1A;font-weight:700;">$49/MO OR CUSTOM</span>
+        </div>
+        <p style="font-size:0.88rem;color:#3A3834;margin-bottom:10px;">${isEn
+          ? "Feature your developer tool on AutoHorse or request a custom cloud/LLM cost audit:"
+          : "希望在 AutoHorse 投放工具推荐位或预约云原生/AI 降本审计？留下工作邮箱与网址："}</p>
+        <form onsubmit="return window._submitVsLead(event, this)" style="display:flex;gap:8px;flex-wrap:wrap;">
+          <select name="lead_type" class="text-input" style="max-width:170px;">
+            <option value="sponsor">${isEn ? "Sponsor Slot ($49/mo)" : "工具推荐位赞助"}</option>
+            <option value="audit">${isEn ? "Custom Cost Audit" : "定制成本审计"}</option>
+          </select>
+          <input name="email" type="email" required placeholder="founder@company.com" class="text-input" style="flex:1;min-width:170px;" />
+          <input name="url" type="url" placeholder="https://yourtool.dev" class="text-input" style="flex:1;min-width:170px;" />
+          <button type="submit" class="primary-btn">${isEn ? "Send →" : "提交 →"}</button>
+        </form>
+        <div id="vs-lead-status" style="margin-top:8px;font-family:var(--mono);font-size:0.75rem;color:#3A3834;"></div>
+      </section>
       <div style="padding-top:14px;border-top:1px dashed #C8C1B4;display:flex;gap:8px;flex-wrap:wrap;font-family:var(--mono);font-size:0.74rem;">
         ${otherLinks}
       </div>
@@ -990,6 +1026,20 @@ function renderCommercialVsPage(entry, isEn = false) {
     <div><a href="${isEn ? "/en/calc" : "/calc"}" style="text-decoration:underline;">Cost Calculators</a> · <a href="/sitemap.xml" style="text-decoration:underline;">Sitemap</a></div>
   </footer>
   <script>
+    window._submitVsLead = function(e, form) {
+      e.preventDefault();
+      var st = document.getElementById('vs-lead-status');
+      st.textContent = 'Submitting...';
+      fetch('/api/lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ lead_type: form.elements.lead_type.value, email: form.elements.email.value, url: form.elements.url.value })
+      }).then(function(r){ return r.json(); }).then(function(d){
+        st.textContent = d.ok ? ${JSON.stringify(isEn ? "Received ✓ We will follow up via email." : "已收到 ✓ 我们会尽快通过邮件联系你。")} : ('Error: ' + (d.error || 'failed'));
+        if (d.ok) form.reset();
+      }).catch(function(){ st.textContent = 'Network error'; });
+      return false;
+    };
     fetch("/api/pulse",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({path:location.pathname,ref:document.referrer||"direct"})}).catch(()=>{});
   </script>
 </body>
@@ -2148,7 +2198,7 @@ function renderArsenalSsrCards(isEn = false) {
   }).join("");
 }
 
-function renderToolsHubSsrPage(isEn = false) {
+function renderToolsHubSsrPage(isEn = false, approvedTools = []) {
   const zhUrl = "https://autohorse.top/tools";
   const enUrl = "https://autohorse.top/en/tools";
   const canonical = isEn ? enUrl : zhUrl;
@@ -2213,6 +2263,18 @@ function renderToolsHubSsrPage(isEn = false) {
       <p style="font-size:0.98rem;color:#3A3834;max-width:760px;">${escapeXml(desc)}</p>
     </div>
     <div class="tools-grid">${renderArsenalSsrCards(isEn)}</div>
+    ${approvedTools.length > 0 ? `<section style="margin-top:26px;">
+      <div style="font-family:var(--mono);font-size:0.76rem;color:#DF3B1A;font-weight:700;margin-bottom:10px;">[COMMUNITY SUBMISSIONS · VERIFIED &amp; APPROVED (${approvedTools.length})]</div>
+      <div class="tools-grid">
+        ${approvedTools.map((t, i) => `<a href="${escapeXml(t.url)}" target="_blank" rel="noopener" class="tool-card" style="text-decoration:none;color:inherit;">
+          <div>
+            <div class="tool-top"><div><span class="tool-index">+${String(i + 1).padStart(2, "0")}</span><span class="tool-name">${escapeXml(t.name)}</span></div><span class="tool-badge">${escapeXml((t.category || "community").toUpperCase())}</span></div>
+            <p class="tool-desc">${escapeXml(isEn ? (t.desc_en || t.desc_zh || "") : (t.desc_zh || t.desc_en || ""))}</p>
+          </div>
+          <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">COMMUNITY PICK</span><span class="tool-link">${isEn ? "Visit Tool ↗" : "访问官网 ↗"}</span></div>
+        </a>`).join("")}
+      </div>
+    </section>` : ""}
     ${renderCostCtaStrip(isEn)}
   </main>
   <footer class="container">
@@ -2564,6 +2626,8 @@ function getAllCanonicalUrls(recentRows = []) {
     "https://autohorse.top/en/calc/auth-billing-cost",
     "https://autohorse.top/calc/workflow-queue-cost",
     "https://autohorse.top/en/calc/workflow-queue-cost",
+    "https://autohorse.top/calc/cicd-runner-cost",
+    "https://autohorse.top/en/calc/cicd-runner-cost",
     "https://autohorse.top/vs",
     "https://autohorse.top/en/vs"
   ];
@@ -2666,7 +2730,12 @@ const AFFILIATE_TARGETS = {
   inngest: "https://www.inngest.com/pricing",
   triggerdev: "https://trigger.dev/pricing",
   qstash: "https://upstash.com/pricing/qstash",
-  temporal: "https://temporal.io/pricing"
+  temporal: "https://temporal.io/pricing",
+  githubactions: "https://docs.github.com/en/billing/managing-billing-for-products/managing-billing-for-github-actions/about-billing-for-github-actions",
+  depot: "https://depot.dev/pricing",
+  blacksmith: "https://www.blacksmith.sh/pricing",
+  buildjet: "https://buildjet.com/for-github-actions/pricing",
+  gitlab: "https://about.gitlab.com/pricing/"
 };
 
 function renderCalcPage(slug, isEn = false) {
@@ -2683,8 +2752,9 @@ function renderCalcPage(slug, isEn = false) {
   const isObs = slug === "llm-observability-cost";
   const isAuth = slug === "auth-billing-cost";
   const isWorkflow = slug === "workflow-queue-cost";
-  const isHub = !isLlm && !isHost && !isCoding && !isRag && !isGpu && !isVoice && !isScrape && !isDb && !isMedia && !isEmail && !isObs && !isAuth && !isWorkflow;
-  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : (isRag ? "/calc/rag-vector-cost" : (isGpu ? "/calc/gpu-cloud-cost" : (isVoice ? "/calc/voice-ai-cost" : (isScrape ? "/calc/browser-scraping-cost" : (isDb ? "/calc/postgres-db-cost" : (isMedia ? "/calc/media-gen-cost" : (isEmail ? "/calc/email-api-cost" : (isObs ? "/calc/llm-observability-cost" : (isAuth ? "/calc/auth-billing-cost" : (isWorkflow ? "/calc/workflow-queue-cost" : "/calc"))))))))))));
+  const isCicd = slug === "cicd-runner-cost";
+  const isHub = !isLlm && !isHost && !isCoding && !isRag && !isGpu && !isVoice && !isScrape && !isDb && !isMedia && !isEmail && !isObs && !isAuth && !isWorkflow && !isCicd;
+  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : (isRag ? "/calc/rag-vector-cost" : (isGpu ? "/calc/gpu-cloud-cost" : (isVoice ? "/calc/voice-ai-cost" : (isScrape ? "/calc/browser-scraping-cost" : (isDb ? "/calc/postgres-db-cost" : (isMedia ? "/calc/media-gen-cost" : (isEmail ? "/calc/email-api-cost" : (isObs ? "/calc/llm-observability-cost" : (isAuth ? "/calc/auth-billing-cost" : (isWorkflow ? "/calc/workflow-queue-cost" : (isCicd ? "/calc/cicd-runner-cost" : "/calc")))))))))))));
   const zhUrl = `https://autohorse.top${pageSlug}`;
   const enUrl = `https://autohorse.top/en${pageSlug}`;
   const canonical = isEn ? enUrl : zhUrl;
@@ -2715,6 +2785,8 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "2026 SaaS Auth & MAU Cost Calculator: Clerk vs Better Auth vs WorkOS vs Auth0 | AutoHorse" : "2026 SaaS 认证与 MAU 月费计算器：Clerk vs Better Auth vs WorkOS vs Auth0 | AutoHorse")
     : isWorkflow
     ? (isEn ? "2026 AI Agent Workflow & Queue Cost Calculator: Inngest vs Trigger.dev vs Cloudflare | AutoHorse" : "2026 AI Agent 工作流与队列月费计算器：Inngest vs Trigger.dev vs Cloudflare | AutoHorse")
+    : isCicd
+    ? (isEn ? "2026 CI/CD Runner Cost Calculator: GitHub Actions vs Depot vs Blacksmith vs BuildJet | AutoHorse" : "2026 CI/CD 构建分钟月费计算器：GitHub Actions vs Depot vs Blacksmith | AutoHorse")
     : (isEn ? "AI & Cloud Cost Calculators & Tool Alternatives | AutoHorse" : "AI 模型与云主机成本计算器 · 商业选型参考 | AutoHorse");
 
   const desc = isLlm
@@ -2743,7 +2815,9 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "Compare monthly SaaS authentication bills by MAUs and Enterprise SSO connections across Better Auth, Supabase Auth, WorkOS, Clerk, and Auth0." : "按月活用户数（MAU）与企业 SSO 连接数，实时对比 Better Auth、Supabase Auth、WorkOS、Clerk 与 Auth0 的月账单。")
     : isWorkflow
     ? (isEn ? "Estimate monthly durable workflow and queue spend across Cloudflare Workflows, Upstash QStash, Trigger.dev, Inngest, and Temporal Cloud." : "按每月工作流运行次数（百万次）与平均执行时长，实时对比 Cloudflare Workflows、Upstash QStash、Trigger.dev、Inngest 与 Temporal Cloud 月费。")
-    : (isEn ? "13 interactive commercial cost calculators for LLM APIs, workflows, auth, observability, coding agents, voice, media, email, scraping, DBs, GPUs, and hosting." : "面向独立开发者与技术团队的 13 款 AI 模型 API、工作流队列、Auth 认证、可观测性、编程助手、语音/生图、邮件、抓取、数据库、GPU 与云托管账单计算器。");
+    : isCicd
+    ? (isEn ? "Estimate monthly CI/CD build runner spend across GitHub Actions, GitLab SaaS, Depot, Blacksmith, and BuildJet by build minutes and vCPU tier." : "按每月 CI 构建分钟数与 vCPU 核数，实时对比 GitHub Actions、GitLab SaaS、Depot、Blacksmith 与 BuildJet 的真实月账单。")
+    : (isEn ? "14 interactive commercial cost calculators for LLM APIs, CI/CD, workflows, auth, observability, coding agents, voice, media, email, scraping, DBs, GPUs, and hosting." : "面向独立开发者与技术团队的 14 款 AI 模型 API、CI/CD 构建、工作流队列、Auth 认证、可观测性、编程助手、语音/生图、邮件、抓取、数据库、GPU 与云托管账单计算器。");
 
   const leadBlock = `
     <section class="workbench" style="padding:24px;margin-top:24px;">
@@ -2876,6 +2950,13 @@ function renderCalcPage(slug, isEn = false) {
             <p class="tool-desc">${isEn ? "Compare durable workflow & queue bills across Cloudflare Workflows, QStash, Trigger.dev, Inngest, and Temporal." : "按月运行次数与任务时长对比 Cloudflare Workflows、QStash、Trigger.dev、Inngest 与 Temporal。"}</p>
           </div>
           <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">RUNS / MO</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
+        </a>
+        <a href="${isEn ? "/en/calc/cicd-runner-cost" : "/calc/cicd-runner-cost"}" class="tool-card" style="text-decoration:none;color:inherit;">
+          <div>
+            <div class="tool-top"><div><span class="tool-index">#14</span><span class="tool-name">${isEn ? "CI/CD Build Runner Cost Calculator" : "CI/CD 构建分钟月费计算器"}</span></div><span class="tool-badge">5 RUNNERS</span></div>
+            <p class="tool-desc">${isEn ? "Compare monthly CI build bills across GitHub Actions, GitLab SaaS, Depot, Blacksmith, and BuildJet." : "按月构建分钟与 vCPU 对比 GitHub Actions、GitLab、Depot、Blacksmith 与 BuildJet。"}</p>
+          </div>
+          <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">BUILD MINS</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
         </a>
       </div>
       <div style="margin-top:22px;padding:16px;background:#F5F2EB;border:1.5px solid #161614;">
@@ -3786,6 +3867,79 @@ function renderCalcPage(slug, isEn = false) {
       }).join('');
     };
     window._calcWf();`;
+  } else if (isCicd) {
+    bodyHtml = `
+      <div style="margin-bottom:20px;">
+        <div style="font-family:var(--mono);font-size:0.75rem;color:#DF3B1A;font-weight:700;margin-bottom:6px;">[CALCULATOR 14 · CI/CD CLOUD RUNNERS &amp; BUILD MINUTES]</div>
+        <h1 style="font-family:var(--serif);font-size:clamp(1.7rem,3.2vw,2.4rem);margin-bottom:8px;">${isEn ? "CI/CD Runner Cost Calculator" : "CI/CD 构建分钟月费计算器"}</h1>
+        <p style="font-size:0.94rem;color:#3A3834;max-width:74ch;">${escapeXml(desc)}</p>
+      </div>
+      <section class="workbench" style="padding:22px;margin-bottom:20px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px;">
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "BUILD MINUTES / MONTH (K)" : "每月 CI 构建分钟（千分钟）"}</label>
+            <input id="c-mins" type="number" min="1" step="5" value="25" class="text-input" style="width:100%;" oninput="window._calcCicd()" />
+          </div>
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "RUNNER VCPU TIER" : "Runner vCPU 规格"}</label>
+            <select id="c-cpu" class="text-input" style="width:100%;" onchange="window._calcCicd()">
+              <option value="4" selected>4 vCPU (Standard SaaS)</option>
+              <option value="8">8 vCPU (Docker / Monorepo)</option>
+              <option value="16">16 vCPU (Heavy Rust / C++)</option>
+            </select>
+          </div>
+        </div>
+        <div id="cicd-summary" style="padding:10px 12px;background:#F5F2EB;border:1px solid #161614;font-family:var(--mono);font-size:0.8rem;margin-bottom:14px;"></div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-family:var(--mono);font-size:0.8rem;">
+            <thead>
+              <tr style="border-bottom:2px solid #161614;text-align:left;">
+                <th style="padding:8px 6px;">CI RUNNER</th>
+                <th style="padding:8px 6px;">BASE PLAN</th>
+                <th style="padding:8px 6px;">BUILD MINUTES</th>
+                <th style="padding:8px 6px;">EST. MONTHLY</th>
+                <th style="padding:8px 6px;">OFFICIAL PRICING</th>
+              </tr>
+            </thead>
+            <tbody id="cicd-rows"></tbody>
+          </table>
+        </div>
+      </section>`;
+    scriptHtml = `
+    (function(){
+      var p = new URLSearchParams(location.search);
+      if (p.get('mins')) document.getElementById('c-mins').value = p.get('mins');
+      if (p.get('cpu')) document.getElementById('c-cpu').value = p.get('cpu');
+    })();
+    window._calcCicd = function() {
+      var minsK = Math.max(1, parseFloat(document.getElementById('c-mins').value) || 10);
+      var cpu = parseInt(document.getElementById('c-cpu').value, 10) || 4;
+      var mult = cpu === 16 ? 4 : (cpu === 8 ? 2 : 1);
+      var rows = [
+        { name: "BuildJet (" + cpu + " vCPU)", base: 0, over: minsK * 1000 * 0.008 * mult, go: "buildjet" },
+        { name: "Blacksmith (" + cpu + " vCPU)", base: 0, over: Math.max(0, minsK - 3) * 1000 * 0.008 * mult, go: "blacksmith" },
+        { name: "Depot Runners (" + cpu + " vCPU)", base: 20, over: minsK * 1000 * 0.008 * mult, go: "depot" },
+        { name: "GitHub Actions (" + cpu + "-core)", base: 0, over: minsK * 1000 * 0.016 * mult, go: "githubactions" },
+        { name: "GitLab SaaS Runners", base: 29, over: minsK * 10 * mult, go: "gitlab" }
+      ].map(function(x) { return { name: x.name, base: x.base, over: x.over, mo: x.base + x.over, go: x.go }; })
+       .sort(function(a, b) { return a.mo - b.mo; });
+      window._lastCalcHeaders = ['CI Runner', 'Base Plan', 'Build Minutes', 'Est. Monthly'];
+      window._lastCalcRows = rows.map(function(r) { return [r.name, '$' + r.base.toFixed(2), '$' + r.over.toFixed(2), '$' + r.mo.toFixed(2) + '/mo']; });
+      history.replaceState(null, '', location.pathname + '?mins=' + minsK + '&cpu=' + cpu);
+      document.getElementById('cicd-summary').innerHTML = ${JSON.stringify(isEn ? "LOWEST BILL: " : "最低月费：")} +
+        '<strong>' + rows[0].name + ' ($' + rows[0].mo.toFixed(2) + '/mo)</strong> · ' +
+        ${JSON.stringify(isEn ? "SAVES VS HIGHEST: " : "相比最高可省：")} + '<strong>$' + (rows[rows.length - 1].mo - rows[0].mo).toFixed(2) + '/mo</strong>';
+      document.getElementById('cicd-rows').innerHTML = rows.map(function(r) {
+        return '<tr style="border-bottom:1px solid #C8C1B4;">' +
+          '<td style="padding:8px 6px;font-weight:700;">' + r.name + '</td>' +
+          '<td style="padding:8px 6px;">$' + r.base.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;">$' + r.over.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;font-weight:800;">$' + r.mo.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;"><a href="/go/' + r.go + '" target="_blank" rel="noopener nofollow sponsored" class="nav-btn">Pricing ↗</a></td>' +
+        '</tr>';
+      }).join('');
+    };
+    window._calcCicd();`;
   } else {
     bodyHtml = `
       <div style="margin-bottom:20px;">
@@ -4229,7 +4383,8 @@ function renderLlmsTxt() {
 - [LLM Observability & Tracing Cost Calculator](https://autohorse.top/en/calc/llm-observability-cost): Monthly trace-volume and seat comparison for Helicone, Langfuse, LangSmith, Braintrust, and Datadog.
 - [SaaS Auth & MAU Cost Calculator](https://autohorse.top/en/calc/auth-billing-cost): Monthly MAU and Enterprise SSO comparison for Better Auth, Supabase Auth, WorkOS, Clerk, and Auth0.
 - [AI Workflow & Queue Cost Calculator](https://autohorse.top/en/calc/workflow-queue-cost): Monthly step-volume and compute comparison for Cloudflare Workflows, Upstash QStash, Inngest, Trigger.dev, and Temporal Cloud.
-- [13 Commercial Pricing Comparisons](https://autohorse.top/en/vs): Side-by-side 2026 pricing breakdowns with FAQ structured data.
+- [CI/CD Runner Cost Calculator](https://autohorse.top/en/calc/cicd-runner-cost): Monthly build-minute and vCPU comparison for GitHub Actions, GitLab SaaS, Depot, Blacksmith, and BuildJet.
+- [14 Commercial Pricing Comparisons](https://autohorse.top/en/vs): Side-by-side 2026 pricing breakdowns with FAQ structured data.
 - [Cursor vs Windsurf vs Copilot Pricing](https://autohorse.top/en/vs/cursor-vs-windsurf): Side-by-side 2026 coding agent team budget comparison.
 - [DeepSeek vs OpenAI API Cost](https://autohorse.top/en/vs/deepseek-vs-openai): Per-1M token & prompt cache savings breakdown.
 - [Cloudflare Workers vs Vercel Pro Cost](https://autohorse.top/en/vs/cloudflare-vs-vercel): Serverless egress & seat overage comparison.
@@ -4635,7 +4790,8 @@ export default {
           .replace('#11 LLM 可观测性成本 →', '#11 LLM Tracing Cost →')
           .replace('#12 Auth/MAU 成本 →', '#12 Auth/MAU Cost →')
           .replace('#13 Workflow/Queue 成本 →', '#13 Workflow/Queue Cost →')
-          .replace('VS (13)', 'VS (13)')
+          .replace('#14 CI/CD Runner 成本 →', '#14 CI/CD Runner Cost →')
+          .replace('VS (14)', 'VS (14)')
           .replace('href="/vs"', 'href="/en/vs"')
           .replace('href="/calc"', 'href="/en/calc"')
           .replace('<h2>AI 与云托管真实账单计算器 (6) · Cost Benchmarks</h2>', '<h2>AI &amp; Cloud Cost Benchmarks (6)</h2>')
@@ -4672,8 +4828,11 @@ export default {
 
       if (pathname === "/tools" || pathname === "/tools/" || pathname === "/en/tools" || pathname === "/en/tools/") {
         const isEn = pathname.startsWith("/en/");
-        return new Response(renderToolsHubSsrPage(isEn), {
-          headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=600" }
+        const sub = await env.DB.prepare("SELECT id, name, url, category, desc_en, desc_zh FROM tool_submissions WHERE status='approved' ORDER BY id DESC LIMIT 20")
+          .all()
+          .catch(() => ({ results: [] }));
+        return new Response(renderToolsHubSsrPage(isEn, sub.results || []), {
+          headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" }
         });
       }
 
