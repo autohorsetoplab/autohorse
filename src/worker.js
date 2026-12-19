@@ -586,7 +586,8 @@ function renderCostCtaStrip(isEn = false) {
         <a href="${p}/calc/media-gen-cost" class="nav-btn">Image/Video AI</a>
         <a href="${p}/calc/email-api-cost" class="nav-btn">Email API</a>
         <a href="${p}/calc/auth-billing-cost" class="nav-btn">Auth / MAU</a>
-        <a href="${p}/vs" class="nav-btn">All 12 Comparisons →</a>
+        <a href="${p}/calc/workflow-queue-cost" class="nav-btn">Workflows</a>
+        <a href="${p}/vs" class="nav-btn">All 13 Comparisons →</a>
       </div>
     </div>`;
 }
@@ -794,6 +795,23 @@ const COMMERCIAL_VS_PAGES = [
     ],
     zhVerdict: "1 万 MAU 内 Clerk 上手最快；突破 5 万-10 万 MAU 后，Better Auth 或 WorkOS（1M 免费 MAU）每年可省下 $10,000+ 认证税。",
     enVerdict: "Clerk ships fastest under 10k MAUs; above 50k MAUs, Better Auth or WorkOS (1M free MAUs) saves $10,000+/yr in per-user tax."
+  },
+  {
+    slug: "inngest-vs-trigger-dev",
+    calcSlug: "workflow-queue-cost",
+    zhTitle: "2026 Inngest vs Trigger.dev vs Cloudflare Workflows 后台任务月费对比",
+    enTitle: "Inngest vs Trigger.dev vs Cloudflare Workflows (2026 Pricing Breakdown)",
+    zhDesc: "按每月 Agent 工作流运行次数（百万次）与平均执行时长，对比 Cloudflare Workflows/Queues、Upstash QStash、Inngest、Trigger.dev 与 Temporal Cloud 的月度成本。",
+    enDesc: "Compare monthly durable workflow and background queue bills across Cloudflare Workflows, Upstash QStash, Inngest, Trigger.dev, and Temporal Cloud.",
+    rows: [
+      ["Cloudflare Workflows + Queues", "$5 / mo Paid base", "$0.30/M queue ops + $0.02/M CPU ms · Zero egress", "cloudflare"],
+      ["Upstash QStash", "$0 (1k/day) → $1 / 100k msgs", "HTTP push queue · $180/mo fixed Pro option", "qstash"],
+      ["Inngest Pro", "$75 / mo (5M steps incl.)", "$5 / M additional steps · 100 concurrent steps", "inngest"],
+      ["Trigger.dev Pro", "$50 / mo ($50 compute credit)", "Long-running Node/AI jobs · billed per compute-sec", "triggerdev"],
+      ["Temporal Cloud", "$100 / mo min", "$25 / M actions + active storage · Enterprise SLA", "temporal"]
+    ],
+    zhVerdict: "纯边缘调度与轻量队列首选 Cloudflare Workflows（$5 起几乎无溢价）；需要完整 Node/Python 长时间运行 AI Agent 任务时 Trigger.dev 与 Inngest 最省运维。",
+    enVerdict: "Cloudflare Workflows + Queues wins on raw cost ($5/mo base); Trigger.dev and Inngest lead when running long Node/Python AI agent tasks without managing workers."
   }
 ];
 
@@ -2473,6 +2491,7 @@ function renderWrappedSsrPage(gh, audit, isEn = false) {
           ${sampleLinks}
           <a href="/u/${encodeURIComponent(login)}" class="nav-btn">${isEn ? "Standard 495×195 Card →" : "标准 495×195 主页卡 →"}</a>
         </div>
+        ${renderCostCtaStrip(isEn)}
       </article>
     </div>
   </main>
@@ -2543,6 +2562,8 @@ function getAllCanonicalUrls(recentRows = []) {
     "https://autohorse.top/en/calc/llm-observability-cost",
     "https://autohorse.top/calc/auth-billing-cost",
     "https://autohorse.top/en/calc/auth-billing-cost",
+    "https://autohorse.top/calc/workflow-queue-cost",
+    "https://autohorse.top/en/calc/workflow-queue-cost",
     "https://autohorse.top/vs",
     "https://autohorse.top/en/vs"
   ];
@@ -2641,7 +2662,11 @@ const AFFILIATE_TARGETS = {
   clerk: "https://clerk.com/pricing",
   auth0: "https://auth0.com/pricing",
   workos: "https://workos.com/pricing",
-  betterauth: "https://www.better-auth.com/"
+  betterauth: "https://www.better-auth.com/",
+  inngest: "https://www.inngest.com/pricing",
+  triggerdev: "https://trigger.dev/pricing",
+  qstash: "https://upstash.com/pricing/qstash",
+  temporal: "https://temporal.io/pricing"
 };
 
 function renderCalcPage(slug, isEn = false) {
@@ -2657,8 +2682,9 @@ function renderCalcPage(slug, isEn = false) {
   const isEmail = slug === "email-api-cost";
   const isObs = slug === "llm-observability-cost";
   const isAuth = slug === "auth-billing-cost";
-  const isHub = !isLlm && !isHost && !isCoding && !isRag && !isGpu && !isVoice && !isScrape && !isDb && !isMedia && !isEmail && !isObs && !isAuth;
-  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : (isRag ? "/calc/rag-vector-cost" : (isGpu ? "/calc/gpu-cloud-cost" : (isVoice ? "/calc/voice-ai-cost" : (isScrape ? "/calc/browser-scraping-cost" : (isDb ? "/calc/postgres-db-cost" : (isMedia ? "/calc/media-gen-cost" : (isEmail ? "/calc/email-api-cost" : (isObs ? "/calc/llm-observability-cost" : (isAuth ? "/calc/auth-billing-cost" : "/calc")))))))))));
+  const isWorkflow = slug === "workflow-queue-cost";
+  const isHub = !isLlm && !isHost && !isCoding && !isRag && !isGpu && !isVoice && !isScrape && !isDb && !isMedia && !isEmail && !isObs && !isAuth && !isWorkflow;
+  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : (isRag ? "/calc/rag-vector-cost" : (isGpu ? "/calc/gpu-cloud-cost" : (isVoice ? "/calc/voice-ai-cost" : (isScrape ? "/calc/browser-scraping-cost" : (isDb ? "/calc/postgres-db-cost" : (isMedia ? "/calc/media-gen-cost" : (isEmail ? "/calc/email-api-cost" : (isObs ? "/calc/llm-observability-cost" : (isAuth ? "/calc/auth-billing-cost" : (isWorkflow ? "/calc/workflow-queue-cost" : "/calc"))))))))))));
   const zhUrl = `https://autohorse.top${pageSlug}`;
   const enUrl = `https://autohorse.top/en${pageSlug}`;
   const canonical = isEn ? enUrl : zhUrl;
@@ -2687,6 +2713,8 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "2026 LLM Observability & Tracing Cost Calculator: Langfuse vs LangSmith vs Helicone | AutoHorse" : "2026 LLM 可观测性与 Tracing 月费计算器：Langfuse vs LangSmith vs Helicone | AutoHorse")
     : isAuth
     ? (isEn ? "2026 SaaS Auth & MAU Cost Calculator: Clerk vs Better Auth vs WorkOS vs Auth0 | AutoHorse" : "2026 SaaS 认证与 MAU 月费计算器：Clerk vs Better Auth vs WorkOS vs Auth0 | AutoHorse")
+    : isWorkflow
+    ? (isEn ? "2026 AI Agent Workflow & Queue Cost Calculator: Inngest vs Trigger.dev vs Cloudflare | AutoHorse" : "2026 AI Agent 工作流与队列月费计算器：Inngest vs Trigger.dev vs Cloudflare | AutoHorse")
     : (isEn ? "AI & Cloud Cost Calculators & Tool Alternatives | AutoHorse" : "AI 模型与云主机成本计算器 · 商业选型参考 | AutoHorse");
 
   const desc = isLlm
@@ -2713,7 +2741,9 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "Estimate monthly LLM observability, tracing, and eval spend across Helicone, Langfuse, LangSmith, Braintrust, and Datadog by monthly trace volume." : "按每月 Trace 条数（千条）与团队席位数，实时对比 Helicone、Langfuse、LangSmith、Braintrust 与 Datadog 的月度账单。")
     : isAuth
     ? (isEn ? "Compare monthly SaaS authentication bills by MAUs and Enterprise SSO connections across Better Auth, Supabase Auth, WorkOS, Clerk, and Auth0." : "按月活用户数（MAU）与企业 SSO 连接数，实时对比 Better Auth、Supabase Auth、WorkOS、Clerk 与 Auth0 的月账单。")
-    : (isEn ? "12 interactive commercial cost calculators for LLM APIs, auth, observability, coding agents, voice, media, email, scraping, DBs, GPUs, and hosting." : "面向独立开发者与技术团队的 12 款 AI 模型 API、Auth 认证、可观测性、编程助手、语音/生图、邮件、抓取、数据库、GPU 与云托管账单计算器。");
+    : isWorkflow
+    ? (isEn ? "Estimate monthly durable workflow and queue spend across Cloudflare Workflows, Upstash QStash, Trigger.dev, Inngest, and Temporal Cloud." : "按每月工作流运行次数（百万次）与平均执行时长，实时对比 Cloudflare Workflows、Upstash QStash、Trigger.dev、Inngest 与 Temporal Cloud 月费。")
+    : (isEn ? "13 interactive commercial cost calculators for LLM APIs, workflows, auth, observability, coding agents, voice, media, email, scraping, DBs, GPUs, and hosting." : "面向独立开发者与技术团队的 13 款 AI 模型 API、工作流队列、Auth 认证、可观测性、编程助手、语音/生图、邮件、抓取、数据库、GPU 与云托管账单计算器。");
 
   const leadBlock = `
     <section class="workbench" style="padding:24px;margin-top:24px;">
@@ -2839,6 +2869,13 @@ function renderCalcPage(slug, isEn = false) {
             <p class="tool-desc">${isEn ? "Compare monthly auth bills from 10k to 250k MAUs across Better Auth, Supabase, WorkOS, Clerk, and Auth0." : "按月活用户数（MAU）与企业 SSO 对比 Better Auth、Supabase、WorkOS、Clerk 与 Auth0。"}</p>
           </div>
           <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">MAU SCALING</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
+        </a>
+        <a href="${isEn ? "/en/calc/workflow-queue-cost" : "/calc/workflow-queue-cost"}" class="tool-card" style="text-decoration:none;color:inherit;">
+          <div>
+            <div class="tool-top"><div><span class="tool-index">#13</span><span class="tool-name">${isEn ? "AI Workflow & Queue Cost Calculator" : "AI 工作流与队列月费计算器"}</span></div><span class="tool-badge">5 ENGINES</span></div>
+            <p class="tool-desc">${isEn ? "Compare durable workflow & queue bills across Cloudflare Workflows, QStash, Trigger.dev, Inngest, and Temporal." : "按月运行次数与任务时长对比 Cloudflare Workflows、QStash、Trigger.dev、Inngest 与 Temporal。"}</p>
+          </div>
+          <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">RUNS / MO</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
         </a>
       </div>
       <div style="margin-top:22px;padding:16px;background:#F5F2EB;border:1.5px solid #161614;">
@@ -3681,6 +3718,74 @@ function renderCalcPage(slug, isEn = false) {
       }).join('');
     };
     window._calcAuth();`;
+  } else if (isWorkflow) {
+    bodyHtml = `
+      <div style="margin-bottom:20px;">
+        <div style="font-family:var(--mono);font-size:0.75rem;color:#DF3B1A;font-weight:700;margin-bottom:6px;">[CALCULATOR 13 · DURABLE WORKFLOWS &amp; AI AGENT QUEUES]</div>
+        <h1 style="font-family:var(--serif);font-size:clamp(1.7rem,3.2vw,2.4rem);margin-bottom:8px;">${isEn ? "AI Workflow & Queue Cost Calculator" : "AI 工作流与队列月费计算器"}</h1>
+        <p style="font-size:0.94rem;color:#3A3834;max-width:74ch;">${escapeXml(desc)}</p>
+      </div>
+      <section class="workbench" style="padding:22px;margin-bottom:20px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px;">
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "WORKFLOW STEPS / MONTH (M)" : "每月工作流步骤数（百万次）"}</label>
+            <input id="w-runs" type="number" min="0.5" step="1" value="8" class="text-input" style="width:100%;" oninput="window._calcWf()" />
+          </div>
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "AVG COMPUTE SECONDS / RUN" : "单次平均计算秒数"}</label>
+            <input id="w-sec" type="number" min="1" step="5" value="25" class="text-input" style="width:100%;" oninput="window._calcWf()" />
+          </div>
+        </div>
+        <div id="wf-summary" style="padding:10px 12px;background:#F5F2EB;border:1px solid #161614;font-family:var(--mono);font-size:0.8rem;margin-bottom:14px;"></div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-family:var(--mono);font-size:0.8rem;">
+            <thead>
+              <tr style="border-bottom:2px solid #161614;text-align:left;">
+                <th style="padding:8px 6px;">WORKFLOW ENGINE</th>
+                <th style="padding:8px 6px;">BASE PLAN</th>
+                <th style="padding:8px 6px;">STEP / COMPUTE</th>
+                <th style="padding:8px 6px;">EST. MONTHLY</th>
+                <th style="padding:8px 6px;">OFFICIAL PRICING</th>
+              </tr>
+            </thead>
+            <tbody id="wf-rows"></tbody>
+          </table>
+        </div>
+      </section>`;
+    scriptHtml = `
+    (function(){
+      var p = new URLSearchParams(location.search);
+      if (p.get('runs')) document.getElementById('w-runs').value = p.get('runs');
+      if (p.get('sec')) document.getElementById('w-sec').value = p.get('sec');
+    })();
+    window._calcWf = function() {
+      var runsM = Math.max(0.5, parseFloat(document.getElementById('w-runs').value) || 1);
+      var sec = Math.max(1, parseFloat(document.getElementById('w-sec').value) || 5);
+      var rows = [
+        { name: "Cloudflare Workflows + Queues", base: 5, over: Math.max(0, runsM - 1) * 0.40, go: "cloudflare" },
+        { name: "Upstash QStash (Pay-as-you-go)", base: 0, over: runsM * 10, go: "qstash" },
+        { name: "Inngest Pro (5M steps incl.)", base: 75, over: Math.max(0, runsM - 5) * 5.00, go: "inngest" },
+        { name: "Trigger.dev Pro (Compute credit)", base: 50, over: Math.max(0, runsM * sec * 0.60 - 50), go: "triggerdev" },
+        { name: "Temporal Cloud (Actions)", base: 100, over: runsM * 25.00, go: "temporal" }
+      ].map(function(x) { return { name: x.name, base: x.base, over: x.over, mo: x.base + x.over, go: x.go }; })
+       .sort(function(a, b) { return a.mo - b.mo; });
+      window._lastCalcHeaders = ['Workflow Engine', 'Base Plan', 'Step / Compute', 'Est. Monthly'];
+      window._lastCalcRows = rows.map(function(r) { return [r.name, '$' + r.base.toFixed(2), '$' + r.over.toFixed(2), '$' + r.mo.toFixed(2) + '/mo']; });
+      history.replaceState(null, '', location.pathname + '?runs=' + runsM + '&sec=' + sec);
+      document.getElementById('wf-summary').innerHTML = ${JSON.stringify(isEn ? "LOWEST BILL: " : "最低月费：")} +
+        '<strong>' + rows[0].name + ' ($' + rows[0].mo.toFixed(2) + '/mo)</strong> · ' +
+        ${JSON.stringify(isEn ? "SAVES VS HIGHEST: " : "相比最高可省：")} + '<strong>$' + (rows[rows.length - 1].mo - rows[0].mo).toFixed(2) + '/mo</strong>';
+      document.getElementById('wf-rows').innerHTML = rows.map(function(r) {
+        return '<tr style="border-bottom:1px solid #C8C1B4;">' +
+          '<td style="padding:8px 6px;font-weight:700;">' + r.name + '</td>' +
+          '<td style="padding:8px 6px;">$' + r.base.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;">$' + r.over.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;font-weight:800;">$' + r.mo.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;"><a href="/go/' + r.go + '" target="_blank" rel="noopener nofollow sponsored" class="nav-btn">Pricing ↗</a></td>' +
+        '</tr>';
+      }).join('');
+    };
+    window._calcWf();`;
   } else {
     bodyHtml = `
       <div style="margin-bottom:20px;">
@@ -4123,7 +4228,8 @@ function renderLlmsTxt() {
 - [Transactional Email API Cost Calculator](https://autohorse.top/en/calc/email-api-cost): Monthly email-volume comparison for AWS SES, Resend, Postmark, SendGrid, and Loops.
 - [LLM Observability & Tracing Cost Calculator](https://autohorse.top/en/calc/llm-observability-cost): Monthly trace-volume and seat comparison for Helicone, Langfuse, LangSmith, Braintrust, and Datadog.
 - [SaaS Auth & MAU Cost Calculator](https://autohorse.top/en/calc/auth-billing-cost): Monthly MAU and Enterprise SSO comparison for Better Auth, Supabase Auth, WorkOS, Clerk, and Auth0.
-- [12 Commercial Pricing Comparisons](https://autohorse.top/en/vs): Side-by-side 2026 pricing breakdowns with FAQ structured data.
+- [AI Workflow & Queue Cost Calculator](https://autohorse.top/en/calc/workflow-queue-cost): Monthly step-volume and compute comparison for Cloudflare Workflows, Upstash QStash, Inngest, Trigger.dev, and Temporal Cloud.
+- [13 Commercial Pricing Comparisons](https://autohorse.top/en/vs): Side-by-side 2026 pricing breakdowns with FAQ structured data.
 - [Cursor vs Windsurf vs Copilot Pricing](https://autohorse.top/en/vs/cursor-vs-windsurf): Side-by-side 2026 coding agent team budget comparison.
 - [DeepSeek vs OpenAI API Cost](https://autohorse.top/en/vs/deepseek-vs-openai): Per-1M token & prompt cache savings breakdown.
 - [Cloudflare Workers vs Vercel Pro Cost](https://autohorse.top/en/vs/cloudflare-vs-vercel): Serverless egress & seat overage comparison.
@@ -4528,7 +4634,8 @@ export default {
           .replace('#10 邮件 API 成本 →', '#10 Email API Cost →')
           .replace('#11 LLM 可观测性成本 →', '#11 LLM Tracing Cost →')
           .replace('#12 Auth/MAU 成本 →', '#12 Auth/MAU Cost →')
-          .replace('VS (12)', 'VS (12)')
+          .replace('#13 Workflow/Queue 成本 →', '#13 Workflow/Queue Cost →')
+          .replace('VS (13)', 'VS (13)')
           .replace('href="/vs"', 'href="/en/vs"')
           .replace('href="/calc"', 'href="/en/calc"')
           .replace('<h2>AI 与云托管真实账单计算器 (6) · Cost Benchmarks</h2>', '<h2>AI &amp; Cloud Cost Benchmarks (6)</h2>')
