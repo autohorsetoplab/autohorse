@@ -582,6 +582,7 @@ function renderCostCtaStrip(isEn = false) {
         <a href="${p}/calc/rag-vector-cost" class="nav-btn">Vector DB</a>
         <a href="${p}/calc/voice-ai-cost" class="nav-btn">Voice AI</a>
         <a href="${p}/calc/browser-scraping-cost" class="nav-btn">Scraping API</a>
+        <a href="${p}/calc/postgres-db-cost" class="nav-btn">Postgres DB</a>
         <a href="${p}/vs/deepseek-vs-openai" class="nav-btn">DeepSeek vs OpenAI →</a>
       </div>
     </div>`;
@@ -705,6 +706,23 @@ const COMMERCIAL_VS_PAGES = [
     ],
     zhVerdict: "自写 Playwright 跑在 Cloudflare Browser Rendering 成本最低；要省掉解析清洗直接喂给 RAG/LLM，10 万页级别用 Firecrawl 最省人效。",
     enVerdict: "Cloudflare Browser Rendering wins on raw compute cost for custom Playwright; Firecrawl saves the most engineering time for LLM-ready Markdown."
+  },
+  {
+    slug: "neon-vs-supabase",
+    calcSlug: "postgres-db-cost",
+    zhTitle: "2026 Neon vs Supabase vs Cloudflare D1 Serverless 数据库月费对比",
+    enTitle: "Neon vs Supabase vs Cloudflare D1 (2026 Serverless DB Pricing)",
+    zhDesc: "按数据库体积（GB）、每月活跃计算小时数与出站流量，对比 Neon、Supabase、Cloudflare D1、Turso 与 AWS RDS Postgres 的真实月费。",
+    enDesc: "Compare monthly serverless database costs across Cloudflare D1, Neon Postgres, Supabase Pro, Turso, and AWS RDS Postgres.",
+    rows: [
+      ["Cloudflare D1", "$5/mo Workers + $0.75/M writes", "Zero egress · ideal for edge reads", "cloudflare"],
+      ["Neon Launch", "$19/mo + $0.16/CU-hr compute", "Scale-to-zero + instant DB branching", "neon"],
+      ["Supabase Pro", "$25/mo + $0.125/GB storage", "Auth + Storage + Realtime + pgvector bundled", "supabase"],
+      ["Turso Scaler", "$29/mo (24 GB included)", "Embedded replicas + multi-tenant SQLite", "turso"],
+      ["AWS RDS (db.t4g.medium)", "~$55/mo + $0.09/GB egress", "Dedicated VPC + enterprise compliance", "aws"]
+    ],
+    zhVerdict: "读多写少的边缘应用选 Cloudflare D1 最省；需要完整 Postgres + Auth/Storage 全家桶选 Supabase Pro；多分支预览环境选 Neon。",
+    enVerdict: "Cloudflare D1 wins on edge read-heavy apps; Supabase Pro bundles Auth/Storage/pgvector cleanly; Neon shines for scale-to-zero and preview branching."
   }
 ];
 
@@ -726,13 +744,36 @@ function renderCommercialVsPage(entry, isEn = false) {
   const otherLinks = COMMERCIAL_VS_PAGES.filter((x) => x.slug !== entry.slug)
     .map((x) => `<a href="${isEn ? "/en" : ""}/vs/${x.slug}" class="nav-btn">${escapeXml(x.slug.replace(/-/g, " "))}</a>`)
     .join("");
-  const jsonLd = JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: title,
-    description: desc,
-    url: canonical
-  });
+  const jsonLd = JSON.stringify([
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: title,
+      description: desc,
+      url: canonical
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: isEn ? `Which option is cheaper in ${entry.enTitle}?` : `${entry.zhTitle} 中哪个方案更省钱？`,
+          acceptedAnswer: { "@type": "Answer", text: verdict }
+        },
+        {
+          "@type": "Question",
+          name: isEn ? "How can I estimate my exact monthly bill?" : "如何按实际用量测算每月账单？",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: isEn
+              ? `Use the interactive calculator at https://autohorse.top/en/calc/${entry.calcSlug} to enter your team seats, tokens, or volume and export a Markdown budget.`
+              : `打开 https://autohorse.top/calc/${entry.calcSlug} 输入团队规模或月调用量，即可实时对比并导出 Markdown 选型预算表。`
+          }
+        }
+      ]
+    }
+  ]);
   return `<!DOCTYPE html>
 <html lang="${isEn ? "en" : "zh-CN"}">
 <head>
@@ -2358,7 +2399,9 @@ function getAllCanonicalUrls(recentRows = []) {
     "https://autohorse.top/calc/voice-ai-cost",
     "https://autohorse.top/en/calc/voice-ai-cost",
     "https://autohorse.top/calc/browser-scraping-cost",
-    "https://autohorse.top/en/calc/browser-scraping-cost"
+    "https://autohorse.top/en/calc/browser-scraping-cost",
+    "https://autohorse.top/calc/postgres-db-cost",
+    "https://autohorse.top/en/calc/postgres-db-cost"
   ];
   for (const g of GUIDE_PAGES) {
     urls.push(`https://autohorse.top/guides/${g.slug}`);
@@ -2436,7 +2479,9 @@ const AFFILIATE_TARGETS = {
   firecrawl: "https://www.firecrawl.dev/pricing",
   apify: "https://apify.com/pricing",
   browserless: "https://www.browserless.io/pricing",
-  brightdata: "https://brightdata.com/pricing"
+  brightdata: "https://brightdata.com/pricing",
+  neon: "https://neon.tech/pricing",
+  turso: "https://turso.tech/pricing"
 };
 
 function renderCalcPage(slug, isEn = false) {
@@ -2447,8 +2492,9 @@ function renderCalcPage(slug, isEn = false) {
   const isGpu = slug === "gpu-cloud-cost";
   const isVoice = slug === "voice-ai-cost";
   const isScrape = slug === "browser-scraping-cost";
-  const isHub = !isLlm && !isHost && !isCoding && !isRag && !isGpu && !isVoice && !isScrape;
-  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : (isRag ? "/calc/rag-vector-cost" : (isGpu ? "/calc/gpu-cloud-cost" : (isVoice ? "/calc/voice-ai-cost" : (isScrape ? "/calc/browser-scraping-cost" : "/calc"))))));
+  const isDb = slug === "postgres-db-cost";
+  const isHub = !isLlm && !isHost && !isCoding && !isRag && !isGpu && !isVoice && !isScrape && !isDb;
+  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : (isRag ? "/calc/rag-vector-cost" : (isGpu ? "/calc/gpu-cloud-cost" : (isVoice ? "/calc/voice-ai-cost" : (isScrape ? "/calc/browser-scraping-cost" : (isDb ? "/calc/postgres-db-cost" : "/calc")))))));
   const zhUrl = `https://autohorse.top${pageSlug}`;
   const enUrl = `https://autohorse.top/en${pageSlug}`;
   const canonical = isEn ? enUrl : zhUrl;
@@ -2467,6 +2513,8 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "2026 Voice AI & Realtime Audio Cost Calculator: OpenAI Realtime vs ElevenLabs vs Vapi | AutoHorse" : "2026 语音 AI Agent 月费计算器：OpenAI Realtime vs ElevenLabs vs Vapi | AutoHorse")
     : isScrape
     ? (isEn ? "2026 Web Scraping & Headless Browser API Cost Calculator: Firecrawl vs Apify vs Browserless | AutoHorse" : "2026 网页抓取与无头浏览器 API 月费计算器：Firecrawl vs Apify vs Browserless | AutoHorse")
+    : isDb
+    ? (isEn ? "2026 Serverless Postgres & Edge DB Cost Calculator: Neon vs Supabase vs D1 vs Turso | AutoHorse" : "2026 Serverless 数据库月费计算器：Neon vs Supabase vs Cloudflare D1 vs Turso | AutoHorse")
     : (isEn ? "AI & Cloud Cost Calculators & Tool Alternatives | AutoHorse" : "AI 模型与云主机成本计算器 · 商业选型参考 | AutoHorse");
 
   const desc = isLlm
@@ -2483,7 +2531,9 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "Estimate monthly Voice AI agent spend by call minutes across Deepgram + Cartesia BYOK, Gemini Live, ElevenLabs, Vapi, and OpenAI Realtime API." : "按每月通话分钟数与并发路数，实时对比 Deepgram + Cartesia BYOK、Gemini Live、ElevenLabs、Vapi 与 OpenAI Realtime 的月度账单。")
     : isScrape
     ? (isEn ? "Estimate monthly web scraping & headless browser costs by pages/mo across Cloudflare Browser Rendering, Browserless, Apify, Firecrawl, and Bright Data." : "按每月抓取网页数量，实时对比 Cloudflare Browser Rendering、Browserless、Apify、Firecrawl 与 Bright Data 的月度账单。")
-    : (isEn ? "Interactive commercial cost calculators for LLM APIs, AI coding agents, voice AI, web scraping, GPU clouds, vector DBs, and serverless hosting." : "面向独立开发者与技术团队的 AI 模型 API、编程助手、语音 Agent、网页抓取、GPU 算力、向量库与云托管账单对比计算器。");
+    : isDb
+    ? (isEn ? "Compare monthly serverless database bills across Cloudflare D1, Neon Postgres, Supabase Pro, Turso, and AWS RDS by storage GB, compute hours, and egress." : "按存储容量（GB）、活跃计算小时与出站流量，实时对比 Cloudflare D1、Neon、Supabase、Turso 与 AWS RDS 的月度账单。")
+    : (isEn ? "Interactive commercial cost calculators for LLM APIs, AI coding agents, voice AI, web scraping, serverless DBs, GPU clouds, vector DBs, and hosting." : "面向独立开发者与技术团队的 AI 模型 API、编程助手、语音 Agent、网页抓取、Serverless 数据库、GPU 算力与云托管账单对比计算器。");
 
   const leadBlock = `
     <section class="workbench" style="padding:24px;margin-top:24px;">
@@ -2574,6 +2624,13 @@ function renderCalcPage(slug, isEn = false) {
             <p class="tool-desc">${isEn ? "Compare monthly scraping spend across Cloudflare Browser Rendering, Browserless, Apify, Firecrawl, and Bright Data." : "按月抓取网页数对比 Cloudflare Browser、Browserless、Apify、Firecrawl 与 Bright Data。"}</p>
           </div>
           <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">PER 1K PAGES</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
+        </a>
+        <a href="${isEn ? "/en/calc/postgres-db-cost" : "/calc/postgres-db-cost"}" class="tool-card" style="text-decoration:none;color:inherit;">
+          <div>
+            <div class="tool-top"><div><span class="tool-index">#08</span><span class="tool-name">${isEn ? "Serverless Postgres & Edge DB Cost" : "Serverless 数据库月费计算器"}</span></div><span class="tool-badge">5 DBS</span></div>
+            <p class="tool-desc">${isEn ? "Compare monthly DB bills across Cloudflare D1, Neon Postgres, Supabase Pro, Turso, and AWS RDS." : "按存储 GB、计算小时与流量对比 Cloudflare D1、Neon、Supabase、Turso 与 AWS RDS。"}</p>
+          </div>
+          <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">DB STORAGE</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
         </a>
       </div>
       <div style="margin-top:22px;padding:16px;background:#F5F2EB;border:1.5px solid #161614;">
@@ -3076,6 +3133,80 @@ function renderCalcPage(slug, isEn = false) {
       }).join('');
     };
     window._calcScrape();`;
+  } else if (isDb) {
+    bodyHtml = `
+      <div style="margin-bottom:20px;">
+        <div style="font-family:var(--mono);font-size:0.75rem;color:#DF3B1A;font-weight:700;margin-bottom:6px;">[CALCULATOR 08 · SERVERLESS POSTGRES &amp; EDGE DB]</div>
+        <h1 style="font-family:var(--serif);font-size:clamp(1.7rem,3.2vw,2.4rem);margin-bottom:8px;">${isEn ? "Serverless Postgres & Edge DB Cost Calculator" : "Serverless 数据库月度账单计算器"}</h1>
+        <p style="font-size:0.94rem;color:#3A3834;max-width:74ch;">${escapeXml(desc)}</p>
+      </div>
+      <section class="workbench" style="padding:22px;margin-bottom:20px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px;">
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "DATABASE STORAGE (GB)" : "数据库存储容量（GB）"}</label>
+            <input id="d-gb" type="number" min="1" step="5" value="20" class="text-input" style="width:100%;" oninput="window._calcDb()" />
+          </div>
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "ACTIVE COMPUTE HOURS / MO" : "每月活跃计算小时数"}</label>
+            <input id="d-hrs" type="number" min="10" step="50" value="350" class="text-input" style="width:100%;" oninput="window._calcDb()" />
+          </div>
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "EGRESS BANDWIDTH (GB/MO)" : "出站流量（GB/月）"}</label>
+            <input id="d-eg" type="number" min="0" step="25" value="100" class="text-input" style="width:100%;" oninput="window._calcDb()" />
+          </div>
+        </div>
+        <div id="db-summary" style="padding:10px 12px;background:#F5F2EB;border:1px solid #161614;font-family:var(--mono);font-size:0.8rem;margin-bottom:14px;"></div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-family:var(--mono);font-size:0.8rem;">
+            <thead>
+              <tr style="border-bottom:2px solid #161614;text-align:left;">
+                <th style="padding:8px 6px;">DATABASE</th>
+                <th style="padding:8px 6px;">BASE PLAN</th>
+                <th style="padding:8px 6px;">STORAGE + COMPUTE + EGRESS</th>
+                <th style="padding:8px 6px;">EST. MONTHLY</th>
+                <th style="padding:8px 6px;">OFFICIAL PRICING</th>
+              </tr>
+            </thead>
+            <tbody id="db-rows"></tbody>
+          </table>
+        </div>
+      </section>`;
+    scriptHtml = `
+    (function(){
+      var p = new URLSearchParams(location.search);
+      if (p.get('gb')) document.getElementById('d-gb').value = p.get('gb');
+      if (p.get('hrs')) document.getElementById('d-hrs').value = p.get('hrs');
+      if (p.get('eg')) document.getElementById('d-eg').value = p.get('eg');
+    })();
+    window._calcDb = function() {
+      var gb = Math.max(1, parseFloat(document.getElementById('d-gb').value) || 1);
+      var hrs = Math.max(1, parseFloat(document.getElementById('d-hrs').value) || 100);
+      var eg = Math.max(0, parseFloat(document.getElementById('d-eg').value) || 0);
+      var dbs = [
+        { name: "Cloudflare D1 (Edge SQLite)", base: 5, over: Math.max(0, gb - 5) * 0.75, go: "cloudflare" },
+        { name: "Supabase Pro (Postgres + Auth)", base: 25, over: Math.max(0, gb - 8) * 0.125 + Math.max(0, eg - 250) * 0.09, go: "supabase" },
+        { name: "Turso Scaler (libSQL)", base: 29, over: Math.max(0, gb - 24) * 0.75, go: "turso" },
+        { name: "Neon Launch (Serverless Postgres)", base: 19, over: Math.max(0, gb - 10) * 0.35 + Math.max(0, hrs - 300) * 0.16, go: "neon" },
+        { name: "AWS RDS (db.t4g.medium)", base: 55, over: gb * 0.115 + eg * 0.09, go: "aws" }
+      ].map(function(x) { return { name: x.name, base: x.base, over: x.over, mo: x.base + x.over, go: x.go }; })
+       .sort(function(a, b) { return a.mo - b.mo; });
+      window._lastCalcHeaders = ['Database', 'Base Plan', 'Usage Overages', 'Est. Monthly'];
+      window._lastCalcRows = dbs.map(function(r) { return [r.name, '$' + r.base.toFixed(2), '$' + r.over.toFixed(2), '$' + r.mo.toFixed(2) + '/mo']; });
+      history.replaceState(null, '', location.pathname + '?gb=' + gb + '&hrs=' + hrs + '&eg=' + eg);
+      document.getElementById('db-summary').innerHTML = ${JSON.stringify(isEn ? "LOWEST BILL: " : "最低月费：")} +
+        '<strong>' + dbs[0].name + ' ($' + dbs[0].mo.toFixed(2) + '/mo)</strong> · ' +
+        ${JSON.stringify(isEn ? "SAVES VS HIGHEST: " : "相比最高可省：")} + '<strong>$' + (dbs[dbs.length - 1].mo - dbs[0].mo).toFixed(2) + '/mo</strong>';
+      document.getElementById('db-rows').innerHTML = dbs.map(function(r) {
+        return '<tr style="border-bottom:1px solid #C8C1B4;">' +
+          '<td style="padding:8px 6px;font-weight:700;">' + r.name + '</td>' +
+          '<td style="padding:8px 6px;">$' + r.base.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;">$' + r.over.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;font-weight:800;">$' + r.mo.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;"><a href="/go/' + r.go + '" target="_blank" rel="noopener nofollow sponsored" class="nav-btn">Pricing ↗</a></td>' +
+        '</tr>';
+      }).join('');
+    };
+    window._calcDb();`;
   } else {
     bodyHtml = `
       <div style="margin-bottom:20px;">
@@ -3197,6 +3328,7 @@ function renderCalcPage(slug, isEn = false) {
         <a href="${isEn ? "/en/calc/gpu-cloud-cost" : "/calc/gpu-cloud-cost"}" class="nav-btn">GPU COST</a>
         <a href="${isEn ? "/en/calc/voice-ai-cost" : "/calc/voice-ai-cost"}" class="nav-btn">VOICE AI</a>
         <a href="${isEn ? "/en/calc/browser-scraping-cost" : "/calc/browser-scraping-cost"}" class="nav-btn">SCRAPING</a>
+        <a href="${isEn ? "/en/calc/postgres-db-cost" : "/calc/postgres-db-cost"}" class="nav-btn">POSTGRES DB</a>
         <a href="${isEn ? "/en/guides" : "/guides"}" class="nav-btn">UTILITIES</a>
       </div>
     </div>
@@ -3510,6 +3642,7 @@ function renderLlmsTxt() {
 - [GPU Cloud Rental Cost Calculator](https://autohorse.top/en/calc/gpu-cloud-cost): H100, A100, L40S, and RTX 4090 monthly rental comparison across RunPod, Vast.ai, Lambda Labs, Modal, and AWS EC2.
 - [Voice AI & Realtime Audio Cost Calculator](https://autohorse.top/en/calc/voice-ai-cost): Monthly per-minute comparison for OpenAI Realtime API, ElevenLabs, Vapi, Gemini Live, and Deepgram + Cartesia BYOK.
 - [Web Scraping & Headless Browser API Cost Calculator](https://autohorse.top/en/calc/browser-scraping-cost): Monthly page-volume comparison for Cloudflare Browser Rendering, Firecrawl, Browserless, Apify, and Bright Data.
+- [Serverless Postgres & Edge DB Cost Calculator](https://autohorse.top/en/calc/postgres-db-cost): Storage, compute-hour, and egress comparison for Cloudflare D1, Neon, Supabase, Turso, and AWS RDS.
 - [Cursor vs Windsurf vs Copilot Pricing](https://autohorse.top/en/vs/cursor-vs-windsurf): Side-by-side 2026 coding agent team budget comparison.
 - [DeepSeek vs OpenAI API Cost](https://autohorse.top/en/vs/deepseek-vs-openai): Per-1M token & prompt cache savings breakdown.
 - [Cloudflare Workers vs Vercel Pro Cost](https://autohorse.top/en/vs/cloudflare-vs-vercel): Serverless egress & seat overage comparison.
@@ -3904,6 +4037,7 @@ export default {
           .replace(/href="\/calc\//g, 'href="/en/calc/')
           .replace(/href="\/vs\//g, 'href="/en/vs/')
           .replace('#07 网页抓取 API 成本 →', '#07 Scraping API Cost →')
+          .replace('#08 Serverless DB 成本 →', '#08 Serverless DB Cost →')
           .replace('href="/calc"', 'href="/en/calc"')
           .replace('<h2>AI 与云托管真实账单计算器 (6) · Cost Benchmarks</h2>', '<h2>AI &amp; Cloud Cost Benchmarks (6)</h2>')
           .replace('<p>实时测算大模型 API、AI 编程团队席位、Serverless 出站流量、RAG 向量库、GPU 算力与语音 AI 月费，支持一键导出 Markdown 预算表。</p>', '<p>Calculate real monthly spend across LLM APIs, AI coding seats, serverless egress, vector DBs, GPU clouds, and Voice AI with 1-click Markdown export.</p>')
