@@ -585,7 +585,8 @@ function renderCostCtaStrip(isEn = false) {
         <a href="${p}/calc/postgres-db-cost" class="nav-btn">Postgres DB</a>
         <a href="${p}/calc/media-gen-cost" class="nav-btn">Image/Video AI</a>
         <a href="${p}/calc/email-api-cost" class="nav-btn">Email API</a>
-        <a href="${p}/vs" class="nav-btn">All 10 Comparisons →</a>
+        <a href="${p}/calc/auth-billing-cost" class="nav-btn">Auth / MAU</a>
+        <a href="${p}/vs" class="nav-btn">All 12 Comparisons →</a>
       </div>
     </div>`;
 }
@@ -776,6 +777,23 @@ const COMMERCIAL_VS_PAGES = [
     ],
     zhVerdict: "想开源可控兼顾成本选 Langfuse 或 Helicone；深度绑定 LangGraph 选 LangSmith；重离线 CI Evals 团队选 Braintrust。",
     enVerdict: "Langfuse and Helicone win on open-source value; LangSmith fits LangGraph shops; Braintrust excels at CI/CD prompt evals."
+  },
+  {
+    slug: "clerk-vs-better-auth",
+    calcSlug: "auth-billing-cost",
+    zhTitle: "2026 Clerk vs Better Auth vs Supabase Auth 10万 MAU 月费对比",
+    enTitle: "Clerk vs Better Auth vs Supabase Auth (2026 MAU Pricing Breakdown)",
+    zhDesc: "按月活用户数（MAU）与企业 SSO 连接数，对比 Better Auth（Workers 自部署）、Supabase Auth、WorkOS、Clerk 与 Auth0 的真实账单曲线。",
+    enDesc: "Compare monthly SaaS authentication costs from 10k to 250k MAUs across Better Auth, Supabase Auth, WorkOS, Clerk, and Auth0.",
+    rows: [
+      ["Better Auth (Workers + D1)", "$5 / mo flat", "MIT open-source · $0 per-MAU tax", "betterauth"],
+      ["Supabase Auth (Pro)", "$25 / mo (100k MAU incl.)", "$0.00325 / MAU over 100k", "supabase"],
+      ["WorkOS AuthKit", "$0 up to 1M MAU", "$125 / mo per Enterprise SSO connection", "workos"],
+      ["Clerk Pro", "$25 / mo (10k MAU) + $0.02/MAU", "Fastest React/Next.js drop-in UI · steep at 100k+", "clerk"],
+      ["Auth0 Essentials", "$35 / mo → $240+/mo", "Enterprise compliance · steep MAU tiers", "auth0"]
+    ],
+    zhVerdict: "1 万 MAU 内 Clerk 上手最快；突破 5 万-10 万 MAU 后，Better Auth 或 WorkOS（1M 免费 MAU）每年可省下 $10,000+ 认证税。",
+    enVerdict: "Clerk ships fastest under 10k MAUs; above 50k MAUs, Better Auth or WorkOS (1M free MAUs) saves $10,000+/yr in per-user tax."
   }
 ];
 
@@ -2523,6 +2541,8 @@ function getAllCanonicalUrls(recentRows = []) {
     "https://autohorse.top/en/calc/email-api-cost",
     "https://autohorse.top/calc/llm-observability-cost",
     "https://autohorse.top/en/calc/llm-observability-cost",
+    "https://autohorse.top/calc/auth-billing-cost",
+    "https://autohorse.top/en/calc/auth-billing-cost",
     "https://autohorse.top/vs",
     "https://autohorse.top/en/vs"
   ];
@@ -2617,7 +2637,11 @@ const AFFILIATE_TARGETS = {
   langsmith: "https://www.langchain.com/pricing",
   helicone: "https://www.helicone.ai/pricing",
   braintrust: "https://www.braintrust.dev/pricing",
-  datadog: "https://www.datadoghq.com/pricing/"
+  datadog: "https://www.datadoghq.com/pricing/",
+  clerk: "https://clerk.com/pricing",
+  auth0: "https://auth0.com/pricing",
+  workos: "https://workos.com/pricing",
+  betterauth: "https://www.better-auth.com/"
 };
 
 function renderCalcPage(slug, isEn = false) {
@@ -2632,8 +2656,9 @@ function renderCalcPage(slug, isEn = false) {
   const isMedia = slug === "media-gen-cost";
   const isEmail = slug === "email-api-cost";
   const isObs = slug === "llm-observability-cost";
-  const isHub = !isLlm && !isHost && !isCoding && !isRag && !isGpu && !isVoice && !isScrape && !isDb && !isMedia && !isEmail && !isObs;
-  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : (isRag ? "/calc/rag-vector-cost" : (isGpu ? "/calc/gpu-cloud-cost" : (isVoice ? "/calc/voice-ai-cost" : (isScrape ? "/calc/browser-scraping-cost" : (isDb ? "/calc/postgres-db-cost" : (isMedia ? "/calc/media-gen-cost" : (isEmail ? "/calc/email-api-cost" : (isObs ? "/calc/llm-observability-cost" : "/calc"))))))))));
+  const isAuth = slug === "auth-billing-cost";
+  const isHub = !isLlm && !isHost && !isCoding && !isRag && !isGpu && !isVoice && !isScrape && !isDb && !isMedia && !isEmail && !isObs && !isAuth;
+  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : (isRag ? "/calc/rag-vector-cost" : (isGpu ? "/calc/gpu-cloud-cost" : (isVoice ? "/calc/voice-ai-cost" : (isScrape ? "/calc/browser-scraping-cost" : (isDb ? "/calc/postgres-db-cost" : (isMedia ? "/calc/media-gen-cost" : (isEmail ? "/calc/email-api-cost" : (isObs ? "/calc/llm-observability-cost" : (isAuth ? "/calc/auth-billing-cost" : "/calc")))))))))));
   const zhUrl = `https://autohorse.top${pageSlug}`;
   const enUrl = `https://autohorse.top/en${pageSlug}`;
   const canonical = isEn ? enUrl : zhUrl;
@@ -2660,6 +2685,8 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "2026 Transactional Email API Cost Calculator: Resend vs Postmark vs AWS SES | AutoHorse" : "2026 事务邮件 API 月费计算器：Resend vs Postmark vs AWS SES | AutoHorse")
     : isObs
     ? (isEn ? "2026 LLM Observability & Tracing Cost Calculator: Langfuse vs LangSmith vs Helicone | AutoHorse" : "2026 LLM 可观测性与 Tracing 月费计算器：Langfuse vs LangSmith vs Helicone | AutoHorse")
+    : isAuth
+    ? (isEn ? "2026 SaaS Auth & MAU Cost Calculator: Clerk vs Better Auth vs WorkOS vs Auth0 | AutoHorse" : "2026 SaaS 认证与 MAU 月费计算器：Clerk vs Better Auth vs WorkOS vs Auth0 | AutoHorse")
     : (isEn ? "AI & Cloud Cost Calculators & Tool Alternatives | AutoHorse" : "AI 模型与云主机成本计算器 · 商业选型参考 | AutoHorse");
 
   const desc = isLlm
@@ -2684,7 +2711,9 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "Estimate monthly transactional email API spend by monthly email volume across AWS SES, Resend, Postmark, SendGrid, and Loops." : "按每月发送邮件量（千封），实时对比 AWS SES、Resend、Postmark、SendGrid 与 Loops 的月度账单。")
     : isObs
     ? (isEn ? "Estimate monthly LLM observability, tracing, and eval spend across Helicone, Langfuse, LangSmith, Braintrust, and Datadog by monthly trace volume." : "按每月 Trace 条数（千条）与团队席位数，实时对比 Helicone、Langfuse、LangSmith、Braintrust 与 Datadog 的月度账单。")
-    : (isEn ? "11 interactive commercial cost calculators for LLM APIs, observability, coding agents, voice, image/video, email, scraping, DBs, GPUs, and hosting." : "面向独立开发者与技术团队的 11 款 AI 模型 API、可观测性、编程助手、语音/生图、邮件、抓取、数据库、GPU 与云托管账单计算器。");
+    : isAuth
+    ? (isEn ? "Compare monthly SaaS authentication bills by MAUs and Enterprise SSO connections across Better Auth, Supabase Auth, WorkOS, Clerk, and Auth0." : "按月活用户数（MAU）与企业 SSO 连接数，实时对比 Better Auth、Supabase Auth、WorkOS、Clerk 与 Auth0 的月账单。")
+    : (isEn ? "12 interactive commercial cost calculators for LLM APIs, auth, observability, coding agents, voice, media, email, scraping, DBs, GPUs, and hosting." : "面向独立开发者与技术团队的 12 款 AI 模型 API、Auth 认证、可观测性、编程助手、语音/生图、邮件、抓取、数据库、GPU 与云托管账单计算器。");
 
   const leadBlock = `
     <section class="workbench" style="padding:24px;margin-top:24px;">
@@ -2803,6 +2832,13 @@ function renderCalcPage(slug, isEn = false) {
             <p class="tool-desc">${isEn ? "Compare monthly tracing & eval spend across Helicone, Langfuse, LangSmith, Braintrust, and Datadog." : "按月 Trace 条数与席位数对比 Helicone、Langfuse、LangSmith、Braintrust 与 Datadog。"}</p>
           </div>
           <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">TRACES / MO</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
+        </a>
+        <a href="${isEn ? "/en/calc/auth-billing-cost" : "/calc/auth-billing-cost"}" class="tool-card" style="text-decoration:none;color:inherit;">
+          <div>
+            <div class="tool-top"><div><span class="tool-index">#12</span><span class="tool-name">${isEn ? "SaaS Auth & MAU Cost Calculator" : "SaaS 认证与 MAU 月费计算器"}</span></div><span class="tool-badge">5 AUTHS</span></div>
+            <p class="tool-desc">${isEn ? "Compare monthly auth bills from 10k to 250k MAUs across Better Auth, Supabase, WorkOS, Clerk, and Auth0." : "按月活用户数（MAU）与企业 SSO 对比 Better Auth、Supabase、WorkOS、Clerk 与 Auth0。"}</p>
+          </div>
+          <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">MAU SCALING</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
         </a>
       </div>
       <div style="margin-top:22px;padding:16px;background:#F5F2EB;border:1.5px solid #161614;">
@@ -3577,6 +3613,74 @@ function renderCalcPage(slug, isEn = false) {
       }).join('');
     };
     window._calcObs();`;
+  } else if (isAuth) {
+    bodyHtml = `
+      <div style="margin-bottom:20px;">
+        <div style="font-family:var(--mono);font-size:0.75rem;color:#DF3B1A;font-weight:700;margin-bottom:6px;">[CALCULATOR 12 · SAAS AUTH &amp; MAU SCALING BENCHMARK]</div>
+        <h1 style="font-family:var(--serif);font-size:clamp(1.7rem,3.2vw,2.4rem);margin-bottom:8px;">${isEn ? "SaaS Auth & MAU Cost Calculator" : "SaaS 认证与 MAU 月费计算器"}</h1>
+        <p style="font-size:0.94rem;color:#3A3834;max-width:74ch;">${escapeXml(desc)}</p>
+      </div>
+      <section class="workbench" style="padding:22px;margin-bottom:20px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px;">
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "MONTHLY ACTIVE USERS (K)" : "月活用户数 MAU（千人）"}</label>
+            <input id="a-mau" type="number" min="1" step="10" value="80" class="text-input" style="width:100%;" oninput="window._calcAuth()" />
+          </div>
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "ENTERPRISE SSO CONNECTIONS" : "企业 SSO 连接数"}</label>
+            <input id="a-sso" type="number" min="0" step="1" value="1" class="text-input" style="width:100%;" oninput="window._calcAuth()" />
+          </div>
+        </div>
+        <div id="auth-summary" style="padding:10px 12px;background:#F5F2EB;border:1px solid #161614;font-family:var(--mono);font-size:0.8rem;margin-bottom:14px;"></div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-family:var(--mono);font-size:0.8rem;">
+            <thead>
+              <tr style="border-bottom:2px solid #161614;text-align:left;">
+                <th style="padding:8px 6px;">AUTH PROVIDER</th>
+                <th style="padding:8px 6px;">BASE + SSO</th>
+                <th style="padding:8px 6px;">MAU OVERAGES</th>
+                <th style="padding:8px 6px;">EST. MONTHLY</th>
+                <th style="padding:8px 6px;">OFFICIAL PRICING</th>
+              </tr>
+            </thead>
+            <tbody id="auth-rows"></tbody>
+          </table>
+        </div>
+      </section>`;
+    scriptHtml = `
+    (function(){
+      var p = new URLSearchParams(location.search);
+      if (p.get('mau')) document.getElementById('a-mau').value = p.get('mau');
+      if (p.get('sso')) document.getElementById('a-sso').value = p.get('sso');
+    })();
+    window._calcAuth = function() {
+      var mauK = Math.max(1, parseFloat(document.getElementById('a-mau').value) || 10);
+      var sso = Math.max(0, parseInt(document.getElementById('a-sso').value, 10) || 0);
+      var rows = [
+        { name: "Better Auth (Workers + D1)", base: 5, over: 0, go: "betterauth" },
+        { name: "Supabase Auth (Pro)", base: 25, over: Math.max(0, mauK - 100) * 3.25, go: "supabase" },
+        { name: "WorkOS AuthKit", base: sso * 125, over: Math.max(0, mauK - 1000) * 2.50, go: "workos" },
+        { name: "Auth0 Essentials / Pro", base: 35 + sso * 150, over: Math.max(0, mauK - 1) * 7.00, go: "auth0" },
+        { name: "Clerk Pro", base: 25 + sso * 75, over: Math.max(0, mauK - 10) * 20.00, go: "clerk" }
+      ].map(function(x) { return { name: x.name, base: x.base, over: x.over, mo: x.base + x.over, go: x.go }; })
+       .sort(function(a, b) { return a.mo - b.mo; });
+      window._lastCalcHeaders = ['Auth Provider', 'Base + SSO', 'MAU Overages', 'Est. Monthly'];
+      window._lastCalcRows = rows.map(function(r) { return [r.name, '$' + r.base.toFixed(2), '$' + r.over.toFixed(2), '$' + r.mo.toFixed(2) + '/mo']; });
+      history.replaceState(null, '', location.pathname + '?mau=' + mauK + '&sso=' + sso);
+      document.getElementById('auth-summary').innerHTML = ${JSON.stringify(isEn ? "LOWEST BILL: " : "最低月费：")} +
+        '<strong>' + rows[0].name + ' ($' + rows[0].mo.toFixed(2) + '/mo)</strong> · ' +
+        ${JSON.stringify(isEn ? "SAVES VS HIGHEST: " : "相比最高可省：")} + '<strong>$' + (rows[rows.length - 1].mo - rows[0].mo).toFixed(2) + '/mo</strong>';
+      document.getElementById('auth-rows').innerHTML = rows.map(function(r) {
+        return '<tr style="border-bottom:1px solid #C8C1B4;">' +
+          '<td style="padding:8px 6px;font-weight:700;">' + r.name + '</td>' +
+          '<td style="padding:8px 6px;">$' + r.base.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;">$' + r.over.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;font-weight:800;">$' + r.mo.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;"><a href="/go/' + r.go + '" target="_blank" rel="noopener nofollow sponsored" class="nav-btn">Pricing ↗</a></td>' +
+        '</tr>';
+      }).join('');
+    };
+    window._calcAuth();`;
   } else {
     bodyHtml = `
       <div style="margin-bottom:20px;">
@@ -4018,7 +4122,8 @@ function renderLlmsTxt() {
 - [AI Image & Video API Cost Calculator](https://autohorse.top/en/calc/media-gen-cost): Monthly Flux image and AI video generation comparison for Runware, Fal.ai, Replicate, OpenAI, and Runway.
 - [Transactional Email API Cost Calculator](https://autohorse.top/en/calc/email-api-cost): Monthly email-volume comparison for AWS SES, Resend, Postmark, SendGrid, and Loops.
 - [LLM Observability & Tracing Cost Calculator](https://autohorse.top/en/calc/llm-observability-cost): Monthly trace-volume and seat comparison for Helicone, Langfuse, LangSmith, Braintrust, and Datadog.
-- [11 Commercial Pricing Comparisons](https://autohorse.top/en/vs): Side-by-side 2026 pricing breakdowns with FAQ structured data.
+- [SaaS Auth & MAU Cost Calculator](https://autohorse.top/en/calc/auth-billing-cost): Monthly MAU and Enterprise SSO comparison for Better Auth, Supabase Auth, WorkOS, Clerk, and Auth0.
+- [12 Commercial Pricing Comparisons](https://autohorse.top/en/vs): Side-by-side 2026 pricing breakdowns with FAQ structured data.
 - [Cursor vs Windsurf vs Copilot Pricing](https://autohorse.top/en/vs/cursor-vs-windsurf): Side-by-side 2026 coding agent team budget comparison.
 - [DeepSeek vs OpenAI API Cost](https://autohorse.top/en/vs/deepseek-vs-openai): Per-1M token & prompt cache savings breakdown.
 - [Cloudflare Workers vs Vercel Pro Cost](https://autohorse.top/en/vs/cloudflare-vs-vercel): Serverless egress & seat overage comparison.
@@ -4317,6 +4422,11 @@ export default {
           headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=600" }
         });
       }
+      if (pathname === "/robots.txt") {
+        return new Response("User-agent: *\nAllow: /\nDisallow: /go/\nDisallow: /api/ops/\n\nSitemap: https://autohorse.top/sitemap.xml\n", {
+          headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" }
+        });
+      }
       if (pathname === "/llms.txt" || pathname === "/llms-full.txt") {
         return new Response(renderLlmsTxt(), {
           headers: { "Content-Type": "text/markdown; charset=utf-8", "Cache-Control": "public, max-age=3600" }
@@ -4417,6 +4527,8 @@ export default {
           .replace('#09 生图/视频 AI 成本 →', '#09 Image/Video AI Cost →')
           .replace('#10 邮件 API 成本 →', '#10 Email API Cost →')
           .replace('#11 LLM 可观测性成本 →', '#11 LLM Tracing Cost →')
+          .replace('#12 Auth/MAU 成本 →', '#12 Auth/MAU Cost →')
+          .replace('VS (12)', 'VS (12)')
           .replace('href="/vs"', 'href="/en/vs"')
           .replace('href="/calc"', 'href="/en/calc"')
           .replace('<h2>AI 与云托管真实账单计算器 (6) · Cost Benchmarks</h2>', '<h2>AI &amp; Cloud Cost Benchmarks (6)</h2>')
