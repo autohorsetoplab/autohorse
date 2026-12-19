@@ -759,6 +759,23 @@ const COMMERCIAL_VS_PAGES = [
     ],
     zhVerdict: "注重 React Email 开发体验选 Resend；关键验证码与高送达率选 Postmark；百万封以上大流量直接接 AWS SES 最省。",
     enVerdict: "Resend wins on React Email DX; Postmark leads transactional deliverability; AWS SES cuts costs 90%+ above 500k emails/mo."
+  },
+  {
+    slug: "langsmith-vs-langfuse",
+    calcSlug: "llm-observability-cost",
+    zhTitle: "2026 LangSmith vs Langfuse vs Helicone LLM 可观测性与 Tracing 月费对比",
+    enTitle: "LangSmith vs Langfuse vs Helicone (2026 LLM Observability Pricing)",
+    zhDesc: "按每月 Trace 条数（十万级）与团队席位对比 Langfuse、Helicone、LangSmith、Braintrust 与 Datadog 的真实月度账单。",
+    enDesc: "Compare monthly LLM tracing & eval costs across Langfuse, Helicone, LangSmith, Braintrust, and Datadog by monthly trace volume.",
+    rows: [
+      ["Helicone Pro", "$20/seat (100k+ reqs · $0.25/10k)", "1-line proxy gateway + prompt caching analytics", "helicone"],
+      ["Langfuse Cloud", "$59/mo Core + $8/100k units", "MIT open-source + self-hostable Tracing & Evals", "langfuse"],
+      ["LangSmith Plus", "$39/seat + $0.50/1k base traces", "Tightest LangChain/LangGraph debugging integration", "langsmith"],
+      ["Braintrust Pro", "$249/mo (unlimited seats · usage)", "Best CI/CD offline evals & prompt playground", "braintrust"],
+      ["Datadog LLM Obs", "~$15/host + $2.50/10k spans", "Unified APM + infra + LLM compliance", "datadog"]
+    ],
+    zhVerdict: "想开源可控兼顾成本选 Langfuse 或 Helicone；深度绑定 LangGraph 选 LangSmith；重离线 CI Evals 团队选 Braintrust。",
+    enVerdict: "Langfuse and Helicone win on open-source value; LangSmith fits LangGraph shops; Braintrust excels at CI/CD prompt evals."
   }
 ];
 
@@ -2504,6 +2521,8 @@ function getAllCanonicalUrls(recentRows = []) {
     "https://autohorse.top/en/calc/media-gen-cost",
     "https://autohorse.top/calc/email-api-cost",
     "https://autohorse.top/en/calc/email-api-cost",
+    "https://autohorse.top/calc/llm-observability-cost",
+    "https://autohorse.top/en/calc/llm-observability-cost",
     "https://autohorse.top/vs",
     "https://autohorse.top/en/vs"
   ];
@@ -2593,7 +2612,12 @@ const AFFILIATE_TARGETS = {
   resend: "https://resend.com/pricing",
   postmark: "https://postmarkapp.com/pricing",
   sendgrid: "https://sendgrid.com/en-us/pricing",
-  loops: "https://loops.so/pricing"
+  loops: "https://loops.so/pricing",
+  langfuse: "https://langfuse.com/pricing",
+  langsmith: "https://www.langchain.com/pricing",
+  helicone: "https://www.helicone.ai/pricing",
+  braintrust: "https://www.braintrust.dev/pricing",
+  datadog: "https://www.datadoghq.com/pricing/"
 };
 
 function renderCalcPage(slug, isEn = false) {
@@ -2607,8 +2631,9 @@ function renderCalcPage(slug, isEn = false) {
   const isDb = slug === "postgres-db-cost";
   const isMedia = slug === "media-gen-cost";
   const isEmail = slug === "email-api-cost";
-  const isHub = !isLlm && !isHost && !isCoding && !isRag && !isGpu && !isVoice && !isScrape && !isDb && !isMedia && !isEmail;
-  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : (isRag ? "/calc/rag-vector-cost" : (isGpu ? "/calc/gpu-cloud-cost" : (isVoice ? "/calc/voice-ai-cost" : (isScrape ? "/calc/browser-scraping-cost" : (isDb ? "/calc/postgres-db-cost" : (isMedia ? "/calc/media-gen-cost" : (isEmail ? "/calc/email-api-cost" : "/calc")))))))));
+  const isObs = slug === "llm-observability-cost";
+  const isHub = !isLlm && !isHost && !isCoding && !isRag && !isGpu && !isVoice && !isScrape && !isDb && !isMedia && !isEmail && !isObs;
+  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : (isRag ? "/calc/rag-vector-cost" : (isGpu ? "/calc/gpu-cloud-cost" : (isVoice ? "/calc/voice-ai-cost" : (isScrape ? "/calc/browser-scraping-cost" : (isDb ? "/calc/postgres-db-cost" : (isMedia ? "/calc/media-gen-cost" : (isEmail ? "/calc/email-api-cost" : (isObs ? "/calc/llm-observability-cost" : "/calc"))))))))));
   const zhUrl = `https://autohorse.top${pageSlug}`;
   const enUrl = `https://autohorse.top/en${pageSlug}`;
   const canonical = isEn ? enUrl : zhUrl;
@@ -2633,6 +2658,8 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "2026 AI Image & Video API Cost Calculator: Fal.ai vs Replicate vs Runware vs Runway | AutoHorse" : "2026 AI 生图与视频 API 月费计算器：Fal.ai vs Replicate vs Runware vs Runway | AutoHorse")
     : isEmail
     ? (isEn ? "2026 Transactional Email API Cost Calculator: Resend vs Postmark vs AWS SES | AutoHorse" : "2026 事务邮件 API 月费计算器：Resend vs Postmark vs AWS SES | AutoHorse")
+    : isObs
+    ? (isEn ? "2026 LLM Observability & Tracing Cost Calculator: Langfuse vs LangSmith vs Helicone | AutoHorse" : "2026 LLM 可观测性与 Tracing 月费计算器：Langfuse vs LangSmith vs Helicone | AutoHorse")
     : (isEn ? "AI & Cloud Cost Calculators & Tool Alternatives | AutoHorse" : "AI 模型与云主机成本计算器 · 商业选型参考 | AutoHorse");
 
   const desc = isLlm
@@ -2655,7 +2682,9 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "Estimate monthly AI image & video generation API bills across Runware, Fal.ai, Replicate, OpenAI GPT-Image-1, and Runway Gen-4." : "按每月 AI 生图张数（千张）与视频生成秒数，实时对比 Runware、Fal.ai、Replicate、OpenAI 与 Runway 的月度账单。")
     : isEmail
     ? (isEn ? "Estimate monthly transactional email API spend by monthly email volume across AWS SES, Resend, Postmark, SendGrid, and Loops." : "按每月发送邮件量（千封），实时对比 AWS SES、Resend、Postmark、SendGrid 与 Loops 的月度账单。")
-    : (isEn ? "10 interactive commercial cost calculators for LLM APIs, coding agents, voice AI, image/video AI, email APIs, scraping, DBs, GPUs, and cloud hosting." : "面向独立开发者与技术团队的 10 款 AI 模型 API、编程助手、语音/生图、邮件 API、抓取、数据库、GPU 与云托管账单计算器。");
+    : isObs
+    ? (isEn ? "Estimate monthly LLM observability, tracing, and eval spend across Helicone, Langfuse, LangSmith, Braintrust, and Datadog by monthly trace volume." : "按每月 Trace 条数（千条）与团队席位数，实时对比 Helicone、Langfuse、LangSmith、Braintrust 与 Datadog 的月度账单。")
+    : (isEn ? "11 interactive commercial cost calculators for LLM APIs, observability, coding agents, voice, image/video, email, scraping, DBs, GPUs, and hosting." : "面向独立开发者与技术团队的 11 款 AI 模型 API、可观测性、编程助手、语音/生图、邮件、抓取、数据库、GPU 与云托管账单计算器。");
 
   const leadBlock = `
     <section class="workbench" style="padding:24px;margin-top:24px;">
@@ -2767,6 +2796,13 @@ function renderCalcPage(slug, isEn = false) {
             <p class="tool-desc">${isEn ? "Compare monthly transactional email spend across AWS SES, Resend, Postmark, SendGrid, and Loops." : "按每月发送邮件量对比 AWS SES、Resend、Postmark、SendGrid 与 Loops。"}</p>
           </div>
           <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">EMAILS / MO</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
+        </a>
+        <a href="${isEn ? "/en/calc/llm-observability-cost" : "/calc/llm-observability-cost"}" class="tool-card" style="text-decoration:none;color:inherit;">
+          <div>
+            <div class="tool-top"><div><span class="tool-index">#11</span><span class="tool-name">${isEn ? "LLM Observability & Tracing Cost" : "LLM 可观测性与 Tracing 月费"}</span></div><span class="tool-badge">5 TOOLS</span></div>
+            <p class="tool-desc">${isEn ? "Compare monthly tracing & eval spend across Helicone, Langfuse, LangSmith, Braintrust, and Datadog." : "按月 Trace 条数与席位数对比 Helicone、Langfuse、LangSmith、Braintrust 与 Datadog。"}</p>
+          </div>
+          <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">TRACES / MO</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
         </a>
       </div>
       <div style="margin-top:22px;padding:16px;background:#F5F2EB;border:1.5px solid #161614;">
@@ -3473,6 +3509,74 @@ function renderCalcPage(slug, isEn = false) {
       }).join('');
     };
     window._calcEmail();`;
+  } else if (isObs) {
+    bodyHtml = `
+      <div style="margin-bottom:20px;">
+        <div style="font-family:var(--mono);font-size:0.75rem;color:#DF3B1A;font-weight:700;margin-bottom:6px;">[CALCULATOR 11 · LLM OBSERVABILITY &amp; EVALS BENCHMARK]</div>
+        <h1 style="font-family:var(--serif);font-size:clamp(1.7rem,3.2vw,2.4rem);margin-bottom:8px;">${isEn ? "LLM Observability & Tracing Cost Calculator" : "LLM 可观测性与 Tracing 月度账单计算器"}</h1>
+        <p style="font-size:0.94rem;color:#3A3834;max-width:74ch;">${escapeXml(desc)}</p>
+      </div>
+      <section class="workbench" style="padding:22px;margin-bottom:20px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px;">
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "MONTHLY TRACES (K)" : "每月 Trace 条数（千条）"}</label>
+            <input id="o-k" type="number" min="10" step="50" value="500" class="text-input" style="width:100%;" oninput="window._calcObs()" />
+          </div>
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "TEAM SEATS" : "团队席位数"}</label>
+            <input id="o-seats" type="number" min="1" step="1" value="4" class="text-input" style="width:100%;" oninput="window._calcObs()" />
+          </div>
+        </div>
+        <div id="obs-summary" style="padding:10px 12px;background:#F5F2EB;border:1px solid #161614;font-family:var(--mono);font-size:0.8rem;margin-bottom:14px;"></div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-family:var(--mono);font-size:0.8rem;">
+            <thead>
+              <tr style="border-bottom:2px solid #161614;text-align:left;">
+                <th style="padding:8px 6px;">PLATFORM</th>
+                <th style="padding:8px 6px;">BASE + SEATS</th>
+                <th style="padding:8px 6px;">TRACE OVERAGES</th>
+                <th style="padding:8px 6px;">EST. MONTHLY</th>
+                <th style="padding:8px 6px;">OFFICIAL PRICING</th>
+              </tr>
+            </thead>
+            <tbody id="obs-rows"></tbody>
+          </table>
+        </div>
+      </section>`;
+    scriptHtml = `
+    (function(){
+      var p = new URLSearchParams(location.search);
+      if (p.get('k')) document.getElementById('o-k').value = p.get('k');
+      if (p.get('s')) document.getElementById('o-seats').value = p.get('s');
+    })();
+    window._calcObs = function() {
+      var k = Math.max(10, parseFloat(document.getElementById('o-k').value) || 100);
+      var s = Math.max(1, parseInt(document.getElementById('o-seats').value, 10) || 1);
+      var rows = [
+        { name: "Helicone Pro", base: 20 * s, over: Math.max(0, k - 100) * 0.025, go: "helicone" },
+        { name: "Langfuse Cloud Core", base: 59, over: Math.max(0, k - 100) * 0.08, go: "langfuse" },
+        { name: "Datadog LLM Obs", base: 30, over: k * 0.25, go: "datadog" },
+        { name: "Braintrust Pro", base: 249, over: Math.max(0, k - 1000) * 0.15, go: "braintrust" },
+        { name: "LangSmith Plus", base: 39 * s, over: Math.max(0, k - 10) * 0.50, go: "langsmith" }
+      ].map(function(x) { return { name: x.name, base: x.base, over: x.over, mo: x.base + x.over, go: x.go }; })
+       .sort(function(a, b) { return a.mo - b.mo; });
+      window._lastCalcHeaders = ['Platform', 'Base + Seats', 'Trace Overages', 'Est. Monthly'];
+      window._lastCalcRows = rows.map(function(r) { return [r.name, '$' + r.base.toFixed(2), '$' + r.over.toFixed(2), '$' + r.mo.toFixed(2) + '/mo']; });
+      history.replaceState(null, '', location.pathname + '?k=' + k + '&s=' + s);
+      document.getElementById('obs-summary').innerHTML = ${JSON.stringify(isEn ? "LOWEST BILL: " : "最低月费：")} +
+        '<strong>' + rows[0].name + ' ($' + rows[0].mo.toFixed(2) + '/mo)</strong> · ' +
+        ${JSON.stringify(isEn ? "SAVES VS HIGHEST: " : "相比最高可省：")} + '<strong>$' + (rows[rows.length - 1].mo - rows[0].mo).toFixed(2) + '/mo</strong>';
+      document.getElementById('obs-rows').innerHTML = rows.map(function(r) {
+        return '<tr style="border-bottom:1px solid #C8C1B4;">' +
+          '<td style="padding:8px 6px;font-weight:700;">' + r.name + '</td>' +
+          '<td style="padding:8px 6px;">$' + r.base.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;">$' + r.over.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;font-weight:800;">$' + r.mo.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;"><a href="/go/' + r.go + '" target="_blank" rel="noopener nofollow sponsored" class="nav-btn">Pricing ↗</a></td>' +
+        '</tr>';
+      }).join('');
+    };
+    window._calcObs();`;
   } else {
     bodyHtml = `
       <div style="margin-bottom:20px;">
@@ -3913,7 +4017,8 @@ function renderLlmsTxt() {
 - [Serverless Postgres & Edge DB Cost Calculator](https://autohorse.top/en/calc/postgres-db-cost): Storage, compute-hour, and egress comparison for Cloudflare D1, Neon, Supabase, Turso, and AWS RDS.
 - [AI Image & Video API Cost Calculator](https://autohorse.top/en/calc/media-gen-cost): Monthly Flux image and AI video generation comparison for Runware, Fal.ai, Replicate, OpenAI, and Runway.
 - [Transactional Email API Cost Calculator](https://autohorse.top/en/calc/email-api-cost): Monthly email-volume comparison for AWS SES, Resend, Postmark, SendGrid, and Loops.
-- [10 Commercial Pricing Comparisons](https://autohorse.top/en/vs): Side-by-side 2026 pricing breakdowns with FAQ structured data.
+- [LLM Observability & Tracing Cost Calculator](https://autohorse.top/en/calc/llm-observability-cost): Monthly trace-volume and seat comparison for Helicone, Langfuse, LangSmith, Braintrust, and Datadog.
+- [11 Commercial Pricing Comparisons](https://autohorse.top/en/vs): Side-by-side 2026 pricing breakdowns with FAQ structured data.
 - [Cursor vs Windsurf vs Copilot Pricing](https://autohorse.top/en/vs/cursor-vs-windsurf): Side-by-side 2026 coding agent team budget comparison.
 - [DeepSeek vs OpenAI API Cost](https://autohorse.top/en/vs/deepseek-vs-openai): Per-1M token & prompt cache savings breakdown.
 - [Cloudflare Workers vs Vercel Pro Cost](https://autohorse.top/en/vs/cloudflare-vs-vercel): Serverless egress & seat overage comparison.
@@ -4311,6 +4416,8 @@ export default {
           .replace('#08 Serverless DB 成本 →', '#08 Serverless DB Cost →')
           .replace('#09 生图/视频 AI 成本 →', '#09 Image/Video AI Cost →')
           .replace('#10 邮件 API 成本 →', '#10 Email API Cost →')
+          .replace('#11 LLM 可观测性成本 →', '#11 LLM Tracing Cost →')
+          .replace('href="/vs"', 'href="/en/vs"')
           .replace('href="/calc"', 'href="/en/calc"')
           .replace('<h2>AI 与云托管真实账单计算器 (6) · Cost Benchmarks</h2>', '<h2>AI &amp; Cloud Cost Benchmarks (6)</h2>')
           .replace('<p>实时测算大模型 API、AI 编程团队席位、Serverless 出站流量、RAG 向量库、GPU 算力与语音 AI 月费，支持一键导出 Markdown 预算表。</p>', '<p>Calculate real monthly spend across LLM APIs, AI coding seats, serverless egress, vector DBs, GPU clouds, and Voice AI with 1-click Markdown export.</p>')
