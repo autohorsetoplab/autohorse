@@ -570,7 +570,7 @@ function renderCostCtaStrip(isEn = false) {
     <div style="margin-top:24px;padding:16px 18px;background:#F5F2EB;border:1.5px solid #161614;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
         <strong style="font-family:var(--mono);font-size:0.78rem;color:#DF3B1A;">${isEn ? "[COMMERCIAL COST BENCHMARKS · 2026 PRICING]" : "[2026 商业选型与真实月费账单计算器]"}</strong>
-        <a href="${p}/calc" class="nav-btn">${isEn ? "ALL 15 CALCULATORS →" : "全部 15 款计算器 →"}</a>
+        <a href="${p}/calc" class="nav-btn">${isEn ? "ALL 16 CALCULATORS →" : "全部 16 款计算器 →"}</a>
       </div>
       <p style="font-size:0.88rem;color:#3A3834;margin-bottom:10px;">${isEn
         ? "Estimate real monthly spend before committing to an API, coding seat, vector DB, GPU cloud, or serverless host:"
@@ -589,7 +589,8 @@ function renderCostCtaStrip(isEn = false) {
         <a href="${p}/calc/workflow-queue-cost" class="nav-btn">Workflows</a>
         <a href="${p}/calc/cicd-runner-cost" class="nav-btn">CI/CD Runners</a>
         <a href="${p}/calc/object-storage-cost" class="nav-btn">Storage / R2</a>
-        <a href="${p}/vs" class="nav-btn">All 15 Comparisons →</a>
+        <a href="${p}/calc/payment-billing-cost" class="nav-btn">Payments / MoR</a>
+        <a href="${p}/vs" class="nav-btn">All 16 Comparisons →</a>
       </div>
     </div>`;
 }
@@ -848,6 +849,23 @@ const COMMERCIAL_VS_PAGES = [
     ],
     zhVerdict: "只要每月公网出站流量超过存储量的 1 倍（视频、静态资源、AI 生图分发），Cloudflare R2 的零出站费相比 AWS S3 可直接省下 70%-90% 账单。",
     enVerdict: "Whenever monthly egress exceeds 1x your stored data (media, AI assets, downloads), Cloudflare R2's $0 egress cuts AWS S3 bills by 70%-90%."
+  },
+  {
+    slug: "stripe-vs-paddle-vs-polar",
+    calcSlug: "payment-billing-cost",
+    zhTitle: "2026 Stripe vs Paddle vs Lemon Squeezy vs Polar.sh 全球收款费率对比",
+    enTitle: "Stripe vs Paddle vs Lemon Squeezy vs Polar.sh (2026 MoR Fee Breakdown)",
+    zhDesc: "按月营收（MRR）与客单价（AOV），对比 Stripe Billing、Polar.sh、Creem、Paddle 与 Lemon Squeezy 的手续费、MoR 税务代缴与真实到手净额。",
+    enDesc: "Compare monthly payment processing and Merchant of Record fees across Stripe, Polar.sh, Creem, Paddle, and Lemon Squeezy.",
+    rows: [
+      ["Stripe + Billing", "2.9% + $0.30 (+0.7% Billing)", "Lowest base rate · You handle global VAT/GST filings", "stripe"],
+      ["Polar.sh (MoR)", "4.0% + $0.40", "Developer-first MoR · Built-in license keys & usage billing", "polar"],
+      ["Creem.io (MoR)", "3.9% + $0.40", "Global MoR for indie SaaS & AI apps · fast payouts", "creem"],
+      ["Paddle Billing (MoR)", "5.0% + $0.50", "Mature B2B SaaS MoR · global sales tax compliance", "paddle"],
+      ["Lemon Squeezy (MoR)", "5.0% + $0.50 (+1.5% intl/PayPal)", "Stripe-owned MoR · easy digital product checkout", "lemonsqueezy"]
+    ],
+    zhVerdict: "已有欧美主体且客单价高选 Stripe；独立开发者想免去全球 VAT/GST 税务合规烦恼，Polar.sh（4%+$0.40）比 Paddle/Lemon Squeezy 省 1% 费率。",
+    enVerdict: "Use Stripe if you already manage global tax entities; for solo founders needing Merchant of Record tax handling, Polar.sh (4%+$0.40) saves 1% over Paddle/Lemon Squeezy."
   }
 ];
 
@@ -856,11 +874,11 @@ function renderVsHubSsrPage(isEn = false) {
   const enUrl = "https://autohorse.top/en/vs";
   const canonical = isEn ? enUrl : zhUrl;
   const title = isEn
-    ? "10 AI & Cloud Pricing Comparisons (2026 Side-by-Side Breakdowns) | AutoHorse"
-    : "10 组 2026 AI 与云服务商业选型横评对比 | AutoHorse";
+    ? `${COMMERCIAL_VS_PAGES.length} AI & Cloud Pricing Comparisons (2026 Side-by-Side Breakdowns) | AutoHorse`
+    : `${COMMERCIAL_VS_PAGES.length} 组 2026 AI 与云服务商业选型横评对比 | AutoHorse`;
   const desc = isEn
-    ? "Side-by-side 2026 cost breakdowns for Cursor vs Windsurf, DeepSeek vs OpenAI, Cloudflare vs Vercel, Neon vs Supabase, Fal.ai vs Replicate, and more."
-    : "覆盖大模型 API、AI 编程席位、Serverless 托管、向量库、GPU 算力、语音与生图 API 的 10 组真实账单横评对比。";
+    ? "Side-by-side 2026 cost breakdowns for Cursor vs Windsurf, DeepSeek vs OpenAI, Cloudflare vs Vercel, Neon vs Supabase, Stripe vs Polar, and more."
+    : `覆盖大模型 API、AI 编程席位、Serverless 托管、向量库、GPU 算力、语音、存储与 SaaS 收款的 ${COMMERCIAL_VS_PAGES.length} 组真实账单横评对比。`;
   const cards = COMMERCIAL_VS_PAGES.map((x, i) => {
     const num = String(i + 1).padStart(2, "0");
     const href = `${isEn ? "/en" : ""}/vs/${x.slug}`;
@@ -986,7 +1004,7 @@ function renderCommercialVsPage(entry, isEn = false) {
       <div class="masthead-right">
         <a href="${isEn ? zhUrl : enUrl}" class="nav-btn">${isEn ? "中文" : "EN"}</a>
         <a href="${calcHref}" class="nav-btn">OPEN CALCULATOR →</a>
-        <a href="${isEn ? "/en/calc" : "/calc"}" class="nav-btn">ALL 15 CALCS</a>
+        <a href="${isEn ? "/en/calc" : "/calc"}" class="nav-btn">ALL 16 CALCS</a>
       </div>
     </div>
   </header>
@@ -2648,6 +2666,8 @@ function getAllCanonicalUrls(recentRows = []) {
     "https://autohorse.top/en/calc/cicd-runner-cost",
     "https://autohorse.top/calc/object-storage-cost",
     "https://autohorse.top/en/calc/object-storage-cost",
+    "https://autohorse.top/calc/payment-billing-cost",
+    "https://autohorse.top/en/calc/payment-billing-cost",
     "https://autohorse.top/vs",
     "https://autohorse.top/en/vs"
   ];
@@ -2760,7 +2780,12 @@ const AFFILIATE_TARGETS = {
   s3: "https://aws.amazon.com/s3/pricing/",
   b2: "https://www.backblaze.com/cloud-storage/pricing",
   wasabi: "https://wasabi.com/pricing",
-  bunny: "https://bunny.net/pricing/"
+  bunny: "https://bunny.net/pricing/",
+  stripe: "https://stripe.com/pricing",
+  paddle: "https://www.paddle.com/pricing",
+  lemonsqueezy: "https://www.lemonsqueezy.com/pricing",
+  polar: "https://polar.sh/",
+  creem: "https://www.creem.io/pricing"
 };
 
 function renderCalcPage(slug, isEn = false) {
@@ -2779,8 +2804,9 @@ function renderCalcPage(slug, isEn = false) {
   const isWorkflow = slug === "workflow-queue-cost";
   const isCicd = slug === "cicd-runner-cost";
   const isStorage = slug === "object-storage-cost";
-  const isHub = !isLlm && !isHost && !isCoding && !isRag && !isGpu && !isVoice && !isScrape && !isDb && !isMedia && !isEmail && !isObs && !isAuth && !isWorkflow && !isCicd && !isStorage;
-  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : (isRag ? "/calc/rag-vector-cost" : (isGpu ? "/calc/gpu-cloud-cost" : (isVoice ? "/calc/voice-ai-cost" : (isScrape ? "/calc/browser-scraping-cost" : (isDb ? "/calc/postgres-db-cost" : (isMedia ? "/calc/media-gen-cost" : (isEmail ? "/calc/email-api-cost" : (isObs ? "/calc/llm-observability-cost" : (isAuth ? "/calc/auth-billing-cost" : (isWorkflow ? "/calc/workflow-queue-cost" : (isCicd ? "/calc/cicd-runner-cost" : (isStorage ? "/calc/object-storage-cost" : "/calc"))))))))))))));
+  const isPay = slug === "payment-billing-cost";
+  const isHub = !isLlm && !isHost && !isCoding && !isRag && !isGpu && !isVoice && !isScrape && !isDb && !isMedia && !isEmail && !isObs && !isAuth && !isWorkflow && !isCicd && !isStorage && !isPay;
+  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : (isRag ? "/calc/rag-vector-cost" : (isGpu ? "/calc/gpu-cloud-cost" : (isVoice ? "/calc/voice-ai-cost" : (isScrape ? "/calc/browser-scraping-cost" : (isDb ? "/calc/postgres-db-cost" : (isMedia ? "/calc/media-gen-cost" : (isEmail ? "/calc/email-api-cost" : (isObs ? "/calc/llm-observability-cost" : (isAuth ? "/calc/auth-billing-cost" : (isWorkflow ? "/calc/workflow-queue-cost" : (isCicd ? "/calc/cicd-runner-cost" : (isStorage ? "/calc/object-storage-cost" : (isPay ? "/calc/payment-billing-cost" : "/calc")))))))))))))));
   const zhUrl = `https://autohorse.top${pageSlug}`;
   const enUrl = `https://autohorse.top/en${pageSlug}`;
   const canonical = isEn ? enUrl : zhUrl;
@@ -2815,6 +2841,8 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "2026 CI/CD Runner Cost Calculator: GitHub Actions vs Depot vs Blacksmith vs BuildJet | AutoHorse" : "2026 CI/CD 构建分钟月费计算器：GitHub Actions vs Depot vs Blacksmith | AutoHorse")
     : isStorage
     ? (isEn ? "2026 Object Storage & Egress Cost Calculator: AWS S3 vs Cloudflare R2 vs Backblaze B2 | AutoHorse" : "2026 对象存储与出站流量月费计算器：AWS S3 vs Cloudflare R2 vs Backblaze B2 | AutoHorse")
+    : isPay
+    ? (isEn ? "2026 SaaS Payments & MoR Fee Calculator: Stripe vs Paddle vs Polar.sh vs Lemon Squeezy | AutoHorse" : "2026 SaaS 收款与 MoR 手续费计算器：Stripe vs Paddle vs Polar.sh | AutoHorse")
     : (isEn ? "AI & Cloud Cost Calculators & Tool Alternatives | AutoHorse" : "AI 模型与云主机成本计算器 · 商业选型参考 | AutoHorse");
 
   const desc = isLlm
@@ -2847,7 +2875,9 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "Estimate monthly CI/CD build runner spend across GitHub Actions, GitLab SaaS, Depot, Blacksmith, and BuildJet by build minutes and vCPU tier." : "按每月 CI 构建分钟数与 vCPU 核数，实时对比 GitHub Actions、GitLab SaaS、Depot、Blacksmith 与 BuildJet 的真实月账单。")
     : isStorage
     ? (isEn ? "Estimate monthly object storage and public egress bills across Cloudflare R2, Backblaze B2, Bunny Storage, Wasabi, and AWS S3 by TB stored and TB egress." : "按存储容量（TB）与每月公网出站流量（TB），实时对比 Cloudflare R2、Backblaze B2、Bunny Storage、Wasabi 与 AWS S3 的真实月账单。")
-    : (isEn ? "15 interactive commercial cost calculators for LLM APIs, object storage, CI/CD, workflows, auth, observability, coding agents, voice, media, email, scraping, DBs, GPUs, and hosting." : "面向独立开发者与技术团队的 15 款 AI 模型 API、对象存储 R2/S3、CI/CD 构建、工作流队列、Auth 认证、可观测性、编程助手、语音/生图、邮件、抓取、数据库、GPU 与云托管账单计算器。");
+    : isPay
+    ? (isEn ? "Compare monthly payment processing and Merchant of Record fees across Stripe Billing, Polar.sh, Creem, Paddle, and Lemon Squeezy by MRR and AOV." : "按每月营收（MRR）与平均客单价（AOV），实时对比 Stripe、Polar.sh、Creem、Paddle 与 Lemon Squeezy 的手续费与到手净额。")
+    : (isEn ? "16 interactive commercial cost calculators for LLM APIs, SaaS payments, object storage, CI/CD, workflows, auth, observability, coding agents, voice, media, email, scraping, DBs, GPUs, and hosting." : "面向独立开发者与技术团队的 16 款 AI 模型 API、SaaS 收款 MoR、对象存储 R2/S3、CI/CD 构建、工作流队列、Auth 认证、可观测性、编程助手、语音/生图、邮件、抓取、数据库、GPU 与云托管账单计算器。");
 
   const leadBlock = `
     <section class="workbench" style="padding:24px;margin-top:24px;">
@@ -2994,6 +3024,13 @@ function renderCalcPage(slug, isEn = false) {
             <p class="tool-desc">${isEn ? "Compare storage + public egress bills across Cloudflare R2, Backblaze B2, Bunny, Wasabi, and AWS S3." : "按存储 TB 与公网出站流量对比 Cloudflare R2、Backblaze B2、Bunny、Wasabi 与 AWS S3。"}</p>
           </div>
           <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">TB EGRESS</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
+        </a>
+        <a href="${isEn ? "/en/calc/payment-billing-cost" : "/calc/payment-billing-cost"}" class="tool-card" style="text-decoration:none;color:inherit;">
+          <div>
+            <div class="tool-top"><div><span class="tool-index">#16</span><span class="tool-name">${isEn ? "SaaS Payments & MoR Fee Calculator" : "SaaS 收款与 MoR 手续费"}</span></div><span class="tool-badge">5 GATEWAYS</span></div>
+            <p class="tool-desc">${isEn ? "Compare processing + tax fees across Stripe Billing, Polar.sh, Creem, Paddle, and Lemon Squeezy." : "按月营收与客单价对比 Stripe、Polar.sh、Creem、Paddle 与 Lemon Squeezy 费率。"}</p>
+          </div>
+          <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">MRR / AOV</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
         </a>
       </div>
       <div style="margin-top:22px;padding:16px;background:#F5F2EB;border:1.5px solid #161614;">
@@ -4047,6 +4084,76 @@ function renderCalcPage(slug, isEn = false) {
       }).join('');
     };
     window._calcStorage();`;
+  } else if (isPay) {
+    bodyHtml = `
+      <div style="margin-bottom:20px;">
+        <div style="font-family:var(--mono);font-size:0.75rem;color:#DF3B1A;font-weight:700;margin-bottom:6px;">[CALCULATOR 16 · SAAS PAYMENTS &amp; MERCHANT OF RECORD FEES]</div>
+        <h1 style="font-family:var(--serif);font-size:clamp(1.7rem,3.2vw,2.4rem);margin-bottom:8px;">${isEn ? "SaaS Payments & MoR Fee Calculator" : "SaaS 收款与 MoR 手续费计算器"}</h1>
+        <p style="font-size:0.94rem;color:#3A3834;max-width:74ch;">${escapeXml(desc)}</p>
+      </div>
+      <section class="workbench" style="padding:22px;margin-bottom:20px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px;">
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "MONTHLY REVENUE MRR ($K)" : "每月营收 MRR（千美元）"}</label>
+            <input id="p-rev" type="number" min="1" step="5" value="15" class="text-input" style="width:100%;" oninput="window._calcPay()" />
+          </div>
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "AVG ORDER VALUE ($)" : "平均客单价 AOV（美元）"}</label>
+            <input id="p-aov" type="number" min="5" step="5" value="29" class="text-input" style="width:100%;" oninput="window._calcPay()" />
+          </div>
+        </div>
+        <div id="pay-summary" style="padding:10px 12px;background:#F5F2EB;border:1px solid #161614;font-family:var(--mono);font-size:0.8rem;margin-bottom:14px;"></div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-family:var(--mono);font-size:0.8rem;">
+            <thead>
+              <tr style="border-bottom:2px solid #161614;text-align:left;">
+                <th style="padding:8px 6px;">PAYMENT / MOR</th>
+                <th style="padding:8px 6px;">PCT FEE</th>
+                <th style="padding:8px 6px;">PER-TXN FEE</th>
+                <th style="padding:8px 6px;">TOTAL FEES</th>
+                <th style="padding:8px 6px;">OFFICIAL PRICING</th>
+              </tr>
+            </thead>
+            <tbody id="pay-rows"></tbody>
+          </table>
+        </div>
+      </section>`;
+    scriptHtml = `
+    (function(){
+      var p = new URLSearchParams(location.search);
+      if (p.get('rev')) document.getElementById('p-rev').value = p.get('rev');
+      if (p.get('aov')) document.getElementById('p-aov').value = p.get('aov');
+    })();
+    window._calcPay = function() {
+      var revK = Math.max(1, parseFloat(document.getElementById('p-rev').value) || 10);
+      var aov = Math.max(5, parseFloat(document.getElementById('p-aov').value) || 29);
+      var rev = revK * 1000;
+      var txns = rev / aov;
+      var rows = [
+        { name: "Stripe + Billing (No MoR)", pct: rev * 0.036, txn: txns * 0.30, go: "stripe" },
+        { name: "Creem.io (Global MoR)", pct: rev * 0.039, txn: txns * 0.40, go: "creem" },
+        { name: "Polar.sh (Developer MoR)", pct: rev * 0.040, txn: txns * 0.40, go: "polar" },
+        { name: "Paddle Billing (B2B MoR)", pct: rev * 0.050, txn: txns * 0.50, go: "paddle" },
+        { name: "Lemon Squeezy (MoR + Intl)", pct: rev * 0.055, txn: txns * 0.50, go: "lemonsqueezy" }
+      ].map(function(x) { return { name: x.name, pct: x.pct, txn: x.txn, mo: x.pct + x.txn, go: x.go }; })
+       .sort(function(a, b) { return a.mo - b.mo; });
+      window._lastCalcHeaders = ['Gateway / MoR', 'Pct Fee', 'Per-Txn Fee', 'Total Monthly Fees'];
+      window._lastCalcRows = rows.map(function(r) { return [r.name, '$' + r.pct.toFixed(2), '$' + r.txn.toFixed(2), '$' + r.mo.toFixed(2) + '/mo']; });
+      history.replaceState(null, '', location.pathname + '?rev=' + revK + '&aov=' + aov);
+      document.getElementById('pay-summary').innerHTML = ${JSON.stringify(isEn ? "LOWEST FEES: " : "最低手续费：")} +
+        '<strong>' + rows[0].name + ' ($' + rows[0].mo.toFixed(2) + '/mo)</strong> · ' +
+        ${JSON.stringify(isEn ? "SAVES VS HIGHEST: " : "相比最高可省：")} + '<strong>$' + (rows[rows.length - 1].mo - rows[0].mo).toFixed(2) + '/mo</strong>';
+      document.getElementById('pay-rows').innerHTML = rows.map(function(r) {
+        return '<tr style="border-bottom:1px solid #C8C1B4;">' +
+          '<td style="padding:8px 6px;font-weight:700;">' + r.name + '</td>' +
+          '<td style="padding:8px 6px;">$' + r.pct.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;">$' + r.txn.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;font-weight:800;">$' + r.mo.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;"><a href="/go/' + r.go + '" target="_blank" rel="noopener nofollow sponsored" class="nav-btn">Pricing ↗</a></td>' +
+        '</tr>';
+      }).join('');
+    };
+    window._calcPay();`;
   } else {
     bodyHtml = `
       <div style="margin-bottom:20px;">
@@ -4492,7 +4599,8 @@ function renderLlmsTxt() {
 - [AI Workflow & Queue Cost Calculator](https://autohorse.top/en/calc/workflow-queue-cost): Monthly step-volume and compute comparison for Cloudflare Workflows, Upstash QStash, Inngest, Trigger.dev, and Temporal Cloud.
 - [CI/CD Runner Cost Calculator](https://autohorse.top/en/calc/cicd-runner-cost): Monthly build-minute and vCPU comparison for GitHub Actions, GitLab SaaS, Depot, Blacksmith, and BuildJet.
 - [Object Storage & Egress Cost Calculator](https://autohorse.top/en/calc/object-storage-cost): Storage and public egress comparison for Cloudflare R2, Backblaze B2, Bunny, Wasabi, and AWS S3.
-- [15 Commercial Pricing Comparisons](https://autohorse.top/en/vs): Side-by-side 2026 pricing breakdowns with FAQ structured data.
+- [SaaS Payments & MoR Fee Calculator](https://autohorse.top/en/calc/payment-billing-cost): MRR and AOV fee comparison for Stripe Billing, Polar.sh, Creem, Paddle, and Lemon Squeezy.
+- [16 Commercial Pricing Comparisons](https://autohorse.top/en/vs): Side-by-side 2026 pricing breakdowns with FAQ structured data.
 - [Cursor vs Windsurf vs Copilot Pricing](https://autohorse.top/en/vs/cursor-vs-windsurf): Side-by-side 2026 coding agent team budget comparison.
 - [DeepSeek vs OpenAI API Cost](https://autohorse.top/en/vs/deepseek-vs-openai): Per-1M token & prompt cache savings breakdown.
 - [Cloudflare Workers vs Vercel Pro Cost](https://autohorse.top/en/vs/cloudflare-vs-vercel): Serverless egress & seat overage comparison.
@@ -4900,7 +5008,8 @@ export default {
           .replace('#13 Workflow/Queue 成本 →', '#13 Workflow/Queue Cost →')
           .replace('#14 CI/CD Runner 成本 →', '#14 CI/CD Runner Cost →')
           .replace('#15 对象存储/R2 成本 →', '#15 Object Storage / R2 Cost →')
-          .replace('VS (15)', 'VS (15)')
+          .replace('#16 SaaS 支付/MoR 费率 →', '#16 SaaS Payments / MoR →')
+          .replace('VS (16)', 'VS (16)')
           .replace('href="/vs"', 'href="/en/vs"')
           .replace('href="/calc"', 'href="/en/calc"')
           .replace('<h2>AI 与云托管真实账单计算器 (6) · Cost Benchmarks</h2>', '<h2>AI &amp; Cloud Cost Benchmarks (6)</h2>')
