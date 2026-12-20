@@ -570,7 +570,7 @@ function renderCostCtaStrip(isEn = false) {
     <div style="margin-top:24px;padding:16px 18px;background:#F5F2EB;border:1.5px solid #161614;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
         <strong style="font-family:var(--mono);font-size:0.78rem;color:#DF3B1A;">${isEn ? "[COMMERCIAL COST BENCHMARKS · 2026 PRICING]" : "[2026 商业选型与真实月费账单计算器]"}</strong>
-        <a href="${p}/calc" class="nav-btn">${isEn ? "ALL 17 CALCULATORS →" : "全部 17 款计算器 →"}</a>
+        <a href="${p}/calc" class="nav-btn">${isEn ? "ALL 18 CALCULATORS →" : "全部 18 款计算器 →"}</a>
       </div>
       <p style="font-size:0.88rem;color:#3A3834;margin-bottom:10px;">${isEn
         ? "Estimate real monthly spend before committing to an API, coding seat, vector DB, GPU cloud, or serverless host:"
@@ -591,7 +591,8 @@ function renderCostCtaStrip(isEn = false) {
         <a href="${p}/calc/object-storage-cost" class="nav-btn">Storage / R2</a>
         <a href="${p}/calc/payment-billing-cost" class="nav-btn">Payments / MoR</a>
         <a href="${p}/calc/realtime-ws-cost" class="nav-btn">Realtime WS</a>
-        <a href="${p}/vs" class="nav-btn">All 17 Comparisons →</a>
+        <a href="${p}/calc/feature-flag-cost" class="nav-btn">Feature Flags</a>
+        <a href="${p}/vs" class="nav-btn">All 18 Comparisons →</a>
       </div>
     </div>`;
 }
@@ -884,6 +885,23 @@ const COMMERCIAL_VS_PAGES = [
     ],
     zhVerdict: "并发连接数超过 2,000 后 Pusher 与 Ably 账单会呈阶梯暴涨；用 Cloudflare Durable Objects WebSocket 休眠模式，静态等待几乎零成本，月费可降 80%+。",
     enVerdict: "Past 2,000 concurrent connections, Pusher and Ably spike sharply; Cloudflare Durable Objects with WebSocket hibernation eliminates idle costs and cuts bills by 80%+."
+  },
+  {
+    slug: "launchdarkly-vs-posthog",
+    calcSlug: "feature-flag-cost",
+    zhTitle: "2026 LaunchDarkly vs PostHog vs Statsig 特性开关与 A/B 实验月费对比",
+    enTitle: "LaunchDarkly vs PostHog vs Statsig (2026 Feature Flag Pricing)",
+    zhDesc: "按每月特性开关请求量（MAU/百万次）与团队席位数，对比 GrowthBook、PostHog、Statsig、Flagsmith 与 LaunchDarkly 的真实月账单。",
+    enDesc: "Compare monthly feature flag and A/B experimentation bills by MAUs and team seats across GrowthBook, PostHog, Statsig, Flagsmith, and LaunchDarkly.",
+    rows: [
+      ["GrowthBook (Open-Source / Cloud)", "$0 (self-host) · $20/seat Cloud", "Warehouse-native A/B testing · no per-MAU tax", "growthbook"],
+      ["PostHog Feature Flags", "$0 (1M req/mo free) + $0.0001/req", "All-in-one analytics + flags + session replay", "posthog"],
+      ["Statsig Pro", "$0 (2M events free) → $150/mo base", "Generous free experimentation · usage-based above 2M", "statsig"],
+      ["Flagsmith Scale-Up", "$45 / mo (1M req) → $250/mo", "Predictable request tiers · self-hostable", "flagsmith"],
+      ["LaunchDarkly Foundation", "$12 / seat + $10 / 1k client MAU", "Enterprise governance · steep client-side MAU fees", "launchdarkly"]
+    ],
+    zhVerdict: "中小研发团队选 PostHog（100 万次免费）或 GrowthBook 可省下 70%-90% 费用；LaunchDarkly 仅在大型合规团队需要复杂审批流时才具性价比。",
+    enVerdict: "PostHog (1M free requests/mo) or GrowthBook saves 70%-90% for product teams; LaunchDarkly mainly makes sense for large enterprises needing strict approval workflows."
   }
 ];
 
@@ -1022,7 +1040,7 @@ function renderCommercialVsPage(entry, isEn = false) {
       <div class="masthead-right">
         <a href="${isEn ? zhUrl : enUrl}" class="nav-btn">${isEn ? "中文" : "EN"}</a>
         <a href="${calcHref}" class="nav-btn">OPEN CALCULATOR →</a>
-        <a href="${isEn ? "/en/calc" : "/calc"}" class="nav-btn">ALL 17 CALCS</a>
+        <a href="${isEn ? "/en/calc" : "/calc"}" class="nav-btn">ALL 18 CALCS</a>
       </div>
     </div>
   </header>
@@ -2688,6 +2706,8 @@ function getAllCanonicalUrls(recentRows = []) {
     "https://autohorse.top/en/calc/payment-billing-cost",
     "https://autohorse.top/calc/realtime-ws-cost",
     "https://autohorse.top/en/calc/realtime-ws-cost",
+    "https://autohorse.top/calc/feature-flag-cost",
+    "https://autohorse.top/en/calc/feature-flag-cost",
     "https://autohorse.top/vs",
     "https://autohorse.top/en/vs"
   ];
@@ -2808,7 +2828,12 @@ const AFFILIATE_TARGETS = {
   creem: "https://www.creem.io/pricing",
   pusher: "https://pusher.com/channels/pricing/",
   ably: "https://ably.com/pricing",
-  liveblocks: "https://liveblocks.io/pricing"
+  liveblocks: "https://liveblocks.io/pricing",
+  posthog: "https://posthog.com/pricing",
+  launchdarkly: "https://launchdarkly.com/pricing/",
+  statsig: "https://www.statsig.com/pricing",
+  growthbook: "https://www.growthbook.io/pricing",
+  flagsmith: "https://www.flagsmith.com/pricing"
 };
 
 function renderCalcPage(slug, isEn = false) {
@@ -2829,8 +2854,9 @@ function renderCalcPage(slug, isEn = false) {
   const isStorage = slug === "object-storage-cost";
   const isPay = slug === "payment-billing-cost";
   const isRealtime = slug === "realtime-ws-cost";
-  const isHub = !isLlm && !isHost && !isCoding && !isRag && !isGpu && !isVoice && !isScrape && !isDb && !isMedia && !isEmail && !isObs && !isAuth && !isWorkflow && !isCicd && !isStorage && !isPay && !isRealtime;
-  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : (isRag ? "/calc/rag-vector-cost" : (isGpu ? "/calc/gpu-cloud-cost" : (isVoice ? "/calc/voice-ai-cost" : (isScrape ? "/calc/browser-scraping-cost" : (isDb ? "/calc/postgres-db-cost" : (isMedia ? "/calc/media-gen-cost" : (isEmail ? "/calc/email-api-cost" : (isObs ? "/calc/llm-observability-cost" : (isAuth ? "/calc/auth-billing-cost" : (isWorkflow ? "/calc/workflow-queue-cost" : (isCicd ? "/calc/cicd-runner-cost" : (isStorage ? "/calc/object-storage-cost" : (isPay ? "/calc/payment-billing-cost" : (isRealtime ? "/calc/realtime-ws-cost" : "/calc"))))))))))))))));
+  const isFlags = slug === "feature-flag-cost";
+  const isHub = !isLlm && !isHost && !isCoding && !isRag && !isGpu && !isVoice && !isScrape && !isDb && !isMedia && !isEmail && !isObs && !isAuth && !isWorkflow && !isCicd && !isStorage && !isPay && !isRealtime && !isFlags;
+  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : (isRag ? "/calc/rag-vector-cost" : (isGpu ? "/calc/gpu-cloud-cost" : (isVoice ? "/calc/voice-ai-cost" : (isScrape ? "/calc/browser-scraping-cost" : (isDb ? "/calc/postgres-db-cost" : (isMedia ? "/calc/media-gen-cost" : (isEmail ? "/calc/email-api-cost" : (isObs ? "/calc/llm-observability-cost" : (isAuth ? "/calc/auth-billing-cost" : (isWorkflow ? "/calc/workflow-queue-cost" : (isCicd ? "/calc/cicd-runner-cost" : (isStorage ? "/calc/object-storage-cost" : (isPay ? "/calc/payment-billing-cost" : (isRealtime ? "/calc/realtime-ws-cost" : (isFlags ? "/calc/feature-flag-cost" : "/calc")))))))))))))))));
   const zhUrl = `https://autohorse.top${pageSlug}`;
   const enUrl = `https://autohorse.top/en${pageSlug}`;
   const canonical = isEn ? enUrl : zhUrl;
@@ -2869,6 +2895,8 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "2026 SaaS Payments & MoR Fee Calculator: Stripe vs Paddle vs Polar.sh vs Lemon Squeezy | AutoHorse" : "2026 SaaS 收款与 MoR 手续费计算器：Stripe vs Paddle vs Polar.sh | AutoHorse")
     : isRealtime
     ? (isEn ? "2026 WebSocket & Realtime Pub/Sub Cost Calculator: Pusher vs Ably vs Cloudflare DO | AutoHorse" : "2026 实时 WebSocket 与 Pub/Sub 月费计算器：Pusher vs Ably vs Cloudflare | AutoHorse")
+    : isFlags
+    ? (isEn ? "2026 Feature Flag & A/B Testing Cost Calculator: LaunchDarkly vs PostHog vs Statsig | AutoHorse" : "2026 Feature Flag 特性开关与 A/B 实验月费计算器：LaunchDarkly vs PostHog | AutoHorse")
     : (isEn ? "AI & Cloud Cost Calculators & Tool Alternatives | AutoHorse" : "AI 模型与云主机成本计算器 · 商业选型参考 | AutoHorse");
 
   const desc = isLlm
@@ -2905,7 +2933,9 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "Compare monthly payment processing and Merchant of Record fees across Stripe Billing, Polar.sh, Creem, Paddle, and Lemon Squeezy by MRR and AOV." : "按每月营收（MRR）与平均客单价（AOV），实时对比 Stripe、Polar.sh、Creem、Paddle 与 Lemon Squeezy 的手续费与到手净额。")
     : isRealtime
     ? (isEn ? "Estimate monthly WebSocket and realtime pub/sub bills across Cloudflare Durable Objects, Supabase Realtime, Pusher, Ably, and Liveblocks by peak connections and messages." : "按峰值并发连接数与每月消息总量（百万条），实时对比 Cloudflare Durable Objects、Supabase Realtime、Pusher、Ably 与 Liveblocks 月费。")
-    : (isEn ? "17 interactive commercial cost calculators for LLM APIs, WebSockets, SaaS payments, object storage, CI/CD, workflows, auth, observability, coding agents, voice, media, email, scraping, DBs, GPUs, and hosting." : "面向独立开发者与技术团队的 17 款 AI 模型 API、实时 WebSocket、SaaS 收款 MoR、对象存储 R2/S3、CI/CD 构建、工作流队列、Auth 认证、可观测性、编程助手、语音/生图、邮件、抓取、数据库、GPU 与云托管账单计算器。");
+    : isFlags
+    ? (isEn ? "Estimate monthly feature flag and experimentation spend across GrowthBook, PostHog, Statsig, Flagsmith, and LaunchDarkly by MAUs and team seats." : "按月活用户（MAU）与研发团队席位数，实时对比 GrowthBook、PostHog、Statsig、Flagsmith 与 LaunchDarkly 的月度账单。")
+    : (isEn ? "18 interactive commercial cost calculators for LLM APIs, feature flags, WebSockets, SaaS payments, object storage, CI/CD, workflows, auth, observability, coding agents, voice, media, email, scraping, DBs, GPUs, and hosting." : "面向独立开发者与技术团队的 18 款 AI 模型 API、Feature Flag 特性开关、实时 WebSocket、SaaS 收款 MoR、对象存储 R2/S3、CI/CD 构建、工作流队列、Auth 认证、可观测性、编程助手、语音/生图、邮件、抓取、数据库、GPU 与云托管账单计算器。");
 
   const leadBlock = `
     <section class="workbench" style="padding:24px;margin-top:24px;">
@@ -3066,6 +3096,13 @@ function renderCalcPage(slug, isEn = false) {
             <p class="tool-desc">${isEn ? "Compare peak WebSocket & message bills across Cloudflare DO, Supabase, Pusher, Ably, and Liveblocks." : "按峰值连接与消息总量对比 Cloudflare DO、Supabase、Pusher、Ably 与 Liveblocks。"}</p>
           </div>
           <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">PEAK CONN</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
+        </a>
+        <a href="${isEn ? "/en/calc/feature-flag-cost" : "/calc/feature-flag-cost"}" class="tool-card" style="text-decoration:none;color:inherit;">
+          <div>
+            <div class="tool-top"><div><span class="tool-index">#18</span><span class="tool-name">${isEn ? "Feature Flag & A/B Cost Calculator" : "Feature Flag 与实验月费"}</span></div><span class="tool-badge">5 TOOLS</span></div>
+            <p class="tool-desc">${isEn ? "Compare MAU + seat bills across GrowthBook, PostHog, Statsig, Flagsmith, and LaunchDarkly." : "按 MAU 与席位数对比 GrowthBook、PostHog、Statsig、Flagsmith 与 LaunchDarkly。"}</p>
+          </div>
+          <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">MAU + SEATS</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
         </a>
       </div>
       <div style="margin-top:22px;padding:16px;background:#F5F2EB;border:1.5px solid #161614;">
@@ -4257,6 +4294,75 @@ function renderCalcPage(slug, isEn = false) {
       }).join('');
     };
     window._calcRt();`;
+  } else if (isFlags) {
+    bodyHtml = `
+      <div style="margin-bottom:20px;">
+        <div style="font-family:var(--mono);font-size:0.75rem;color:#DF3B1A;font-weight:700;margin-bottom:6px;">[CALCULATOR 18 · FEATURE FLAGS &amp; EXPERIMENTATION]</div>
+        <h1 style="font-family:var(--serif);font-size:clamp(1.7rem,3.2vw,2.4rem);margin-bottom:8px;">${isEn ? "Feature Flag & A/B Testing Cost Calculator" : "Feature Flag 特性开关与 A/B 实验月费计算器"}</h1>
+        <p style="font-size:0.94rem;color:#3A3834;max-width:74ch;">${escapeXml(desc)}</p>
+      </div>
+      <section class="workbench" style="padding:22px;margin-bottom:20px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px;">
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "CLIENT MAU (THOUSANDS)" : "客户端月活用户 MAU（千人）"}</label>
+            <input id="f-mau" type="number" min="1" step="10" value="50" class="text-input" style="width:100%;" oninput="window._calcFlags()" />
+          </div>
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "TEAM SEATS" : "研发与产品席位数"}</label>
+            <input id="f-seats" type="number" min="1" step="2" value="8" class="text-input" style="width:100%;" oninput="window._calcFlags()" />
+          </div>
+        </div>
+        <div id="fl-summary" style="padding:10px 12px;background:#F5F2EB;border:1px solid #161614;font-family:var(--mono);font-size:0.8rem;margin-bottom:14px;"></div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-family:var(--mono);font-size:0.8rem;">
+            <thead>
+              <tr style="border-bottom:2px solid #161614;text-align:left;">
+                <th style="padding:8px 6px;">FLAG PLATFORM</th>
+                <th style="padding:8px 6px;">SEAT BASE</th>
+                <th style="padding:8px 6px;">MAU / REQ</th>
+                <th style="padding:8px 6px;">EST. MONTHLY</th>
+                <th style="padding:8px 6px;">OFFICIAL PRICING</th>
+              </tr>
+            </thead>
+            <tbody id="fl-rows"></tbody>
+          </table>
+        </div>
+      </section>`;
+    scriptHtml = `
+    (function(){
+      var p = new URLSearchParams(location.search);
+      if (p.get('mau')) document.getElementById('f-mau').value = p.get('mau');
+      if (p.get('seats')) document.getElementById('f-seats').value = p.get('seats');
+    })();
+    window._calcFlags = function() {
+      var mauK = Math.max(1, parseFloat(document.getElementById('f-mau').value) || 20);
+      var seats = Math.max(1, parseInt(document.getElementById('f-seats').value, 10) || 5);
+      var reqM = mauK * 0.05;
+      var rows = [
+        { name: "GrowthBook Cloud", base: seats * 20, over: 0, go: "growthbook" },
+        { name: "PostHog Feature Flags", base: 0, over: Math.max(0, reqM - 1) * 100, go: "posthog" },
+        { name: "Statsig Pro", base: 150, over: Math.max(0, reqM - 2) * 35, go: "statsig" },
+        { name: "Flagsmith Scale-Up", base: 45, over: Math.max(0, reqM - 1) * 80, go: "flagsmith" },
+        { name: "LaunchDarkly Foundation", base: seats * 12, over: Math.max(0, mauK - 1) * 10, go: "launchdarkly" }
+      ].map(function(x) { return { name: x.name, base: x.base, over: x.over, mo: x.base + x.over, go: x.go }; })
+       .sort(function(a, b) { return a.mo - b.mo; });
+      window._lastCalcHeaders = ['Flag Platform', 'Seat Base', 'MAU / Req', 'Est. Monthly'];
+      window._lastCalcRows = rows.map(function(r) { return [r.name, '$' + r.base.toFixed(2), '$' + r.over.toFixed(2), '$' + r.mo.toFixed(2) + '/mo']; });
+      history.replaceState(null, '', location.pathname + '?mau=' + mauK + '&seats=' + seats);
+      document.getElementById('fl-summary').innerHTML = ${JSON.stringify(isEn ? "LOWEST BILL: " : "最低月费：")} +
+        '<strong>' + rows[0].name + ' ($' + rows[0].mo.toFixed(2) + '/mo)</strong> · ' +
+        ${JSON.stringify(isEn ? "SAVES VS HIGHEST: " : "相比最高可省：")} + '<strong>$' + (rows[rows.length - 1].mo - rows[0].mo).toFixed(2) + '/mo</strong>';
+      document.getElementById('fl-rows').innerHTML = rows.map(function(r) {
+        return '<tr style="border-bottom:1px solid #C8C1B4;">' +
+          '<td style="padding:8px 6px;font-weight:700;">' + r.name + '</td>' +
+          '<td style="padding:8px 6px;">$' + r.base.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;">$' + r.over.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;font-weight:800;">$' + r.mo.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;"><a href="/go/' + r.go + '" target="_blank" rel="noopener nofollow sponsored" class="nav-btn">Pricing ↗</a></td>' +
+        '</tr>';
+      }).join('');
+    };
+    window._calcFlags();`;
   } else {
     bodyHtml = `
       <div style="margin-bottom:20px;">
@@ -4704,7 +4810,8 @@ function renderLlmsTxt() {
 - [Object Storage & Egress Cost Calculator](https://autohorse.top/en/calc/object-storage-cost): Storage and public egress comparison for Cloudflare R2, Backblaze B2, Bunny, Wasabi, and AWS S3.
 - [SaaS Payments & MoR Fee Calculator](https://autohorse.top/en/calc/payment-billing-cost): MRR and AOV fee comparison for Stripe Billing, Polar.sh, Creem, Paddle, and Lemon Squeezy.
 - [WebSocket & Realtime Pub/Sub Cost Calculator](https://autohorse.top/en/calc/realtime-ws-cost): Peak connections and message volume comparison for Cloudflare DO, Supabase, Pusher, Ably, and Liveblocks.
-- [17 Commercial Pricing Comparisons](https://autohorse.top/en/vs): Side-by-side 2026 pricing breakdowns with FAQ structured data.
+- [Feature Flag & A/B Cost Calculator](https://autohorse.top/en/calc/feature-flag-cost): Client MAU and seat comparison for GrowthBook, PostHog, Statsig, Flagsmith, and LaunchDarkly.
+- [18 Commercial Pricing Comparisons](https://autohorse.top/en/vs): Side-by-side 2026 pricing breakdowns with FAQ structured data.
 - [Cursor vs Windsurf vs Copilot Pricing](https://autohorse.top/en/vs/cursor-vs-windsurf): Side-by-side 2026 coding agent team budget comparison.
 - [DeepSeek vs OpenAI API Cost](https://autohorse.top/en/vs/deepseek-vs-openai): Per-1M token & prompt cache savings breakdown.
 - [Cloudflare Workers vs Vercel Pro Cost](https://autohorse.top/en/vs/cloudflare-vs-vercel): Serverless egress & seat overage comparison.
@@ -5114,7 +5221,8 @@ export default {
           .replace('#15 对象存储/R2 成本 →', '#15 Object Storage / R2 Cost →')
           .replace('#16 SaaS 支付/MoR 费率 →', '#16 SaaS Payments / MoR →')
           .replace('#17 实时 WebSocket 成本 →', '#17 Realtime WS Cost →')
-          .replace('VS (17)', 'VS (17)')
+          .replace('#18 Feature Flag 成本 →', '#18 Feature Flag Cost →')
+          .replace('VS (18)', 'VS (18)')
           .replace('href="/vs"', 'href="/en/vs"')
           .replace('href="/calc"', 'href="/en/calc"')
           .replace('<h2>AI 与云托管真实账单计算器 (6) · Cost Benchmarks</h2>', '<h2>AI &amp; Cloud Cost Benchmarks (6)</h2>')
@@ -5249,7 +5357,7 @@ export default {
           : (rawPath === "/guides" || rawPath === "/en/guides" || rawPath.startsWith("/guides/") || rawPath.startsWith("/en/guides/")) ? "path:/guides/*"
           : (rawPath.startsWith("/2026/") || rawPath.startsWith("/en/2026/") || rawPath.startsWith("/wrapped/")) ? "path:/2026/*"
           : rawPath.startsWith("/u/") ? "path:/u/*"
-          : (rawPath.startsWith("/vs/") || rawPath.startsWith("/en/vs/")) ? "path:/vs/*"
+          : (rawPath === "/vs" || rawPath === "/en/vs" || rawPath.startsWith("/vs/") || rawPath.startsWith("/en/vs/")) ? "path:/vs/*"
           : rawPath.startsWith("/r/") ? "path:/r/*"
           : (rawPath === "/en" || rawPath === "/en/" || rawPath.startsWith("/en/mcp")) ? "path:/en"
           : "path:/";
