@@ -570,7 +570,7 @@ function renderCostCtaStrip(isEn = false) {
     <div style="margin-top:24px;padding:16px 18px;background:#F5F2EB;border:1.5px solid #161614;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
         <strong style="font-family:var(--mono);font-size:0.78rem;color:#DF3B1A;">${isEn ? "[COMMERCIAL COST BENCHMARKS · 2026 PRICING]" : "[2026 商业选型与真实月费账单计算器]"}</strong>
-        <a href="${p}/calc" class="nav-btn">${isEn ? "ALL 5 CALCULATORS →" : "全部 5 款计算器 →"}</a>
+        <a href="${p}/calc" class="nav-btn">${isEn ? "ALL 15 CALCULATORS →" : "全部 15 款计算器 →"}</a>
       </div>
       <p style="font-size:0.88rem;color:#3A3834;margin-bottom:10px;">${isEn
         ? "Estimate real monthly spend before committing to an API, coding seat, vector DB, GPU cloud, or serverless host:"
@@ -588,7 +588,8 @@ function renderCostCtaStrip(isEn = false) {
         <a href="${p}/calc/auth-billing-cost" class="nav-btn">Auth / MAU</a>
         <a href="${p}/calc/workflow-queue-cost" class="nav-btn">Workflows</a>
         <a href="${p}/calc/cicd-runner-cost" class="nav-btn">CI/CD Runners</a>
-        <a href="${p}/vs" class="nav-btn">All 14 Comparisons →</a>
+        <a href="${p}/calc/object-storage-cost" class="nav-btn">Storage / R2</a>
+        <a href="${p}/vs" class="nav-btn">All 15 Comparisons →</a>
       </div>
     </div>`;
 }
@@ -830,6 +831,23 @@ const COMMERCIAL_VS_PAGES = [
     ],
     zhVerdict: "中小团队用 GitHub Actions 免费额度够用；一旦 Docker 镜像或测试超时突破 10,000 分钟/月，切到 Depot、Blacksmith 或 BuildJet 可省 50% 费用并提速 2 倍。",
     enVerdict: "GitHub Actions free tier works early on; past 10k build mins/mo, Depot, Blacksmith, or BuildJet cut CI bills by ~50% while running ~2x faster."
+  },
+  {
+    slug: "aws-s3-vs-cloudflare-r2",
+    calcSlug: "object-storage-cost",
+    zhTitle: "2026 AWS S3 vs Cloudflare R2 vs Backblaze B2 出站流量与存储月费对比",
+    enTitle: "AWS S3 vs Cloudflare R2 vs Backblaze B2 (2026 Storage & Egress Pricing)",
+    zhDesc: "按存储 TB 数、每月公网出站流量（TB）与 Class A/B 请求量，对比 Cloudflare R2、Backblaze B2、Bunny Storage、Wasabi 与 AWS S3 的真实月费。",
+    enDesc: "Compare monthly object storage and egress bills across Cloudflare R2, Backblaze B2, Bunny Storage, Wasabi, and AWS S3.",
+    rows: [
+      ["Cloudflare R2", "$0.015 / GB-mo (10 GB free)", "$0.00 / GB egress · Zero bandwidth tax", "r2"],
+      ["Backblaze B2", "$0.006 / GB-mo", "Free egress up to 3x stored data (then $0.01/GB)", "b2"],
+      ["Bunny Storage + CDN", "$0.01 / GB-mo (Standard)", "$0.01 / GB CDN egress (EU/NA)", "bunny"],
+      ["Wasabi Hot Cloud", "$0.00699 / GB-mo ($6.99/TB min)", "$0 egress (capped at 1x active storage/mo)", "wasabi"],
+      ["AWS S3 Standard", "$0.023 / GB-mo", "$0.09 / GB internet egress ($90/TB bandwidth tax)", "s3"]
+    ],
+    zhVerdict: "只要每月公网出站流量超过存储量的 1 倍（视频、静态资源、AI 生图分发），Cloudflare R2 的零出站费相比 AWS S3 可直接省下 70%-90% 账单。",
+    enVerdict: "Whenever monthly egress exceeds 1x your stored data (media, AI assets, downloads), Cloudflare R2's $0 egress cuts AWS S3 bills by 70%-90%."
   }
 ];
 
@@ -968,7 +986,7 @@ function renderCommercialVsPage(entry, isEn = false) {
       <div class="masthead-right">
         <a href="${isEn ? zhUrl : enUrl}" class="nav-btn">${isEn ? "中文" : "EN"}</a>
         <a href="${calcHref}" class="nav-btn">OPEN CALCULATOR →</a>
-        <a href="${isEn ? "/en/calc" : "/calc"}" class="nav-btn">ALL 5 CALCS</a>
+        <a href="${isEn ? "/en/calc" : "/calc"}" class="nav-btn">ALL 15 CALCS</a>
       </div>
     </div>
   </header>
@@ -2628,6 +2646,8 @@ function getAllCanonicalUrls(recentRows = []) {
     "https://autohorse.top/en/calc/workflow-queue-cost",
     "https://autohorse.top/calc/cicd-runner-cost",
     "https://autohorse.top/en/calc/cicd-runner-cost",
+    "https://autohorse.top/calc/object-storage-cost",
+    "https://autohorse.top/en/calc/object-storage-cost",
     "https://autohorse.top/vs",
     "https://autohorse.top/en/vs"
   ];
@@ -2735,7 +2755,12 @@ const AFFILIATE_TARGETS = {
   depot: "https://depot.dev/pricing",
   blacksmith: "https://www.blacksmith.sh/pricing",
   buildjet: "https://buildjet.com/for-github-actions/pricing",
-  gitlab: "https://about.gitlab.com/pricing/"
+  gitlab: "https://about.gitlab.com/pricing/",
+  r2: "https://developers.cloudflare.com/r2/pricing/",
+  s3: "https://aws.amazon.com/s3/pricing/",
+  b2: "https://www.backblaze.com/cloud-storage/pricing",
+  wasabi: "https://wasabi.com/pricing",
+  bunny: "https://bunny.net/pricing/"
 };
 
 function renderCalcPage(slug, isEn = false) {
@@ -2753,8 +2778,9 @@ function renderCalcPage(slug, isEn = false) {
   const isAuth = slug === "auth-billing-cost";
   const isWorkflow = slug === "workflow-queue-cost";
   const isCicd = slug === "cicd-runner-cost";
-  const isHub = !isLlm && !isHost && !isCoding && !isRag && !isGpu && !isVoice && !isScrape && !isDb && !isMedia && !isEmail && !isObs && !isAuth && !isWorkflow && !isCicd;
-  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : (isRag ? "/calc/rag-vector-cost" : (isGpu ? "/calc/gpu-cloud-cost" : (isVoice ? "/calc/voice-ai-cost" : (isScrape ? "/calc/browser-scraping-cost" : (isDb ? "/calc/postgres-db-cost" : (isMedia ? "/calc/media-gen-cost" : (isEmail ? "/calc/email-api-cost" : (isObs ? "/calc/llm-observability-cost" : (isAuth ? "/calc/auth-billing-cost" : (isWorkflow ? "/calc/workflow-queue-cost" : (isCicd ? "/calc/cicd-runner-cost" : "/calc")))))))))))));
+  const isStorage = slug === "object-storage-cost";
+  const isHub = !isLlm && !isHost && !isCoding && !isRag && !isGpu && !isVoice && !isScrape && !isDb && !isMedia && !isEmail && !isObs && !isAuth && !isWorkflow && !isCicd && !isStorage;
+  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : (isRag ? "/calc/rag-vector-cost" : (isGpu ? "/calc/gpu-cloud-cost" : (isVoice ? "/calc/voice-ai-cost" : (isScrape ? "/calc/browser-scraping-cost" : (isDb ? "/calc/postgres-db-cost" : (isMedia ? "/calc/media-gen-cost" : (isEmail ? "/calc/email-api-cost" : (isObs ? "/calc/llm-observability-cost" : (isAuth ? "/calc/auth-billing-cost" : (isWorkflow ? "/calc/workflow-queue-cost" : (isCicd ? "/calc/cicd-runner-cost" : (isStorage ? "/calc/object-storage-cost" : "/calc"))))))))))))));
   const zhUrl = `https://autohorse.top${pageSlug}`;
   const enUrl = `https://autohorse.top/en${pageSlug}`;
   const canonical = isEn ? enUrl : zhUrl;
@@ -2787,6 +2813,8 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "2026 AI Agent Workflow & Queue Cost Calculator: Inngest vs Trigger.dev vs Cloudflare | AutoHorse" : "2026 AI Agent 工作流与队列月费计算器：Inngest vs Trigger.dev vs Cloudflare | AutoHorse")
     : isCicd
     ? (isEn ? "2026 CI/CD Runner Cost Calculator: GitHub Actions vs Depot vs Blacksmith vs BuildJet | AutoHorse" : "2026 CI/CD 构建分钟月费计算器：GitHub Actions vs Depot vs Blacksmith | AutoHorse")
+    : isStorage
+    ? (isEn ? "2026 Object Storage & Egress Cost Calculator: AWS S3 vs Cloudflare R2 vs Backblaze B2 | AutoHorse" : "2026 对象存储与出站流量月费计算器：AWS S3 vs Cloudflare R2 vs Backblaze B2 | AutoHorse")
     : (isEn ? "AI & Cloud Cost Calculators & Tool Alternatives | AutoHorse" : "AI 模型与云主机成本计算器 · 商业选型参考 | AutoHorse");
 
   const desc = isLlm
@@ -2817,7 +2845,9 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "Estimate monthly durable workflow and queue spend across Cloudflare Workflows, Upstash QStash, Trigger.dev, Inngest, and Temporal Cloud." : "按每月工作流运行次数（百万次）与平均执行时长，实时对比 Cloudflare Workflows、Upstash QStash、Trigger.dev、Inngest 与 Temporal Cloud 月费。")
     : isCicd
     ? (isEn ? "Estimate monthly CI/CD build runner spend across GitHub Actions, GitLab SaaS, Depot, Blacksmith, and BuildJet by build minutes and vCPU tier." : "按每月 CI 构建分钟数与 vCPU 核数，实时对比 GitHub Actions、GitLab SaaS、Depot、Blacksmith 与 BuildJet 的真实月账单。")
-    : (isEn ? "14 interactive commercial cost calculators for LLM APIs, CI/CD, workflows, auth, observability, coding agents, voice, media, email, scraping, DBs, GPUs, and hosting." : "面向独立开发者与技术团队的 14 款 AI 模型 API、CI/CD 构建、工作流队列、Auth 认证、可观测性、编程助手、语音/生图、邮件、抓取、数据库、GPU 与云托管账单计算器。");
+    : isStorage
+    ? (isEn ? "Estimate monthly object storage and public egress bills across Cloudflare R2, Backblaze B2, Bunny Storage, Wasabi, and AWS S3 by TB stored and TB egress." : "按存储容量（TB）与每月公网出站流量（TB），实时对比 Cloudflare R2、Backblaze B2、Bunny Storage、Wasabi 与 AWS S3 的真实月账单。")
+    : (isEn ? "15 interactive commercial cost calculators for LLM APIs, object storage, CI/CD, workflows, auth, observability, coding agents, voice, media, email, scraping, DBs, GPUs, and hosting." : "面向独立开发者与技术团队的 15 款 AI 模型 API、对象存储 R2/S3、CI/CD 构建、工作流队列、Auth 认证、可观测性、编程助手、语音/生图、邮件、抓取、数据库、GPU 与云托管账单计算器。");
 
   const leadBlock = `
     <section class="workbench" style="padding:24px;margin-top:24px;">
@@ -2957,6 +2987,13 @@ function renderCalcPage(slug, isEn = false) {
             <p class="tool-desc">${isEn ? "Compare monthly CI build bills across GitHub Actions, GitLab SaaS, Depot, Blacksmith, and BuildJet." : "按月构建分钟与 vCPU 对比 GitHub Actions、GitLab、Depot、Blacksmith 与 BuildJet。"}</p>
           </div>
           <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">BUILD MINS</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
+        </a>
+        <a href="${isEn ? "/en/calc/object-storage-cost" : "/calc/object-storage-cost"}" class="tool-card" style="text-decoration:none;color:inherit;">
+          <div>
+            <div class="tool-top"><div><span class="tool-index">#15</span><span class="tool-name">${isEn ? "Object Storage & Egress Calculator" : "对象存储与出站流量月费"}</span></div><span class="tool-badge">5 CLOUDS</span></div>
+            <p class="tool-desc">${isEn ? "Compare storage + public egress bills across Cloudflare R2, Backblaze B2, Bunny, Wasabi, and AWS S3." : "按存储 TB 与公网出站流量对比 Cloudflare R2、Backblaze B2、Bunny、Wasabi 与 AWS S3。"}</p>
+          </div>
+          <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">TB EGRESS</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
         </a>
       </div>
       <div style="margin-top:22px;padding:16px;background:#F5F2EB;border:1.5px solid #161614;">
@@ -3940,6 +3977,76 @@ function renderCalcPage(slug, isEn = false) {
       }).join('');
     };
     window._calcCicd();`;
+  } else if (isStorage) {
+    bodyHtml = `
+      <div style="margin-bottom:20px;">
+        <div style="font-family:var(--mono);font-size:0.75rem;color:#DF3B1A;font-weight:700;margin-bottom:6px;">[CALCULATOR 15 · OBJECT STORAGE &amp; ZERO-EGRESS BENCHMARK]</div>
+        <h1 style="font-family:var(--serif);font-size:clamp(1.7rem,3.2vw,2.4rem);margin-bottom:8px;">${isEn ? "Object Storage & Egress Cost Calculator" : "对象存储与出站流量月费计算器"}</h1>
+        <p style="font-size:0.94rem;color:#3A3834;max-width:74ch;">${escapeXml(desc)}</p>
+      </div>
+      <section class="workbench" style="padding:22px;margin-bottom:20px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px;">
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "STORED DATA (TB)" : "对象存储容量（TB）"}</label>
+            <input id="s-tb" type="number" min="0.1" step="1" value="2" class="text-input" style="width:100%;" oninput="window._calcStorage()" />
+          </div>
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "PUBLIC EGRESS / MONTH (TB)" : "每月公网出站流量（TB）"}</label>
+            <input id="s-eg" type="number" min="0" step="1" value="10" class="text-input" style="width:100%;" oninput="window._calcStorage()" />
+          </div>
+        </div>
+        <div id="st-summary" style="padding:10px 12px;background:#F5F2EB;border:1px solid #161614;font-family:var(--mono);font-size:0.8rem;margin-bottom:14px;"></div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-family:var(--mono);font-size:0.8rem;">
+            <thead>
+              <tr style="border-bottom:2px solid #161614;text-align:left;">
+                <th style="padding:8px 6px;">STORAGE PROVIDER</th>
+                <th style="padding:8px 6px;">STORAGE</th>
+                <th style="padding:8px 6px;">EGRESS TAX</th>
+                <th style="padding:8px 6px;">EST. MONTHLY</th>
+                <th style="padding:8px 6px;">OFFICIAL PRICING</th>
+              </tr>
+            </thead>
+            <tbody id="st-rows"></tbody>
+          </table>
+        </div>
+      </section>`;
+    scriptHtml = `
+    (function(){
+      var p = new URLSearchParams(location.search);
+      if (p.get('tb')) document.getElementById('s-tb').value = p.get('tb');
+      if (p.get('eg')) document.getElementById('s-eg').value = p.get('eg');
+    })();
+    window._calcStorage = function() {
+      var tb = Math.max(0.1, parseFloat(document.getElementById('s-tb').value) || 1);
+      var eg = Math.max(0, parseFloat(document.getElementById('s-eg').value) || 0);
+      var gb = tb * 1000;
+      var egGb = eg * 1000;
+      var rows = [
+        { name: "Cloudflare R2", st: Math.max(0, gb - 10) * 0.015, bw: 0, go: "r2" },
+        { name: "Backblaze B2", st: gb * 0.006, bw: Math.max(0, egGb - gb * 3) * 0.01, go: "b2" },
+        { name: "Bunny Storage + CDN", st: gb * 0.01, bw: egGb * 0.01, go: "bunny" },
+        { name: "Wasabi Hot Cloud", st: Math.max(1000, gb) * 0.00699, bw: Math.max(0, egGb - gb) * 0.04, go: "wasabi" },
+        { name: "AWS S3 Standard", st: gb * 0.023, bw: egGb * 0.09, go: "s3" }
+      ].map(function(x) { return { name: x.name, st: x.st, bw: x.bw, mo: x.st + x.bw, go: x.go }; })
+       .sort(function(a, b) { return a.mo - b.mo; });
+      window._lastCalcHeaders = ['Provider', 'Storage', 'Egress Tax', 'Est. Monthly'];
+      window._lastCalcRows = rows.map(function(r) { return [r.name, '$' + r.st.toFixed(2), '$' + r.bw.toFixed(2), '$' + r.mo.toFixed(2) + '/mo']; });
+      history.replaceState(null, '', location.pathname + '?tb=' + tb + '&eg=' + eg);
+      document.getElementById('st-summary').innerHTML = ${JSON.stringify(isEn ? "LOWEST BILL: " : "最低月费：")} +
+        '<strong>' + rows[0].name + ' ($' + rows[0].mo.toFixed(2) + '/mo)</strong> · ' +
+        ${JSON.stringify(isEn ? "SAVES VS HIGHEST: " : "相比最高可省：")} + '<strong>$' + (rows[rows.length - 1].mo - rows[0].mo).toFixed(2) + '/mo</strong>';
+      document.getElementById('st-rows').innerHTML = rows.map(function(r) {
+        return '<tr style="border-bottom:1px solid #C8C1B4;">' +
+          '<td style="padding:8px 6px;font-weight:700;">' + r.name + '</td>' +
+          '<td style="padding:8px 6px;">$' + r.st.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;">$' + r.bw.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;font-weight:800;">$' + r.mo.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;"><a href="/go/' + r.go + '" target="_blank" rel="noopener nofollow sponsored" class="nav-btn">Pricing ↗</a></td>' +
+        '</tr>';
+      }).join('');
+    };
+    window._calcStorage();`;
   } else {
     bodyHtml = `
       <div style="margin-bottom:20px;">
@@ -4384,7 +4491,8 @@ function renderLlmsTxt() {
 - [SaaS Auth & MAU Cost Calculator](https://autohorse.top/en/calc/auth-billing-cost): Monthly MAU and Enterprise SSO comparison for Better Auth, Supabase Auth, WorkOS, Clerk, and Auth0.
 - [AI Workflow & Queue Cost Calculator](https://autohorse.top/en/calc/workflow-queue-cost): Monthly step-volume and compute comparison for Cloudflare Workflows, Upstash QStash, Inngest, Trigger.dev, and Temporal Cloud.
 - [CI/CD Runner Cost Calculator](https://autohorse.top/en/calc/cicd-runner-cost): Monthly build-minute and vCPU comparison for GitHub Actions, GitLab SaaS, Depot, Blacksmith, and BuildJet.
-- [14 Commercial Pricing Comparisons](https://autohorse.top/en/vs): Side-by-side 2026 pricing breakdowns with FAQ structured data.
+- [Object Storage & Egress Cost Calculator](https://autohorse.top/en/calc/object-storage-cost): Storage and public egress comparison for Cloudflare R2, Backblaze B2, Bunny, Wasabi, and AWS S3.
+- [15 Commercial Pricing Comparisons](https://autohorse.top/en/vs): Side-by-side 2026 pricing breakdowns with FAQ structured data.
 - [Cursor vs Windsurf vs Copilot Pricing](https://autohorse.top/en/vs/cursor-vs-windsurf): Side-by-side 2026 coding agent team budget comparison.
 - [DeepSeek vs OpenAI API Cost](https://autohorse.top/en/vs/deepseek-vs-openai): Per-1M token & prompt cache savings breakdown.
 - [Cloudflare Workers vs Vercel Pro Cost](https://autohorse.top/en/vs/cloudflare-vs-vercel): Serverless egress & seat overage comparison.
@@ -4791,7 +4899,8 @@ export default {
           .replace('#12 Auth/MAU 成本 →', '#12 Auth/MAU Cost →')
           .replace('#13 Workflow/Queue 成本 →', '#13 Workflow/Queue Cost →')
           .replace('#14 CI/CD Runner 成本 →', '#14 CI/CD Runner Cost →')
-          .replace('VS (14)', 'VS (14)')
+          .replace('#15 对象存储/R2 成本 →', '#15 Object Storage / R2 Cost →')
+          .replace('VS (15)', 'VS (15)')
           .replace('href="/vs"', 'href="/en/vs"')
           .replace('href="/calc"', 'href="/en/calc"')
           .replace('<h2>AI 与云托管真实账单计算器 (6) · Cost Benchmarks</h2>', '<h2>AI &amp; Cloud Cost Benchmarks (6)</h2>')
