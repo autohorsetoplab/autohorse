@@ -570,7 +570,7 @@ function renderCostCtaStrip(isEn = false) {
     <div style="margin-top:24px;padding:16px 18px;background:#F5F2EB;border:1.5px solid #161614;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
         <strong style="font-family:var(--mono);font-size:0.78rem;color:#DF3B1A;">${isEn ? "[COMMERCIAL COST BENCHMARKS · 2026 PRICING]" : "[2026 商业选型与真实月费账单计算器]"}</strong>
-        <a href="${p}/calc" class="nav-btn">${isEn ? "ALL 20 CALCULATORS →" : "全部 20 款计算器 →"}</a>
+        <a href="${p}/calc" class="nav-btn">${isEn ? "ALL 21 CALCULATORS →" : "全部 21 款计算器 →"}</a>
       </div>
       <p style="font-size:0.88rem;color:#3A3834;margin-bottom:10px;">${isEn
         ? "Estimate real monthly spend before committing to an API, coding seat, vector DB, GPU cloud, or serverless host:"
@@ -594,7 +594,8 @@ function renderCostCtaStrip(isEn = false) {
         <a href="${p}/calc/feature-flag-cost" class="nav-btn">Feature Flags</a>
         <a href="${p}/calc/error-monitoring-cost" class="nav-btn">Error / APM</a>
         <a href="${p}/calc/ai-search-api-cost" class="nav-btn">AI Search API</a>
-        <a href="${p}/vs" class="nav-btn">All 20 Comparisons →</a>
+        <a href="${p}/calc/cloud-sandbox-cost" class="nav-btn">Cloud Sandbox</a>
+        <a href="${p}/vs" class="nav-btn">All 21 Comparisons →</a>
       </div>
     </div>`;
 }
@@ -938,6 +939,23 @@ const COMMERCIAL_VS_PAGES = [
     ],
     zhVerdict: "只需快速拿 Google SERP 链接再用自有爬虫抓取，Serper.dev 成本最低（$1/千次以内）；要免清洗直接喂给 Agent 上下文，Exa 与 Tavily 最省开发时间。",
     enVerdict: "Use Serper.dev ($0.30-$1/1k) if you just need raw SERP links; choose Exa or Tavily when you want clean, LLM-ready Markdown snippets out of the box."
+  },
+  {
+    slug: "e2b-vs-daytona-vs-modal",
+    calcSlug: "cloud-sandbox-cost",
+    zhTitle: "2026 E2B vs Daytona vs Modal vs Cloudflare Sandbox 云沙盒月费对比",
+    enTitle: "E2B vs Daytona vs Modal vs Cloudflare Sandbox (2026 Agent Sandbox Pricing)",
+    zhDesc: "按每月 AI Agent 代码执行沙盒运行次数与平均运行时长（秒），对比 E2B、Daytona、Modal Sandboxes、Cloudflare Sandbox 与 Vercel Sandbox 真实月账单。",
+    enDesc: "Compare monthly AI coding agent sandbox bills by runs/month and runtime seconds across E2B, Daytona, Modal Sandboxes, Cloudflare Sandbox, and Vercel Sandbox.",
+    rows: [
+      ["Cloudflare Sandbox (Container)", "~$0.00002 / vCPU-sec + Workers", "Edge-native isolation · generous free Workers tier", "cloudflare"],
+      ["Modal Sandboxes", "$0.000039 / vCPU-sec (2 vCPU + RAM)", "Fast Python/GPU containers · $30/mo free credits", "modal"],
+      ["Daytona Sandboxes", "$0.000046 / vCPU-sec", "Sub-90ms cold start · stateful dev workspaces", "daytona"],
+      ["E2B Cloud Sandboxes", "$0.00005 / vCPU-sec + $150 Pro", "Open-source Code Interpreter SDK · $100 free credit", "e2b"],
+      ["Vercel Sandbox (MicroVM)", "$0.128 / vCPU-hr + $0.01/GB-hr", "Native Next.js / AI SDK Firecracker microVMs", "vercel"]
+    ],
+    zhVerdict: "已在 Cloudflare Workers 技术栈且偏轻量代码执行，Cloudflare Sandbox 综合成本最低；重度 Python/GPU Agent 首选 Modal（自带 $30 免费额度），标准化 Code Interpreter SDK 选 E2B 或 Daytona。",
+    enVerdict: "Cloudflare Sandbox wins on edge cost if you already run on Workers; Modal ($30 free credit) excels for Python/GPU agents, while E2B and Daytona offer fastest turnkey Code Interpreter SDKs."
   }
 ];
 
@@ -1076,7 +1094,7 @@ function renderCommercialVsPage(entry, isEn = false) {
       <div class="masthead-right">
         <a href="${isEn ? zhUrl : enUrl}" class="nav-btn">${isEn ? "中文" : "EN"}</a>
         <a href="${calcHref}" class="nav-btn">OPEN CALCULATOR →</a>
-        <a href="${isEn ? "/en/calc" : "/calc"}" class="nav-btn">ALL 20 CALCS</a>
+        <a href="${isEn ? "/en/calc" : "/calc"}" class="nav-btn">ALL 21 CALCS</a>
       </div>
     </div>
   </header>
@@ -2748,6 +2766,8 @@ function getAllCanonicalUrls(recentRows = []) {
     "https://autohorse.top/en/calc/error-monitoring-cost",
     "https://autohorse.top/calc/ai-search-api-cost",
     "https://autohorse.top/en/calc/ai-search-api-cost",
+    "https://autohorse.top/calc/cloud-sandbox-cost",
+    "https://autohorse.top/en/calc/cloud-sandbox-cost",
     "https://autohorse.top/vs",
     "https://autohorse.top/en/vs"
   ];
@@ -2882,7 +2902,9 @@ const AFFILIATE_TARGETS = {
   exa: "https://exa.ai/pricing",
   serper: "https://serper.dev/",
   bravesearch: "https://brave.com/search/api/",
-  perplexity: "https://docs.perplexity.ai/guides/pricing"
+  perplexity: "https://docs.perplexity.ai/guides/pricing",
+  e2b: "https://e2b.dev/pricing",
+  daytona: "https://www.daytona.io/pricing"
 };
 
 function renderCalcPage(slug, isEn = false) {
@@ -2906,8 +2928,9 @@ function renderCalcPage(slug, isEn = false) {
   const isFlags = slug === "feature-flag-cost";
   const isErr = slug === "error-monitoring-cost";
   const isAiSearch = slug === "ai-search-api-cost";
-  const isHub = !isLlm && !isHost && !isCoding && !isRag && !isGpu && !isVoice && !isScrape && !isDb && !isMedia && !isEmail && !isObs && !isAuth && !isWorkflow && !isCicd && !isStorage && !isPay && !isRealtime && !isFlags && !isErr && !isAiSearch;
-  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : (isRag ? "/calc/rag-vector-cost" : (isGpu ? "/calc/gpu-cloud-cost" : (isVoice ? "/calc/voice-ai-cost" : (isScrape ? "/calc/browser-scraping-cost" : (isDb ? "/calc/postgres-db-cost" : (isMedia ? "/calc/media-gen-cost" : (isEmail ? "/calc/email-api-cost" : (isObs ? "/calc/llm-observability-cost" : (isAuth ? "/calc/auth-billing-cost" : (isWorkflow ? "/calc/workflow-queue-cost" : (isCicd ? "/calc/cicd-runner-cost" : (isStorage ? "/calc/object-storage-cost" : (isPay ? "/calc/payment-billing-cost" : (isRealtime ? "/calc/realtime-ws-cost" : (isFlags ? "/calc/feature-flag-cost" : (isErr ? "/calc/error-monitoring-cost" : (isAiSearch ? "/calc/ai-search-api-cost" : "/calc")))))))))))))))))));
+  const isSandbox = slug === "cloud-sandbox-cost";
+  const isHub = !isLlm && !isHost && !isCoding && !isRag && !isGpu && !isVoice && !isScrape && !isDb && !isMedia && !isEmail && !isObs && !isAuth && !isWorkflow && !isCicd && !isStorage && !isPay && !isRealtime && !isFlags && !isErr && !isAiSearch && !isSandbox;
+  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : (isRag ? "/calc/rag-vector-cost" : (isGpu ? "/calc/gpu-cloud-cost" : (isVoice ? "/calc/voice-ai-cost" : (isScrape ? "/calc/browser-scraping-cost" : (isDb ? "/calc/postgres-db-cost" : (isMedia ? "/calc/media-gen-cost" : (isEmail ? "/calc/email-api-cost" : (isObs ? "/calc/llm-observability-cost" : (isAuth ? "/calc/auth-billing-cost" : (isWorkflow ? "/calc/workflow-queue-cost" : (isCicd ? "/calc/cicd-runner-cost" : (isStorage ? "/calc/object-storage-cost" : (isPay ? "/calc/payment-billing-cost" : (isRealtime ? "/calc/realtime-ws-cost" : (isFlags ? "/calc/feature-flag-cost" : (isErr ? "/calc/error-monitoring-cost" : (isAiSearch ? "/calc/ai-search-api-cost" : (isSandbox ? "/calc/cloud-sandbox-cost" : "/calc"))))))))))))))))))));
   const zhUrl = `https://autohorse.top${pageSlug}`;
   const enUrl = `https://autohorse.top/en${pageSlug}`;
   const canonical = isEn ? enUrl : zhUrl;
@@ -2952,6 +2975,8 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "2026 Error Tracking & APM Cost Calculator: Sentry vs LogBrew vs Better Stack | AutoHorse" : "2026 错误追踪与日志 APM 月费计算器：Sentry vs LogBrew vs Better Stack | AutoHorse")
     : isAiSearch
     ? (isEn ? "2026 AI Search & Grounding API Cost Calculator: Tavily vs Exa vs Serper vs Brave | AutoHorse" : "2026 AI 搜索与联网 RAG API 月费计算器：Tavily vs Exa vs Serper | AutoHorse")
+    : isSandbox
+    ? (isEn ? "2026 AI Agent Cloud Sandbox Cost Calculator: E2B vs Daytona vs Modal vs Cloudflare | AutoHorse" : "2026 AI Agent 云沙盒与代码执行环境月费计算器：E2B vs Daytona vs Modal | AutoHorse")
     : (isEn ? "AI & Cloud Cost Calculators & Tool Alternatives | AutoHorse" : "AI 模型与云主机成本计算器 · 商业选型参考 | AutoHorse");
 
   const desc = isLlm
@@ -2994,7 +3019,9 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "Estimate monthly error tracking, logs, and APM bills across GlitchTip, LogBrew, Better Stack, Sentry Team, and Datadog by error events and GB ingested." : "按每月错误事件数（万条）与日志采集量（GB），实时对比 GlitchTip、LogBrew、Better Stack、Sentry 与 Datadog 的真实月账单。")
     : isAiSearch
     ? (isEn ? "Estimate monthly AI web search and RAG grounding API bills across Serper.dev, Brave Search, Exa.ai, Tavily, and Perplexity Sonar by query volume." : "按每月 Agent 联网检索次数（千次）与正文提取需求，实时对比 Serper.dev、Brave Search、Exa.ai、Tavily 与 Perplexity Sonar 月费。")
-    : (isEn ? "20 interactive commercial cost calculators for LLM APIs, AI search, error/APM, feature flags, WebSockets, SaaS payments, object storage, CI/CD, workflows, auth, observability, coding agents, voice, media, email, scraping, DBs, GPUs, and hosting." : "面向独立开发者与技术团队的 20 款 AI 模型 API、AI 搜索 API、错误监控 APM、Feature Flag、实时 WebSocket、SaaS 收款 MoR、对象存储 R2/S3、CI/CD 构建、工作流队列、Auth 认证、可观测性、编程助手、语音/生图、邮件、抓取、数据库、GPU 与云托管账单计算器。");
+    : isSandbox
+    ? (isEn ? "Estimate monthly AI agent code execution sandbox bills across Cloudflare Sandbox, Modal Sandboxes, Daytona, E2B, and Vercel Sandbox by runs and runtime seconds." : "按每月 Agent 沙盒运行次数（千次）、平均执行秒数与 vCPU 规格，实时对比 Cloudflare Sandbox、Modal、Daytona、E2B 与 Vercel Sandbox 月费。")
+    : (isEn ? "21 interactive commercial cost calculators for LLM APIs, AI sandboxes, AI search, error/APM, feature flags, WebSockets, SaaS payments, object storage, CI/CD, workflows, auth, observability, coding agents, voice, media, email, scraping, DBs, GPUs, and hosting." : "面向独立开发者与技术团队的 21 款 AI 模型 API、Agent 云沙盒、AI 搜索 API、错误监控 APM、Feature Flag、实时 WebSocket、SaaS 收款 MoR、对象存储 R2/S3、CI/CD 构建、工作流队列、Auth 认证、可观测性、编程助手、语音/生图、邮件、抓取、数据库、GPU 与云托管账单计算器。");
 
   const leadBlock = `
     <section class="workbench" style="padding:24px;margin-top:24px;">
@@ -3176,6 +3203,13 @@ function renderCalcPage(slug, isEn = false) {
             <p class="tool-desc">${isEn ? "Compare monthly Agent search bills across Serper, Brave, Exa, Tavily, and Perplexity Sonar." : "按月检索次数对比 Serper、Brave Search、Exa、Tavily 与 Perplexity Sonar。"}</p>
           </div>
           <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">QUERIES / MO</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
+        </a>
+        <a href="${isEn ? "/en/calc/cloud-sandbox-cost" : "/calc/cloud-sandbox-cost"}" class="tool-card" style="text-decoration:none;color:inherit;">
+          <div>
+            <div class="tool-top"><div><span class="tool-index">#21</span><span class="tool-name">${isEn ? "AI Agent Cloud Sandbox Cost" : "AI Agent 云沙盒与执行月费"}</span></div><span class="tool-badge">5 SANDBOXES</span></div>
+            <p class="tool-desc">${isEn ? "Compare monthly agent sandbox bills across Cloudflare, Modal, Daytona, E2B, and Vercel Sandbox." : "按运行次数与秒数对比 Cloudflare、Modal、Daytona、E2B 与 Vercel Sandbox。"}</p>
+          </div>
+          <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">VCPU-SEC / MO</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
         </a>
       </div>
       <div style="margin-top:22px;padding:16px;background:#F5F2EB;border:1.5px solid #161614;">
@@ -4574,6 +4608,84 @@ function renderCalcPage(slug, isEn = false) {
       }).join('');
     };
     window._calcAiSearch();`;
+  } else if (isSandbox) {
+    bodyHtml = `
+      <div style="margin-bottom:20px;">
+        <div style="font-family:var(--mono);font-size:0.75rem;color:#DF3B1A;font-weight:700;margin-bottom:6px;">[CALCULATOR 21 · AI AGENT CLOUD SANDBOXES]</div>
+        <h1 style="font-family:var(--serif);font-size:clamp(1.7rem,3.2vw,2.4rem);margin-bottom:8px;">${isEn ? "AI Agent Cloud Sandbox Cost Calculator" : "AI Agent 云沙盒与代码执行月费计算器"}</h1>
+        <p style="font-size:0.94rem;color:#3A3834;max-width:74ch;">${escapeXml(desc)}</p>
+      </div>
+      <section class="workbench" style="padding:22px;margin-bottom:20px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px;">
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "SANDBOX RUNS / MONTH (K)" : "每月沙盒运行次数（千次）"}</label>
+            <input id="sb-runs" type="number" min="1" step="5" value="25" class="text-input" style="width:100%;" oninput="window._calcSandbox()" />
+          </div>
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "AVG RUNTIME (SECONDS)" : "单次平均运行时长（秒）"}</label>
+            <input id="sb-sec" type="number" min="1" step="5" value="30" class="text-input" style="width:100%;" oninput="window._calcSandbox()" />
+          </div>
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "VCPU / RAM TIER" : "沙盒 vCPU 规格"}</label>
+            <select id="sb-vcpu" class="text-input" style="width:100%;" onchange="window._calcSandbox()">
+              <option value="1">1 vCPU / 1GB RAM</option>
+              <option value="2" selected>2 vCPU / 2GB RAM</option>
+              <option value="4">4 vCPU / 4GB RAM</option>
+            </select>
+          </div>
+        </div>
+        <div id="sb-summary" style="padding:10px 12px;background:#F5F2EB;border:1px solid #161614;font-family:var(--mono);font-size:0.8rem;margin-bottom:14px;"></div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-family:var(--mono);font-size:0.8rem;">
+            <thead>
+              <tr style="border-bottom:2px solid #161614;text-align:left;">
+                <th style="padding:8px 6px;">SANDBOX PROVIDER</th>
+                <th style="padding:8px 6px;">COMPUTE RATE</th>
+                <th style="padding:8px 6px;">FREE CREDIT</th>
+                <th style="padding:8px 6px;">EST. MONTHLY</th>
+                <th style="padding:8px 6px;">OFFICIAL PRICING</th>
+              </tr>
+            </thead>
+            <tbody id="sb-rows"></tbody>
+          </table>
+        </div>
+      </section>`;
+    scriptHtml = `
+    (function(){
+      var p = new URLSearchParams(location.search);
+      if (p.get('runs')) document.getElementById('sb-runs').value = p.get('runs');
+      if (p.get('sec')) document.getElementById('sb-sec').value = p.get('sec');
+      if (p.get('vcpu')) document.getElementById('sb-vcpu').value = p.get('vcpu');
+    })();
+    window._calcSandbox = function() {
+      var runsK = Math.max(1, parseFloat(document.getElementById('sb-runs').value) || 25);
+      var sec = Math.max(1, parseFloat(document.getElementById('sb-sec').value) || 30);
+      var vcpu = parseInt(document.getElementById('sb-vcpu').value, 10) || 2;
+      var totalVcpuSec = runsK * 1000 * sec * vcpu;
+      var rows = [
+        { name: "Cloudflare Sandbox", rate: "$0.000020/vCPU-s", free: "$5 Workers", mo: Math.max(5, totalVcpuSec * 0.000020), go: "cloudflare" },
+        { name: "Modal Sandboxes", rate: "$0.000039/vCPU-s", free: "$30/mo credit", mo: Math.max(0, totalVcpuSec * 0.000039 - 30), go: "modal" },
+        { name: "Vercel Sandbox (MicroVM)", rate: "$0.128/vCPU-hr", free: "Usage-based", mo: (totalVcpuSec / 3600) * 0.148, go: "vercel" },
+        { name: "Daytona Sandboxes", rate: "$0.000046/vCPU-s", free: "$200 trial", mo: totalVcpuSec * 0.000046, go: "daytona" },
+        { name: "E2B Cloud Sandboxes", rate: "$0.000050/vCPU-s", free: "$100 credit", mo: totalVcpuSec * 0.000050, go: "e2b" }
+      ].sort(function(a, b) { return a.mo - b.mo; });
+      window._lastCalcHeaders = ['Sandbox Provider', 'Compute Rate', 'Free Credit', 'Est. Monthly'];
+      window._lastCalcRows = rows.map(function(r) { return [r.name, r.rate, r.free, '$' + r.mo.toFixed(2) + '/mo']; });
+      history.replaceState(null, '', location.pathname + '?runs=' + runsK + '&sec=' + sec + '&vcpu=' + vcpu);
+      document.getElementById('sb-summary').innerHTML = ${JSON.stringify(isEn ? "LOWEST BILL: " : "最低月费：")} +
+        '<strong>' + rows[0].name + ' ($' + rows[0].mo.toFixed(2) + '/mo)</strong> · ' +
+        ${JSON.stringify(isEn ? "TOTAL VCPU-HRS: " : "总计算核时：")} + '<strong>' + (totalVcpuSec / 3600).toFixed(1) + ' vCPU-hr</strong>';
+      document.getElementById('sb-rows').innerHTML = rows.map(function(r) {
+        return '<tr style="border-bottom:1px solid #C8C1B4;">' +
+          '<td style="padding:8px 6px;font-weight:700;">' + r.name + '</td>' +
+          '<td style="padding:8px 6px;">' + r.rate + '</td>' +
+          '<td style="padding:8px 6px;">' + r.free + '</td>' +
+          '<td style="padding:8px 6px;font-weight:800;">$' + r.mo.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;"><a href="/go/' + r.go + '" target="_blank" rel="noopener nofollow sponsored" class="nav-btn">Pricing ↗</a></td>' +
+        '</tr>';
+      }).join('');
+    };
+    window._calcSandbox();`;
   } else {
     bodyHtml = `
       <div style="margin-bottom:20px;">
@@ -5024,7 +5136,8 @@ function renderLlmsTxt() {
 - [Feature Flag & A/B Cost Calculator](https://autohorse.top/en/calc/feature-flag-cost): Client MAU and seat comparison for GrowthBook, PostHog, Statsig, Flagsmith, and LaunchDarkly.
 - [Error Tracking & Logs APM Cost Calculator](https://autohorse.top/en/calc/error-monitoring-cost): Error events and log GB comparison for GlitchTip, LogBrew, Better Stack, Sentry, and Datadog.
 - [AI Web Search & Grounding API Cost Calculator](https://autohorse.top/en/calc/ai-search-api-cost): Monthly query comparison for Serper.dev, Brave Search, Exa.ai, Tavily, and Perplexity Sonar.
-- [20 Commercial Pricing Comparisons](https://autohorse.top/en/vs): Side-by-side 2026 pricing breakdowns with FAQ structured data.
+- [AI Agent Cloud Sandbox Cost Calculator](https://autohorse.top/en/calc/cloud-sandbox-cost): Monthly sandbox runs and vCPU-sec comparison for Cloudflare Sandbox, Modal, Daytona, E2B, and Vercel Sandbox.
+- [21 Commercial Pricing Comparisons](https://autohorse.top/en/vs): Side-by-side 2026 pricing breakdowns with FAQ structured data.
 - [Cursor vs Windsurf vs Copilot Pricing](https://autohorse.top/en/vs/cursor-vs-windsurf): Side-by-side 2026 coding agent team budget comparison.
 - [DeepSeek vs OpenAI API Cost](https://autohorse.top/en/vs/deepseek-vs-openai): Per-1M token & prompt cache savings breakdown.
 - [Cloudflare Workers vs Vercel Pro Cost](https://autohorse.top/en/vs/cloudflare-vs-vercel): Serverless egress & seat overage comparison.
@@ -5437,7 +5550,8 @@ export default {
           .replace('#18 Feature Flag 成本 →', '#18 Feature Flag Cost →')
           .replace('#19 错误监控/APM 成本 →', '#19 Error / APM Cost →')
           .replace('#20 AI 搜索 API 成本 →', '#20 AI Search API Cost →')
-          .replace('VS (20)', 'VS (20)')
+          .replace('#21 Cloud Sandbox 成本 →', '#21 Cloud Sandbox Cost →')
+          .replace('VS (21)', 'VS (21)')
           .replace('href="/vs"', 'href="/en/vs"')
           .replace('href="/calc"', 'href="/en/calc"')
           .replace('<h2>AI 与云托管真实账单计算器 (6) · Cost Benchmarks</h2>', '<h2>AI &amp; Cloud Cost Benchmarks (6)</h2>')
@@ -6153,6 +6267,7 @@ export default {
         <a href="/vs/${encodeURIComponent(row.handle)}/yyx990803" class="nav-btn">VS @yyx990803 →</a>
         <a href="/guides/github-readme-stats-alternative" class="nav-btn">Embed SVG Card in README →</a>
       </div>
+      ${renderCostCtaStrip(false)}
     </section>` : "";
 
         let html = await assetResp.text();
