@@ -570,7 +570,7 @@ function renderCostCtaStrip(isEn = false) {
     <div style="margin-top:24px;padding:16px 18px;background:#F5F2EB;border:1.5px solid #161614;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
         <strong style="font-family:var(--mono);font-size:0.78rem;color:#DF3B1A;">${isEn ? "[COMMERCIAL COST BENCHMARKS · 2026 PRICING]" : "[2026 商业选型与真实月费账单计算器]"}</strong>
-        <a href="${p}/calc" class="nav-btn">${isEn ? "ALL 18 CALCULATORS →" : "全部 18 款计算器 →"}</a>
+        <a href="${p}/calc" class="nav-btn">${isEn ? "ALL 19 CALCULATORS →" : "全部 19 款计算器 →"}</a>
       </div>
       <p style="font-size:0.88rem;color:#3A3834;margin-bottom:10px;">${isEn
         ? "Estimate real monthly spend before committing to an API, coding seat, vector DB, GPU cloud, or serverless host:"
@@ -592,7 +592,8 @@ function renderCostCtaStrip(isEn = false) {
         <a href="${p}/calc/payment-billing-cost" class="nav-btn">Payments / MoR</a>
         <a href="${p}/calc/realtime-ws-cost" class="nav-btn">Realtime WS</a>
         <a href="${p}/calc/feature-flag-cost" class="nav-btn">Feature Flags</a>
-        <a href="${p}/vs" class="nav-btn">All 18 Comparisons →</a>
+        <a href="${p}/calc/error-monitoring-cost" class="nav-btn">Error / APM</a>
+        <a href="${p}/vs" class="nav-btn">All 19 Comparisons →</a>
       </div>
     </div>`;
 }
@@ -902,6 +903,23 @@ const COMMERCIAL_VS_PAGES = [
     ],
     zhVerdict: "中小研发团队选 PostHog（100 万次免费）或 GrowthBook 可省下 70%-90% 费用；LaunchDarkly 仅在大型合规团队需要复杂审批流时才具性价比。",
     enVerdict: "PostHog (1M free requests/mo) or GrowthBook saves 70%-90% for product teams; LaunchDarkly mainly makes sense for large enterprises needing strict approval workflows."
+  },
+  {
+    slug: "sentry-vs-logbrew",
+    calcSlug: "error-monitoring-cost",
+    zhTitle: "2026 Sentry vs LogBrew vs Better Stack 错误追踪与日志监控月费对比",
+    enTitle: "Sentry vs LogBrew vs Better Stack (2026 Error & Log Pricing)",
+    zhDesc: "按每月错误事件数（万条）与日志/Span 采集量（GB），对比 GlitchTip、LogBrew、Better Stack、Sentry Team 与 Datadog APM 的真实月账单。",
+    enDesc: "Compare monthly error tracking, logs, and APM bills by error events and GB ingested across GlitchTip, LogBrew, Better Stack, Sentry, and Datadog.",
+    rows: [
+      ["GlitchTip (Hosted / Self-Host)", "$0 (self-host) · $15/mo (100k events)", "Sentry-SDK compatible · predictable flat event tiers", "glitchtip"],
+      ["LogBrew (EU + Hosted MCP)", "$0 generous free · $19/mo Pro", "Errors, logs, traces & AI agent MCP/CLI · no card needed", "logbrew"],
+      ["Better Stack Logs + Errors", "$25 / mo base + $0.10 / GB", "Fast SQL-like log search + uptime status pages", "betterstack"],
+      ["Sentry Team", "$26 / mo (50k errors) + overages", "Best-in-class stack traces · replay & spans add up fast", "sentry"],
+      ["Datadog APM + Logs", "$31 / host + $0.10/GB + $1.70/M logs", "Full enterprise observability · notorious surprise bills", "datadog"]
+    ],
+    zhVerdict: "需要极致性价比与 AI Coding Agent 原生 MCP 排查可选 LogBrew 或 GlitchTip；Sentry Team 适合深度前端 Replay，但要注意关闭非核心 Span 采样。",
+    enVerdict: "LogBrew and GlitchTip win on predictable pricing (plus hosted MCP for AI agents); Sentry excels at frontend replays if you cap span/replay sampling."
   }
 ];
 
@@ -1040,7 +1058,7 @@ function renderCommercialVsPage(entry, isEn = false) {
       <div class="masthead-right">
         <a href="${isEn ? zhUrl : enUrl}" class="nav-btn">${isEn ? "中文" : "EN"}</a>
         <a href="${calcHref}" class="nav-btn">OPEN CALCULATOR →</a>
-        <a href="${isEn ? "/en/calc" : "/calc"}" class="nav-btn">ALL 18 CALCS</a>
+        <a href="${isEn ? "/en/calc" : "/calc"}" class="nav-btn">ALL 19 CALCS</a>
       </div>
     </div>
   </header>
@@ -2708,6 +2726,8 @@ function getAllCanonicalUrls(recentRows = []) {
     "https://autohorse.top/en/calc/realtime-ws-cost",
     "https://autohorse.top/calc/feature-flag-cost",
     "https://autohorse.top/en/calc/feature-flag-cost",
+    "https://autohorse.top/calc/error-monitoring-cost",
+    "https://autohorse.top/en/calc/error-monitoring-cost",
     "https://autohorse.top/vs",
     "https://autohorse.top/en/vs"
   ];
@@ -2833,7 +2853,11 @@ const AFFILIATE_TARGETS = {
   launchdarkly: "https://launchdarkly.com/pricing/",
   statsig: "https://www.statsig.com/pricing",
   growthbook: "https://www.growthbook.io/pricing",
-  flagsmith: "https://www.flagsmith.com/pricing"
+  flagsmith: "https://www.flagsmith.com/pricing",
+  sentry: "https://sentry.io/pricing/",
+  glitchtip: "https://glitchtip.com/pricing",
+  betterstack: "https://betterstack.com/pricing",
+  logbrew: "https://logbrew.co/"
 };
 
 function renderCalcPage(slug, isEn = false) {
@@ -2855,8 +2879,9 @@ function renderCalcPage(slug, isEn = false) {
   const isPay = slug === "payment-billing-cost";
   const isRealtime = slug === "realtime-ws-cost";
   const isFlags = slug === "feature-flag-cost";
-  const isHub = !isLlm && !isHost && !isCoding && !isRag && !isGpu && !isVoice && !isScrape && !isDb && !isMedia && !isEmail && !isObs && !isAuth && !isWorkflow && !isCicd && !isStorage && !isPay && !isRealtime && !isFlags;
-  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : (isRag ? "/calc/rag-vector-cost" : (isGpu ? "/calc/gpu-cloud-cost" : (isVoice ? "/calc/voice-ai-cost" : (isScrape ? "/calc/browser-scraping-cost" : (isDb ? "/calc/postgres-db-cost" : (isMedia ? "/calc/media-gen-cost" : (isEmail ? "/calc/email-api-cost" : (isObs ? "/calc/llm-observability-cost" : (isAuth ? "/calc/auth-billing-cost" : (isWorkflow ? "/calc/workflow-queue-cost" : (isCicd ? "/calc/cicd-runner-cost" : (isStorage ? "/calc/object-storage-cost" : (isPay ? "/calc/payment-billing-cost" : (isRealtime ? "/calc/realtime-ws-cost" : (isFlags ? "/calc/feature-flag-cost" : "/calc")))))))))))))))));
+  const isErr = slug === "error-monitoring-cost";
+  const isHub = !isLlm && !isHost && !isCoding && !isRag && !isGpu && !isVoice && !isScrape && !isDb && !isMedia && !isEmail && !isObs && !isAuth && !isWorkflow && !isCicd && !isStorage && !isPay && !isRealtime && !isFlags && !isErr;
+  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : (isRag ? "/calc/rag-vector-cost" : (isGpu ? "/calc/gpu-cloud-cost" : (isVoice ? "/calc/voice-ai-cost" : (isScrape ? "/calc/browser-scraping-cost" : (isDb ? "/calc/postgres-db-cost" : (isMedia ? "/calc/media-gen-cost" : (isEmail ? "/calc/email-api-cost" : (isObs ? "/calc/llm-observability-cost" : (isAuth ? "/calc/auth-billing-cost" : (isWorkflow ? "/calc/workflow-queue-cost" : (isCicd ? "/calc/cicd-runner-cost" : (isStorage ? "/calc/object-storage-cost" : (isPay ? "/calc/payment-billing-cost" : (isRealtime ? "/calc/realtime-ws-cost" : (isFlags ? "/calc/feature-flag-cost" : (isErr ? "/calc/error-monitoring-cost" : "/calc"))))))))))))))))));
   const zhUrl = `https://autohorse.top${pageSlug}`;
   const enUrl = `https://autohorse.top/en${pageSlug}`;
   const canonical = isEn ? enUrl : zhUrl;
@@ -2897,6 +2922,8 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "2026 WebSocket & Realtime Pub/Sub Cost Calculator: Pusher vs Ably vs Cloudflare DO | AutoHorse" : "2026 实时 WebSocket 与 Pub/Sub 月费计算器：Pusher vs Ably vs Cloudflare | AutoHorse")
     : isFlags
     ? (isEn ? "2026 Feature Flag & A/B Testing Cost Calculator: LaunchDarkly vs PostHog vs Statsig | AutoHorse" : "2026 Feature Flag 特性开关与 A/B 实验月费计算器：LaunchDarkly vs PostHog | AutoHorse")
+    : isErr
+    ? (isEn ? "2026 Error Tracking & APM Cost Calculator: Sentry vs LogBrew vs Better Stack | AutoHorse" : "2026 错误追踪与日志 APM 月费计算器：Sentry vs LogBrew vs Better Stack | AutoHorse")
     : (isEn ? "AI & Cloud Cost Calculators & Tool Alternatives | AutoHorse" : "AI 模型与云主机成本计算器 · 商业选型参考 | AutoHorse");
 
   const desc = isLlm
@@ -2935,7 +2962,9 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "Estimate monthly WebSocket and realtime pub/sub bills across Cloudflare Durable Objects, Supabase Realtime, Pusher, Ably, and Liveblocks by peak connections and messages." : "按峰值并发连接数与每月消息总量（百万条），实时对比 Cloudflare Durable Objects、Supabase Realtime、Pusher、Ably 与 Liveblocks 月费。")
     : isFlags
     ? (isEn ? "Estimate monthly feature flag and experimentation spend across GrowthBook, PostHog, Statsig, Flagsmith, and LaunchDarkly by MAUs and team seats." : "按月活用户（MAU）与研发团队席位数，实时对比 GrowthBook、PostHog、Statsig、Flagsmith 与 LaunchDarkly 的月度账单。")
-    : (isEn ? "18 interactive commercial cost calculators for LLM APIs, feature flags, WebSockets, SaaS payments, object storage, CI/CD, workflows, auth, observability, coding agents, voice, media, email, scraping, DBs, GPUs, and hosting." : "面向独立开发者与技术团队的 18 款 AI 模型 API、Feature Flag 特性开关、实时 WebSocket、SaaS 收款 MoR、对象存储 R2/S3、CI/CD 构建、工作流队列、Auth 认证、可观测性、编程助手、语音/生图、邮件、抓取、数据库、GPU 与云托管账单计算器。");
+    : isErr
+    ? (isEn ? "Estimate monthly error tracking, logs, and APM bills across GlitchTip, LogBrew, Better Stack, Sentry Team, and Datadog by error events and GB ingested." : "按每月错误事件数（万条）与日志采集量（GB），实时对比 GlitchTip、LogBrew、Better Stack、Sentry 与 Datadog 的真实月账单。")
+    : (isEn ? "19 interactive commercial cost calculators for LLM APIs, error/APM, feature flags, WebSockets, SaaS payments, object storage, CI/CD, workflows, auth, observability, coding agents, voice, media, email, scraping, DBs, GPUs, and hosting." : "面向独立开发者与技术团队的 19 款 AI 模型 API、错误监控 APM、Feature Flag、实时 WebSocket、SaaS 收款 MoR、对象存储 R2/S3、CI/CD 构建、工作流队列、Auth 认证、可观测性、编程助手、语音/生图、邮件、抓取、数据库、GPU 与云托管账单计算器。");
 
   const leadBlock = `
     <section class="workbench" style="padding:24px;margin-top:24px;">
@@ -3103,6 +3132,13 @@ function renderCalcPage(slug, isEn = false) {
             <p class="tool-desc">${isEn ? "Compare MAU + seat bills across GrowthBook, PostHog, Statsig, Flagsmith, and LaunchDarkly." : "按 MAU 与席位数对比 GrowthBook、PostHog、Statsig、Flagsmith 与 LaunchDarkly。"}</p>
           </div>
           <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">MAU + SEATS</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
+        </a>
+        <a href="${isEn ? "/en/calc/error-monitoring-cost" : "/calc/error-monitoring-cost"}" class="tool-card" style="text-decoration:none;color:inherit;">
+          <div>
+            <div class="tool-top"><div><span class="tool-index">#19</span><span class="tool-name">${isEn ? "Error Tracking & Logs APM Cost" : "错误追踪与日志 APM 月费"}</span></div><span class="tool-badge">5 APMS</span></div>
+            <p class="tool-desc">${isEn ? "Compare error events & log GB bills across GlitchTip, LogBrew, Better Stack, Sentry, and Datadog." : "按错误事件与日志 GB 对比 GlitchTip、LogBrew、Better Stack、Sentry 与 Datadog。"}</p>
+          </div>
+          <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">EVENTS / GB</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
         </a>
       </div>
       <div style="margin-top:22px;padding:16px;background:#F5F2EB;border:1.5px solid #161614;">
@@ -4363,6 +4399,74 @@ function renderCalcPage(slug, isEn = false) {
       }).join('');
     };
     window._calcFlags();`;
+  } else if (isErr) {
+    bodyHtml = `
+      <div style="margin-bottom:20px;">
+        <div style="font-family:var(--mono);font-size:0.75rem;color:#DF3B1A;font-weight:700;margin-bottom:6px;">[CALCULATOR 19 · ERROR TRACKING, LOGS &amp; APM]</div>
+        <h1 style="font-family:var(--serif);font-size:clamp(1.7rem,3.2vw,2.4rem);margin-bottom:8px;">${isEn ? "Error Tracking & Logs APM Cost Calculator" : "错误追踪与日志 APM 月费计算器"}</h1>
+        <p style="font-size:0.94rem;color:#3A3834;max-width:74ch;">${escapeXml(desc)}</p>
+      </div>
+      <section class="workbench" style="padding:22px;margin-bottom:20px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px;">
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "ERROR EVENTS / MONTH (K)" : "每月错误事件数（千条）"}</label>
+            <input id="e-evt" type="number" min="10" step="50" value="250" class="text-input" style="width:100%;" oninput="window._calcErr()" />
+          </div>
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "LOGS & TRACES INGESTED (GB/MO)" : "每月日志与链路采集（GB）"}</label>
+            <input id="e-gb" type="number" min="5" step="10" value="100" class="text-input" style="width:100%;" oninput="window._calcErr()" />
+          </div>
+        </div>
+        <div id="err-summary" style="padding:10px 12px;background:#F5F2EB;border:1px solid #161614;font-family:var(--mono);font-size:0.8rem;margin-bottom:14px;"></div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-family:var(--mono);font-size:0.8rem;">
+            <thead>
+              <tr style="border-bottom:2px solid #161614;text-align:left;">
+                <th style="padding:8px 6px;">APM / ERROR TOOL</th>
+                <th style="padding:8px 6px;">BASE PLAN</th>
+                <th style="padding:8px 6px;">VOLUME OVERAGE</th>
+                <th style="padding:8px 6px;">EST. MONTHLY</th>
+                <th style="padding:8px 6px;">OFFICIAL PRICING</th>
+              </tr>
+            </thead>
+            <tbody id="err-rows"></tbody>
+          </table>
+        </div>
+      </section>`;
+    scriptHtml = `
+    (function(){
+      var p = new URLSearchParams(location.search);
+      if (p.get('evt')) document.getElementById('e-evt').value = p.get('evt');
+      if (p.get('gb')) document.getElementById('e-gb').value = p.get('gb');
+    })();
+    window._calcErr = function() {
+      var evtK = Math.max(10, parseFloat(document.getElementById('e-evt').value) || 100);
+      var gb = Math.max(5, parseFloat(document.getElementById('e-gb').value) || 50);
+      var rows = [
+        { name: "GlitchTip Cloud", base: 15, over: Math.max(0, evtK - 100) * 0.15, go: "glitchtip" },
+        { name: "LogBrew (EU + Hosted MCP)", base: 19, over: Math.max(0, gb - 50) * 0.30, go: "logbrew" },
+        { name: "Better Stack Logs + Errors", base: 25, over: Math.max(0, gb - 30) * 0.50, go: "betterstack" },
+        { name: "Sentry Team", base: 26, over: Math.max(0, evtK - 50) * 0.36 + Math.max(0, gb - 20) * 0.40, go: "sentry" },
+        { name: "Datadog APM + Logs (3 hosts)", base: 93, over: gb * 1.80, go: "datadog" }
+      ].map(function(x) { return { name: x.name, base: x.base, over: x.over, mo: x.base + x.over, go: x.go }; })
+       .sort(function(a, b) { return a.mo - b.mo; });
+      window._lastCalcHeaders = ['APM / Error Tool', 'Base Plan', 'Volume Overage', 'Est. Monthly'];
+      window._lastCalcRows = rows.map(function(r) { return [r.name, '$' + r.base.toFixed(2), '$' + r.over.toFixed(2), '$' + r.mo.toFixed(2) + '/mo']; });
+      history.replaceState(null, '', location.pathname + '?evt=' + evtK + '&gb=' + gb);
+      document.getElementById('err-summary').innerHTML = ${JSON.stringify(isEn ? "LOWEST BILL: " : "最低月费：")} +
+        '<strong>' + rows[0].name + ' ($' + rows[0].mo.toFixed(2) + '/mo)</strong> · ' +
+        ${JSON.stringify(isEn ? "SAVES VS HIGHEST: " : "相比最高可省：")} + '<strong>$' + (rows[rows.length - 1].mo - rows[0].mo).toFixed(2) + '/mo</strong>';
+      document.getElementById('err-rows').innerHTML = rows.map(function(r) {
+        return '<tr style="border-bottom:1px solid #C8C1B4;">' +
+          '<td style="padding:8px 6px;font-weight:700;">' + r.name + '</td>' +
+          '<td style="padding:8px 6px;">$' + r.base.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;">$' + r.over.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;font-weight:800;">$' + r.mo.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;"><a href="/go/' + r.go + '" target="_blank" rel="noopener nofollow sponsored" class="nav-btn">Pricing ↗</a></td>' +
+        '</tr>';
+      }).join('');
+    };
+    window._calcErr();`;
   } else {
     bodyHtml = `
       <div style="margin-bottom:20px;">
@@ -4811,7 +4915,8 @@ function renderLlmsTxt() {
 - [SaaS Payments & MoR Fee Calculator](https://autohorse.top/en/calc/payment-billing-cost): MRR and AOV fee comparison for Stripe Billing, Polar.sh, Creem, Paddle, and Lemon Squeezy.
 - [WebSocket & Realtime Pub/Sub Cost Calculator](https://autohorse.top/en/calc/realtime-ws-cost): Peak connections and message volume comparison for Cloudflare DO, Supabase, Pusher, Ably, and Liveblocks.
 - [Feature Flag & A/B Cost Calculator](https://autohorse.top/en/calc/feature-flag-cost): Client MAU and seat comparison for GrowthBook, PostHog, Statsig, Flagsmith, and LaunchDarkly.
-- [18 Commercial Pricing Comparisons](https://autohorse.top/en/vs): Side-by-side 2026 pricing breakdowns with FAQ structured data.
+- [Error Tracking & Logs APM Cost Calculator](https://autohorse.top/en/calc/error-monitoring-cost): Error events and log GB comparison for GlitchTip, LogBrew, Better Stack, Sentry, and Datadog.
+- [19 Commercial Pricing Comparisons](https://autohorse.top/en/vs): Side-by-side 2026 pricing breakdowns with FAQ structured data.
 - [Cursor vs Windsurf vs Copilot Pricing](https://autohorse.top/en/vs/cursor-vs-windsurf): Side-by-side 2026 coding agent team budget comparison.
 - [DeepSeek vs OpenAI API Cost](https://autohorse.top/en/vs/deepseek-vs-openai): Per-1M token & prompt cache savings breakdown.
 - [Cloudflare Workers vs Vercel Pro Cost](https://autohorse.top/en/vs/cloudflare-vs-vercel): Serverless egress & seat overage comparison.
@@ -5222,7 +5327,8 @@ export default {
           .replace('#16 SaaS 支付/MoR 费率 →', '#16 SaaS Payments / MoR →')
           .replace('#17 实时 WebSocket 成本 →', '#17 Realtime WS Cost →')
           .replace('#18 Feature Flag 成本 →', '#18 Feature Flag Cost →')
-          .replace('VS (18)', 'VS (18)')
+          .replace('#19 错误监控/APM 成本 →', '#19 Error / APM Cost →')
+          .replace('VS (19)', 'VS (19)')
           .replace('href="/vs"', 'href="/en/vs"')
           .replace('href="/calc"', 'href="/en/calc"')
           .replace('<h2>AI 与云托管真实账单计算器 (6) · Cost Benchmarks</h2>', '<h2>AI &amp; Cloud Cost Benchmarks (6)</h2>')
