@@ -570,7 +570,7 @@ function renderCostCtaStrip(isEn = false) {
     <div style="margin-top:24px;padding:16px 18px;background:#F5F2EB;border:1.5px solid #161614;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
         <strong style="font-family:var(--mono);font-size:0.78rem;color:#DF3B1A;">${isEn ? "[COMMERCIAL COST BENCHMARKS · 2026 PRICING]" : "[2026 商业选型与真实月费账单计算器]"}</strong>
-        <a href="${p}/calc" class="nav-btn">${isEn ? "ALL 16 CALCULATORS →" : "全部 16 款计算器 →"}</a>
+        <a href="${p}/calc" class="nav-btn">${isEn ? "ALL 17 CALCULATORS →" : "全部 17 款计算器 →"}</a>
       </div>
       <p style="font-size:0.88rem;color:#3A3834;margin-bottom:10px;">${isEn
         ? "Estimate real monthly spend before committing to an API, coding seat, vector DB, GPU cloud, or serverless host:"
@@ -590,7 +590,8 @@ function renderCostCtaStrip(isEn = false) {
         <a href="${p}/calc/cicd-runner-cost" class="nav-btn">CI/CD Runners</a>
         <a href="${p}/calc/object-storage-cost" class="nav-btn">Storage / R2</a>
         <a href="${p}/calc/payment-billing-cost" class="nav-btn">Payments / MoR</a>
-        <a href="${p}/vs" class="nav-btn">All 16 Comparisons →</a>
+        <a href="${p}/calc/realtime-ws-cost" class="nav-btn">Realtime WS</a>
+        <a href="${p}/vs" class="nav-btn">All 17 Comparisons →</a>
       </div>
     </div>`;
 }
@@ -866,6 +867,23 @@ const COMMERCIAL_VS_PAGES = [
     ],
     zhVerdict: "已有欧美主体且客单价高选 Stripe；独立开发者想免去全球 VAT/GST 税务合规烦恼，Polar.sh（4%+$0.40）比 Paddle/Lemon Squeezy 省 1% 费率。",
     enVerdict: "Use Stripe if you already manage global tax entities; for solo founders needing Merchant of Record tax handling, Polar.sh (4%+$0.40) saves 1% over Paddle/Lemon Squeezy."
+  },
+  {
+    slug: "pusher-vs-ably-vs-cloudflare",
+    calcSlug: "realtime-ws-cost",
+    zhTitle: "2026 Pusher vs Ably vs Cloudflare Durable Objects 实时 WebSocket 月费对比",
+    enTitle: "Pusher vs Ably vs Cloudflare Durable Objects (2026 Realtime Pricing)",
+    zhDesc: "按峰值并发连接数与每月消息总量（百万条），对比 Cloudflare Durable Objects WebSockets、Supabase Realtime、Pusher Channels、Ably 与 Liveblocks 的真实月账单。",
+    enDesc: "Compare monthly WebSocket and realtime pub/sub bills by peak connections and message volume across Cloudflare, Supabase, Pusher, Ably, and Liveblocks.",
+    rows: [
+      ["Cloudflare Durable Objects (Hibernation)", "$5 / mo base", "$0.15 / M requests · WebSocket hibernation = $0 idle", "cloudflare"],
+      ["Supabase Realtime (Pro)", "$25 / mo (500 peak conn)", "$10 / 1,000 peak conn + $2.50 / M messages", "supabase"],
+      ["Pusher Channels", "$49 / mo (500 conn) → $499/mo", "Steep jumps at 2k / 10k / 30k concurrent connections", "pusher"],
+      ["Ably Realtime", "$29 / mo + $2.50 / M msgs", "$1.00 / M channel minutes · enterprise global mesh", "ably"],
+      ["Liveblocks (Multiplayer)", "$0 (250 MAU) → $99+/mo", "CRDT + presence + comments · priced per room/MAU", "liveblocks"]
+    ],
+    zhVerdict: "并发连接数超过 2,000 后 Pusher 与 Ably 账单会呈阶梯暴涨；用 Cloudflare Durable Objects WebSocket 休眠模式，静态等待几乎零成本，月费可降 80%+。",
+    enVerdict: "Past 2,000 concurrent connections, Pusher and Ably spike sharply; Cloudflare Durable Objects with WebSocket hibernation eliminates idle costs and cuts bills by 80%+."
   }
 ];
 
@@ -1004,7 +1022,7 @@ function renderCommercialVsPage(entry, isEn = false) {
       <div class="masthead-right">
         <a href="${isEn ? zhUrl : enUrl}" class="nav-btn">${isEn ? "中文" : "EN"}</a>
         <a href="${calcHref}" class="nav-btn">OPEN CALCULATOR →</a>
-        <a href="${isEn ? "/en/calc" : "/calc"}" class="nav-btn">ALL 16 CALCS</a>
+        <a href="${isEn ? "/en/calc" : "/calc"}" class="nav-btn">ALL 17 CALCS</a>
       </div>
     </div>
   </header>
@@ -2668,6 +2686,8 @@ function getAllCanonicalUrls(recentRows = []) {
     "https://autohorse.top/en/calc/object-storage-cost",
     "https://autohorse.top/calc/payment-billing-cost",
     "https://autohorse.top/en/calc/payment-billing-cost",
+    "https://autohorse.top/calc/realtime-ws-cost",
+    "https://autohorse.top/en/calc/realtime-ws-cost",
     "https://autohorse.top/vs",
     "https://autohorse.top/en/vs"
   ];
@@ -2785,7 +2805,10 @@ const AFFILIATE_TARGETS = {
   paddle: "https://www.paddle.com/pricing",
   lemonsqueezy: "https://www.lemonsqueezy.com/pricing",
   polar: "https://polar.sh/",
-  creem: "https://www.creem.io/pricing"
+  creem: "https://www.creem.io/pricing",
+  pusher: "https://pusher.com/channels/pricing/",
+  ably: "https://ably.com/pricing",
+  liveblocks: "https://liveblocks.io/pricing"
 };
 
 function renderCalcPage(slug, isEn = false) {
@@ -2805,8 +2828,9 @@ function renderCalcPage(slug, isEn = false) {
   const isCicd = slug === "cicd-runner-cost";
   const isStorage = slug === "object-storage-cost";
   const isPay = slug === "payment-billing-cost";
-  const isHub = !isLlm && !isHost && !isCoding && !isRag && !isGpu && !isVoice && !isScrape && !isDb && !isMedia && !isEmail && !isObs && !isAuth && !isWorkflow && !isCicd && !isStorage && !isPay;
-  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : (isRag ? "/calc/rag-vector-cost" : (isGpu ? "/calc/gpu-cloud-cost" : (isVoice ? "/calc/voice-ai-cost" : (isScrape ? "/calc/browser-scraping-cost" : (isDb ? "/calc/postgres-db-cost" : (isMedia ? "/calc/media-gen-cost" : (isEmail ? "/calc/email-api-cost" : (isObs ? "/calc/llm-observability-cost" : (isAuth ? "/calc/auth-billing-cost" : (isWorkflow ? "/calc/workflow-queue-cost" : (isCicd ? "/calc/cicd-runner-cost" : (isStorage ? "/calc/object-storage-cost" : (isPay ? "/calc/payment-billing-cost" : "/calc")))))))))))))));
+  const isRealtime = slug === "realtime-ws-cost";
+  const isHub = !isLlm && !isHost && !isCoding && !isRag && !isGpu && !isVoice && !isScrape && !isDb && !isMedia && !isEmail && !isObs && !isAuth && !isWorkflow && !isCicd && !isStorage && !isPay && !isRealtime;
+  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : (isRag ? "/calc/rag-vector-cost" : (isGpu ? "/calc/gpu-cloud-cost" : (isVoice ? "/calc/voice-ai-cost" : (isScrape ? "/calc/browser-scraping-cost" : (isDb ? "/calc/postgres-db-cost" : (isMedia ? "/calc/media-gen-cost" : (isEmail ? "/calc/email-api-cost" : (isObs ? "/calc/llm-observability-cost" : (isAuth ? "/calc/auth-billing-cost" : (isWorkflow ? "/calc/workflow-queue-cost" : (isCicd ? "/calc/cicd-runner-cost" : (isStorage ? "/calc/object-storage-cost" : (isPay ? "/calc/payment-billing-cost" : (isRealtime ? "/calc/realtime-ws-cost" : "/calc"))))))))))))))));
   const zhUrl = `https://autohorse.top${pageSlug}`;
   const enUrl = `https://autohorse.top/en${pageSlug}`;
   const canonical = isEn ? enUrl : zhUrl;
@@ -2843,6 +2867,8 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "2026 Object Storage & Egress Cost Calculator: AWS S3 vs Cloudflare R2 vs Backblaze B2 | AutoHorse" : "2026 对象存储与出站流量月费计算器：AWS S3 vs Cloudflare R2 vs Backblaze B2 | AutoHorse")
     : isPay
     ? (isEn ? "2026 SaaS Payments & MoR Fee Calculator: Stripe vs Paddle vs Polar.sh vs Lemon Squeezy | AutoHorse" : "2026 SaaS 收款与 MoR 手续费计算器：Stripe vs Paddle vs Polar.sh | AutoHorse")
+    : isRealtime
+    ? (isEn ? "2026 WebSocket & Realtime Pub/Sub Cost Calculator: Pusher vs Ably vs Cloudflare DO | AutoHorse" : "2026 实时 WebSocket 与 Pub/Sub 月费计算器：Pusher vs Ably vs Cloudflare | AutoHorse")
     : (isEn ? "AI & Cloud Cost Calculators & Tool Alternatives | AutoHorse" : "AI 模型与云主机成本计算器 · 商业选型参考 | AutoHorse");
 
   const desc = isLlm
@@ -2877,7 +2903,9 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "Estimate monthly object storage and public egress bills across Cloudflare R2, Backblaze B2, Bunny Storage, Wasabi, and AWS S3 by TB stored and TB egress." : "按存储容量（TB）与每月公网出站流量（TB），实时对比 Cloudflare R2、Backblaze B2、Bunny Storage、Wasabi 与 AWS S3 的真实月账单。")
     : isPay
     ? (isEn ? "Compare monthly payment processing and Merchant of Record fees across Stripe Billing, Polar.sh, Creem, Paddle, and Lemon Squeezy by MRR and AOV." : "按每月营收（MRR）与平均客单价（AOV），实时对比 Stripe、Polar.sh、Creem、Paddle 与 Lemon Squeezy 的手续费与到手净额。")
-    : (isEn ? "16 interactive commercial cost calculators for LLM APIs, SaaS payments, object storage, CI/CD, workflows, auth, observability, coding agents, voice, media, email, scraping, DBs, GPUs, and hosting." : "面向独立开发者与技术团队的 16 款 AI 模型 API、SaaS 收款 MoR、对象存储 R2/S3、CI/CD 构建、工作流队列、Auth 认证、可观测性、编程助手、语音/生图、邮件、抓取、数据库、GPU 与云托管账单计算器。");
+    : isRealtime
+    ? (isEn ? "Estimate monthly WebSocket and realtime pub/sub bills across Cloudflare Durable Objects, Supabase Realtime, Pusher, Ably, and Liveblocks by peak connections and messages." : "按峰值并发连接数与每月消息总量（百万条），实时对比 Cloudflare Durable Objects、Supabase Realtime、Pusher、Ably 与 Liveblocks 月费。")
+    : (isEn ? "17 interactive commercial cost calculators for LLM APIs, WebSockets, SaaS payments, object storage, CI/CD, workflows, auth, observability, coding agents, voice, media, email, scraping, DBs, GPUs, and hosting." : "面向独立开发者与技术团队的 17 款 AI 模型 API、实时 WebSocket、SaaS 收款 MoR、对象存储 R2/S3、CI/CD 构建、工作流队列、Auth 认证、可观测性、编程助手、语音/生图、邮件、抓取、数据库、GPU 与云托管账单计算器。");
 
   const leadBlock = `
     <section class="workbench" style="padding:24px;margin-top:24px;">
@@ -3031,6 +3059,13 @@ function renderCalcPage(slug, isEn = false) {
             <p class="tool-desc">${isEn ? "Compare processing + tax fees across Stripe Billing, Polar.sh, Creem, Paddle, and Lemon Squeezy." : "按月营收与客单价对比 Stripe、Polar.sh、Creem、Paddle 与 Lemon Squeezy 费率。"}</p>
           </div>
           <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">MRR / AOV</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
+        </a>
+        <a href="${isEn ? "/en/calc/realtime-ws-cost" : "/calc/realtime-ws-cost"}" class="tool-card" style="text-decoration:none;color:inherit;">
+          <div>
+            <div class="tool-top"><div><span class="tool-index">#17</span><span class="tool-name">${isEn ? "WebSocket & Realtime Pub/Sub Cost" : "实时 WebSocket 与 Pub/Sub 月费"}</span></div><span class="tool-badge">5 ENGINES</span></div>
+            <p class="tool-desc">${isEn ? "Compare peak WebSocket & message bills across Cloudflare DO, Supabase, Pusher, Ably, and Liveblocks." : "按峰值连接与消息总量对比 Cloudflare DO、Supabase、Pusher、Ably 与 Liveblocks。"}</p>
+          </div>
+          <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">PEAK CONN</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
         </a>
       </div>
       <div style="margin-top:22px;padding:16px;background:#F5F2EB;border:1.5px solid #161614;">
@@ -4154,6 +4189,74 @@ function renderCalcPage(slug, isEn = false) {
       }).join('');
     };
     window._calcPay();`;
+  } else if (isRealtime) {
+    bodyHtml = `
+      <div style="margin-bottom:20px;">
+        <div style="font-family:var(--mono);font-size:0.75rem;color:#DF3B1A;font-weight:700;margin-bottom:6px;">[CALCULATOR 17 · REALTIME WEBSOCKETS &amp; PUB/SUB SCALING]</div>
+        <h1 style="font-family:var(--serif);font-size:clamp(1.7rem,3.2vw,2.4rem);margin-bottom:8px;">${isEn ? "WebSocket & Realtime Pub/Sub Cost Calculator" : "实时 WebSocket 与 Pub/Sub 月费计算器"}</h1>
+        <p style="font-size:0.94rem;color:#3A3834;max-width:74ch;">${escapeXml(desc)}</p>
+      </div>
+      <section class="workbench" style="padding:22px;margin-bottom:20px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px;">
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "PEAK CONCURRENT CONNECTIONS (K)" : "峰值并发连接数（千连接）"}</label>
+            <input id="r-conn" type="number" min="0.5" step="1" value="5" class="text-input" style="width:100%;" oninput="window._calcRt()" />
+          </div>
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "MESSAGES / MONTH (MILLIONS)" : "每月实时消息量（百万条）"}</label>
+            <input id="r-msg" type="number" min="1" step="10" value="50" class="text-input" style="width:100%;" oninput="window._calcRt()" />
+          </div>
+        </div>
+        <div id="rt-summary" style="padding:10px 12px;background:#F5F2EB;border:1px solid #161614;font-family:var(--mono);font-size:0.8rem;margin-bottom:14px;"></div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-family:var(--mono);font-size:0.8rem;">
+            <thead>
+              <tr style="border-bottom:2px solid #161614;text-align:left;">
+                <th style="padding:8px 6px;">REALTIME ENGINE</th>
+                <th style="padding:8px 6px;">CONN TIER</th>
+                <th style="padding:8px 6px;">MESSAGE COST</th>
+                <th style="padding:8px 6px;">EST. MONTHLY</th>
+                <th style="padding:8px 6px;">OFFICIAL PRICING</th>
+              </tr>
+            </thead>
+            <tbody id="rt-rows"></tbody>
+          </table>
+        </div>
+      </section>`;
+    scriptHtml = `
+    (function(){
+      var p = new URLSearchParams(location.search);
+      if (p.get('conn')) document.getElementById('r-conn').value = p.get('conn');
+      if (p.get('msg')) document.getElementById('r-msg').value = p.get('msg');
+    })();
+    window._calcRt = function() {
+      var connK = Math.max(0.5, parseFloat(document.getElementById('r-conn').value) || 2);
+      var msgM = Math.max(1, parseFloat(document.getElementById('r-msg').value) || 10);
+      var rows = [
+        { name: "Cloudflare Durable Objects (WS Hibernation)", conn: 5, msg: msgM * 0.15, go: "cloudflare" },
+        { name: "Supabase Realtime (Pro)", conn: 25 + Math.max(0, connK - 0.5) * 10, msg: Math.max(0, msgM - 5) * 2.50, go: "supabase" },
+        { name: "Ably Realtime", conn: 29, msg: msgM * 2.50, go: "ably" },
+        { name: "Liveblocks (Multiplayer)", conn: 99 + Math.max(0, connK - 2) * 35, msg: msgM * 1.00, go: "liveblocks" },
+        { name: "Pusher Channels", conn: connK <= 0.5 ? 49 : (connK <= 2 ? 99 : (connK <= 10 ? 299 : 499)), msg: Math.max(0, msgM - 30) * 3.00, go: "pusher" }
+      ].map(function(x) { return { name: x.name, conn: x.conn, msg: x.msg, mo: x.conn + x.msg, go: x.go }; })
+       .sort(function(a, b) { return a.mo - b.mo; });
+      window._lastCalcHeaders = ['Realtime Engine', 'Connection Tier', 'Message Cost', 'Est. Monthly'];
+      window._lastCalcRows = rows.map(function(r) { return [r.name, '$' + r.conn.toFixed(2), '$' + r.msg.toFixed(2), '$' + r.mo.toFixed(2) + '/mo']; });
+      history.replaceState(null, '', location.pathname + '?conn=' + connK + '&msg=' + msgM);
+      document.getElementById('rt-summary').innerHTML = ${JSON.stringify(isEn ? "LOWEST BILL: " : "最低月费：")} +
+        '<strong>' + rows[0].name + ' ($' + rows[0].mo.toFixed(2) + '/mo)</strong> · ' +
+        ${JSON.stringify(isEn ? "SAVES VS HIGHEST: " : "相比最高可省：")} + '<strong>$' + (rows[rows.length - 1].mo - rows[0].mo).toFixed(2) + '/mo</strong>';
+      document.getElementById('rt-rows').innerHTML = rows.map(function(r) {
+        return '<tr style="border-bottom:1px solid #C8C1B4;">' +
+          '<td style="padding:8px 6px;font-weight:700;">' + r.name + '</td>' +
+          '<td style="padding:8px 6px;">$' + r.conn.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;">$' + r.msg.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;font-weight:800;">$' + r.mo.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;"><a href="/go/' + r.go + '" target="_blank" rel="noopener nofollow sponsored" class="nav-btn">Pricing ↗</a></td>' +
+        '</tr>';
+      }).join('');
+    };
+    window._calcRt();`;
   } else {
     bodyHtml = `
       <div style="margin-bottom:20px;">
@@ -4600,7 +4703,8 @@ function renderLlmsTxt() {
 - [CI/CD Runner Cost Calculator](https://autohorse.top/en/calc/cicd-runner-cost): Monthly build-minute and vCPU comparison for GitHub Actions, GitLab SaaS, Depot, Blacksmith, and BuildJet.
 - [Object Storage & Egress Cost Calculator](https://autohorse.top/en/calc/object-storage-cost): Storage and public egress comparison for Cloudflare R2, Backblaze B2, Bunny, Wasabi, and AWS S3.
 - [SaaS Payments & MoR Fee Calculator](https://autohorse.top/en/calc/payment-billing-cost): MRR and AOV fee comparison for Stripe Billing, Polar.sh, Creem, Paddle, and Lemon Squeezy.
-- [16 Commercial Pricing Comparisons](https://autohorse.top/en/vs): Side-by-side 2026 pricing breakdowns with FAQ structured data.
+- [WebSocket & Realtime Pub/Sub Cost Calculator](https://autohorse.top/en/calc/realtime-ws-cost): Peak connections and message volume comparison for Cloudflare DO, Supabase, Pusher, Ably, and Liveblocks.
+- [17 Commercial Pricing Comparisons](https://autohorse.top/en/vs): Side-by-side 2026 pricing breakdowns with FAQ structured data.
 - [Cursor vs Windsurf vs Copilot Pricing](https://autohorse.top/en/vs/cursor-vs-windsurf): Side-by-side 2026 coding agent team budget comparison.
 - [DeepSeek vs OpenAI API Cost](https://autohorse.top/en/vs/deepseek-vs-openai): Per-1M token & prompt cache savings breakdown.
 - [Cloudflare Workers vs Vercel Pro Cost](https://autohorse.top/en/vs/cloudflare-vs-vercel): Serverless egress & seat overage comparison.
@@ -5009,7 +5113,8 @@ export default {
           .replace('#14 CI/CD Runner 成本 →', '#14 CI/CD Runner Cost →')
           .replace('#15 对象存储/R2 成本 →', '#15 Object Storage / R2 Cost →')
           .replace('#16 SaaS 支付/MoR 费率 →', '#16 SaaS Payments / MoR →')
-          .replace('VS (16)', 'VS (16)')
+          .replace('#17 实时 WebSocket 成本 →', '#17 Realtime WS Cost →')
+          .replace('VS (17)', 'VS (17)')
           .replace('href="/vs"', 'href="/en/vs"')
           .replace('href="/calc"', 'href="/en/calc"')
           .replace('<h2>AI 与云托管真实账单计算器 (6) · Cost Benchmarks</h2>', '<h2>AI &amp; Cloud Cost Benchmarks (6)</h2>')
