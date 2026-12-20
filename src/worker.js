@@ -570,7 +570,7 @@ function renderCostCtaStrip(isEn = false) {
     <div style="margin-top:24px;padding:16px 18px;background:#F5F2EB;border:1.5px solid #161614;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
         <strong style="font-family:var(--mono);font-size:0.78rem;color:#DF3B1A;">${isEn ? "[COMMERCIAL COST BENCHMARKS · 2026 PRICING]" : "[2026 商业选型与真实月费账单计算器]"}</strong>
-        <a href="${p}/calc" class="nav-btn">${isEn ? "ALL 21 CALCULATORS →" : "全部 21 款计算器 →"}</a>
+        <a href="${p}/calc" class="nav-btn">${isEn ? "ALL 22 CALCULATORS →" : "全部 22 款计算器 →"}</a>
       </div>
       <p style="font-size:0.88rem;color:#3A3834;margin-bottom:10px;">${isEn
         ? "Estimate real monthly spend before committing to an API, coding seat, vector DB, GPU cloud, or serverless host:"
@@ -595,7 +595,9 @@ function renderCostCtaStrip(isEn = false) {
         <a href="${p}/calc/error-monitoring-cost" class="nav-btn">Error / APM</a>
         <a href="${p}/calc/ai-search-api-cost" class="nav-btn">AI Search API</a>
         <a href="${p}/calc/cloud-sandbox-cost" class="nav-btn">Cloud Sandbox</a>
-        <a href="${p}/vs" class="nav-btn">All 21 Comparisons →</a>
+        <a href="${p}/calc/ai-gateway-cost" class="nav-btn">AI Gateway</a>
+        <a href="${p}/vs" class="nav-btn">All 22 Comparisons →</a>
+        <a href="${p}/calc#sponsor" class="nav-btn" style="border-color:#DF3B1A;color:#DF3B1A;">${isEn ? "Sponsor ($49/mo) →" : "推荐位赞助 ($49/月) →"}</a>
       </div>
     </div>`;
 }
@@ -956,6 +958,23 @@ const COMMERCIAL_VS_PAGES = [
     ],
     zhVerdict: "已在 Cloudflare Workers 技术栈且偏轻量代码执行，Cloudflare Sandbox 综合成本最低；重度 Python/GPU Agent 首选 Modal（自带 $30 免费额度），标准化 Code Interpreter SDK 选 E2B 或 Daytona。",
     enVerdict: "Cloudflare Sandbox wins on edge cost if you already run on Workers; Modal ($30 free credit) excels for Python/GPU agents, while E2B and Daytona offer fastest turnkey Code Interpreter SDKs."
+  },
+  {
+    slug: "openrouter-vs-portkey-vs-cloudflare",
+    calcSlug: "ai-gateway-cost",
+    zhTitle: "2026 OpenRouter vs Portkey vs Cloudflare AI Gateway vs ai-panel 网关月费对比",
+    enTitle: "OpenRouter vs Portkey vs Cloudflare AI Gateway vs ai-panel (2026 LLM Gateway Pricing)",
+    zhDesc: "按每月 LLM 网关转发请求量（百万次）与月度 Token 采购预算，对比 OpenRouter 5.5% 充值费率、Portkey、Helicone Gateway、Cloudflare AI Gateway 与开源自托管 ai-panel 真实月成本。",
+    enDesc: "Compare monthly LLM API gateway & proxy bills by request volume and AI spend across OpenRouter, Portkey, Helicone Gateway, Cloudflare AI Gateway, and self-hosted ai-panel.",
+    rows: [
+      ["ai-panel (Self-Hosted MIT)", "$0 platform fee (Go + Docker)", "OpenAI/Anthropic relay + multi-key pool failover", "aipanel"],
+      ["Cloudflare AI Gateway", "$0 core proxy + Workers tier", "Edge caching, rate limiting & BYOK analytics", "cloudflare"],
+      ["Helicone AI Gateway", "$0–$20/mo + $0.05/10k req", "Open-source proxy + tracing & prompt cache", "helicone"],
+      ["Portkey AI Gateway", "$49/mo Pro + usage tiers", "Enterprise guardrails, virtual keys & fallbacks", "portkey"],
+      ["OpenRouter", "5.5% credit fee (min $0.80)", "Zero-ops 300+ models unified API + auto fallback", "openrouter"]
+    ],
+    zhVerdict: "想零运维一站式调用 300+ 模型选 OpenRouter；已有自有 Key 仅需边缘缓存与限流选 Cloudflare AI Gateway；需要国内/私有化多 Key 池与双协议中转，开源免费的 ai-panel 零抽成最划算。",
+    enVerdict: "Pick OpenRouter for 300+ unified models with zero key management; use Cloudflare AI Gateway for free edge caching/rate-limits on BYOK; choose open-source ai-panel for zero-markup self-hosted relay."
   }
 ];
 
@@ -1094,7 +1113,7 @@ function renderCommercialVsPage(entry, isEn = false) {
       <div class="masthead-right">
         <a href="${isEn ? zhUrl : enUrl}" class="nav-btn">${isEn ? "中文" : "EN"}</a>
         <a href="${calcHref}" class="nav-btn">OPEN CALCULATOR →</a>
-        <a href="${isEn ? "/en/calc" : "/calc"}" class="nav-btn">ALL 21 CALCS</a>
+        <a href="${isEn ? "/en/calc" : "/calc"}" class="nav-btn">ALL 22 CALCS</a>
       </div>
     </div>
   </header>
@@ -2768,6 +2787,8 @@ function getAllCanonicalUrls(recentRows = []) {
     "https://autohorse.top/en/calc/ai-search-api-cost",
     "https://autohorse.top/calc/cloud-sandbox-cost",
     "https://autohorse.top/en/calc/cloud-sandbox-cost",
+    "https://autohorse.top/calc/ai-gateway-cost",
+    "https://autohorse.top/en/calc/ai-gateway-cost",
     "https://autohorse.top/vs",
     "https://autohorse.top/en/vs"
   ];
@@ -2904,7 +2925,10 @@ const AFFILIATE_TARGETS = {
   bravesearch: "https://brave.com/search/api/",
   perplexity: "https://docs.perplexity.ai/guides/pricing",
   e2b: "https://e2b.dev/pricing",
-  daytona: "https://www.daytona.io/pricing"
+  daytona: "https://www.daytona.io/pricing",
+  portkey: "https://portkey.ai/pricing",
+  litellm: "https://www.litellm.ai/#pricing",
+  aipanel: "https://github.com/ai-dashboad/ai-panel"
 };
 
 function renderCalcPage(slug, isEn = false) {
@@ -2929,8 +2953,9 @@ function renderCalcPage(slug, isEn = false) {
   const isErr = slug === "error-monitoring-cost";
   const isAiSearch = slug === "ai-search-api-cost";
   const isSandbox = slug === "cloud-sandbox-cost";
-  const isHub = !isLlm && !isHost && !isCoding && !isRag && !isGpu && !isVoice && !isScrape && !isDb && !isMedia && !isEmail && !isObs && !isAuth && !isWorkflow && !isCicd && !isStorage && !isPay && !isRealtime && !isFlags && !isErr && !isAiSearch && !isSandbox;
-  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : (isRag ? "/calc/rag-vector-cost" : (isGpu ? "/calc/gpu-cloud-cost" : (isVoice ? "/calc/voice-ai-cost" : (isScrape ? "/calc/browser-scraping-cost" : (isDb ? "/calc/postgres-db-cost" : (isMedia ? "/calc/media-gen-cost" : (isEmail ? "/calc/email-api-cost" : (isObs ? "/calc/llm-observability-cost" : (isAuth ? "/calc/auth-billing-cost" : (isWorkflow ? "/calc/workflow-queue-cost" : (isCicd ? "/calc/cicd-runner-cost" : (isStorage ? "/calc/object-storage-cost" : (isPay ? "/calc/payment-billing-cost" : (isRealtime ? "/calc/realtime-ws-cost" : (isFlags ? "/calc/feature-flag-cost" : (isErr ? "/calc/error-monitoring-cost" : (isAiSearch ? "/calc/ai-search-api-cost" : (isSandbox ? "/calc/cloud-sandbox-cost" : "/calc"))))))))))))))))))));
+  const isGateway = slug === "ai-gateway-cost";
+  const isHub = !isLlm && !isHost && !isCoding && !isRag && !isGpu && !isVoice && !isScrape && !isDb && !isMedia && !isEmail && !isObs && !isAuth && !isWorkflow && !isCicd && !isStorage && !isPay && !isRealtime && !isFlags && !isErr && !isAiSearch && !isSandbox && !isGateway;
+  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : (isRag ? "/calc/rag-vector-cost" : (isGpu ? "/calc/gpu-cloud-cost" : (isVoice ? "/calc/voice-ai-cost" : (isScrape ? "/calc/browser-scraping-cost" : (isDb ? "/calc/postgres-db-cost" : (isMedia ? "/calc/media-gen-cost" : (isEmail ? "/calc/email-api-cost" : (isObs ? "/calc/llm-observability-cost" : (isAuth ? "/calc/auth-billing-cost" : (isWorkflow ? "/calc/workflow-queue-cost" : (isCicd ? "/calc/cicd-runner-cost" : (isStorage ? "/calc/object-storage-cost" : (isPay ? "/calc/payment-billing-cost" : (isRealtime ? "/calc/realtime-ws-cost" : (isFlags ? "/calc/feature-flag-cost" : (isErr ? "/calc/error-monitoring-cost" : (isAiSearch ? "/calc/ai-search-api-cost" : (isSandbox ? "/calc/cloud-sandbox-cost" : (isGateway ? "/calc/ai-gateway-cost" : "/calc")))))))))))))))))))));
   const zhUrl = `https://autohorse.top${pageSlug}`;
   const enUrl = `https://autohorse.top/en${pageSlug}`;
   const canonical = isEn ? enUrl : zhUrl;
@@ -2977,6 +3002,8 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "2026 AI Search & Grounding API Cost Calculator: Tavily vs Exa vs Serper vs Brave | AutoHorse" : "2026 AI 搜索与联网 RAG API 月费计算器：Tavily vs Exa vs Serper | AutoHorse")
     : isSandbox
     ? (isEn ? "2026 AI Agent Cloud Sandbox Cost Calculator: E2B vs Daytona vs Modal vs Cloudflare | AutoHorse" : "2026 AI Agent 云沙盒与代码执行环境月费计算器：E2B vs Daytona vs Modal | AutoHorse")
+    : isGateway
+    ? (isEn ? "2026 AI Gateway & LLM Proxy Cost Calculator: OpenRouter vs Portkey vs Cloudflare vs ai-panel | AutoHorse" : "2026 AI API 网关与 Token 中转月费计算器：OpenRouter vs Portkey vs ai-panel | AutoHorse")
     : (isEn ? "AI & Cloud Cost Calculators & Tool Alternatives | AutoHorse" : "AI 模型与云主机成本计算器 · 商业选型参考 | AutoHorse");
 
   const desc = isLlm
@@ -3021,10 +3048,12 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "Estimate monthly AI web search and RAG grounding API bills across Serper.dev, Brave Search, Exa.ai, Tavily, and Perplexity Sonar by query volume." : "按每月 Agent 联网检索次数（千次）与正文提取需求，实时对比 Serper.dev、Brave Search、Exa.ai、Tavily 与 Perplexity Sonar 月费。")
     : isSandbox
     ? (isEn ? "Estimate monthly AI agent code execution sandbox bills across Cloudflare Sandbox, Modal Sandboxes, Daytona, E2B, and Vercel Sandbox by runs and runtime seconds." : "按每月 Agent 沙盒运行次数（千次）、平均执行秒数与 vCPU 规格，实时对比 Cloudflare Sandbox、Modal、Daytona、E2B 与 Vercel Sandbox 月费。")
-    : (isEn ? "21 interactive commercial cost calculators for LLM APIs, AI sandboxes, AI search, error/APM, feature flags, WebSockets, SaaS payments, object storage, CI/CD, workflows, auth, observability, coding agents, voice, media, email, scraping, DBs, GPUs, and hosting." : "面向独立开发者与技术团队的 21 款 AI 模型 API、Agent 云沙盒、AI 搜索 API、错误监控 APM、Feature Flag、实时 WebSocket、SaaS 收款 MoR、对象存储 R2/S3、CI/CD 构建、工作流队列、Auth 认证、可观测性、编程助手、语音/生图、邮件、抓取、数据库、GPU 与云托管账单计算器。");
+    : isGateway
+    ? (isEn ? "Compare monthly LLM gateway & proxy overhead across self-hosted ai-panel, Cloudflare AI Gateway, Helicone, Portkey, and OpenRouter by request volume and AI spend." : "按每月网关转发请求量（百万次）与模型采购月费，实时对比开源自托管 ai-panel、Cloudflare AI Gateway、Helicone、Portkey 与 OpenRouter 抽成与月费。")
+    : (isEn ? "22 interactive commercial cost calculators for LLM APIs, AI gateways, AI sandboxes, AI search, error/APM, feature flags, WebSockets, SaaS payments, object storage, CI/CD, workflows, auth, observability, coding agents, voice, media, email, scraping, DBs, GPUs, and hosting." : "面向独立开发者与技术团队的 22 款 AI 模型 API、AI 网关中转、Agent 云沙盒、AI 搜索 API、错误监控 APM、Feature Flag、实时 WebSocket、SaaS 收款 MoR、对象存储 R2/S3、CI/CD 构建、工作流队列、Auth 认证、可观测性、编程助手、语音/生图、邮件、抓取、数据库、GPU 与云托管账单计算器。");
 
   const leadBlock = `
-    <section class="workbench" style="padding:24px;margin-top:24px;">
+    <section id="sponsor" class="workbench" style="padding:24px;margin-top:24px;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-bottom:10px;margin-bottom:14px;border-bottom:1.5px solid #161614;font-family:var(--mono);font-size:0.76rem;">
         <strong>${isEn ? "SPONSOR SLOT & CUSTOM COST AUDIT" : "工具推荐位赞助 / 定制成本审计"}</strong>
         <span style="color:#DF3B1A;font-weight:700;">DIRECT INQUIRY</span>
@@ -3210,6 +3239,13 @@ function renderCalcPage(slug, isEn = false) {
             <p class="tool-desc">${isEn ? "Compare monthly agent sandbox bills across Cloudflare, Modal, Daytona, E2B, and Vercel Sandbox." : "按运行次数与秒数对比 Cloudflare、Modal、Daytona、E2B 与 Vercel Sandbox。"}</p>
           </div>
           <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">VCPU-SEC / MO</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
+        </a>
+        <a href="${isEn ? "/en/calc/ai-gateway-cost" : "/calc/ai-gateway-cost"}" class="tool-card" style="text-decoration:none;color:inherit;">
+          <div>
+            <div class="tool-top"><div><span class="tool-index">#22</span><span class="tool-name">${isEn ? "AI Gateway & LLM Proxy Cost" : "AI API 网关与中转月费"}</span></div><span class="tool-badge">5 GATEWAYS</span></div>
+            <p class="tool-desc">${isEn ? "Compare gateway markup & proxy fees across ai-panel, Cloudflare AI Gateway, Helicone, Portkey, and OpenRouter." : "按请求量与模型月消费对比 ai-panel、Cloudflare、Helicone、Portkey 与 OpenRouter。"}</p>
+          </div>
+          <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">REQ / SPEND</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
         </a>
       </div>
       <div style="margin-top:22px;padding:16px;background:#F5F2EB;border:1.5px solid #161614;">
@@ -4686,6 +4722,71 @@ function renderCalcPage(slug, isEn = false) {
       }).join('');
     };
     window._calcSandbox();`;
+  } else if (isGateway) {
+    bodyHtml = `
+      <div style="margin-bottom:20px;">
+        <div style="font-family:var(--mono);font-size:0.75rem;color:#DF3B1A;font-weight:700;margin-bottom:6px;">[CALCULATOR 22 · AI GATEWAY &amp; LLM PROXY OVERHEAD]</div>
+        <h1 style="font-family:var(--serif);font-size:clamp(1.7rem,3.2vw,2.4rem);margin-bottom:8px;">${isEn ? "AI Gateway & LLM Proxy Cost Calculator" : "AI API 网关与 Token 中转月费计算器"}</h1>
+        <p style="font-size:0.94rem;color:#3A3834;max-width:74ch;">${escapeXml(desc)}</p>
+      </div>
+      <section class="workbench" style="padding:22px;margin-bottom:20px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px;">
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "GATEWAY REQUESTS / MONTH (M)" : "每月网关转发请求量（百万次）"}</label>
+            <input id="gw-req" type="number" min="0.1" step="1" value="5" class="text-input" style="width:100%;" oninput="window._calcGateway()" />
+          </div>
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "MONTHLY LLM TOKEN SPEND ($)" : "每月模型 Token 采购额（美元）"}</label>
+            <input id="gw-spend" type="number" min="50" step="100" value="1500" class="text-input" style="width:100%;" oninput="window._calcGateway()" />
+          </div>
+        </div>
+        <div id="gw-summary" style="padding:10px 12px;background:#F5F2EB;border:1px solid #161614;font-family:var(--mono);font-size:0.8rem;margin-bottom:14px;"></div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-family:var(--mono);font-size:0.8rem;">
+            <thead>
+              <tr style="border-bottom:2px solid #161614;text-align:left;">
+                <th style="padding:8px 6px;">GATEWAY / PROXY</th>
+                <th style="padding:8px 6px;">PLATFORM / MARKUP</th>
+                <th style="padding:8px 6px;">GATEWAY OVERHEAD</th>
+                <th style="padding:8px 6px;">OFFICIAL LINK</th>
+              </tr>
+            </thead>
+            <tbody id="gw-rows"></tbody>
+          </table>
+        </div>
+      </section>`;
+    scriptHtml = `
+    (function(){
+      var p = new URLSearchParams(location.search);
+      if (p.get('req')) document.getElementById('gw-req').value = p.get('req');
+      if (p.get('spend')) document.getElementById('gw-spend').value = p.get('spend');
+    })();
+    window._calcGateway = function() {
+      var reqM = Math.max(0.1, parseFloat(document.getElementById('gw-req').value) || 5);
+      var spend = Math.max(0, parseFloat(document.getElementById('gw-spend').value) || 1500);
+      var rows = [
+        { name: "ai-panel (Self-Hosted MIT)", rule: "$0 relay · Go+Docker", mo: 0, go: "aipanel" },
+        { name: "Cloudflare AI Gateway", rule: "$0 core · Workers $5+", mo: reqM > 1 ? 5 : 0, go: "cloudflare" },
+        { name: "Helicone AI Gateway", rule: "$20/mo + $0.05/10k req", mo: reqM <= 0.1 ? 0 : 20 + Math.max(0, reqM * 100 - 10) * 0.05, go: "helicone" },
+        { name: "Portkey AI Gateway", rule: "$49/mo Pro + req tier", mo: reqM <= 0.1 ? 0 : 49 + Math.max(0, reqM - 1) * 15, go: "portkey" },
+        { name: "OpenRouter", rule: "5.5% credit fee", mo: Math.max(0.80, spend * 0.055), go: "openrouter" }
+      ].sort(function(a, b) { return a.mo - b.mo; });
+      window._lastCalcHeaders = ['Gateway / Proxy', 'Platform / Markup', 'Gateway Overhead'];
+      window._lastCalcRows = rows.map(function(r) { return [r.name, r.rule, '$' + r.mo.toFixed(2) + '/mo']; });
+      history.replaceState(null, '', location.pathname + '?req=' + reqM + '&spend=' + spend);
+      document.getElementById('gw-summary').innerHTML = ${JSON.stringify(isEn ? "LOWEST OVERHEAD: " : "最低网关附加费：")} +
+        '<strong>' + rows[0].name + ' ($' + rows[0].mo.toFixed(2) + '/mo)</strong> · ' +
+        ${JSON.stringify(isEn ? "SAVES VS HIGHEST: " : "相比最高可省：")} + '<strong>$' + (rows[rows.length - 1].mo - rows[0].mo).toFixed(2) + '/mo</strong>';
+      document.getElementById('gw-rows').innerHTML = rows.map(function(r) {
+        return '<tr style="border-bottom:1px solid #C8C1B4;">' +
+          '<td style="padding:8px 6px;font-weight:700;">' + r.name + '</td>' +
+          '<td style="padding:8px 6px;">' + r.rule + '</td>' +
+          '<td style="padding:8px 6px;font-weight:800;">$' + r.mo.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;"><a href="/go/' + r.go + '" target="_blank" rel="noopener nofollow sponsored" class="nav-btn">Pricing ↗</a></td>' +
+        '</tr>';
+      }).join('');
+    };
+    window._calcGateway();`;
   } else {
     bodyHtml = `
       <div style="margin-bottom:20px;">
@@ -5137,7 +5238,8 @@ function renderLlmsTxt() {
 - [Error Tracking & Logs APM Cost Calculator](https://autohorse.top/en/calc/error-monitoring-cost): Error events and log GB comparison for GlitchTip, LogBrew, Better Stack, Sentry, and Datadog.
 - [AI Web Search & Grounding API Cost Calculator](https://autohorse.top/en/calc/ai-search-api-cost): Monthly query comparison for Serper.dev, Brave Search, Exa.ai, Tavily, and Perplexity Sonar.
 - [AI Agent Cloud Sandbox Cost Calculator](https://autohorse.top/en/calc/cloud-sandbox-cost): Monthly sandbox runs and vCPU-sec comparison for Cloudflare Sandbox, Modal, Daytona, E2B, and Vercel Sandbox.
-- [21 Commercial Pricing Comparisons](https://autohorse.top/en/vs): Side-by-side 2026 pricing breakdowns with FAQ structured data.
+- [AI Gateway & LLM Proxy Cost Calculator](https://autohorse.top/en/calc/ai-gateway-cost): Monthly request overhead and credit markup comparison for ai-panel, Cloudflare AI Gateway, Helicone, Portkey, and OpenRouter.
+- [22 Commercial Pricing Comparisons](https://autohorse.top/en/vs): Side-by-side 2026 pricing breakdowns with FAQ structured data.
 - [Cursor vs Windsurf vs Copilot Pricing](https://autohorse.top/en/vs/cursor-vs-windsurf): Side-by-side 2026 coding agent team budget comparison.
 - [DeepSeek vs OpenAI API Cost](https://autohorse.top/en/vs/deepseek-vs-openai): Per-1M token & prompt cache savings breakdown.
 - [Cloudflare Workers vs Vercel Pro Cost](https://autohorse.top/en/vs/cloudflare-vs-vercel): Serverless egress & seat overage comparison.
@@ -5551,7 +5653,8 @@ export default {
           .replace('#19 错误监控/APM 成本 →', '#19 Error / APM Cost →')
           .replace('#20 AI 搜索 API 成本 →', '#20 AI Search API Cost →')
           .replace('#21 Cloud Sandbox 成本 →', '#21 Cloud Sandbox Cost →')
-          .replace('VS (21)', 'VS (21)')
+          .replace('#22 AI Gateway 成本 →', '#22 AI Gateway Cost →')
+          .replace('VS (22)', 'VS (22)')
           .replace('href="/vs"', 'href="/en/vs"')
           .replace('href="/calc"', 'href="/en/calc"')
           .replace('<h2>AI 与云托管真实账单计算器 (6) · Cost Benchmarks</h2>', '<h2>AI &amp; Cloud Cost Benchmarks (6)</h2>')
