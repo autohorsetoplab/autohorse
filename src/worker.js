@@ -570,7 +570,7 @@ function renderCostCtaStrip(isEn = false) {
     <div style="margin-top:24px;padding:16px 18px;background:#F5F2EB;border:1.5px solid #161614;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
         <strong style="font-family:var(--mono);font-size:0.78rem;color:#DF3B1A;">${isEn ? "[COMMERCIAL COST BENCHMARKS · 2026 PRICING]" : "[2026 商业选型与真实月费账单计算器]"}</strong>
-        <a href="${p}/calc" class="nav-btn">${isEn ? "ALL 19 CALCULATORS →" : "全部 19 款计算器 →"}</a>
+        <a href="${p}/calc" class="nav-btn">${isEn ? "ALL 20 CALCULATORS →" : "全部 20 款计算器 →"}</a>
       </div>
       <p style="font-size:0.88rem;color:#3A3834;margin-bottom:10px;">${isEn
         ? "Estimate real monthly spend before committing to an API, coding seat, vector DB, GPU cloud, or serverless host:"
@@ -593,7 +593,8 @@ function renderCostCtaStrip(isEn = false) {
         <a href="${p}/calc/realtime-ws-cost" class="nav-btn">Realtime WS</a>
         <a href="${p}/calc/feature-flag-cost" class="nav-btn">Feature Flags</a>
         <a href="${p}/calc/error-monitoring-cost" class="nav-btn">Error / APM</a>
-        <a href="${p}/vs" class="nav-btn">All 19 Comparisons →</a>
+        <a href="${p}/calc/ai-search-api-cost" class="nav-btn">AI Search API</a>
+        <a href="${p}/vs" class="nav-btn">All 20 Comparisons →</a>
       </div>
     </div>`;
 }
@@ -920,6 +921,23 @@ const COMMERCIAL_VS_PAGES = [
     ],
     zhVerdict: "需要极致性价比与 AI Coding Agent 原生 MCP 排查可选 LogBrew 或 GlitchTip；Sentry Team 适合深度前端 Replay，但要注意关闭非核心 Span 采样。",
     enVerdict: "LogBrew and GlitchTip win on predictable pricing (plus hosted MCP for AI agents); Sentry excels at frontend replays if you cap span/replay sampling."
+  },
+  {
+    slug: "tavily-vs-exa-vs-serper",
+    calcSlug: "ai-search-api-cost",
+    zhTitle: "2026 Tavily vs Exa vs Serper vs Brave AI 搜索 API 月费对比",
+    enTitle: "Tavily vs Exa vs Serper vs Brave Search (2026 AI Search API Pricing)",
+    zhDesc: "按每月 Agent 联网检索次数（千次），对比 Serper.dev、Brave Search API、Tavily、Exa.ai 与 Perplexity Sonar API 的单次成本与真实月账单。",
+    enDesc: "Compare monthly AI web search and RAG grounding API bills by query volume across Serper.dev, Brave Search, Tavily, Exa.ai, and Perplexity Sonar.",
+    rows: [
+      ["Serper.dev (Google SERP JSON)", "$0.30 – $1.00 / 1k queries", "Fastest raw Google SERP results · lowest unit cost", "serper"],
+      ["Brave Search API", "$3 / 1k queries (Pro)", "Independent web index · 2k free queries/mo", "bravesearch"],
+      ["Exa.ai (Neural + Content)", "$5 / 1k neural searches", "Semantic web index + clean Markdown highlights", "exa"],
+      ["Tavily Search API", "$8 / 1k credits (Pay-as-you-go)", "Built for LangChain/AI Agents · 1k free credits/mo", "tavily"],
+      ["Perplexity Sonar API", "$5 / 1k requests + token fees", "Search + LLM synthesis in one call", "perplexity"]
+    ],
+    zhVerdict: "只需快速拿 Google SERP 链接再用自有爬虫抓取，Serper.dev 成本最低（$1/千次以内）；要免清洗直接喂给 Agent 上下文，Exa 与 Tavily 最省开发时间。",
+    enVerdict: "Use Serper.dev ($0.30-$1/1k) if you just need raw SERP links; choose Exa or Tavily when you want clean, LLM-ready Markdown snippets out of the box."
   }
 ];
 
@@ -1058,7 +1076,7 @@ function renderCommercialVsPage(entry, isEn = false) {
       <div class="masthead-right">
         <a href="${isEn ? zhUrl : enUrl}" class="nav-btn">${isEn ? "中文" : "EN"}</a>
         <a href="${calcHref}" class="nav-btn">OPEN CALCULATOR →</a>
-        <a href="${isEn ? "/en/calc" : "/calc"}" class="nav-btn">ALL 19 CALCS</a>
+        <a href="${isEn ? "/en/calc" : "/calc"}" class="nav-btn">ALL 20 CALCS</a>
       </div>
     </div>
   </header>
@@ -2728,6 +2746,8 @@ function getAllCanonicalUrls(recentRows = []) {
     "https://autohorse.top/en/calc/feature-flag-cost",
     "https://autohorse.top/calc/error-monitoring-cost",
     "https://autohorse.top/en/calc/error-monitoring-cost",
+    "https://autohorse.top/calc/ai-search-api-cost",
+    "https://autohorse.top/en/calc/ai-search-api-cost",
     "https://autohorse.top/vs",
     "https://autohorse.top/en/vs"
   ];
@@ -2857,7 +2877,12 @@ const AFFILIATE_TARGETS = {
   sentry: "https://sentry.io/pricing/",
   glitchtip: "https://glitchtip.com/pricing",
   betterstack: "https://betterstack.com/pricing",
-  logbrew: "https://logbrew.co/"
+  logbrew: "https://logbrew.co/",
+  tavily: "https://tavily.com/#pricing",
+  exa: "https://exa.ai/pricing",
+  serper: "https://serper.dev/",
+  bravesearch: "https://brave.com/search/api/",
+  perplexity: "https://docs.perplexity.ai/guides/pricing"
 };
 
 function renderCalcPage(slug, isEn = false) {
@@ -2880,8 +2905,9 @@ function renderCalcPage(slug, isEn = false) {
   const isRealtime = slug === "realtime-ws-cost";
   const isFlags = slug === "feature-flag-cost";
   const isErr = slug === "error-monitoring-cost";
-  const isHub = !isLlm && !isHost && !isCoding && !isRag && !isGpu && !isVoice && !isScrape && !isDb && !isMedia && !isEmail && !isObs && !isAuth && !isWorkflow && !isCicd && !isStorage && !isPay && !isRealtime && !isFlags && !isErr;
-  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : (isRag ? "/calc/rag-vector-cost" : (isGpu ? "/calc/gpu-cloud-cost" : (isVoice ? "/calc/voice-ai-cost" : (isScrape ? "/calc/browser-scraping-cost" : (isDb ? "/calc/postgres-db-cost" : (isMedia ? "/calc/media-gen-cost" : (isEmail ? "/calc/email-api-cost" : (isObs ? "/calc/llm-observability-cost" : (isAuth ? "/calc/auth-billing-cost" : (isWorkflow ? "/calc/workflow-queue-cost" : (isCicd ? "/calc/cicd-runner-cost" : (isStorage ? "/calc/object-storage-cost" : (isPay ? "/calc/payment-billing-cost" : (isRealtime ? "/calc/realtime-ws-cost" : (isFlags ? "/calc/feature-flag-cost" : (isErr ? "/calc/error-monitoring-cost" : "/calc"))))))))))))))))));
+  const isAiSearch = slug === "ai-search-api-cost";
+  const isHub = !isLlm && !isHost && !isCoding && !isRag && !isGpu && !isVoice && !isScrape && !isDb && !isMedia && !isEmail && !isObs && !isAuth && !isWorkflow && !isCicd && !isStorage && !isPay && !isRealtime && !isFlags && !isErr && !isAiSearch;
+  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : (isRag ? "/calc/rag-vector-cost" : (isGpu ? "/calc/gpu-cloud-cost" : (isVoice ? "/calc/voice-ai-cost" : (isScrape ? "/calc/browser-scraping-cost" : (isDb ? "/calc/postgres-db-cost" : (isMedia ? "/calc/media-gen-cost" : (isEmail ? "/calc/email-api-cost" : (isObs ? "/calc/llm-observability-cost" : (isAuth ? "/calc/auth-billing-cost" : (isWorkflow ? "/calc/workflow-queue-cost" : (isCicd ? "/calc/cicd-runner-cost" : (isStorage ? "/calc/object-storage-cost" : (isPay ? "/calc/payment-billing-cost" : (isRealtime ? "/calc/realtime-ws-cost" : (isFlags ? "/calc/feature-flag-cost" : (isErr ? "/calc/error-monitoring-cost" : (isAiSearch ? "/calc/ai-search-api-cost" : "/calc")))))))))))))))))));
   const zhUrl = `https://autohorse.top${pageSlug}`;
   const enUrl = `https://autohorse.top/en${pageSlug}`;
   const canonical = isEn ? enUrl : zhUrl;
@@ -2924,6 +2950,8 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "2026 Feature Flag & A/B Testing Cost Calculator: LaunchDarkly vs PostHog vs Statsig | AutoHorse" : "2026 Feature Flag 特性开关与 A/B 实验月费计算器：LaunchDarkly vs PostHog | AutoHorse")
     : isErr
     ? (isEn ? "2026 Error Tracking & APM Cost Calculator: Sentry vs LogBrew vs Better Stack | AutoHorse" : "2026 错误追踪与日志 APM 月费计算器：Sentry vs LogBrew vs Better Stack | AutoHorse")
+    : isAiSearch
+    ? (isEn ? "2026 AI Search & Grounding API Cost Calculator: Tavily vs Exa vs Serper vs Brave | AutoHorse" : "2026 AI 搜索与联网 RAG API 月费计算器：Tavily vs Exa vs Serper | AutoHorse")
     : (isEn ? "AI & Cloud Cost Calculators & Tool Alternatives | AutoHorse" : "AI 模型与云主机成本计算器 · 商业选型参考 | AutoHorse");
 
   const desc = isLlm
@@ -2964,7 +2992,9 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "Estimate monthly feature flag and experimentation spend across GrowthBook, PostHog, Statsig, Flagsmith, and LaunchDarkly by MAUs and team seats." : "按月活用户（MAU）与研发团队席位数，实时对比 GrowthBook、PostHog、Statsig、Flagsmith 与 LaunchDarkly 的月度账单。")
     : isErr
     ? (isEn ? "Estimate monthly error tracking, logs, and APM bills across GlitchTip, LogBrew, Better Stack, Sentry Team, and Datadog by error events and GB ingested." : "按每月错误事件数（万条）与日志采集量（GB），实时对比 GlitchTip、LogBrew、Better Stack、Sentry 与 Datadog 的真实月账单。")
-    : (isEn ? "19 interactive commercial cost calculators for LLM APIs, error/APM, feature flags, WebSockets, SaaS payments, object storage, CI/CD, workflows, auth, observability, coding agents, voice, media, email, scraping, DBs, GPUs, and hosting." : "面向独立开发者与技术团队的 19 款 AI 模型 API、错误监控 APM、Feature Flag、实时 WebSocket、SaaS 收款 MoR、对象存储 R2/S3、CI/CD 构建、工作流队列、Auth 认证、可观测性、编程助手、语音/生图、邮件、抓取、数据库、GPU 与云托管账单计算器。");
+    : isAiSearch
+    ? (isEn ? "Estimate monthly AI web search and RAG grounding API bills across Serper.dev, Brave Search, Exa.ai, Tavily, and Perplexity Sonar by query volume." : "按每月 Agent 联网检索次数（千次）与正文提取需求，实时对比 Serper.dev、Brave Search、Exa.ai、Tavily 与 Perplexity Sonar 月费。")
+    : (isEn ? "20 interactive commercial cost calculators for LLM APIs, AI search, error/APM, feature flags, WebSockets, SaaS payments, object storage, CI/CD, workflows, auth, observability, coding agents, voice, media, email, scraping, DBs, GPUs, and hosting." : "面向独立开发者与技术团队的 20 款 AI 模型 API、AI 搜索 API、错误监控 APM、Feature Flag、实时 WebSocket、SaaS 收款 MoR、对象存储 R2/S3、CI/CD 构建、工作流队列、Auth 认证、可观测性、编程助手、语音/生图、邮件、抓取、数据库、GPU 与云托管账单计算器。");
 
   const leadBlock = `
     <section class="workbench" style="padding:24px;margin-top:24px;">
@@ -3139,6 +3169,13 @@ function renderCalcPage(slug, isEn = false) {
             <p class="tool-desc">${isEn ? "Compare error events & log GB bills across GlitchTip, LogBrew, Better Stack, Sentry, and Datadog." : "按错误事件与日志 GB 对比 GlitchTip、LogBrew、Better Stack、Sentry 与 Datadog。"}</p>
           </div>
           <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">EVENTS / GB</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
+        </a>
+        <a href="${isEn ? "/en/calc/ai-search-api-cost" : "/calc/ai-search-api-cost"}" class="tool-card" style="text-decoration:none;color:inherit;">
+          <div>
+            <div class="tool-top"><div><span class="tool-index">#20</span><span class="tool-name">${isEn ? "AI Web Search & Grounding API" : "AI 搜索与联网 RAG API 月费"}</span></div><span class="tool-badge">5 APIS</span></div>
+            <p class="tool-desc">${isEn ? "Compare monthly Agent search bills across Serper, Brave, Exa, Tavily, and Perplexity Sonar." : "按月检索次数对比 Serper、Brave Search、Exa、Tavily 与 Perplexity Sonar。"}</p>
+          </div>
+          <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">QUERIES / MO</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
         </a>
       </div>
       <div style="margin-top:22px;padding:16px;background:#F5F2EB;border:1.5px solid #161614;">
@@ -4467,6 +4504,76 @@ function renderCalcPage(slug, isEn = false) {
       }).join('');
     };
     window._calcErr();`;
+  } else if (isAiSearch) {
+    bodyHtml = `
+      <div style="margin-bottom:20px;">
+        <div style="font-family:var(--mono);font-size:0.75rem;color:#DF3B1A;font-weight:700;margin-bottom:6px;">[CALCULATOR 20 · AI WEB SEARCH &amp; RAG GROUNDING API]</div>
+        <h1 style="font-family:var(--serif);font-size:clamp(1.7rem,3.2vw,2.4rem);margin-bottom:8px;">${isEn ? "AI Web Search & Grounding API Cost Calculator" : "AI 搜索与联网 RAG API 月费计算器"}</h1>
+        <p style="font-size:0.94rem;color:#3A3834;max-width:74ch;">${escapeXml(desc)}</p>
+      </div>
+      <section class="workbench" style="padding:22px;margin-bottom:20px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px;">
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "SEARCH QUERIES / MONTH (K)" : "每月 AI 联网检索次数（千次）"}</label>
+            <input id="as-q" type="number" min="1" step="10" value="50" class="text-input" style="width:100%;" oninput="window._calcAiSearch()" />
+          </div>
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "DEEP CONTENT / EXTRACTION" : "深度正文提取模式"}</label>
+            <select id="as-mode" class="text-input" style="width:100%;" onchange="window._calcAiSearch()">
+              <option value="1" selected>Standard Snippets (1x)</option>
+              <option value="2">Full Markdown + Highlights (2x)</option>
+            </select>
+          </div>
+        </div>
+        <div id="as-summary" style="padding:10px 12px;background:#F5F2EB;border:1px solid #161614;font-family:var(--mono);font-size:0.8rem;margin-bottom:14px;"></div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-family:var(--mono);font-size:0.8rem;">
+            <thead>
+              <tr style="border-bottom:2px solid #161614;text-align:left;">
+                <th style="padding:8px 6px;">SEARCH API</th>
+                <th style="padding:8px 6px;">PER 1K QUERIES</th>
+                <th style="padding:8px 6px;">FREE TIER</th>
+                <th style="padding:8px 6px;">EST. MONTHLY</th>
+                <th style="padding:8px 6px;">OFFICIAL PRICING</th>
+              </tr>
+            </thead>
+            <tbody id="as-rows"></tbody>
+          </table>
+        </div>
+      </section>`;
+    scriptHtml = `
+    (function(){
+      var p = new URLSearchParams(location.search);
+      if (p.get('q')) document.getElementById('as-q').value = p.get('q');
+      if (p.get('mode')) document.getElementById('as-mode').value = p.get('mode');
+    })();
+    window._calcAiSearch = function() {
+      var qK = Math.max(1, parseFloat(document.getElementById('as-q').value) || 20);
+      var mult = parseInt(document.getElementById('as-mode').value, 10) || 1;
+      var rows = [
+        { name: "Serper.dev (Google SERP)", rate: 1.00, free: 2.5, mo: Math.max(0, qK - 2.5) * 1.00, go: "serper" },
+        { name: "Brave Search API", rate: 3.00, free: 2, mo: Math.max(0, qK - 2) * 3.00, go: "bravesearch" },
+        { name: "Exa.ai (Neural Search)", rate: 5.00 * mult, free: 1, mo: Math.max(0, qK - 1) * 5.00 * mult, go: "exa" },
+        { name: "Perplexity Sonar API", rate: 5.00 + 2.00 * mult, free: 0, mo: qK * (5.00 + 2.00 * mult), go: "perplexity" },
+        { name: "Tavily Search API", rate: 8.00 * mult, free: 1, mo: Math.max(0, qK - 1) * 8.00 * mult, go: "tavily" }
+      ].sort(function(a, b) { return a.mo - b.mo; });
+      window._lastCalcHeaders = ['Search API', 'Per 1k Queries', 'Free Tier (k)', 'Est. Monthly'];
+      window._lastCalcRows = rows.map(function(r) { return [r.name, '$' + r.rate.toFixed(2), r.free + 'k', '$' + r.mo.toFixed(2) + '/mo']; });
+      history.replaceState(null, '', location.pathname + '?q=' + qK + '&mode=' + mult);
+      document.getElementById('as-summary').innerHTML = ${JSON.stringify(isEn ? "LOWEST BILL: " : "最低月费：")} +
+        '<strong>' + rows[0].name + ' ($' + rows[0].mo.toFixed(2) + '/mo)</strong> · ' +
+        ${JSON.stringify(isEn ? "SAVES VS HIGHEST: " : "相比最高可省：")} + '<strong>$' + (rows[rows.length - 1].mo - rows[0].mo).toFixed(2) + '/mo</strong>';
+      document.getElementById('as-rows').innerHTML = rows.map(function(r) {
+        return '<tr style="border-bottom:1px solid #C8C1B4;">' +
+          '<td style="padding:8px 6px;font-weight:700;">' + r.name + '</td>' +
+          '<td style="padding:8px 6px;">$' + r.rate.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;">' + r.free + 'k/mo</td>' +
+          '<td style="padding:8px 6px;font-weight:800;">$' + r.mo.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;"><a href="/go/' + r.go + '" target="_blank" rel="noopener nofollow sponsored" class="nav-btn">Pricing ↗</a></td>' +
+        '</tr>';
+      }).join('');
+    };
+    window._calcAiSearch();`;
   } else {
     bodyHtml = `
       <div style="margin-bottom:20px;">
@@ -4916,7 +5023,8 @@ function renderLlmsTxt() {
 - [WebSocket & Realtime Pub/Sub Cost Calculator](https://autohorse.top/en/calc/realtime-ws-cost): Peak connections and message volume comparison for Cloudflare DO, Supabase, Pusher, Ably, and Liveblocks.
 - [Feature Flag & A/B Cost Calculator](https://autohorse.top/en/calc/feature-flag-cost): Client MAU and seat comparison for GrowthBook, PostHog, Statsig, Flagsmith, and LaunchDarkly.
 - [Error Tracking & Logs APM Cost Calculator](https://autohorse.top/en/calc/error-monitoring-cost): Error events and log GB comparison for GlitchTip, LogBrew, Better Stack, Sentry, and Datadog.
-- [19 Commercial Pricing Comparisons](https://autohorse.top/en/vs): Side-by-side 2026 pricing breakdowns with FAQ structured data.
+- [AI Web Search & Grounding API Cost Calculator](https://autohorse.top/en/calc/ai-search-api-cost): Monthly query comparison for Serper.dev, Brave Search, Exa.ai, Tavily, and Perplexity Sonar.
+- [20 Commercial Pricing Comparisons](https://autohorse.top/en/vs): Side-by-side 2026 pricing breakdowns with FAQ structured data.
 - [Cursor vs Windsurf vs Copilot Pricing](https://autohorse.top/en/vs/cursor-vs-windsurf): Side-by-side 2026 coding agent team budget comparison.
 - [DeepSeek vs OpenAI API Cost](https://autohorse.top/en/vs/deepseek-vs-openai): Per-1M token & prompt cache savings breakdown.
 - [Cloudflare Workers vs Vercel Pro Cost](https://autohorse.top/en/vs/cloudflare-vs-vercel): Serverless egress & seat overage comparison.
@@ -5328,7 +5436,8 @@ export default {
           .replace('#17 实时 WebSocket 成本 →', '#17 Realtime WS Cost →')
           .replace('#18 Feature Flag 成本 →', '#18 Feature Flag Cost →')
           .replace('#19 错误监控/APM 成本 →', '#19 Error / APM Cost →')
-          .replace('VS (19)', 'VS (19)')
+          .replace('#20 AI 搜索 API 成本 →', '#20 AI Search API Cost →')
+          .replace('VS (20)', 'VS (20)')
           .replace('href="/vs"', 'href="/en/vs"')
           .replace('href="/calc"', 'href="/en/calc"')
           .replace('<h2>AI 与云托管真实账单计算器 (6) · Cost Benchmarks</h2>', '<h2>AI &amp; Cloud Cost Benchmarks (6)</h2>')
