@@ -570,7 +570,7 @@ function renderCostCtaStrip(isEn = false) {
     <div style="margin-top:24px;padding:16px 18px;background:#F5F2EB;border:1.5px solid #161614;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
         <strong style="font-family:var(--mono);font-size:0.78rem;color:#DF3B1A;">${isEn ? "[COMMERCIAL COST BENCHMARKS · 2026 PRICING]" : "[2026 商业选型与真实月费账单计算器]"}</strong>
-        <a href="${p}/calc" class="nav-btn">${isEn ? "ALL 23 CALCULATORS →" : "全部 23 款计算器 →"}</a>
+        <a href="${p}/calc" class="nav-btn">${isEn ? "ALL 24 CALCULATORS →" : "全部 24 款计算器 →"}</a>
       </div>
       <p style="font-size:0.88rem;color:#3A3834;margin-bottom:10px;">${isEn
         ? "Estimate real monthly spend before committing to an API, coding seat, vector DB, GPU cloud, or serverless host:"
@@ -597,7 +597,8 @@ function renderCostCtaStrip(isEn = false) {
         <a href="${p}/calc/cloud-sandbox-cost" class="nav-btn">Cloud Sandbox</a>
         <a href="${p}/calc/ai-gateway-cost" class="nav-btn">AI Gateway</a>
         <a href="${p}/calc/serverless-redis-cost" class="nav-btn">Redis / KV</a>
-        <a href="${p}/vs" class="nav-btn">All 23 Comparisons →</a>
+        <a href="${p}/calc/cdn-waf-cost" class="nav-btn">CDN / WAF</a>
+        <a href="${p}/vs" class="nav-btn">All 24 Comparisons →</a>
         <a href="${p}/calc#sponsor" class="nav-btn" style="border-color:#DF3B1A;color:#DF3B1A;">${isEn ? "Sponsor ($49/mo) →" : "推荐位赞助 ($49/月) →"}</a>
       </div>
     </div>`;
@@ -993,6 +994,23 @@ const COMMERCIAL_VS_PAGES = [
     ],
     zhVerdict: "低频突发或边缘 Serverless 限流选 Upstash Redis 或 Cloudflare KV（无闲置费）；一旦每月命令数突破 5,000 万次，按内存计费不按命令计费的 Redis Cloud 或 Dragonfly 反而便宜 70%+。",
     enVerdict: "Use Upstash or Cloudflare KV for bursty serverless rate-limiting (zero idle cost); once you cross 50M+ commands/mo, flat RAM-based Redis Cloud or Dragonfly Cloud saves 70%+."
+  },
+  {
+    slug: "cloudflare-vs-bunny-cdn-vs-cloudfront",
+    calcSlug: "cdn-waf-cost",
+    zhTitle: "2026 Cloudflare vs Bunny CDN vs CloudFront vs Fastly 流量月费对比",
+    enTitle: "Cloudflare vs Bunny CDN vs AWS CloudFront vs Fastly (2026 CDN & WAF Pricing)",
+    zhDesc: "按每月边缘出站流量（TB）与 HTTP 请求量（百万次），对比 Cloudflare Free/Pro、Bunny CDN、Vercel Edge、Fastly 与 AWS CloudFront 的真实带宽与 WAF 月账单。",
+    enDesc: "Compare monthly CDN bandwidth & WAF bills by egress TB and HTTP requests across Cloudflare, Bunny CDN, Vercel Edge, Fastly, and AWS CloudFront.",
+    rows: [
+      ["Cloudflare (Free / Pro $20)", "$0 bandwidth · $0–$20/mo WAF", "Unmetered DDoS & CDN egress on Free/Pro plans", "cloudflare"],
+      ["Bunny CDN (Standard / Volume)", "$0.01/GB (EU/NA) · $0.005/GB Volume", "Ultra-cheap video/asset delivery + Perma-Cache", "bunny"],
+      ["AWS CloudFront", "$0.085/GB + $0.01/10k HTTPS req", "1TB free/mo · steep egress & WAF rule fees above", "cloudfront"],
+      ["Fastly", "$0.12/GB + $0.0075/10k req ($50 min)", "Instant purge & VCL edge compute · enterprise", "fastly"],
+      ["Vercel Edge Network", "$0.15/GB overage (1TB included)", "Included on Pro ($20/seat) · costly media egress", "vercel"]
+    ],
+    zhVerdict: "Web 应用与 API 安全加速首选 Cloudflare（不按流量计费）；大体积视频/安装包分发选 Bunny CDN（$0.005–$0.01/GB）比 AWS CloudFront 与 Vercel 省 85%+。",
+    enVerdict: "Use Cloudflare for unmetered web/API CDN + WAF; offload heavy media/downloads to Bunny CDN ($0.005-$0.01/GB) to save 85%+ vs CloudFront or Vercel."
   }
 ];
 
@@ -1131,7 +1149,7 @@ function renderCommercialVsPage(entry, isEn = false) {
       <div class="masthead-right">
         <a href="${isEn ? zhUrl : enUrl}" class="nav-btn">${isEn ? "中文" : "EN"}</a>
         <a href="${calcHref}" class="nav-btn">OPEN CALCULATOR →</a>
-        <a href="${isEn ? "/en/calc" : "/calc"}" class="nav-btn">ALL 23 CALCS</a>
+        <a href="${isEn ? "/en/calc" : "/calc"}" class="nav-btn">ALL 24 CALCS</a>
       </div>
     </div>
   </header>
@@ -2809,6 +2827,8 @@ function getAllCanonicalUrls(recentRows = []) {
     "https://autohorse.top/en/calc/ai-gateway-cost",
     "https://autohorse.top/calc/serverless-redis-cost",
     "https://autohorse.top/en/calc/serverless-redis-cost",
+    "https://autohorse.top/calc/cdn-waf-cost",
+    "https://autohorse.top/en/calc/cdn-waf-cost",
     "https://autohorse.top/vs",
     "https://autohorse.top/en/vs"
   ];
@@ -2952,7 +2972,9 @@ const AFFILIATE_TARGETS = {
   upstash: "https://upstash.com/pricing/redis",
   rediscloud: "https://redis.io/pricing/",
   dragonfly: "https://www.dragonflydb.io/pricing",
-  momento: "https://www.gomomento.com/pricing/"
+  momento: "https://www.gomomento.com/pricing/",
+  cloudfront: "https://aws.amazon.com/cloudfront/pricing/",
+  fastly: "https://www.fastly.com/pricing"
 };
 
 function renderCalcPage(slug, isEn = false) {
@@ -2979,8 +3001,9 @@ function renderCalcPage(slug, isEn = false) {
   const isSandbox = slug === "cloud-sandbox-cost";
   const isGateway = slug === "ai-gateway-cost";
   const isRedis = slug === "serverless-redis-cost";
-  const isHub = !isLlm && !isHost && !isCoding && !isRag && !isGpu && !isVoice && !isScrape && !isDb && !isMedia && !isEmail && !isObs && !isAuth && !isWorkflow && !isCicd && !isStorage && !isPay && !isRealtime && !isFlags && !isErr && !isAiSearch && !isSandbox && !isGateway && !isRedis;
-  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : (isRag ? "/calc/rag-vector-cost" : (isGpu ? "/calc/gpu-cloud-cost" : (isVoice ? "/calc/voice-ai-cost" : (isScrape ? "/calc/browser-scraping-cost" : (isDb ? "/calc/postgres-db-cost" : (isMedia ? "/calc/media-gen-cost" : (isEmail ? "/calc/email-api-cost" : (isObs ? "/calc/llm-observability-cost" : (isAuth ? "/calc/auth-billing-cost" : (isWorkflow ? "/calc/workflow-queue-cost" : (isCicd ? "/calc/cicd-runner-cost" : (isStorage ? "/calc/object-storage-cost" : (isPay ? "/calc/payment-billing-cost" : (isRealtime ? "/calc/realtime-ws-cost" : (isFlags ? "/calc/feature-flag-cost" : (isErr ? "/calc/error-monitoring-cost" : (isAiSearch ? "/calc/ai-search-api-cost" : (isSandbox ? "/calc/cloud-sandbox-cost" : (isGateway ? "/calc/ai-gateway-cost" : (isRedis ? "/calc/serverless-redis-cost" : "/calc"))))))))))))))))))))));
+  const isCdn = slug === "cdn-waf-cost";
+  const isHub = !isLlm && !isHost && !isCoding && !isRag && !isGpu && !isVoice && !isScrape && !isDb && !isMedia && !isEmail && !isObs && !isAuth && !isWorkflow && !isCicd && !isStorage && !isPay && !isRealtime && !isFlags && !isErr && !isAiSearch && !isSandbox && !isGateway && !isRedis && !isCdn;
+  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : (isRag ? "/calc/rag-vector-cost" : (isGpu ? "/calc/gpu-cloud-cost" : (isVoice ? "/calc/voice-ai-cost" : (isScrape ? "/calc/browser-scraping-cost" : (isDb ? "/calc/postgres-db-cost" : (isMedia ? "/calc/media-gen-cost" : (isEmail ? "/calc/email-api-cost" : (isObs ? "/calc/llm-observability-cost" : (isAuth ? "/calc/auth-billing-cost" : (isWorkflow ? "/calc/workflow-queue-cost" : (isCicd ? "/calc/cicd-runner-cost" : (isStorage ? "/calc/object-storage-cost" : (isPay ? "/calc/payment-billing-cost" : (isRealtime ? "/calc/realtime-ws-cost" : (isFlags ? "/calc/feature-flag-cost" : (isErr ? "/calc/error-monitoring-cost" : (isAiSearch ? "/calc/ai-search-api-cost" : (isSandbox ? "/calc/cloud-sandbox-cost" : (isGateway ? "/calc/ai-gateway-cost" : (isRedis ? "/calc/serverless-redis-cost" : (isCdn ? "/calc/cdn-waf-cost" : "/calc")))))))))))))))))))))));
   const zhUrl = `https://autohorse.top${pageSlug}`;
   const enUrl = `https://autohorse.top/en${pageSlug}`;
   const canonical = isEn ? enUrl : zhUrl;
@@ -3031,6 +3054,8 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "2026 AI Gateway & LLM Proxy Cost Calculator: OpenRouter vs Portkey vs Cloudflare vs ai-panel | AutoHorse" : "2026 AI API 网关与 Token 中转月费计算器：OpenRouter vs Portkey vs ai-panel | AutoHorse")
     : isRedis
     ? (isEn ? "2026 Serverless Redis & KV Cost Calculator: Upstash vs Redis Cloud vs Dragonfly vs Cloudflare KV | AutoHorse" : "2026 Serverless Redis 与 KV 缓存月费计算器：Upstash vs Redis Cloud vs Dragonfly | AutoHorse")
+    : isCdn
+    ? (isEn ? "2026 CDN & Edge WAF Cost Calculator: Cloudflare vs Bunny CDN vs CloudFront vs Fastly | AutoHorse" : "2026 CDN 加速与 WAF 安全月费计算器：Cloudflare vs Bunny CDN vs CloudFront | AutoHorse")
     : (isEn ? "AI & Cloud Cost Calculators & Tool Alternatives | AutoHorse" : "AI 模型与云主机成本计算器 · 商业选型参考 | AutoHorse");
 
   const desc = isLlm
@@ -3079,7 +3104,9 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "Compare monthly LLM gateway & proxy overhead across self-hosted ai-panel, Cloudflare AI Gateway, Helicone, Portkey, and OpenRouter by request volume and AI spend." : "按每月网关转发请求量（百万次）与模型采购月费，实时对比开源自托管 ai-panel、Cloudflare AI Gateway、Helicone、Portkey 与 OpenRouter 抽成与月费。")
     : isRedis
     ? (isEn ? "Estimate monthly serverless Redis & KV bills across Cloudflare KV, Upstash Redis, Momento, Redis Cloud, and Dragonfly Cloud by command volume and RAM GB." : "按每月 Redis/KV 命令数（百万次）与内存容量（GB），实时对比 Cloudflare KV、Upstash Redis、Momento、Redis Cloud 与 Dragonfly Cloud 月费。")
-    : (isEn ? "23 interactive commercial cost calculators for LLM APIs, serverless Redis/KV, AI gateways, AI sandboxes, AI search, error/APM, feature flags, WebSockets, SaaS payments, object storage, CI/CD, workflows, auth, observability, coding agents, voice, media, email, scraping, DBs, GPUs, and hosting." : "面向独立开发者与技术团队的 23 款 AI 模型 API、Serverless Redis/KV、AI 网关中转、Agent 云沙盒、AI 搜索 API、错误监控 APM、Feature Flag、实时 WebSocket、SaaS 收款 MoR、对象存储 R2/S3、CI/CD 构建、工作流队列、Auth 认证、可观测性、编程助手、语音/生图、邮件、抓取、数据库、GPU 与云托管账单计算器。");
+    : isCdn
+    ? (isEn ? "Estimate monthly CDN bandwidth and WAF bills across Cloudflare, Bunny CDN, AWS CloudFront, Fastly, and Vercel Edge by egress TB and HTTPS requests." : "按每月边缘出站流量（TB）与 HTTPS 请求量（百万次），实时对比 Cloudflare、Bunny CDN、AWS CloudFront、Fastly 与 Vercel Edge 月费。")
+    : (isEn ? "24 interactive commercial cost calculators for LLM APIs, CDN/WAF, serverless Redis/KV, AI gateways, AI sandboxes, AI search, error/APM, feature flags, WebSockets, SaaS payments, object storage, CI/CD, workflows, auth, observability, coding agents, voice, media, email, scraping, DBs, GPUs, and hosting." : "面向独立开发者与技术团队的 24 款 AI 模型 API、CDN/WAF、Serverless Redis/KV、AI 网关中转、Agent 云沙盒、AI 搜索 API、错误监控 APM、Feature Flag、实时 WebSocket、SaaS 收款 MoR、对象存储 R2/S3、CI/CD 构建、工作流队列、Auth 认证、可观测性、编程助手、语音/生图、邮件、抓取、数据库、GPU 与云托管账单计算器。");
 
   const leadBlock = `
     <section id="sponsor" class="workbench" style="padding:24px;margin-top:24px;">
@@ -3282,6 +3309,13 @@ function renderCalcPage(slug, isEn = false) {
             <p class="tool-desc">${isEn ? "Compare command & RAM bills across Cloudflare KV, Upstash, Momento, Redis Cloud, and Dragonfly." : "按命令数与内存 GB 对比 Cloudflare KV、Upstash、Momento、Redis Cloud 与 Dragonfly。"}</p>
           </div>
           <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">CMDS / RAM GB</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
+        </a>
+        <a href="${isEn ? "/en/calc/cdn-waf-cost" : "/calc/cdn-waf-cost"}" class="tool-card" style="text-decoration:none;color:inherit;">
+          <div>
+            <div class="tool-top"><div><span class="tool-index">#24</span><span class="tool-name">${isEn ? "CDN Bandwidth & WAF Cost" : "CDN 流量与 WAF 月费"}</span></div><span class="tool-badge">5 CDNS</span></div>
+            <p class="tool-desc">${isEn ? "Compare egress TB & HTTPS request bills across Cloudflare, Bunny CDN, CloudFront, Fastly, and Vercel." : "按出站流量 TB 与请求数对比 Cloudflare、Bunny CDN、CloudFront、Fastly 与 Vercel。"}</p>
+          </div>
+          <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">EGRESS TB / REQ</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
         </a>
       </div>
       <div style="margin-top:22px;padding:16px;background:#F5F2EB;border:1.5px solid #161614;">
@@ -4888,6 +4922,72 @@ function renderCalcPage(slug, isEn = false) {
       }).join('');
     };
     window._calcRedis();`;
+  } else if (isCdn) {
+    bodyHtml = `
+      <div style="margin-bottom:20px;">
+        <div style="font-family:var(--mono);font-size:0.75rem;color:#DF3B1A;font-weight:700;margin-bottom:6px;">[CALCULATOR 24 · CDN EGRESS &amp; EDGE WAF]</div>
+        <h1 style="font-family:var(--serif);font-size:clamp(1.7rem,3.2vw,2.4rem);margin-bottom:8px;">${isEn ? "CDN Bandwidth & WAF Cost Calculator" : "CDN 加速与 WAF 安全月费计算器"}</h1>
+        <p style="font-size:0.94rem;color:#3A3834;max-width:74ch;">${escapeXml(desc)}</p>
+      </div>
+      <section class="workbench" style="padding:22px;margin-bottom:20px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px;">
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "EDGE EGRESS / MONTH (TB)" : "每月边缘出站流量（TB）"}</label>
+            <input id="cdn-tb" type="number" min="0.5" step="1" value="5" class="text-input" style="width:100%;" oninput="window._calcCdn()" />
+          </div>
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "HTTPS REQUESTS / MONTH (M)" : "每月 HTTPS 请求量（百万次）"}</label>
+            <input id="cdn-req" type="number" min="1" step="10" value="50" class="text-input" style="width:100%;" oninput="window._calcCdn()" />
+          </div>
+        </div>
+        <div id="cdn-summary" style="padding:10px 12px;background:#F5F2EB;border:1px solid #161614;font-family:var(--mono);font-size:0.8rem;margin-bottom:14px;"></div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-family:var(--mono);font-size:0.8rem;">
+            <thead>
+              <tr style="border-bottom:2px solid #161614;text-align:left;">
+                <th style="padding:8px 6px;">CDN / EDGE</th>
+                <th style="padding:8px 6px;">EGRESS RATE</th>
+                <th style="padding:8px 6px;">EST. MONTHLY</th>
+                <th style="padding:8px 6px;">OFFICIAL PRICING</th>
+              </tr>
+            </thead>
+            <tbody id="cdn-rows"></tbody>
+          </table>
+        </div>
+      </section>`;
+    scriptHtml = `
+    (function(){
+      var p = new URLSearchParams(location.search);
+      if (p.get('tb')) document.getElementById('cdn-tb').value = p.get('tb');
+      if (p.get('req')) document.getElementById('cdn-req').value = p.get('req');
+    })();
+    window._calcCdn = function() {
+      var tb = Math.max(0.5, parseFloat(document.getElementById('cdn-tb').value) || 5);
+      var reqM = Math.max(1, parseFloat(document.getElementById('cdn-req').value) || 50);
+      var gb = tb * 1024;
+      var rows = [
+        { name: "Cloudflare Pro (WAF)", rate: "$0/GB unmetered + $20", mo: 20, go: "cloudflare" },
+        { name: "Bunny CDN (Standard)", rate: "$0.01/GB (EU/NA)", mo: Math.max(1, gb * 0.01), go: "bunny" },
+        { name: "AWS CloudFront", rate: "$0.085/GB + $0.01/10k req", mo: Math.max(0, tb - 1) * 1024 * 0.085 + Math.max(0, reqM - 10) * 1.0, go: "cloudfront" },
+        { name: "Fastly Edge", rate: "$0.12/GB ($50 min)", mo: Math.max(50, gb * 0.12 + reqM * 0.75), go: "fastly" },
+        { name: "Vercel Edge Network", rate: "$20 Pro + $0.15/GB (>1TB)", mo: 20 + Math.max(0, tb - 1) * 1024 * 0.15 + Math.max(0, reqM - 10) * 0.6, go: "vercel" }
+      ].sort(function(a, b) { return a.mo - b.mo; });
+      window._lastCalcHeaders = ['CDN / Edge', 'Egress Rate', 'Est. Monthly'];
+      window._lastCalcRows = rows.map(function(r) { return [r.name, r.rate, '$' + r.mo.toFixed(2) + '/mo']; });
+      history.replaceState(null, '', location.pathname + '?tb=' + tb + '&req=' + reqM);
+      document.getElementById('cdn-summary').innerHTML = ${JSON.stringify(isEn ? "LOWEST BILL: " : "最低月费：")} +
+        '<strong>' + rows[0].name + ' ($' + rows[0].mo.toFixed(2) + '/mo)</strong> · ' +
+        ${JSON.stringify(isEn ? "SAVES VS HIGHEST: " : "相比最高可省：")} + '<strong>$' + (rows[rows.length - 1].mo - rows[0].mo).toFixed(2) + '/mo</strong>';
+      document.getElementById('cdn-rows').innerHTML = rows.map(function(r) {
+        return '<tr style="border-bottom:1px solid #C8C1B4;">' +
+          '<td style="padding:8px 6px;font-weight:700;">' + r.name + '</td>' +
+          '<td style="padding:8px 6px;">' + r.rate + '</td>' +
+          '<td style="padding:8px 6px;font-weight:800;">$' + r.mo.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;"><a href="/go/' + r.go + '" target="_blank" rel="noopener nofollow sponsored" class="nav-btn">Pricing ↗</a></td>' +
+        '</tr>';
+      }).join('');
+    };
+    window._calcCdn();`;
   } else {
     bodyHtml = `
       <div style="margin-bottom:20px;">
@@ -5341,7 +5441,8 @@ function renderLlmsTxt() {
 - [AI Agent Cloud Sandbox Cost Calculator](https://autohorse.top/en/calc/cloud-sandbox-cost): Monthly sandbox runs and vCPU-sec comparison for Cloudflare Sandbox, Modal, Daytona, E2B, and Vercel Sandbox.
 - [AI Gateway & LLM Proxy Cost Calculator](https://autohorse.top/en/calc/ai-gateway-cost): Monthly request overhead and credit markup comparison for ai-panel, Cloudflare AI Gateway, Helicone, Portkey, and OpenRouter.
 - [Serverless Redis & KV Cost Calculator](https://autohorse.top/en/calc/serverless-redis-cost): Monthly command volume and RAM GB comparison for Cloudflare KV, Upstash Redis, Momento, Redis Cloud, and Dragonfly Cloud.
-- [23 Commercial Pricing Comparisons](https://autohorse.top/en/vs): Side-by-side 2026 pricing breakdowns with FAQ structured data.
+- [CDN Bandwidth & WAF Cost Calculator](https://autohorse.top/en/calc/cdn-waf-cost): Monthly edge egress TB and HTTPS request comparison for Cloudflare, Bunny CDN, AWS CloudFront, Fastly, and Vercel Edge.
+- [24 Commercial Pricing Comparisons](https://autohorse.top/en/vs): Side-by-side 2026 pricing breakdowns with FAQ structured data.
 - [Cursor vs Windsurf vs Copilot Pricing](https://autohorse.top/en/vs/cursor-vs-windsurf): Side-by-side 2026 coding agent team budget comparison.
 - [DeepSeek vs OpenAI API Cost](https://autohorse.top/en/vs/deepseek-vs-openai): Per-1M token & prompt cache savings breakdown.
 - [Cloudflare Workers vs Vercel Pro Cost](https://autohorse.top/en/vs/cloudflare-vs-vercel): Serverless egress & seat overage comparison.
@@ -5757,7 +5858,8 @@ export default {
           .replace('#21 Cloud Sandbox 成本 →', '#21 Cloud Sandbox Cost →')
           .replace('#22 AI Gateway 成本 →', '#22 AI Gateway Cost →')
           .replace('#23 Serverless Redis 成本 →', '#23 Serverless Redis Cost →')
-          .replace('VS (23)', 'VS (23)')
+          .replace('#24 CDN &amp; WAF 成本 →', '#24 CDN &amp; WAF Cost →')
+          .replace('VS (24)', 'VS (24)')
           .replace('href="/vs"', 'href="/en/vs"')
           .replace('href="/calc"', 'href="/en/calc"')
           .replace('<h2>AI 与云托管真实账单计算器 (6) · Cost Benchmarks</h2>', '<h2>AI &amp; Cloud Cost Benchmarks (6)</h2>')
