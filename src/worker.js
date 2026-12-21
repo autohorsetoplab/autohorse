@@ -570,7 +570,7 @@ function renderCostCtaStrip(isEn = false) {
     <div style="margin-top:24px;padding:16px 18px;background:#F5F2EB;border:1.5px solid #161614;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
         <strong style="font-family:var(--mono);font-size:0.78rem;color:#DF3B1A;">${isEn ? "[COMMERCIAL COST BENCHMARKS · 2026 PRICING]" : "[2026 商业选型与真实月费账单计算器]"}</strong>
-        <a href="${p}/calc" class="nav-btn">${isEn ? "ALL 22 CALCULATORS →" : "全部 22 款计算器 →"}</a>
+        <a href="${p}/calc" class="nav-btn">${isEn ? "ALL 23 CALCULATORS →" : "全部 23 款计算器 →"}</a>
       </div>
       <p style="font-size:0.88rem;color:#3A3834;margin-bottom:10px;">${isEn
         ? "Estimate real monthly spend before committing to an API, coding seat, vector DB, GPU cloud, or serverless host:"
@@ -596,7 +596,8 @@ function renderCostCtaStrip(isEn = false) {
         <a href="${p}/calc/ai-search-api-cost" class="nav-btn">AI Search API</a>
         <a href="${p}/calc/cloud-sandbox-cost" class="nav-btn">Cloud Sandbox</a>
         <a href="${p}/calc/ai-gateway-cost" class="nav-btn">AI Gateway</a>
-        <a href="${p}/vs" class="nav-btn">All 22 Comparisons →</a>
+        <a href="${p}/calc/serverless-redis-cost" class="nav-btn">Redis / KV</a>
+        <a href="${p}/vs" class="nav-btn">All 23 Comparisons →</a>
         <a href="${p}/calc#sponsor" class="nav-btn" style="border-color:#DF3B1A;color:#DF3B1A;">${isEn ? "Sponsor ($49/mo) →" : "推荐位赞助 ($49/月) →"}</a>
       </div>
     </div>`;
@@ -975,6 +976,23 @@ const COMMERCIAL_VS_PAGES = [
     ],
     zhVerdict: "想零运维一站式调用 300+ 模型选 OpenRouter；已有自有 Key 仅需边缘缓存与限流选 Cloudflare AI Gateway；需要国内/私有化多 Key 池与双协议中转，开源免费的 ai-panel 零抽成最划算。",
     enVerdict: "Pick OpenRouter for 300+ unified models with zero key management; use Cloudflare AI Gateway for free edge caching/rate-limits on BYOK; choose open-source ai-panel for zero-markup self-hosted relay."
+  },
+  {
+    slug: "upstash-vs-redis-cloud-vs-dragonfly",
+    calcSlug: "serverless-redis-cost",
+    zhTitle: "2026 Upstash vs Redis Cloud vs Dragonfly vs Cloudflare KV 月费对比",
+    enTitle: "Upstash vs Redis Cloud vs Dragonfly vs Cloudflare KV (2026 Serverless Redis Pricing)",
+    zhDesc: "按每月 Redis/KV 命令数（百万次）与内存存储容量（GB），对比 Upstash Redis、Redis Cloud、Dragonfly Cloud、Momento Cache 与 Cloudflare Workers KV 真实月账单。",
+    enDesc: "Compare monthly serverless Redis and KV bills by commands/month and RAM GB across Upstash Redis, Redis Cloud, Dragonfly Cloud, Momento Cache, and Cloudflare KV.",
+    rows: [
+      ["Cloudflare Workers KV", "$0.50/M reads · $5/M writes", "Edge-replicated KV · $5/mo Workers Paid base", "cloudflare"],
+      ["Upstash Redis (Pay-as-you-go)", "$0.20 / 100k commands + $0.25/GB", "HTTP/REST serverless Redis · zero idle cost", "upstash"],
+      ["Momento Cache", "$0.50 / GB transferred", "Serverless Valkey/Redis cache · 50GB free/mo", "momento"],
+      ["Redis Cloud (Essentials/Pro)", "From $0–$7/mo + RAM GB tiers", "Predictable flat-rate managed Redis · no per-cmd fee", "rediscloud"],
+      ["Dragonfly Cloud", "From ~$49/mo (multi-threaded)", "High-throughput vertical scaling · Redis drop-in", "dragonfly"]
+    ],
+    zhVerdict: "低频突发或边缘 Serverless 限流选 Upstash Redis 或 Cloudflare KV（无闲置费）；一旦每月命令数突破 5,000 万次，按内存计费不按命令计费的 Redis Cloud 或 Dragonfly 反而便宜 70%+。",
+    enVerdict: "Use Upstash or Cloudflare KV for bursty serverless rate-limiting (zero idle cost); once you cross 50M+ commands/mo, flat RAM-based Redis Cloud or Dragonfly Cloud saves 70%+."
   }
 ];
 
@@ -1113,7 +1131,7 @@ function renderCommercialVsPage(entry, isEn = false) {
       <div class="masthead-right">
         <a href="${isEn ? zhUrl : enUrl}" class="nav-btn">${isEn ? "中文" : "EN"}</a>
         <a href="${calcHref}" class="nav-btn">OPEN CALCULATOR →</a>
-        <a href="${isEn ? "/en/calc" : "/calc"}" class="nav-btn">ALL 22 CALCS</a>
+        <a href="${isEn ? "/en/calc" : "/calc"}" class="nav-btn">ALL 23 CALCS</a>
       </div>
     </div>
   </header>
@@ -2789,6 +2807,8 @@ function getAllCanonicalUrls(recentRows = []) {
     "https://autohorse.top/en/calc/cloud-sandbox-cost",
     "https://autohorse.top/calc/ai-gateway-cost",
     "https://autohorse.top/en/calc/ai-gateway-cost",
+    "https://autohorse.top/calc/serverless-redis-cost",
+    "https://autohorse.top/en/calc/serverless-redis-cost",
     "https://autohorse.top/vs",
     "https://autohorse.top/en/vs"
   ];
@@ -2928,7 +2948,11 @@ const AFFILIATE_TARGETS = {
   daytona: "https://www.daytona.io/pricing",
   portkey: "https://portkey.ai/pricing",
   litellm: "https://www.litellm.ai/#pricing",
-  aipanel: "https://github.com/ai-dashboad/ai-panel"
+  aipanel: "https://github.com/ai-dashboad/ai-panel",
+  upstash: "https://upstash.com/pricing/redis",
+  rediscloud: "https://redis.io/pricing/",
+  dragonfly: "https://www.dragonflydb.io/pricing",
+  momento: "https://www.gomomento.com/pricing/"
 };
 
 function renderCalcPage(slug, isEn = false) {
@@ -2954,8 +2978,9 @@ function renderCalcPage(slug, isEn = false) {
   const isAiSearch = slug === "ai-search-api-cost";
   const isSandbox = slug === "cloud-sandbox-cost";
   const isGateway = slug === "ai-gateway-cost";
-  const isHub = !isLlm && !isHost && !isCoding && !isRag && !isGpu && !isVoice && !isScrape && !isDb && !isMedia && !isEmail && !isObs && !isAuth && !isWorkflow && !isCicd && !isStorage && !isPay && !isRealtime && !isFlags && !isErr && !isAiSearch && !isSandbox && !isGateway;
-  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : (isRag ? "/calc/rag-vector-cost" : (isGpu ? "/calc/gpu-cloud-cost" : (isVoice ? "/calc/voice-ai-cost" : (isScrape ? "/calc/browser-scraping-cost" : (isDb ? "/calc/postgres-db-cost" : (isMedia ? "/calc/media-gen-cost" : (isEmail ? "/calc/email-api-cost" : (isObs ? "/calc/llm-observability-cost" : (isAuth ? "/calc/auth-billing-cost" : (isWorkflow ? "/calc/workflow-queue-cost" : (isCicd ? "/calc/cicd-runner-cost" : (isStorage ? "/calc/object-storage-cost" : (isPay ? "/calc/payment-billing-cost" : (isRealtime ? "/calc/realtime-ws-cost" : (isFlags ? "/calc/feature-flag-cost" : (isErr ? "/calc/error-monitoring-cost" : (isAiSearch ? "/calc/ai-search-api-cost" : (isSandbox ? "/calc/cloud-sandbox-cost" : (isGateway ? "/calc/ai-gateway-cost" : "/calc")))))))))))))))))))));
+  const isRedis = slug === "serverless-redis-cost";
+  const isHub = !isLlm && !isHost && !isCoding && !isRag && !isGpu && !isVoice && !isScrape && !isDb && !isMedia && !isEmail && !isObs && !isAuth && !isWorkflow && !isCicd && !isStorage && !isPay && !isRealtime && !isFlags && !isErr && !isAiSearch && !isSandbox && !isGateway && !isRedis;
+  const pageSlug = isLlm ? "/calc/llm-api-cost" : (isHost ? "/calc/hosting-cost" : (isCoding ? "/calc/coding-agent-cost" : (isRag ? "/calc/rag-vector-cost" : (isGpu ? "/calc/gpu-cloud-cost" : (isVoice ? "/calc/voice-ai-cost" : (isScrape ? "/calc/browser-scraping-cost" : (isDb ? "/calc/postgres-db-cost" : (isMedia ? "/calc/media-gen-cost" : (isEmail ? "/calc/email-api-cost" : (isObs ? "/calc/llm-observability-cost" : (isAuth ? "/calc/auth-billing-cost" : (isWorkflow ? "/calc/workflow-queue-cost" : (isCicd ? "/calc/cicd-runner-cost" : (isStorage ? "/calc/object-storage-cost" : (isPay ? "/calc/payment-billing-cost" : (isRealtime ? "/calc/realtime-ws-cost" : (isFlags ? "/calc/feature-flag-cost" : (isErr ? "/calc/error-monitoring-cost" : (isAiSearch ? "/calc/ai-search-api-cost" : (isSandbox ? "/calc/cloud-sandbox-cost" : (isGateway ? "/calc/ai-gateway-cost" : (isRedis ? "/calc/serverless-redis-cost" : "/calc"))))))))))))))))))))));
   const zhUrl = `https://autohorse.top${pageSlug}`;
   const enUrl = `https://autohorse.top/en${pageSlug}`;
   const canonical = isEn ? enUrl : zhUrl;
@@ -3004,6 +3029,8 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "2026 AI Agent Cloud Sandbox Cost Calculator: E2B vs Daytona vs Modal vs Cloudflare | AutoHorse" : "2026 AI Agent 云沙盒与代码执行环境月费计算器：E2B vs Daytona vs Modal | AutoHorse")
     : isGateway
     ? (isEn ? "2026 AI Gateway & LLM Proxy Cost Calculator: OpenRouter vs Portkey vs Cloudflare vs ai-panel | AutoHorse" : "2026 AI API 网关与 Token 中转月费计算器：OpenRouter vs Portkey vs ai-panel | AutoHorse")
+    : isRedis
+    ? (isEn ? "2026 Serverless Redis & KV Cost Calculator: Upstash vs Redis Cloud vs Dragonfly vs Cloudflare KV | AutoHorse" : "2026 Serverless Redis 与 KV 缓存月费计算器：Upstash vs Redis Cloud vs Dragonfly | AutoHorse")
     : (isEn ? "AI & Cloud Cost Calculators & Tool Alternatives | AutoHorse" : "AI 模型与云主机成本计算器 · 商业选型参考 | AutoHorse");
 
   const desc = isLlm
@@ -3050,7 +3077,9 @@ function renderCalcPage(slug, isEn = false) {
     ? (isEn ? "Estimate monthly AI agent code execution sandbox bills across Cloudflare Sandbox, Modal Sandboxes, Daytona, E2B, and Vercel Sandbox by runs and runtime seconds." : "按每月 Agent 沙盒运行次数（千次）、平均执行秒数与 vCPU 规格，实时对比 Cloudflare Sandbox、Modal、Daytona、E2B 与 Vercel Sandbox 月费。")
     : isGateway
     ? (isEn ? "Compare monthly LLM gateway & proxy overhead across self-hosted ai-panel, Cloudflare AI Gateway, Helicone, Portkey, and OpenRouter by request volume and AI spend." : "按每月网关转发请求量（百万次）与模型采购月费，实时对比开源自托管 ai-panel、Cloudflare AI Gateway、Helicone、Portkey 与 OpenRouter 抽成与月费。")
-    : (isEn ? "22 interactive commercial cost calculators for LLM APIs, AI gateways, AI sandboxes, AI search, error/APM, feature flags, WebSockets, SaaS payments, object storage, CI/CD, workflows, auth, observability, coding agents, voice, media, email, scraping, DBs, GPUs, and hosting." : "面向独立开发者与技术团队的 22 款 AI 模型 API、AI 网关中转、Agent 云沙盒、AI 搜索 API、错误监控 APM、Feature Flag、实时 WebSocket、SaaS 收款 MoR、对象存储 R2/S3、CI/CD 构建、工作流队列、Auth 认证、可观测性、编程助手、语音/生图、邮件、抓取、数据库、GPU 与云托管账单计算器。");
+    : isRedis
+    ? (isEn ? "Estimate monthly serverless Redis & KV bills across Cloudflare KV, Upstash Redis, Momento, Redis Cloud, and Dragonfly Cloud by command volume and RAM GB." : "按每月 Redis/KV 命令数（百万次）与内存容量（GB），实时对比 Cloudflare KV、Upstash Redis、Momento、Redis Cloud 与 Dragonfly Cloud 月费。")
+    : (isEn ? "23 interactive commercial cost calculators for LLM APIs, serverless Redis/KV, AI gateways, AI sandboxes, AI search, error/APM, feature flags, WebSockets, SaaS payments, object storage, CI/CD, workflows, auth, observability, coding agents, voice, media, email, scraping, DBs, GPUs, and hosting." : "面向独立开发者与技术团队的 23 款 AI 模型 API、Serverless Redis/KV、AI 网关中转、Agent 云沙盒、AI 搜索 API、错误监控 APM、Feature Flag、实时 WebSocket、SaaS 收款 MoR、对象存储 R2/S3、CI/CD 构建、工作流队列、Auth 认证、可观测性、编程助手、语音/生图、邮件、抓取、数据库、GPU 与云托管账单计算器。");
 
   const leadBlock = `
     <section id="sponsor" class="workbench" style="padding:24px;margin-top:24px;">
@@ -3246,6 +3275,13 @@ function renderCalcPage(slug, isEn = false) {
             <p class="tool-desc">${isEn ? "Compare gateway markup & proxy fees across ai-panel, Cloudflare AI Gateway, Helicone, Portkey, and OpenRouter." : "按请求量与模型月消费对比 ai-panel、Cloudflare、Helicone、Portkey 与 OpenRouter。"}</p>
           </div>
           <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">REQ / SPEND</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
+        </a>
+        <a href="${isEn ? "/en/calc/serverless-redis-cost" : "/calc/serverless-redis-cost"}" class="tool-card" style="text-decoration:none;color:inherit;">
+          <div>
+            <div class="tool-top"><div><span class="tool-index">#23</span><span class="tool-name">${isEn ? "Serverless Redis & KV Cost" : "Serverless Redis / KV 月费"}</span></div><span class="tool-badge">5 STORES</span></div>
+            <p class="tool-desc">${isEn ? "Compare command & RAM bills across Cloudflare KV, Upstash, Momento, Redis Cloud, and Dragonfly." : "按命令数与内存 GB 对比 Cloudflare KV、Upstash、Momento、Redis Cloud 与 Dragonfly。"}</p>
+          </div>
+          <div class="tool-footer"><span style="font-family:var(--mono);font-size:0.74rem;color:var(--ink-muted);">CMDS / RAM GB</span><span class="tool-link">${isEn ? "Open Calculator →" : "打开计算器 →"}</span></div>
         </a>
       </div>
       <div style="margin-top:22px;padding:16px;background:#F5F2EB;border:1.5px solid #161614;">
@@ -4787,6 +4823,71 @@ function renderCalcPage(slug, isEn = false) {
       }).join('');
     };
     window._calcGateway();`;
+  } else if (isRedis) {
+    bodyHtml = `
+      <div style="margin-bottom:20px;">
+        <div style="font-family:var(--mono);font-size:0.75rem;color:#DF3B1A;font-weight:700;margin-bottom:6px;">[CALCULATOR 23 · SERVERLESS REDIS &amp; EDGE KV]</div>
+        <h1 style="font-family:var(--serif);font-size:clamp(1.7rem,3.2vw,2.4rem);margin-bottom:8px;">${isEn ? "Serverless Redis & KV Cost Calculator" : "Serverless Redis 与 KV 缓存月费计算器"}</h1>
+        <p style="font-size:0.94rem;color:#3A3834;max-width:74ch;">${escapeXml(desc)}</p>
+      </div>
+      <section class="workbench" style="padding:22px;margin-bottom:20px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px;">
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "COMMANDS / MONTH (MILLIONS)" : "每月 Redis/KV 命令数（百万次）"}</label>
+            <input id="rd-cmd" type="number" min="1" step="10" value="50" class="text-input" style="width:100%;" oninput="window._calcRedis()" />
+          </div>
+          <div>
+            <label style="display:block;font-family:var(--mono);font-size:0.74rem;font-weight:700;margin-bottom:4px;">${isEn ? "MEMORY / DATA SIZE (GB)" : "内存 / 数据容量（GB）"}</label>
+            <input id="rd-gb" type="number" min="0.5" step="1" value="2" class="text-input" style="width:100%;" oninput="window._calcRedis()" />
+          </div>
+        </div>
+        <div id="rd-summary" style="padding:10px 12px;background:#F5F2EB;border:1px solid #161614;font-family:var(--mono);font-size:0.8rem;margin-bottom:14px;"></div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-family:var(--mono);font-size:0.8rem;">
+            <thead>
+              <tr style="border-bottom:2px solid #161614;text-align:left;">
+                <th style="padding:8px 6px;">REDIS / KV STORE</th>
+                <th style="padding:8px 6px;">PRICING MODEL</th>
+                <th style="padding:8px 6px;">EST. MONTHLY</th>
+                <th style="padding:8px 6px;">OFFICIAL PRICING</th>
+              </tr>
+            </thead>
+            <tbody id="rd-rows"></tbody>
+          </table>
+        </div>
+      </section>`;
+    scriptHtml = `
+    (function(){
+      var p = new URLSearchParams(location.search);
+      if (p.get('cmd')) document.getElementById('rd-cmd').value = p.get('cmd');
+      if (p.get('gb')) document.getElementById('rd-gb').value = p.get('gb');
+    })();
+    window._calcRedis = function() {
+      var cmdM = Math.max(1, parseFloat(document.getElementById('rd-cmd').value) || 50);
+      var gb = Math.max(0.5, parseFloat(document.getElementById('rd-gb').value) || 2);
+      var rows = [
+        { name: "Cloudflare Workers KV", model: "$5 base + $0.50/M reads", mo: 5 + Math.max(0, cmdM * 0.9 - 10) * 0.5 + Math.max(0, cmdM * 0.1 - 1) * 5 + Math.max(0, gb - 1) * 0.5, go: "cloudflare" },
+        { name: "Redis Cloud (Managed)", model: "Flat RAM GB (no cmd fee)", mo: gb <= 1 ? 7 : Math.ceil(gb) * 10, go: "rediscloud" },
+        { name: "Momento Cache", model: "$0.50/GB xfer (50GB free)", mo: Math.max(0, cmdM * 0.8 - 50) * 0.5, go: "momento" },
+        { name: "Dragonfly Cloud", model: "$49 base + RAM tier", mo: gb <= 5 ? 49 : 49 + (gb - 5) * 12, go: "dragonfly" },
+        { name: "Upstash Redis", model: "$0.20/100k cmds + $0.25/GB", mo: Math.max(0, cmdM - 0.5) * 2.0 + gb * 0.25, go: "upstash" }
+      ].sort(function(a, b) { return a.mo - b.mo; });
+      window._lastCalcHeaders = ['Redis / KV Store', 'Pricing Model', 'Est. Monthly'];
+      window._lastCalcRows = rows.map(function(r) { return [r.name, r.model, '$' + r.mo.toFixed(2) + '/mo']; });
+      history.replaceState(null, '', location.pathname + '?cmd=' + cmdM + '&gb=' + gb);
+      document.getElementById('rd-summary').innerHTML = ${JSON.stringify(isEn ? "LOWEST BILL: " : "最低月费：")} +
+        '<strong>' + rows[0].name + ' ($' + rows[0].mo.toFixed(2) + '/mo)</strong> · ' +
+        ${JSON.stringify(isEn ? "SAVES VS HIGHEST: " : "相比最高可省：")} + '<strong>$' + (rows[rows.length - 1].mo - rows[0].mo).toFixed(2) + '/mo</strong>';
+      document.getElementById('rd-rows').innerHTML = rows.map(function(r) {
+        return '<tr style="border-bottom:1px solid #C8C1B4;">' +
+          '<td style="padding:8px 6px;font-weight:700;">' + r.name + '</td>' +
+          '<td style="padding:8px 6px;">' + r.model + '</td>' +
+          '<td style="padding:8px 6px;font-weight:800;">$' + r.mo.toFixed(2) + '</td>' +
+          '<td style="padding:8px 6px;"><a href="/go/' + r.go + '" target="_blank" rel="noopener nofollow sponsored" class="nav-btn">Pricing ↗</a></td>' +
+        '</tr>';
+      }).join('');
+    };
+    window._calcRedis();`;
   } else {
     bodyHtml = `
       <div style="margin-bottom:20px;">
@@ -5239,7 +5340,8 @@ function renderLlmsTxt() {
 - [AI Web Search & Grounding API Cost Calculator](https://autohorse.top/en/calc/ai-search-api-cost): Monthly query comparison for Serper.dev, Brave Search, Exa.ai, Tavily, and Perplexity Sonar.
 - [AI Agent Cloud Sandbox Cost Calculator](https://autohorse.top/en/calc/cloud-sandbox-cost): Monthly sandbox runs and vCPU-sec comparison for Cloudflare Sandbox, Modal, Daytona, E2B, and Vercel Sandbox.
 - [AI Gateway & LLM Proxy Cost Calculator](https://autohorse.top/en/calc/ai-gateway-cost): Monthly request overhead and credit markup comparison for ai-panel, Cloudflare AI Gateway, Helicone, Portkey, and OpenRouter.
-- [22 Commercial Pricing Comparisons](https://autohorse.top/en/vs): Side-by-side 2026 pricing breakdowns with FAQ structured data.
+- [Serverless Redis & KV Cost Calculator](https://autohorse.top/en/calc/serverless-redis-cost): Monthly command volume and RAM GB comparison for Cloudflare KV, Upstash Redis, Momento, Redis Cloud, and Dragonfly Cloud.
+- [23 Commercial Pricing Comparisons](https://autohorse.top/en/vs): Side-by-side 2026 pricing breakdowns with FAQ structured data.
 - [Cursor vs Windsurf vs Copilot Pricing](https://autohorse.top/en/vs/cursor-vs-windsurf): Side-by-side 2026 coding agent team budget comparison.
 - [DeepSeek vs OpenAI API Cost](https://autohorse.top/en/vs/deepseek-vs-openai): Per-1M token & prompt cache savings breakdown.
 - [Cloudflare Workers vs Vercel Pro Cost](https://autohorse.top/en/vs/cloudflare-vs-vercel): Serverless egress & seat overage comparison.
@@ -5654,7 +5756,8 @@ export default {
           .replace('#20 AI 搜索 API 成本 →', '#20 AI Search API Cost →')
           .replace('#21 Cloud Sandbox 成本 →', '#21 Cloud Sandbox Cost →')
           .replace('#22 AI Gateway 成本 →', '#22 AI Gateway Cost →')
-          .replace('VS (22)', 'VS (22)')
+          .replace('#23 Serverless Redis 成本 →', '#23 Serverless Redis Cost →')
+          .replace('VS (23)', 'VS (23)')
           .replace('href="/vs"', 'href="/en/vs"')
           .replace('href="/calc"', 'href="/en/calc"')
           .replace('<h2>AI 与云托管真实账单计算器 (6) · Cost Benchmarks</h2>', '<h2>AI &amp; Cloud Cost Benchmarks (6)</h2>')
