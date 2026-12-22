@@ -2905,7 +2905,7 @@ const AFFILIATE_TARGETS = {
   deepgram: "https://deepgram.com/pricing",
   vapi: "https://vapi.ai/pricing",
   cartesia: "https://cartesia.ai/pricing",
-  firecrawl: "https://www.firecrawl.dev/pricing",
+  firecrawl: "https://firecrawl.link/autohorse",
   apify: "https://apify.com/pricing",
   browserless: "https://www.browserless.io/pricing",
   brightdata: "https://brightdata.com/pricing",
